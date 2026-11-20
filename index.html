@@ -1,135 +1,132 @@
 ---
 layout: landing
 title: Babb
-description: Babb builds the tools that ecosystems run on, and reports from inside them. Twelve products across four layers — tools, protocols, standards, systems.
+description: Babb builds durable tools for the working world and reports from inside it.
 ---
 
 <div class="lp">
   <div class="lp-shell">
-
     <header class="lp-mast">
-      <div class="lp-word">babb<span>.</span></div>
-      <div class="lp-tag">Media &middot; Tools &middot; Technology &middot; Est. 2024</div>
+      <a class="lp-word" href="{{ '/' | relative_url }}" aria-label="Babb home">babb<span>.</span></a>
+      <div class="lp-tag">Media · Tools · Technology</div>
+      <nav class="lp-nav" aria-label="Main navigation">
+        <a href="#approach">Approach</a>
+        <a href="#reporting">Reporting</a>
+        <a href="#stack">Products</a>
+        <a class="lp-nav-cta" href="mailto:{{ site.email }}">Get in touch</a>
+      </nav>
     </header>
 
-    <section class="lp-hero">
-      <div>
-        <h1>The bottleneck was <em>never</em> the factory.</h1>
-        <p class="lp-sub">It is the ecosystem around it &mdash; the sixty-person machine shop, the
-          twelve-person electronics assembler, the family-run processor upgrading a packaging line.
-          <b>Babb builds the tools that ecosystems run on, and reports from inside them.</b>
-          Four layers, twelve products, one commitment: outlast the platform cycle you were made in.</p>
+      <section class="lp-hero" aria-labelledby="hero-title">
+        <div class="lp-hero-copy">
+          <p class="lp-eyebrow">Built for the working world</p>
+          <h1 id="hero-title">The bottleneck was <em>never</em> the factory.</h1>
+          <p class="lp-sub">It is the ecosystem around it: the sixty-person machine shop, the twelve-person electronics assembler, the family-run processor upgrading a packaging line. <b>Babb builds the tools those ecosystems need, and reports from inside them.</b></p>
+          <div class="lp-actions">
+            <a class="lp-button lp-button-primary" href="#stack">Explore the stack</a>
+            <a class="lp-button" href="#reporting">Read our field notes</a>
+          </div>
+        </div>
+        <div class="lp-hero-visual">
+          <div class="lp-map" aria-label="Babb's four-layer product stack">
+            <div class="lp-maphead"><span>A working stack</span><span>01 — 04</span></div>
+            {%- for layer in site.data.stack %}
+            <div class="lp-slab lp-slab-{{ layer.id }}">
+              <span class="lp-sn">{{ layer.name }}</span>
+              <span class="lp-st">{{ layer.gloss | capitalize }}</span>
+              {%- assign count = layer.items | size %}
+              <span class="lp-sc">{% if count < 10 %}0{% endif %}{{ count }}</span>
+            </div>
+            {%- endfor %}
+            <p class="lp-mapfoot">Standards set the terms. Protocols carry the work. Tools put it in people's hands.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="lp-proofline" aria-label="Babb's principles">
+        <span>Open specifications</span>
+        <span>Offline-ready by design</span>
+        <span>Built to outlast platform cycles</span>
       </div>
-      <div>
-        <div class="lp-schem">
+
+      <section class="lp-sec" id="approach">
+        <div class="lp-sec-head">
+          <div><p class="lp-lbl">Our approach</p><h2 class="lp-sec-title">Good technology gives people more room to work.</h2></div>
+          <p class="lp-sec-intro">We build around the realities of production: tight margins, uneven connectivity, hard-won expertise, and systems that need to keep working.</p>
+        </div>
+        <div class="lp-theses">
+          <article class="lp-thesis">
+            <span class="lp-num">01 / COMPUTE WHERE WORK HAPPENS</span>
+            <h3>Computerization is this century&rsquo;s electrification.</h3>
+            <p>Manufacturing moved from belt drives to motors at each machine. Now computation belongs where the work happens. Too much software serves what already exists and locks businesses into yesterday&rsquo;s systems.</p>
+          </article>
+          <article class="lp-thesis">
+            <span class="lp-num">02 / KEEP CONTROL LOCAL</span>
+            <h3>Open systems. Local expertise. Aligned incentives.</h3>
+            <p>Producers need computational tools, but most cannot build them alone or afford enterprise consultants. We work toward an alternative: open specifications, self-hostable nodes, and data people can take with them.</p>
+          </article>
+          <article class="lp-thesis">
+            <span class="lp-num">03 / DESIGN FOR THE LONG RUN</span>
+            <h3>Infrastructure should survive change.</h3>
+            <p>A tool should keep working through intermittent connectivity, hardware changes, and new ownership. We publish durability standards and assessors so those promises can be checked.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lp-sec" id="reporting">
+        <div class="lp-sec-head">
+          <div><p class="lp-lbl">Field notes</p><h2 class="lp-sec-title">We report from the places our tools are made for.</h2></div>
+        </div>
+        <div class="lp-report">
+          <p class="lp-pull">We are reporters and builders who found that the tools their subjects needed did not exist.</p>
+          <p class="lp-note">Babb reports from the working world: feed lots, steel mills, branch offices, job sites and launch pads. The same field that shapes the coverage shapes the software. <a href="{{ '/dispatch/' | relative_url }}">Explore Dispatch</a>.</p>
+        </div>
+      </section>
+
+      <section class="lp-sec" id="stack">
+        <div class="lp-sec-head">
+          <div><p class="lp-lbl">The Babb stack</p><h2 class="lp-sec-title">Twelve products. Four connected layers.</h2></div>
+          <p class="lp-sec-intro">From everyday tools to the systems beneath them, each layer makes the next more useful and durable.</p>
+        </div>
+        <div class="lp-stack">
           {%- for layer in site.data.stack %}
-          <div class="lp-slab lp-slab-{{ layer.id }}">
-            <span class="lp-sn">{{ layer.name }}</span>
-            <span class="lp-st">{{ layer.gloss | capitalize }}</span>
-            {%- assign count = layer.items | size %}
-            <span class="lp-sc">{% if count < 10 %}0{% endif %}{{ count }}</span>
-          </div>
+          <section class="lp-layer lp-layer-{{ layer.id }}" aria-label="{{ layer.name }} products">
+            <div class="lp-layerhead"><span class="lp-lh">{{ layer.name }}</span><span class="lp-lg">{{ layer.gloss }}</span></div>
+            <div class="lp-rows">
+              {%- for item in layer.items %}
+              {%- if item.url and item.url != "" %}
+              <a class="lp-row" href="{{ item.url | relative_url }}"><span class="lp-rn">{{ item.name }}</span><span class="lp-rd">{{ item.desc }}</span><span class="lp-rv">{{ item.ver }}</span></a>
+              {%- else %}
+              <div class="lp-row"><span class="lp-rn">{{ item.name }}</span><span class="lp-rd">{{ item.desc }}</span><span class="lp-rv">{{ item.ver }}</span></div>
+              {%- endif %}
+              {%- endfor %}
+            </div>
+          </section>
           {%- endfor %}
         </div>
-        <p class="lp-schemnote">
-          <span>Standards constrain protocols.</span>
-          <span>Protocols carry tools.</span>
-          <span>Tools run on systems.</span>
-        </p>
-      </div>
-    </section>
+      </section>
 
-    <section class="lp-sec">
-      <h2 class="lp-lbl">The argument</h2>
-      <div class="lp-theses">
-        <article class="lp-thesis">
-          <span class="lp-num">01</span>
-          <h3>Computerization is this century&rsquo;s electrification.</h3>
-          <p>In the 1800s, manufacturers moved from belt-drive systems to dispersed motors that powered
-            individual parts of the line. The equivalent now is putting computation where the work happens.
-            Most enterprise software fails at exactly this: it serves what already exists and chains a
-            business to its past, no differently than the machines it replaced.</p>
-        </article>
-        <article class="lp-thesis">
-          <span class="lp-num">02</span>
-          <h3>Open systems, local expertise, aligned incentives.</h3>
-          <p>Every producer will need to integrate computational intelligence within the decade. Most
-            cannot do it alone, cannot afford the consultants who serve the Fortune 500, and will be sold
-            packages that lock them into vendor dependency. We build the alternative: open specifications,
-            self-hostable nodes, open export, nothing held hostage.</p>
-        </article>
-        <article class="lp-thesis">
-          <span class="lp-num">03</span>
-          <h3>Century-capable by design.</h3>
-          <p>A tool that cannot survive a decade of intermittent connectivity, a hardware revision, or a
-            change of ownership was never infrastructure. We publish the durability standards we hold
-            ourselves to, and the assessors that test against them, so the claim can be checked rather
-            than believed.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="lp-sec">
-      <h2 class="lp-lbl">Reporting</h2>
-      <div class="lp-report">
-        <p class="lp-pull">We are not a technology company that went looking for problems. We are
-          reporters and builders who found that the tools their subjects needed did not exist.</p>
-        <p class="lp-note">Babb reports from the working world &mdash; feed lots, steel mills, branch
-          offices, job sites and launch pads. The same field that shapes the coverage shapes the
-          software.</p>
-      </div>
-    </section>
-
-    <section class="lp-sec">
-      <h2 class="lp-lbl">Community Assistance</h2>
-      <div class="lp-comm">
-        {%- for proj in site.data.community %}
-        <a class="lp-proj" href="{{ proj.url }}">
-          <span class="lp-pn">{{ proj.name }}</span>
-          <span class="lp-pd">{{ proj.desc }}</span>
-          <span class="lp-pu">{{ proj.display | default: proj.url }} &rarr;</span>
-        </a>
-        {%- endfor %}
-      </div>
-    </section>
-
-    <section class="lp-sec">
-      <h2 class="lp-lbl">The stack &mdash; twelve products</h2>
-      {%- for layer in site.data.stack %}
-      <div class="lp-layer lp-layer-{{ layer.id }}">
-        <div class="lp-layerhead">
-          <span class="lp-lh">{{ layer.name }}</span>
-          <span class="lp-lg">{{ layer.gloss }}</span>
+      <section class="lp-sec" id="community">
+        <div class="lp-sec-head">
+          <div><p class="lp-lbl">Community assistance</p><h2 class="lp-sec-title">Good work grows through good neighbors.</h2></div>
         </div>
-        <div class="lp-rows">
-          {%- for item in layer.items %}
-          {%- if item.url and item.url != "" %}
-          <a class="lp-row" href="{{ item.url | relative_url }}">
-            <span class="lp-rn">{{ item.name }}</span>
-            <span class="lp-rd">{{ item.desc }}</span>
-            <span class="lp-rv">{{ item.ver }}</span>
+        <div class="lp-comm">
+          {%- for proj in site.data.community %}
+          <a class="lp-proj" href="{{ proj.url }}">
+            <span class="lp-pn">{{ proj.name }}</span>
+            <span class="lp-pd">{{ proj.desc }}</span>
+            <span class="lp-pu">{{ proj.display | default: proj.url }}</span>
           </a>
-          {%- else %}
-          <div class="lp-row">
-            <span class="lp-rn">{{ item.name }}</span>
-            <span class="lp-rd">{{ item.desc }}</span>
-            <span class="lp-rv">{{ item.ver }}</span>
-          </div>
-          {%- endif %}
           {%- endfor %}
         </div>
-      </div>
-      {%- endfor %}
-    </section>
-
+      </section>
     <footer class="lp-foot">
-      <div><a href="mailto:{{ site.email }}">{{ site.email }}</a> &middot; Babb Works, est. 2024</div>
+      <div><a href="mailto:{{ site.email }}">{{ site.email }}</a> · Babb Works, est. 2024</div>
       <div class="lp-links">
         <a href="https://github.com/{{ site.github_username }}">GitHub</a>
         <a href="https://twitter.com/{{ site.twitter_username }}">X</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       </div>
     </footer>
-
   </div>
 </div>
