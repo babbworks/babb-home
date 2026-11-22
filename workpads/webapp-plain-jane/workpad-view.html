@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>View Workpad</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .section {
+      margin-bottom: 1.5rem;
+    }
+
+    .section h3 {
+      font-size: 1.1rem;
+      border-bottom: 1px solid #ccc;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .section p {
+      margin: 0.25rem 0;
+    }
+
+    .action-item {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      background-color: #fff;
+    }
+
+    .comment-box {
+      margin-top: 1rem;
+    }
+
+    .comment-box textarea {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .comment-box button {
+      margin-top: 0.5rem;
+      background-color: #007acc;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .comment-box button:hover {
+      background-color: #005a99;
+    }
+
+    .comment {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .back-link {
+      display: block;
+      margin: 2rem auto 0;
+      text-align: center;
+      color: #0066cc;
+      text-decoration: underline;
+    }
+
+    /* Button container for download and share */
+    .button-container {
+      margin: 0.5rem 0 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: flex-end; /* Align items at the bottom */
+    }
+
+    #download-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #download-btn:hover {
+      background-color: #1e7e34;
+    }
+
+    /* Share Link dropdown styles */
+    .share-dropdown-container {
+      position: relative;
+      display: inline-flex; /* Use flex to align select and button */
+      align-items: flex-end; /* Align items at the bottom */
+      margin-left: 0.5rem; /* Space between Download and Share controls */
+    }
+
+    .share-dropdown-container select {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f0f0f0;
+      cursor: pointer;
+      appearance: none; /* Remove default arrow */
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.4H18.6c-5%200-9.3%201.8-13.2%206.4-3.9%204.5-6.1%2010.2-6.1%2016.1%200%205.9%202.2%2011.6%206.1%2016.1l128.2%20127.9c3.9%203.9%209.2%206.1%2014.1%206.1s10.2-2.2%2014.1-6.1L287%20101.6c3.9-4.5%206.1-10.2%206.1-16.1s-2.2-11.6-6.1-16.1z%22%2F%3E%3C%2Fsvg%3E');
+      background-repeat: no-repeat;
+      background-position: right 0.7em top 50%;
+      background-size: 0.65em auto;
+      padding-right: 2.5em; /* Make space for the arrow */
+    }
+
+    .share-dropdown-container select:hover {
+      background-color: #e0e0e0;
+    }
+
+    .share-dropdown-container button {
+      background-color: #007acc;
+      color: white;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 0.5rem; /* Space between select and generate button */
+    }
+
+    .share-dropdown-container button:hover {
+      background-color: #005a99;
+    }
+
+    .share-dropdown-container button.generating {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    /* Share link display */
+    .share-section {
+      margin: 1rem 0;
+      padding: 1rem;
+      background-color: #e9f7ef;
+      border: 1px solid #28a745;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .share-section.active {
+      display: block;
+    }
+
+    .share-link {
+      background: white;
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+    }
+
+    .copy-btn {
+      background: #17a2b8;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .copy-btn:hover {
+      background: #138496;
+    }
+
+    .copy-btn.copied {
+      background: #28a745;
+    }
+
+    .share-stats {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    /* Updated export target styling */
+    #jpeg-export {
+      display: none;
+      width: 375px;
+      padding: 24px;
+      background-color: #fff;
+      color: #000;
+      font-family: system-ui, sans-serif;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    #jpeg-export h2 {
+      font-size: 1.2rem;
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    #jpeg-export .section {
+      margin-bottom: 1.25rem;
+    }
+
+    #jpeg-export .section p {
+      font-size: 0.95rem;
+      margin: 0.4rem 0;
+      white-space: pre-wrap;
+    }
+
+    #jpeg-export .action-item {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    #jpeg-export hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="workpad-container">
+    <h2 id="workpad-title">Workpad</h2>
+    
+    <div class="button-container">
+      <button id="download-btn">Download Image</button>
+      
+      <div class="share-dropdown-container">
+        <select id="share-option-select">
+          <option value="raw">Raw JSON Link</option>
+          <option value="lzstring">LZ-String Compressed Link</option>
+          <option value="fflate">Fflate Compressed Link</option>
+          <option value="pako" selected>Pako Compressed Link</option>
+        </select>
+        <button id="generate-share-link-btn">Generate Link</button>
+      </div>
+    </div>
+
+    <div id="share-section" class="share-section">
+      <h4>Share this workpad</h4>
+      <div class="share-link" id="share-link"></div>
+      <button class="copy-btn" id="copy-btn">Copy Link</button>
+      <div class="share-stats" id="share-stats"></div>
+    </div>
+
+    <div class="section" id="header-section">
+      <h3>Header</h3>
+      <p><strong>Customer:</strong> <span id="customerName"></span></p>
+      <p><strong>Date:</strong> <span id="date"></span></p>
+      <p><strong>Time:</strong> <span id="meetingTime"></span></p>
+      <p><strong>Location:</strong> <span id="location"></span></p>
+    </div>
+
+    <div class="section" id="actions-section">
+      <h3>Actions</h3>
+      <div id="actions-list"></div>
+    </div>
+
+    <div class="section" id="details-section">
+      <h3>Details</h3>
+      <p id="details"></p>
+    </div>
+
+    <div class="section" id="story-section">
+      <h3>Story</h3>
+      <p id="story"></p>
+    </div>
+
+    <div class="section" id="comments-section">
+      <h3>Comments</h3>
+      <div id="comments"></div>
+      <div class="comment-box">
+        <textarea id="new-comment" placeholder="Leave a comment..."></textarea>
+        <button id="add-comment">Add Comment</button>
+      </div>
+    </div>
+
+    <a class="back-link" href="index.html">← Back to Workpads</a>
+  </div>
+
+  <div id="jpeg-export"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.4.4/libs/lz-string.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.0/umd/index.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    (function() { // Wrap in IIFE for scope
+      const urlParams = new URLSearchParams(window.location.search);
+      const workpadId = urlParams.get('id');
+      const workpads = JSON.parse(localStorage.getItem('workpads') || '[]');
+
+      // Compression utility functions
+      function compressWithFflate(str) {
+        const utf8Bytes = new TextEncoder().encode(str);
+        const compressed = fflate.deflateSync(utf8Bytes, { level: 9 }); // Use max compression level
+        return btoa(String.fromCharCode(...compressed)); // Base64 encode binary string
+      }
+
+      function compressWithPako(str) {
+        // Pako's deflate method expects a Uint8Array or string, returns Uint8Array
+        const compressed = pako.deflate(str, { to: 'string' }); // 'to: string' for outputting a binary string
+        return btoa(compressed); // Base64 encode the binary string
+      }
+
+      function compressWithLZString(str) {
+        return LZString.compressToBase64(str);
+      }
+
+      function generateShareableContent(pad, comments) {
+        const shareData = {
+          title: pad.process || 'Untitled Workpad',
+          customer: pad.process || 'N/A',
+          date: pad.date || 'N/A',
+          time: pad.meetingTime || 'N/A',
+          location: pad.location || 'N/A',
+          details: pad.details || 'None',
+          story: pad.story || 'None',
+          actions: pad.actions || [],
+          comments: comments || [],
+          timestamp: new Date().toISOString()
+        };
+        return JSON.stringify(shareData);
+      }
+
+      if (workpadId === null || !workpads[workpadId]) {
+        document.getElementById('workpad-container').innerHTML = '<p>Workpad not found.</p>';
+        return; // Exit if workpad not found
+      } 
+
+      const pad = workpads[workpadId];
+      document.getElementById('workpad-title').textContent = pad.process || 'Untitled Workpad';
+      document.getElementById('customerName').textContent = pad.process || 'N/A';
+      document.getElementById('date').textContent = pad.date || 'N/A';
+      document.getElementById('location').textContent = pad.location || 'N/A';
+      document.getElementById('meetingTime').textContent = pad.meetingTime || 'N/A';
+      document.getElementById('details').textContent = pad.details || 'None';
+      document.getElementById('story').textContent = pad.story || 'None';
+
+      const actionsList = document.getElementById('actions-list');
+      if (Array.isArray(pad.actions)) {
+        pad.actions.forEach(action => {
+          const div = document.createElement('div');
+          div.className = 'action-item';
+          div.innerHTML = `
+            <p><strong>${action.title || '(Untitled Action)'}</strong></p>
+            <p>${action.notes || ''}</p>
+          `;
+          actionsList.appendChild(div);
+        });
+      }
+
+      const commentsKey = `workpad-comments-${workpadId}`;
+      let comments = JSON.parse(localStorage.getItem(commentsKey) || '[]');
+      const commentsContainer = document.getElementById('comments');
+      const commentInput = document.getElementById('new-comment');
+      const commentBtn = document.getElementById('add-comment');
+
+      function renderComments() {
+        commentsContainer.innerHTML = '';
+        comments.forEach(comment => {
+          const div = document.createElement('div');
+          div.className = 'comment';
+          div.textContent = comment;
+          commentsContainer.appendChild(div);
+        });
+      }
+
+      renderComments();
+
+      commentBtn.addEventListener('click', () => {
+        const text = commentInput.value.trim();
+        if (text) {
+          comments.push(text);
+          localStorage.setItem(commentsKey, JSON.stringify(comments));
+          commentInput.value = '';
+          renderComments();
+        }
+      });
+
+      // Share Link Generation
+      document.getElementById('generate-share-link-btn').addEventListener('click', () => {
+        const generateBtn = document.getElementById('generate-share-link-btn');
+        const shareOption = document.getElementById('share-option-select').value;
+        generateBtn.textContent = 'Generating...';
+        generateBtn.classList.add('generating');
+
+        try {
+          const shareableContent = generateShareableContent(pad, comments);
+          let encodedData = '';
+          let compressionMethod = 'None';
+          let originalSize = new TextEncoder().encode(shareableContent).byteLength; // Use byteLength for accurate size
+          let compressedSize = 0;
+
+          switch (shareOption) {
+            case 'raw':
+              encodedData = encodeURIComponent(shareableContent);
+              compressionMethod = 'Raw JSON';
+              compressedSize = new TextEncoder().encode(encodedData).byteLength;
+              break;
+            case 'lzstring':
+              const lzCompressed = compressWithLZString(shareableContent);
+              encodedData = encodeURIComponent(lzCompressed);
+              compressionMethod = 'LZ-String';
+              compressedSize = new TextEncoder().encode(encodedData).byteLength;
+              break;
+            case 'fflate':
+              const fflateCompressed = compressWithFflate(shareableContent);
+              encodedData = encodeURIComponent(fflateCompressed);
+              compressionMethod = 'Fflate (Deflate)';
+              compressedSize = new TextEncoder().encode(encodedData).byteLength;
+              break;
+            case 'pako':
+              const pakoCompressed = compressWithPako(shareableContent);
+              encodedData = encodeURIComponent(pakoCompressed);
+              compressionMethod = 'Pako (Deflate)';
+              compressedSize = new TextEncoder().encode(encodedData).byteLength;
+              break;
+            default:
+              console.error('Unknown share option selected.');
+              alert('Invalid share option selected.');
+              generateBtn.textContent = 'Generate Link';
+              generateBtn.classList.remove('generating');
+              return;
+          }
+          
+          const baseUrl = new URL('.', window.location.href).href.replace(/\/$/, '');
+          // Note: viewer.html will need to know which decompression to use based on the 'm' parameter
+          const shareUrl = `${baseUrl}/viewer.html?m=${shareOption}&d=${encodedData}`;
+
+          document.getElementById('share-link').textContent = shareUrl;
+          document.getElementById('share-section').classList.add('active');
+
+          const savings = originalSize > 0 ? Math.round((1 - compressedSize / originalSize) * 100) : 0;
+
+          document.getElementById('share-stats').innerHTML = `
+            Method: <strong>${compressionMethod}</strong><br>
+            Original Size: ${originalSize} bytes | Encoded Size: ${compressedSize} bytes | Savings: ${savings}%
+          `;
+
+          generateBtn.textContent = 'Generate Link';
+          generateBtn.classList.remove('generating');
+
+        } catch (error) {
+          console.error('Error generating share link:', error);
+          alert('Error generating share link. Content might be too large or compression failed. Check console for details.');
+          generateBtn.textContent = 'Generate Link';
+          generateBtn.classList.remove('generating');
+        }
+      });
+
+      // Copy to clipboard
+      document.getElementById('copy-btn').addEventListener('click', () => {
+        const shareLink = document.getElementById('share-link').textContent;
+        navigator.clipboard.writeText(shareLink).then(() => {
+          const copyBtn = document.getElementById('copy-btn');
+          copyBtn.textContent = 'Copied!';
+          copyBtn.classList.add('copied');
+
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Link';
+            copyBtn.classList.remove('copied');
+          }, 2000);
+        }).catch(err => {
+          console.error('Failed to copy:', err);
+          // Fallback for older browsers
+          const textArea = document.createElement('textarea');
+          textArea.value = shareLink;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          
+          const copyBtn = document.getElementById('copy-btn');
+          copyBtn.textContent = 'Copied!';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Link';
+            copyBtn.classList.remove('copied');
+          }, 2000);
+        });
+      });
+
+      // Image Export
+      document.getElementById('download-btn').addEventListener('click', () => {
+        const exportBox = document.getElementById('jpeg-export');
+        exportBox.innerHTML = `
+          <h2>${pad.process || 'Untitled Workpad'}</h2>
+          <div class="section">
+            <b>DATE</b><br> ${pad.date || ''}<hr>
+            <b>MEETING TIME</b><br> ${pad.meetingTime || ''}<hr>
+            <b>MEETING LOCATION</b><br>${pad.location || ''}<hr>
+          </div>
+          <div class="section">
+            <b>ACTIONS</b><hr>
+            ${(pad.actions || []).map(action => `
+              <div class="action-item">
+                <p><strong>${action.title || ''}</strong></p>
+                <p>${action.notes || ''}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="section">
+            <b>DETAILS</b><br>
+            <p>${pad.details || ''}</p>
+          </div>
+          <div class="section">
+            <b>STORY</b><br>
+            <p>${pad.story || ''}</p>
+          </div>
+        `;
+        exportBox.style.display = 'block';
+
+        html2canvas(exportBox, {
+          scale: 3,
+          width: 375,
+          backgroundColor: '#fff'
+        }).then(canvas => {
+          const link = document.createElement('a');
+          link.download = `${pad.process || 'workpad'}.jpg`;
+          link.href = canvas.toDataURL('image/jpeg');
+          link.click();
+          exportBox.style.display = 'none';
+        }).catch(error => {
+          console.error("Error generating image:", error);
+          alert("Could not generate image. Please try again.");
+          exportBox.style.display = 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 ---
 layout: fullframe
 title: BASICS
-permalink: /basics/
+permalink: /basics-app/
 ---
 
 <iframe src="/app/basics/index.html"></iframe>

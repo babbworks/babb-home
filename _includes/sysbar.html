@@ -1,15 +1,20 @@
 <div class="sysbar" id="sysbar">
   <div class="shell row">
-    <div><span class="dot"></span>babb<span class="ascii"> / </span>tools for the frontier</div>
+    <a class="sysbar-brand" href="/" aria-label="Babb home"><span class="dot"></span>babb<span class="ascii"> / </span>tools for the frontier</a>
+    <nav class="sysbar-nav" aria-label="Babb navigation">
+      <a href="/products/heavymap/">HeavyMap</a>
+      <a href="/products/assemble/">Assemble</a>
+      <a href="/documentation/">Documentation</a>
+      <a href="/#work">Our work</a>
+    </nav>
     <div class="site-select">
-      <select id="site-switcher" aria-label="Open a mini-site" onchange="if(this.value)window.location=this.value;this.selectedIndex=0;">
-        <option value="" selected disabled>select</option>
+      <select id="site-switcher" aria-label="Explore Babb sites" onchange="if(this.value)window.location=this.value;this.selectedIndex=0;">
+        <option value="" selected disabled>Explore</option>
         <option value="/basics/">BASICS</option>
         <option value="/bitpads/">BitPads</option>
-        <option value="/bitledger-app/">BitLedger</option>
         <option value="/clark/">Clark Report</option>
-        <option value="/workpads-app/">Workpads</option>
-        <option value="/workwarrior-app/">Workwarrior</option>
+        <option value="/workpads/">Workpads</option>
+        <option value="/workwarrior/">Workwarrior</option>
         <option value="/works-app/">Works</option>
         <option value="/flow/">Works Flow</option>
       </select>
@@ -19,7 +24,7 @@
       <span class="ascii">·</span>
       <span id="clock" aria-live="off">--:--:-- UTC</span>
       <span class="ascii">·</span>
-      <a href="/feed.xml">rss</a>
+      <a href="/feed.xml">RSS</a>
     </div>
   </div>
 </div>

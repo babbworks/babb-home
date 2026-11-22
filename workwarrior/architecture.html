@@ -1,0 +1,43 @@
+---
+layout: babb-narrative
+title: Workwarrior Architecture | Babb
+description: A closer look at Workwarrior profiles, services, interfaces, command translation and operational records.
+---
+<div class="bn-wrap ww-site">
+  <nav class="ww-subnav" aria-label="Workwarrior section"><a class="ww-wordmark" href="{{ '/workwarrior/' | relative_url }}">WORKWARRIOR<span>.</span></a><div><a aria-current="page" href="{{ '/workwarrior/architecture.html' | relative_url }}">Architecture</a><a href="{{ '/workwarrior/handbook/' | relative_url }}">Handbook</a><a href="{{ '/workwarrior/field-notes/' | relative_url }}">Field notes</a></div></nav>
+  <header class="ww-page-head"><p class="bn-eyebrow">Workwarrior · Technical overview</p><h1>A boundary, a command surface, and a growing event model.</h1><p class="bn-deck">The architecture developed from isolated work profiles into a broader system for capturing and interpreting operational records.</p></header>
+  <section class="ww-doc-section"><p>Workwarrior's starting point is an isolated profile. A user activates a profile in the shell; Workwarrior sets environment variables that supported tools already read. The data remains in ordinary directories and native formats. Its command dispatcher, shell integration, and services provide a shared layer above them.</p>
+  <div class="ww-architecture ww-architecture-tall"><div class="ww-arch-band"><small>INTERFACES</small><div><b>ww CLI</b><b>Shell commands</b><b>Local browser UI</b></div></div><div class="ww-arch-down">↓</div><div class="ww-arch-band"><small>COORDINATION</small><div><b>Profile selection</b><b>Dispatcher + services</b><b>Optional command translation</b></div></div><div class="ww-arch-down">↓</div><div class="ww-arch-band"><small>PROFILE BOUNDARY</small><div><b>Tasks</b><b>Time</b><b>Journals</b><b>Ledgers</b><b>Configuration</b></div></div><div class="ww-arch-down">↓</div><div class="ww-arch-band ww-arch-operations"><small>OPERATIONAL RECORDS · ACTIVE DEVELOPMENT</small><div><b>Stream events</b><i>→</i><b>Reconciliation</b><i>→</i><b>Attention views</b></div></div></div>
+  <p class="ww-caption">Conceptual map based on the current Workwarrior README, the former Workwarrior site, and the public Workwarrior Standard. It summarizes responsibilities; it is not a deployment or security diagram.</p></section>
+  <section class="ww-doc-section"><h2>Profiles and environment</h2><p>A profile has a name and a directory root. Activation associates the supported tools with paths inside that root. This makes profile switching a small environment change rather than a repeated reconfiguration of every tool.</p><pre><code>ww profile create field-team
+p-field-team
+
+task add "Inspect line 4"
+timew summary
+j "Shift handoff"
+l balance</code></pre><p>Representative data includes TaskWarrior's configuration and task store, TimeWarrior's database, journal and ledger files, and service configuration. Exact contents vary as profiles and product features evolve.</p></section>
+  <section class="ww-doc-section"><h2>Source code excerpt · CLI entry point</h2><p>The current public CLI declares its default installation root and version directly in <code>bin/ww</code>:</p><pre><code>WW_BASE="${WW_BASE:-$HOME/ww}"
+WW_VERSION="1.0.0"</code></pre><p class="ww-source">Copied from <a href="https://github.com/babbworks/workwarrior/blob/master/bin/ww">babbworks/workwarrior · bin/ww</a>. The current code declares version 1.0.0 while earlier product copy and the legacy Babb page say v0.1.0. We have not reconciled these into a release history, so this section labels development status and leaves version chronology open for the later release index.</p></section>
+  <section class="ww-doc-section"><h2>Source code excerpt · profile creation</h2><p>The GitHub profile manager validates a profile name and creates the profile's directories:</p><pre><code>create_profile_directories() {
+  local profile_name="$1"
+  if ! validate_profile_name "$profile_name"; then
+    return 1
+  fi
+
+  local profile_base="$PROFILES_DIR/$profile_name"
+  ensure_directory "$profile_base/.task"
+  ensure_directory "$profile_base/.timewarrior"
+  ensure_directory "$profile_base/journals"
+  ensure_directory "$profile_base/ledgers"
+}</code></pre><p class="ww-caption">Excerpt simplified for readability from <a href="https://github.com/babbworks/workwarrior/blob/master/lib/profile-manager.sh">lib/profile-manager.sh</a>; error handling and additional directories are omitted.</p></section>
+  <section class="ww-doc-section"><h2>Dispatcher and services</h2><p>The CLI dispatcher routes named commands to service scripts. The project describes a discovery model in which executable services can add command areas without a central registration list. Profile-aware services resolve their data through the active profile.</p><p>This gives the product a broad extension surface. It also means service boundaries matter: a service can be simple when it calls one existing tool, or more involved when it owns lifecycle, state, or an external integration.</p></section>
+  <section class="ww-doc-section"><h2>Natural language and AI</h2><p>The older site documents a heuristic-first command layer with compiled patterns for common requests. The current repository describes 627 rules and optional AI fallback. Heuristics can make common command shapes predictable without requiring a model call; AI remains an optional extension for phrasing the rules do not cover.</p><pre><code>"add a task to review the budget"
+  → task add review the budget
+
+"finish task 5 and stop tracking"
+  → task 5 done
+  → timew stop</code></pre><p>These are examples from project materials. They do not promise every phrase is currently recognized.</p></section>
+  <section class="ww-doc-section"><h2>From personal records to the shop floor</h2><p>The current codebase README describes Stream as an append-only log of work events. A derived ledger can be regenerated from that stream; an attention report can rank what needs attention under a profile's weights. The README identifies Workwarrior Stream as a reference implementation of the Stream layer proposed by <a href="{{ '/standards/works/' | relative_url }}">Works</a>. It also states that Workwarrior does not yet include Works' Gate, a full Barrel scheduler, or a multi-Store address space.</p><p>This is a meaningful expansion of Workwarrior's original personal productivity story. Stream, ledger synchronization, and attention functions are part of a system under active development, so we present the architecture as a direction and working codebase rather than as a finished industrial deployment.</p></section>
+  <section class="ww-doc-section ww-source-box"><h2>Source materials</h2><ul><li><a href="https://github.com/babbworks/workwarrior/blob/master/README.md">Workwarrior README · current overview and examples</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/main/docs/architecture.md">Workwarrior Standard · architecture</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/main/docs/profiles.md">Workwarrior Standard · profiles</a></li><li><a href="https://workwarrior.org/story">Former site · The Story</a></li><li><a href="https://workwarrior.org/the-stack">Former site · The Stack</a></li></ul></section>
+  <p><a href="{{ '/workwarrior/' | relative_url }}">Back to Workwarrior overview</a></p>
+</div>
