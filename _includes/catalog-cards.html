@@ -1,0 +1,11 @@
+{% assign entries = site.data.catalog.items | where: "family", include.family %}
+<div class="bn-grid catalog-grid">
+  {% for item in entries %}
+  <a class="bn-card" href="{{ item.path | relative_url }}">
+    <div class="bn-card-meta"><span>{{ item.kind }}</span><span class="bn-chip bn-chip-status">{{ item.status }}</span></div>
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.summary }}</p>
+    <div class="bn-card-cta"><span>Explore {{ item.name }}</span><span></span></div>
+  </a>
+  {% endfor %}
+</div>

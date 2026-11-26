@@ -1,0 +1,43 @@
+- id: five-tools-one-profile
+  title: Five Tools, One Profile, Zero Leakage
+  type: product
+  product_id: workwarrior
+  date: 2026-04-20
+  excerpt: How the profile boundary made the rest of Workwarrior possible.
+  url: /workwarrior/field-notes/five-tools-one-profile.html
+- id: natural-language
+  title: 627 Rules and the Case Against Always Needing AI
+  type: product
+  product_id: workwarrior
+  date: 2026-04-21
+  excerpt: A heuristic-first command layer makes routine interactions work without a model call.
+  url: /workwarrior/field-notes/natural-language.html
+- id: browser-ui
+  title: "The Browser UI: No npm Required"
+  type: making
+  product_id: workwarrior
+  date: 2026-04-22
+  excerpt: A local interface built around the Python standard library and a bounded command surface.
+  url: /workwarrior/field-notes/browser-ui.html
+- id: why-we-wrapped
+  title: Why We Wrapped Instead of Built
+  type: making
+  product_id: workwarrior
+  date: 2026-04-28
+  excerpt: Workwarrior connects mature tools instead of replacing them.
+  url: /workwarrior/field-notes/why-we-wrapped.html
+- id: the-stack
+  title: The Stack
+  type: product
+  product_id: workwarrior
+  date: 2026-04-29
+  excerpt: A tour through the tools Workwarrior coordinates and the role each one plays.
+  url: /workwarrior/field-notes/the-stack.html
+- id: living-the-problems
+  title: Living the Problems
+  type: company
+  date: 2025-06-08
+  excerpt: An edited archival essay on firsthand experience in trades, moving work, and the administrative barriers that shape how people get things done.
+  url: /notes/living-the-problems.html
+  presentation: editorial
+  note: Edited archival company essay with its original publication date and images.

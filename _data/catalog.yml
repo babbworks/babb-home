@@ -1,0 +1,147 @@
+# Public Babb catalogue. `family` controls which catalogue lists an entry;
+# `kind` describes it without asserting that every item is a released product.
+items:
+  - id: heavymap
+    name: HeavyMap
+    family: product
+    kind: Product
+    status: Beta · regional launch
+    path: /products/heavymap/
+    summary: Industrial intelligence for the places that move the world.
+    code_url: https://github.com/niagaraassembly/heavymap
+    docs_url: https://heavymap.com/
+  - id: assemble
+    name: Assemble
+    family: product
+    kind: Product development system
+    status: In use · release preparation
+    path: /products/assemble/
+    summary: A system Babb uses to carry work from intention and research through execution, review, and durable outputs.
+    docs_url: /products/assemble/technical.html
+  - id: workwarrior
+    name: Workwarrior
+    family: product
+    kind: Open-source product
+    status: Active development
+    path: /workwarrior/
+    summary: A profile-based system for coordinating tasks, time, journals, ledgers, and operational records.
+    code_url: https://github.com/babbworks/workwarrior
+    docs_url: https://github.com/babbworks/ww-standard
+    design_path: /workwarrior/architecture.html
+    handbook_path: /workwarrior/handbook/
+    notes_path: /workwarrior/field-notes/
+  - id: workpads
+    name: Workpads
+    family: product
+    kind: Product · open standard
+    status: Active
+    path: /products/workpads/
+    summary: A field notebook for the working world, with an open format for portable records.
+    code_url: https://github.com/babbworks/workpads-standard
+    docs_url: /workpads/
+  - id: clarkware
+    name: Clarkware
+    family: product
+    kind: Product
+    status: Active development
+    path: /products/clarkware/
+    summary: A manufacturing operations platform for jobs, notes, events, and facility work.
+    code_url: https://github.com/babbworks/clarkware
+    docs_url: https://clark.babb.tel/
+  - id: heybabb
+    name: heybabb
+    family: product
+    kind: CLI companion
+    status: Active development
+    path: /products/heybabb/
+    summary: A terminal companion for working with Babb tools and information.
+    code_url: https://github.com/babbworks/heybabb
+    docs_url: https://github.com/babbworks/heybabb
+  - id: telux
+    name: Telux
+    family: product
+    kind: System · research
+    status: Research
+    path: /products/telux/
+    summary: A proposed system for group exchange, identity, and transactional security.
+    docs_url: /products/telux/
+  - id: outstack
+    name: Outstack
+    family: product
+    kind: System · research
+    status: Research
+    path: /products/outstack/
+    summary: A system concept for security, power management, and constrained operating environments.
+    docs_url: /products/outstack/
+  - id: bitpads
+    name: BitPads
+    family: protocol
+    kind: Protocol
+    status: Published · version history under reconciliation
+    path: /products/bitpads/
+    summary: A compact protocol for exchanging structured information across constrained channels.
+    code_url: https://github.com/babbworks/bitpads-standard
+    docs_url: https://bitpads.org/
+  - id: bitledger
+    name: BitLedger
+    family: protocol
+    kind: Protocol
+    status: Published · version history under reconciliation
+    path: /products/bitledger/
+    summary: A compact accounting protocol that encodes balanced financial records.
+    code_url: https://github.com/babbworks/bitledger
+    docs_url: https://bitpads.org/bitledger.html
+  - id: tel
+    name: .tel
+    family: protocol
+    kind: Protocol
+    status: Alpha · invite only
+    path: /products/tel/
+    summary: A proposed connective layer for identity, routing, and communication channels.
+    docs_url: /products/tel/spec/
+  - id: basics
+    name: BASICS
+    family: standard
+    kind: Standard
+    status: Draft · v0.1.1
+    path: /products/basics/
+    summary: Testable commitments for business tools operating across constrained conditions and long lifecycles.
+    code_url: https://github.com/babbworks/BASICS-standard
+    docs_url: https://basics.babb.tel/
+  - id: works
+    name: Works
+    family: standard
+    kind: Standard · reference implementation
+    status: Draft · v0.1
+    path: /standards/works/
+    summary: A draft standard for receiving, preserving, transforming, authorizing, and delivering business information.
+    code_url: https://github.com/babbworks/works-standard
+    docs_url: /standards/works/
+    implementations_path: /products/works/
+  - id: simba
+    name: SIMBA
+    family: standard
+    kind: Standard · early development
+    status: Early development
+    path: /products/simba/
+    summary: An early standard concept for long-lived, interoperable business systems.
+    code_url: https://github.com/babbworks/simba-standard
+    docs_url: /products/simba/
+  - id: zako
+    name: ZAKO
+    family: standard
+    kind: Standard
+    status: Version label in existing materials; maturity review pending
+    path: /products/zako/
+    summary: A broad system concept connecting records, protocols, device sovereignty, and offline operation.
+    docs_url: /products/zako/
+  - id: workpads-standard
+    name: Workpads Standard
+    family: standard
+    kind: Standard · portable records
+    status: Published · v0.1
+    path: /workpads/standard.html
+    summary: A structured format for carrying field records and attachments between implementations.
+    code_url: https://github.com/babbworks/workpads-standard
+    docs_url: /workpads/standard.html
+    section_pages: false

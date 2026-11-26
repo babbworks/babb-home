@@ -30,12 +30,12 @@ status_label: v2.3.1 · Active
       <div class="row"><span class="k">Version</span><span class="v"><b>v2.3.1</b></span><span class="v" style="text-align:right"><a href="#changelog">Changelog &rarr;</a></span></div>
       <div class="row"><span class="k">Platforms</span><span class="v">iOS &middot; Android &middot; Web</span><span class="v" style="text-align:right;color:var(--muted)">all current</span></div>
       <div class="row"><span class="k">Released</span><span class="v">2024-08</span><span class="v" style="text-align:right;color:var(--muted)">~21 mo</span></div>
-      <div class="row"><span class="k">Pricing</span><span class="v">$0 / $12 / $50</span><span class="v" style="text-align:right"><a href="/products/workpads/pricing/">Plans &rarr;</a></span></div>
+      <div class="row"><span class="k">Pricing</span><span class="v">$0 / $12 / $50</span><span class="v" style="text-align:right"><a href="#get">Plans &rarr;</a></span></div>
       <div class="row"><span class="k">In use at</span><span class="v"><b>14 places</b></span><span class="v" style="text-align:right;color:var(--muted)">5 worlds</span></div>
-      <div class="row"><span class="k">Open spec</span><span class="v">CSV &middot; JSON &middot; PDF</span><span class="v" style="text-align:right"><a href="/products/workpads/spec/">Spec &rarr;</a></span></div>
+      <div class="row"><span class="k">Open spec</span><span class="v">CSV &middot; JSON &middot; PDF</span><span class="v" style="text-align:right"><a href="/workpads/standard.html">Spec &rarr;</a></span></div>
       <div class="cta">
         <a href="#get" class="dark">Get Workpads &rarr;</a>
-        <a href="/products/workpads/demo/">Watch demo (3:14)</a>
+        <a href="/workpads/webapp/">Watch demo (3:14)</a>
       </div>
     </div>
   </section>
@@ -192,28 +192,8 @@ status_label: v2.3.1 · Active
     </div>
   </section>
 
-  <div class="smark"><span class="num">§ 03</span><span>In the field</span><span class="rule"></span><span><a href="/updates/?tag=workpads" style="color:inherit;border-bottom:1px solid var(--hair)">All Workpads coverage &rarr;</a></span></div>
-
-  <section class="proof-grid">
-    <a class="pcard" href="/dispatches/two-days-on-a-feed-lot/">
-      <div class="kind">Dispatch &middot; 14 min &middot; 2026-05</div>
-      <h4>Two days on a feed-lot in Sioux Falls</h4>
-      <p>Workpads field crew rides the third shift with the ops lead. Pen rotations, weather windows, and the small arithmetic that keeps the place running.</p>
-      <div class="meta"><span>Farming / Livestock</span><span>read &rarr;</span></div>
-    </a>
-    <a class="pcard" href="/dispatches/shift-handoff-redesigned/">
-      <div class="kind">Dispatch &middot; 8 min &middot; 2026-03</div>
-      <h4>Shift handoff, redesigned</h4>
-      <p>Three plants, three handoffs, one workflow Workpads helped tighten. What changed, what didn&rsquo;t, what the foremen actually said.</p>
-      <div class="meta"><span>Manufacturing</span><span>read &rarr;</span></div>
-    </a>
-    <a class="pcard" href="/dispatches/branch-ops-plainly/">
-      <div class="kind">Dispatch &middot; 11 min &middot; 2026-02</div>
-      <h4>Branch ops, plainly</h4>
-      <p>A small community bank in Hudson and how it closes for the night. Two forms, one signature, zero pings.</p>
-      <div class="meta"><span>Banking / Community</span><span>read &rarr;</span></div>
-    </a>
-  </section>
+  <div class="smark"><span class="num">§ 03</span><span>Notes</span><span class="rule"></span><span><a href="/notes/?product=workpads" style="color:inherit;border-bottom:1px solid var(--hair)">All Workpads notes &rarr;</a></span></div>
+  {% include catalog-notes.html catalog_id="workpads" %}
 
   <div class="smark"><span class="num">§ 04</span><span>Active in 5 of 7 Worlds</span><span class="rule"></span><span>deployments by editorial beat</span></div>
 
@@ -247,13 +227,13 @@ status_label: v2.3.1 · Active
       <div class="row"><span class="k">Export</span><span class="v"><code>CSV</code> &middot; <code>JSON</code> &middot; <code>PDF</code> &middot; scheduled</span></div>
       <div class="row"><span class="k">Webhooks</span><span class="v">Per-form &middot; signed payloads</span></div>
       <div class="row"><span class="k">SSO</span><span class="v">OIDC &middot; SAML &middot; per-Place groups</span></div>
-      <div class="row"><span class="k">API</span><span class="v">REST + read-only GraphQL &middot; <a href="/products/workpads/spec/">spec &rarr;</a></span></div>
+      <div class="row"><span class="k">API</span><span class="v">REST + read-only GraphQL &middot; <a href="/workpads/standard.html">spec &rarr;</a></span></div>
       <div class="row"><span class="k">Privacy</span><span class="v">Your tenant. Your export. No ads, ever.</span></div>
     </div>
   </section>
 
   {% assign clog = site.data.changelogs.workpads %}
-  <div class="smark" id="changelog"><span class="num">§ 06</span><span>Recent changes</span><span class="rule"></span><span>last 5 of {{ clog | size }} &middot; <a href="/products/workpads/changelog/" style="color:inherit;border-bottom:1px solid var(--hair)">full changelog &rarr;</a></span></div>
+  <div class="smark" id="changelog"><span class="num">§ 06</span><span>Recent changes</span><span class="rule"></span><span>last 5 of {{ clog | size }} &middot; <a href="https://workpads.org/updates/" style="color:inherit;border-bottom:1px solid var(--hair)">full changelog &rarr;</a></span></div>
 
   <section class="clog">
     {% for entry in clog limit: 5 %}
@@ -264,7 +244,7 @@ status_label: v2.3.1 · Active
       <span class="meta">{{ entry.changes }} changes</span>
     </div>
     {% endfor %}
-    <div class="seeall"><a href="/products/workpads/changelog/">Full changelog &rarr;</a> &middot; <a href="/feed.xml?cat=workpads">Subscribe via RSS &rarr;</a></div>
+    <div class="seeall"><a href="https://workpads.org/updates/">Full changelog &rarr;</a> &middot; <a href="/feed.xml?cat=workpads">Subscribe via RSS &rarr;</a></div>
   </section>
 
   <section class="getit" id="get">
@@ -272,8 +252,8 @@ status_label: v2.3.1 · Active
       <h3>Get Workpads.</h3>
       <p>Free for individuals. <b>$12 / month</b> per active user for teams. <b>$50 / month</b> per Place for production deployments with SSO, webhooks, and a real person at our end of the line.</p>
       <p class="alt">
-        <a href="/products/workpads/pricing/">See plans &rarr;</a> &middot;
-        <a href="/products/workpads/demo/">Watch demo (3:14) &rarr;</a> &middot;
+        <a href="#get">See plans &rarr;</a> &middot;
+        <a href="/workpads/webapp/">Watch demo (3:14) &rarr;</a> &middot;
         <a href="mailto:hello@babb.tel?subject=Workpads%20pilot">Pilot inquiry &rarr;</a>
       </p>
     </div>

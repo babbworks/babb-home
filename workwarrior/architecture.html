@@ -1,11 +1,12 @@
 ---
 layout: babb-narrative
-title: Workwarrior Architecture | Babb
+title: Workwarrior Design | Babb
 description: A closer look at Workwarrior profiles, services, interfaces, command translation and operational records.
+catalog_id: workwarrior
+catalog_section: design
 ---
 <div class="bn-wrap ww-site">
-  <nav class="ww-subnav" aria-label="Workwarrior section"><a class="ww-wordmark" href="{{ '/workwarrior/' | relative_url }}">WORKWARRIOR<span>.</span></a><div><a aria-current="page" href="{{ '/workwarrior/architecture.html' | relative_url }}">Architecture</a><a href="{{ '/workwarrior/handbook/' | relative_url }}">Handbook</a><a href="{{ '/workwarrior/field-notes/' | relative_url }}">Field notes</a></div></nav>
-  <header class="ww-page-head"><p class="bn-eyebrow">Workwarrior · Technical overview</p><h1>A boundary, a command surface, and a growing event model.</h1><p class="bn-deck">The architecture developed from isolated work profiles into a broader system for capturing and interpreting operational records.</p></header>
+  <header class="ww-page-head"><p class="bn-eyebrow">Workwarrior · Design</p><h1>A boundary, a command surface, and a growing event model.</h1><p class="bn-deck">The design developed from isolated work profiles into a broader system for capturing and interpreting operational records.</p></header>
   <section class="ww-doc-section"><p>Workwarrior's starting point is an isolated profile. A user activates a profile in the shell; Workwarrior sets environment variables that supported tools already read. The data remains in ordinary directories and native formats. Its command dispatcher, shell integration, and services provide a shared layer above them.</p>
   <div class="ww-architecture ww-architecture-tall"><div class="ww-arch-band"><small>INTERFACES</small><div><b>ww CLI</b><b>Shell commands</b><b>Local browser UI</b></div></div><div class="ww-arch-down">↓</div><div class="ww-arch-band"><small>COORDINATION</small><div><b>Profile selection</b><b>Dispatcher + services</b><b>Optional command translation</b></div></div><div class="ww-arch-down">↓</div><div class="ww-arch-band"><small>PROFILE BOUNDARY</small><div><b>Tasks</b><b>Time</b><b>Journals</b><b>Ledgers</b><b>Configuration</b></div></div><div class="ww-arch-down">↓</div><div class="ww-arch-band ww-arch-operations"><small>OPERATIONAL RECORDS · ACTIVE DEVELOPMENT</small><div><b>Stream events</b><i>→</i><b>Reconciliation</b><i>→</i><b>Attention views</b></div></div></div>
   <p class="ww-caption">Conceptual map based on the current Workwarrior README, the former Workwarrior site, and the public Workwarrior Standard. It summarizes responsibilities; it is not a deployment or security diagram.</p></section>

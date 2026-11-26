@@ -3,8 +3,9 @@ layout: babb-narrative
 title: "The Browser UI: No npm Required · Workwarrior Field Note"
 date: 2026-04-22
 permalink: /workwarrior/field-notes/browser-ui.html
+catalog_id: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><nav class="ww-subnav" aria-label="Workwarrior section"><a class="ww-wordmark" href="{{ '/workwarrior/' | relative_url }}">WORKWARRIOR<span>.</span></a><div><a href="{{ '/workwarrior/architecture.html' | relative_url }}">Architecture</a><a href="{{ '/workwarrior/handbook/' | relative_url }}">Handbook</a><a href="{{ '/workwarrior/field-notes/' | relative_url }}">Field notes</a></div></nav><article class="ww-essay"><p class="bn-eyebrow">Babb Dispatches · Workwarrior Field Note · Originally published 2026-04-22</p><h1>The Browser UI: No npm Required</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/main/_posts/2026-04-22-the-browser-ui-no-npm-required.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-22</p><h1>The Browser UI: No npm Required</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/main/_posts/2026-04-22-the-browser-ui-no-npm-required.md">original source</a>.</p>
 
 The browser UI is Python 3 stdlib only. No npm. No node_modules. No build step. No webpack, no bundler, no transpiler. If you can run Python 3, you can run `ww browser`.
 

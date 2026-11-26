@@ -3,7 +3,11 @@
 {%- include head.html -%}
 <body class="babb-redesign">
   {%- include babb-global-nav.html -%}
-  <main id="main">{{ content }}</main>
+  <main id="main">
+    {% if page.catalog_id or page.product_id %}{% include catalog-subnav.html %}{% endif %}
+    {{ content }}
+    {% if page.published_with == "telepat" %}{% include telepat-credit.html %}{% endif %}
+  </main>
   {%- include babb-photo-footer.html -%}
 </body>
 </html>

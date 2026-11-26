@@ -2,9 +2,10 @@
 layout: babb-narrative
 title: Workwarrior Handbook | Babb
 description: A practical guide to Workwarrior's model, tools, profiles, browser interface and source documentation.
+catalog_id: workwarrior
+catalog_section: handbook
 ---
 <div class="bn-wrap ww-site">
-  <nav class="ww-subnav" aria-label="Workwarrior section"><a class="ww-wordmark" href="{{ '/workwarrior/' | relative_url }}">WORKWARRIOR<span>.</span></a><div><a href="{{ '/workwarrior/architecture.html' | relative_url }}">Architecture</a><a aria-current="page" href="{{ '/workwarrior/handbook/' | relative_url }}">Handbook</a><a href="{{ '/workwarrior/field-notes/' | relative_url }}">Field notes</a></div></nav>
   <header class="ww-page-head"><p class="bn-eyebrow">Workwarrior · Handbook</p><h1>Start with one profile.</h1><p class="bn-deck">A guided route through the core ideas, copied examples, and deeper technical references.</p></header>
   <div class="ww-handbook-grid"><a href="#first-profile"><small>01 · START</small><b>Create your first profile</b><span>What activation changes and where your records live.</span></a><a href="#five-tools"><small>02 · MODEL</small><b>Five tools, one context</b><span>What each tool contributes to the system.</span></a><a href="#browser"><small>03 · INTERFACE</small><b>Local browser UI</b><span>How the browser complements the command line.</span></a><a href="#command-layer"><small>04 · COMMANDS</small><b>Heuristics and optional AI</b><span>Natural language as a convenience over explicit commands.</span></a></div>
   <section class="ww-doc-section" id="first-profile"><h2>01 · Create a profile</h2><p>The Workwarrior README's example starts with a named profile and activates it in the shell. Commands then operate within that profile's context.</p><pre><code>ww profile create work

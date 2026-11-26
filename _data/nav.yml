@@ -1,14 +1,14 @@
-- id: dispatch
-  label: Dispatch
-  url: /dispatch/
-
 - id: products
   label: Products
   url: /products/
 
-- id: updates
-  label: Updates
-  url: /updates/
+- id: standards
+  label: Standards
+  url: /standards/
+
+- id: notes
+  label: Notes
+  url: /notes/
 
 - id: about
   label: About

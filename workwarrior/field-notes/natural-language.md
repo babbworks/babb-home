@@ -3,8 +3,9 @@ layout: babb-narrative
 title: "627 Rules and the Case Against Always Needing AI · Workwarrior Field Note"
 date: 2026-04-21
 permalink: /workwarrior/field-notes/natural-language.html
+catalog_id: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><nav class="ww-subnav" aria-label="Workwarrior section"><a class="ww-wordmark" href="{{ '/workwarrior/' | relative_url }}">WORKWARRIOR<span>.</span></a><div><a href="{{ '/workwarrior/architecture.html' | relative_url }}">Architecture</a><a href="{{ '/workwarrior/handbook/' | relative_url }}">Handbook</a><a href="{{ '/workwarrior/field-notes/' | relative_url }}">Field notes</a></div></nav><article class="ww-essay"><p class="bn-eyebrow">Babb Dispatches · Workwarrior Field Note · Originally published 2026-04-21</p><h1>627 Rules and the Case Against Always Needing AI</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/main/_posts/2026-04-21-627-rules-and-the-case-against-always-needing-ai.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-21</p><h1>627 Rules and the Case Against Always Needing AI</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/main/_posts/2026-04-21-627-rules-and-the-case-against-always-needing-ai.md">original source</a>.</p>
 
 The heuristic engine came from a simple question: how many natural language command phrasings can you handle with regex before you need a language model? The answer turned out to be: most of them.
 
