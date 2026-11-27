@@ -5,7 +5,7 @@
 
 <div class="sysbar">
   <div class="shell row">
-    <div><span class="dot"></span>babb<span class="ascii"> / places / {{ page.slug }}</span></div>
+    <div><a href="{{ "/" | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / places / {{ page.slug }}</span></div>
     <div class="right">
       <span class="ascii">build {{ site.time | date: "%Y.%m.%d" }}</span>
       <span class="ascii">·</span>

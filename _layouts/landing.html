@@ -3,11 +3,8 @@
 {%- include head.html -%}
 <body class="lp-body">
 
-{%- comment -%}
-  Deliberately excludes sysbar, masthead and colophon: this page has no
-  navigation depth. Outbound links are inline and chosen one at a time.
-{%- endcomment -%}
-<main>
+{%- include babb-global-nav.html -%}
+<main id="main">
   {{ content }}
 </main>
 

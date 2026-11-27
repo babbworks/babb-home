@@ -125,3 +125,12 @@
   .bn-photo-footer { min-height: 570px; }.bn-photo-footer > img { object-position: 55% bottom; }.bn-footer-bottom { flex-direction: column; margin-top: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .babb-redesign *, .babb-redesign *::before, .babb-redesign *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Shared transparent Babb wordmark across all site navigation layouts. */
+.babb-logo { display: inline-block; width: 100px; height: auto; max-width: none; vertical-align: middle; }
+.bn-brand { align-items: center; }
+.sysbar .babb-logo { width: 58px; }
+.wordmark .babb-logo, .site-title .babb-logo { width: 110px; }
+@media (max-width: 520px) {
+  .bn-brand .babb-logo { width: 86px; }
+}
