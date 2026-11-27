@@ -137,7 +137,7 @@
 
 /* Homepage icon gallery: original artwork, framed without changing the files. */
 .bn-icon-gallery { padding: 28px 0; border-bottom: 1px solid var(--bn-line); }
-.bn-icon-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.bn-icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .bn-icon-card { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 12px 16px; height: 100%; box-sizing: border-box; background: #fff; color: var(--bn-ink); text-decoration: none; border: 1px solid var(--bn-line); border-radius: 8px; transition: border-color .15s ease, box-shadow .15s ease; }
 .bn-icon-card:hover { border-color: var(--bn-rust); box-shadow: 0 4px 16px #0000000a; }
 .bn-icon-card:focus-visible { outline: 3px solid var(--bn-rust); outline-offset: 4px; }
