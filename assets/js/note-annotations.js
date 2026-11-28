@@ -14,7 +14,29 @@
   function decorate(){const items=marks.filter(x=>x.text).sort((a,b)=>b.text.length-a.text.length);if(!items.length)return;const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{if(node.parentElement?.closest('pre,code,a,mark'))return;const value=node.nodeValue;for(const item of items){const at=value.indexOf(item.text);if(at<0)continue;const range=document.createRange();range.setStart(node,at);range.setEnd(node,at+item.text.length);const mark=document.createElement('mark');mark.className='reader-saved-highlight';mark.textContent=item.text;range.deleteContents();range.insertNode(mark);break}})}
   function removePrompt(){document.querySelector('[data-note-selection]')?.remove()}
   function showComposer(anchor,highlight=null){const box=document.createElement('section');box.className='note-annotation-compose';box.setAttribute('aria-label',highlight?'Add a comment to this highlight':'Add a comment to selected text');const title=document.createElement('h3');title.textContent=highlight?'Save highlight':'Add comment';const field=document.createElement('textarea');field.placeholder='Write a comment…';field.setAttribute('aria-label','Write a comment');const actions=document.createElement('div');actions.className='note-annotation-compose-actions';const save=document.createElement('button');save.type='button';save.textContent='Add comment';const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';actions.append(save,cancel);box.append(title,field,actions);rail.insertBefore(box,list);save.addEventListener('click',async()=>{const value=field.value.trim();if(!value)return;const entry={id:crypto.randomUUID(),post,text:value,quote:anchor,createdAt:new Date().toISOString()};if(highlight){highlight.comments=[...(highlight.comments||[]),{id:entry.id,text:value,createdAt:entry.createdAt}];await put('highlights',highlight)}else await put('comments',entry);box.remove();await refresh()});cancel.addEventListener('click',()=>box.remove());field.focus()}
-  body.addEventListener('mouseup',()=>setTimeout(()=>{const sel=getSelection(),value=sel?.toString().trim();if(!value||!sel.rangeCount||!body.contains(sel.anchorNode)||!body.contains(sel.focusNode)){removePrompt();return}removePrompt();picked=value;const rect=sel.getRangeAt(0).getBoundingClientRect(),actions=document.createElement('div');actions.className='note-selection-actions';actions.dataset.noteSelection='';actions.style.top=`${Math.max(8,scrollY+rect.bottom+8)}px`;actions.style.left=`${Math.max(8,Math.min(innerWidth-250,rect.left))}px`;const save=document.createElement('button');save.type='button';save.textContent='Save highlight';save.addEventListener('click',async()=>{const item={id:crypto.randomUUID(),post,text:picked,createdAt:new Date().toISOString(),comments:[]};await put('highlights',item);removePrompt();await refresh();showComposer(picked,item)});const comment=document.createElement('button');comment.type='button';comment.textContent='Add comment';comment.addEventListener('click',()=>{removePrompt();showComposer(picked)});actions.append(save,comment);document.body.append(actions)},40));
-  document.addEventListener('selectionchange',()=>{if(!getSelection()?.toString().trim())removePrompt()});document.querySelector('[data-note-comment]')?.addEventListener('click',()=>showComposer(''));
+  let selectionTimer;
+  function showSelectionActions(){
+    const sel=getSelection(),value=sel?.toString().trim();
+    if(!value||!sel.rangeCount||!body.contains(sel.anchorNode)||!body.contains(sel.focusNode)){removePrompt();return}
+    picked=value;removePrompt();
+    const rect=sel.getRangeAt(0).getBoundingClientRect(),actions=document.createElement('div');
+    actions.className='note-selection-actions';actions.dataset.noteSelection='';
+    actions.style.top=`${Math.max(8,scrollY+rect.bottom+8)}px`;
+    actions.style.left=`${Math.max(8,Math.min(innerWidth-250,rect.left))}px`;
+    // Keep the browser selection while the user presses an action; otherwise the
+    // selectionchange event can remove this menu before its click handler runs.
+    actions.addEventListener('mousedown',event=>event.preventDefault());
+    const save=document.createElement('button');save.type='button';save.textContent='Save highlight';
+    save.addEventListener('click',async()=>{const item={id:crypto.randomUUID(),post,text:picked,createdAt:new Date().toISOString(),comments:[]};await put('highlights',item);removePrompt();await refresh();showComposer(picked,item)});
+    const comment=document.createElement('button');comment.type='button';comment.textContent='Add comment';
+    comment.addEventListener('click',()=>{removePrompt();showComposer(picked)});
+    actions.append(save,comment);document.body.append(actions);
+  }
+  function scheduleSelectionActions(){clearTimeout(selectionTimer);selectionTimer=setTimeout(showSelectionActions,60)}
+  body.addEventListener('mouseup',scheduleSelectionActions);
+  body.addEventListener('pointerup',scheduleSelectionActions);
+  body.addEventListener('keyup',scheduleSelectionActions);
+  document.addEventListener('selectionchange',()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(()=>{if(getSelection()?.toString().trim())showSelectionActions();else if(!document.querySelector('[data-note-selection]:hover'))removePrompt()},60)});
+  document.querySelector('[data-note-comment]')?.addEventListener('click',()=>showComposer(''));
   addEventListener('scroll',drawLines,{passive:true});addEventListener('resize',drawLines);refresh().catch(()=>{rail.querySelector('.note-annotation-hint').textContent='Highlights and comments are unavailable in this browser.'});
 })();
