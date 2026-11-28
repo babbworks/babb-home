@@ -11,6 +11,7 @@ catalog_section: notes
   <div class="stream-search-results" data-search-results hidden><p data-search-count aria-live="polite"></p><ul class="stream-search-results-list"></ul></div>
   {% assign notes = site.data.telegraph.posts | where: 'section', 'stream' | where: 'status', 'live' | sort: 'date' | reverse %}
   <script type="application/json" id="stream-notes-fallback">{{ notes | jsonify | replace: "</", "<\/" }}</script>
+  <script type="application/json" id="stream-notes-relations">{{ site.data.telegraph.relations | jsonify | replace: "</", "<\/" }}</script>
   <section class="stream-series" aria-labelledby="stream-series-title"><h2 id="stream-series-title">Series</h2><div class="stream-series-grid"><a class="stream-series-card" href="?series=creation"><span class="stream-series-type">Making</span><strong>How Stream Was Created</strong><span>The development story, from the starting inquiry onward.</span></a><a class="stream-series-card" href="?series=review"><span class="stream-series-type">Making</span><strong>Foundational Review Notes</strong><span>Reviews, questions, and working design explorations.</span></a></div></section>
   <section aria-labelledby="recent-notes"><h2 id="recent-notes">Recent notes</h2>
     <ul class="stream-notes-grid">{% for note in notes limit: 6 %}{% include stream-note-card.html note=note %}{% else %}<li>No notes published yet.</li>{% endfor %}</ul>

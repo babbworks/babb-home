@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,seed-language,activation,definitions"
+        "review, seed-language, activation, definitions"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/15-candidate-seed-language-and-activation.md"
           ]
         }
       ]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rel-6f4f14f61dec",
+    "from": "bn-6c25ff933c94",
+    "type": "responds-to",
+    "to": "bn-62ce6866f0d2",
+    "evidence": {
+      "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/18-seed-reduction-against-the-transcript.md",
+      "note": "The opening scope explicitly analyzes the transcript in note 16."
+    }
+  },
+  {
+    "id": "rel-74db58bda36b",
+    "from": "bn-f1c223b3f50d",
+    "type": "documents",
+    "to": "bn-5b10ce54a0cf",
+    "evidence": {
+      "url": "https://github.com/babbworks/stream/blob/88e523e036cd0ffaf11cee5c651edb348d7896c0/docs/compact-header/bitpack-header-test-vectors-v0.1.md",
+      "note": "The test-vector document identifies itself as the vector set for the header draft."
+    }
+  },
+  {
+    "id": "rel-24475d4f72c1",
+    "from": "bn-cf7725b9dd86",
+    "type": "derived-from",
+    "to": "bn-2e77f7ab16fc",
+    "evidence": {
+      "url": "https://telegra.ph/Loom-a-proposed-language-for-Stream-applications-11-28",
+      "note": "The introduction lists the pack format among its source documents."
+    }
+  },
+  {
+    "id": "rel-475c628c6d4e",
+    "from": "bn-cf7725b9dd86",
+    "type": "derived-from",
+    "to": "bn-e8cce4fb7e65",
+    "evidence": {
+      "url": "https://telegra.ph/Loom-a-proposed-language-for-Stream-applications-11-28",
+      "note": "The introduction lists the run form among its source documents."
+    }
+  }
+]

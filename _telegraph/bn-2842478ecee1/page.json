@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "process,bootstrap,seed-language,kernel"
+        "process, bootstrap, seed-language, kernel"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/process/2026-11-26-seed-boundary.md"
           ]
         }
       ]

@@ -1,0 +1,422 @@
+{
+  "path": "The-Relativity-of-Data-November-2026-11-28",
+  "url": "https://telegra.ph/The-Relativity-of-Data-November-2026-11-28",
+  "title": "The Relativity of Data (November 2026)",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "data-relativity,frames,invariants,evidence"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/the-relativity-of-data.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "Exported from the shareable document of the same name, 2026-11-24. Written 2026-11-23. A sixth postulate, \"the frame is recorded\", was agreed afterwards and appears in the ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/stream-overview.md",
+                "target": "_blank"
+              },
+              "children": [
+                "STREAM overview"
+              ]
+            },
+            " and in ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/analysis/13-relativity-of-data.md",
+                "target": "_blank"
+              },
+              "children": [
+                "the analysis"
+              ]
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Every observer reads the same record of what happened. What differs is the frame they read it in, and the frames are related by rules that preserve what matters. Five postulates make that precise, and four tests could prove it wrong."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Postulates"
+      },
+      "children": [
+        "Postulates"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The record is invariant."
+              ]
+            },
+            " Every observer reads the same Log of acts. Only their Views differ."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Encodings are equivalent."
+              ]
+            },
+            " Any spelling that decodes to the same entries is the same record: a readable line, a compact run, or binary."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Meaning is relative to the frame."
+              ]
+            },
+            " An entry's meaning, and its size, depend on the context it is read in: the Codebook, the Register, the session, the run. The more the frame says, the less the entry must say."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Order is relative."
+              ]
+            },
+            " There is no single \"now\" across recorders: occurrence time, arrival order and each clock differ. Time order is a View. Only an entry's position in a Log is absolute."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Conserved quantities are invariant; value is not."
+              ]
+            },
+            " Energy, compute, material, tokens and money balance in every frame. Prices, costs and efficiency depend on the rules a View applies."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "In two formulas:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "S(T) = \\sum_{t_i \\le T} e_i\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "\\operatorname{size}(e) = H(e \\mid \\text{frame})\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Any state is the sum of the entries up to the moment asked about. An entry costs only the information its frame does not already supply."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-analogy"
+      },
+      "children": [
+        "The analogy"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Relativity says the laws are the same for every observer. What differs between observers is related by fixed transformations that preserve the invariants. The system has the same structure:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"In relativity\", \"In the system\"], [\"The invariant interval\", \"The Log: the same facts for every reader\"], [\"Frames of reference\", \"Contexts: the Codebook, Register, session and run an entry is read within\"], [\"Transformations between frames\", \"The three spellings, each decoding exactly to the others\"], [\"No absolute simultaneity\", \"No global now: occurrence, arrival and clocks differ\"], [\"Each observer's own clock\", \"Clock provenance, declared per session\"], [\"Conserved quantities\", \"The Books: quantities balance in every frame\"], [\"Frame-dependent measurements\", \"Views: price, cost and efficiency depend on the rules applied\"]]\nIn relativity | In the system\nThe invariant interval | The Log: the same facts for every reader\nFrames of reference | Contexts: the Codebook, Register, session and run an entry is read within\nTransformations between frames | The three spellings, each decoding exactly to the others\nNo absolute simultaneity | No global now: occurrence, arrival and clocks differ\nEach observer's own clock | Clock provenance, declared per session\nConserved quantities | The Books: quantities balance in every frame\nFrame-dependent measurements | Views: price, cost and efficiency depend on the rules applied"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-follows"
+      },
+      "children": [
+        "What follows"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "If every application is a View over one Log, then a new application is a new function, not a new file format, database or integration. A task board, a timesheet, a meter export, an agent trace and a ledger become readings of one history instead of five stores to reconcile. The reduction in file types matters more than the reduction in file sizes. Size still falls, though: a meter reading goes from about 110 bytes to 4 once its frame carries the rest."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Lineage"
+      },
+      "children": [
+        "Lineage"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each part is inherited."
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Double-entry bookkeeping:"
+              ]
+            },
+            " quantities balance."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Event sourcing:"
+              ]
+            },
+            " state is derived from a log of events."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Shannon's information theory:"
+              ]
+            },
+            " an entry's cost given its context."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Lamport's logical clocks:"
+              ]
+            },
+            " there is no global now."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Log-centred data systems:"
+              ]
+            },
+            " the log as the shared source of record."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "What is new is the synthesis:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "one shared vocabulary of acts across people, machines and agents;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "physical resources conserved alongside money;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "context layered so each entry carries only what is new;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "a declared recording depth, with the remainder stated;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "several encodings, each verified to decode exactly to the others."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Tests"
+      },
+      "children": [
+        "Tests"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The idea earns the name ",
+        {
+          "tag": "em",
+          "children": [
+            "theory"
+          ]
+        },
+        " only if it says what would prove it wrong. Two of these tests have trial evidence. Two are unproven."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"If this happened, the theory would fail\", \"Postulate\", \"Status\"], [\"A spelling fails to decode exactly to the record\", \"2\", \"Shown in trial: every run and binary form decoded byte for byte, across mixed, cascade and meter data\"], [\"A useful application cannot be expressed as a fold over the Log\", \"1\", \"Partly shown: balances, intervals, task state, run trees, gaps and repricing all rebuilt from the Log alone\"], [\"Acts cannot be expressed with the shared verbs unless profiles multiply without limit\", \"1, 3\", \"Unproven: the mapping is drafted, not yet tried across many domains\"], [\"Moving context upward does not reduce tokens or processing for real readers\", \"3\", \"Unproven: bytes fall 45–96% in trial; tokens and native parse cost are not yet measured\"]]\nIf this happened, the theory would fail | Postulate | Status\nA spelling fails to decode exactly to the record | 2 | Shown in trial: every run and binary form decoded byte for byte, across mixed, cascade and meter data\nA useful application cannot be expressed as a fold over the Log | 1 | Partly shown: balances, intervals, task state, run trees, gaps and repricing all rebuilt from the Log alone\nActs cannot be expressed with the shared verbs unless profiles multiply without limit | 1, 3 | Unproven: the mapping is drafted, not yet tried across many domains\nMoving context upward does not reduce tokens or processing for real readers | 3 | Unproven: bytes fall 45–96% in trial; tokens and native parse cost are not yet measured"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Next steps:"
+          ]
+        },
+        " measure token counts for each spelling, map two outside domains (a farm, an invoice cycle) onto the verbs, and build one application purely as a View."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

@@ -31,6 +31,24 @@ def register():
     p = DATA / 'posts.json'
     return json.loads(p.read_text()) if p.exists() else []
 
+def validate_sources(sources):
+    if not isinstance(sources, list) or not sources:
+        raise ValueError('Sources must be a nonempty JSON array')
+    seen = set()
+    for source in sources:
+        if not isinstance(source, dict) or not all(source.get(k) for k in ('repository', 'path', 'revision', 'url', 'sha256')):
+            raise ValueError('Every source requires repository, path, revision, url and sha256')
+        if not re.fullmatch(r'[a-f0-9]{64}', source['sha256']): raise ValueError('Invalid source SHA-256')
+        url = urllib.parse.urlparse(source['url'])
+        if url.scheme != 'https' or not url.hostname: raise ValueError('Source URL must be an absolute HTTPS URL')
+        key = (source['repository'], source['path'], source['revision'])
+        if key in seen: raise ValueError('Duplicate source')
+        seen.add(key)
+    return sources
+
+def source_nodes(sources):
+    return [{'tag':'p', 'children':[{'tag':'a', 'attrs':{'href':s['url']}, 'children':['Source: ' + s['path']]}]} for s in sources]
+
 def save(rows):
     DATA.mkdir(parents=True, exist_ok=True)
     p = DATA / 'posts.json'
@@ -122,7 +140,7 @@ def update_index(row=None, check_only=False):
         indices[section] = index_path
         index_file.write_text(json.dumps(indices, ensure_ascii=False, indent=2) + '\n')
     rows = register()
-    if row and not any(r['id'] == row['id'] for r in rows): raise RuntimeError('Post is missing from local register')
+    if row and row.get('id') and not any(r['id'] == row['id'] for r in rows): raise RuntimeError('Post is missing from local register')
     content = index_nodes(rows, section)
     # Preserve Telepatch's authored elsewhere entries when rebuilding the list.
     current = api('getPage', path=index_path, return_content='true')
@@ -150,7 +168,7 @@ def update_index(row=None, check_only=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    post = sub.add_parser('post'); post.add_argument('file'); post.add_argument('--title', required=True); post.add_argument('--excerpt', required=True); post.add_argument('--section', default='stream', choices=['stream', 'outstack']); post.add_argument('--category', required=True, choices=CATEGORIES); post.add_argument('--tags', default=''); post.add_argument('--series'); post.add_argument('--series-order', type=int); post.add_argument('--date', help='Original date YYYY-MM-DD'); post.add_argument('--source-path'); post.add_argument('--source-revision'); post.add_argument('--source-url'); post.add_argument('--source-sha256'); post.add_argument('--adapted', action='store_true'); post.add_argument('--creator', default='unknown', help='Evidence-based human or AI attribution'); post.add_argument('--dry-run', action='store_true')
+    post = sub.add_parser('post'); post.add_argument('file'); post.add_argument('--title', required=True); post.add_argument('--excerpt', required=True); post.add_argument('--section', default='stream', choices=['stream', 'outstack']); post.add_argument('--category', required=True, choices=CATEGORIES); post.add_argument('--tags', default=''); post.add_argument('--series'); post.add_argument('--series-order', type=int); post.add_argument('--date', help='Original date YYYY-MM-DD'); post.add_argument('--source-path'); post.add_argument('--source-revision'); post.add_argument('--source-url'); post.add_argument('--source-sha256'); post.add_argument('--sources', help='JSON array of complete source records'); post.add_argument('--adapted', action='store_true'); post.add_argument('--creator', default='unknown', help='Evidence-based human or AI attribution'); post.add_argument('--dry-run', action='store_true')
     check = sub.add_parser('check'); check.add_argument('--section', default='stream', choices=['stream', 'outstack'])
     snap = sub.add_parser('snapshot'); snap.add_argument('id', nargs='?')
     index = sub.add_parser('index'); index.add_argument('id')
@@ -171,7 +189,9 @@ def main():
         row = next((r for r in rows if r['id'] == args.id), None)
         if not row: raise SystemExit('No matching post')
         source = Path(args.file).read_text(); content = nodes(source, row.get('source_url'))
-        if row.get('source_url'):
+        if row.get('sources'):
+            content[0:0] = source_nodes(validate_sources(row['sources']))
+        elif row.get('source_url'):
             content.insert(0, {'tag':'p', 'children':[{'tag':'a', 'attrs':{'href':row['source_url']}, 'children':['Source document']}]})
         if row.get('creator') and row['creator'] != 'unknown':
             content.insert(0, {'tag':'p', 'children':['Created by: ' + row['creator']]})
@@ -184,11 +204,19 @@ def main():
         snapshot(row, source, page); save(rows); print('Updated:', row['telegraph_url']); return
     if bool(args.series) != (args.series_order is not None) or (args.series_order is not None and args.series_order < 1): raise SystemExit('Provide both --series and a positive --series-order')
     if args.series and not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.series): raise SystemExit('Series must be lowercase kebab-case')
-    if args.adapted and (not args.source_url or not args.source_sha256): raise SystemExit('Adaptations require the primary source URL and SHA-256')
+    try: sources = validate_sources(json.loads(Path(args.sources).read_text())) if args.sources else []
+    except (ValueError, OSError) as exc: raise SystemExit(str(exc))
+    if sources and not args.source_path:
+        args.source_path, args.source_revision, args.source_url, args.source_sha256 = (sources[0][k] for k in ('path', 'revision', 'url', 'sha256'))
+    if args.adapted and not sources and (not args.source_url or not args.source_sha256): raise SystemExit('Adaptations require source records or the primary source URL and SHA-256')
     if args.source_sha256 and not re.fullmatch(r'[a-f0-9]{64}', args.source_sha256): raise SystemExit('Invalid source SHA-256')
     if args.source_path and any(r.get('source_path') == args.source_path and r.get('status') == 'live' for r in rows): raise SystemExit('Source already published; edit or reconcile its existing post')
     source = Path(args.file).read_text(); content = nodes(source, args.source_url)
-    if args.source_url:
+    if sources and not args.adapted and hashlib.sha256(source.encode()).hexdigest() != sources[0]['sha256']:
+        raise SystemExit('Verbatim post does not match primary source SHA-256')
+    if sources:
+        content[0:0] = source_nodes(sources)
+    elif args.source_url:
         content.insert(0, {'tag':'p', 'children':[{'tag':'a', 'attrs':{'href':args.source_url}, 'children':['Source document']}]})
     if args.creator != 'unknown':
         content.insert(0, {'tag':'p', 'children':['Created by: ' + args.creator]})
@@ -197,7 +225,7 @@ def main():
     content_json = json.dumps(content, ensure_ascii=False)
     if len(content_json.encode()) > 62000: raise SystemExit('Content exceeds Telegraph size limit')
     if args.dry_run: print('Ready:', args.title, '·', args.category, '·', len(content), 'blocks'); return
-    update_index(check_only=True)
+    update_index({'section': args.section}, check_only=True)
     # Persist a recovery record immediately after createPage; never retry uncertain sends blindly.
     page = api('createPage', access_token=token(), title=args.title, author_name='Babb', author_url='https://www.babb.tel/', content=content_json, return_content='true')
     row = {'id':'bn-' + hashlib.sha256(page['path'].encode()).hexdigest()[:12], 'title':args.title, 'excerpt':args.excerpt, 'section':args.section, 'category':args.category, 'tags':[t.strip() for t in args.tags.split(',') if t.strip()], 'date':args.date or datetime.date.today().isoformat(), 'telegraph_path':page['path'], 'telegraph_url':page['url'], 'status':'live', 'word_count': len(source.split())}
@@ -205,10 +233,13 @@ def main():
     if args.source_path: row['source_path'] = args.source_path
     if args.source_revision: row['source_revision'] = args.source_revision
     if args.source_url: row['source_url'] = args.source_url
+    if sources: row['sources'] = sources
     row['creator'] = args.creator
     row['publication_kind'] = 'adaptation' if args.adapted else 'verbatim'
     row['post_source_sha256'] = hashlib.sha256(source.encode()).hexdigest()
     row['source_sha256'] = args.source_sha256 or row['post_source_sha256']
+    if not sources and args.source_path and args.source_revision and args.source_url and args.section == 'stream':
+        row['sources'] = [{'repository':'babbworks/stream', 'path':args.source_path, 'revision':args.source_revision, 'url':args.source_url, 'sha256':row['source_sha256']}]
     rows.append(row); save(rows)
     snapshot(row, source, page); save(rows)
     try: update_index(row)

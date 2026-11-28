@@ -12,7 +12,8 @@
           "id": "bn-5b10ce54a0cf",
           "url": "https://telegra.ph/Stream-bitpack-header--working-draft-v01-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/compact-header/bitpack-header-test-vectors-v0.1.md",
@@ -24,28 +25,41 @@
           "id": "bn-f1c223b3f50d",
           "url": "https://telegra.ph/Stream-bitpack-header--test-vectors-v01-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/HANDOVER.md",
       "sha256": "d409ac9ee0f1c4d5b66e51b7b6fec9cb8cd7f9df58fb2ba0b61e15386a1a148d",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "hold",
+        "reason": "Contains historical operational instructions or links described as private; use an appropriately sourced adaptation if needed."
+      }
     },
     {
       "path": "docs/creation/LINEAGE.md",
       "sha256": "576348a3bb321d7f50ccd4519388bc744fe8d7d2a128e649dfbaf25224dabb30",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/creation/README.md",
       "sha256": "261c58fa9304f5c2be4ea6a5f086b04609be27e53a7d5f2686886210fd3a47cd",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/creation/analysis/01-origin.md",
@@ -57,7 +71,8 @@
           "id": "bn-7f6b85b5e813",
           "url": "https://telegra.ph/01--The-starting-inquiry-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/02-journal-draft-and-trial.md",
@@ -69,7 +84,8 @@
           "id": "bn-4b45fd99b163",
           "url": "https://telegra.ph/02--A-first-journal-draft-and-a-trial-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/03-the-act-and-the-byte-budget.md",
@@ -81,7 +97,8 @@
           "id": "bn-637a84d3f3f3",
           "url": "https://telegra.ph/03--The-smallest-act-and-where-the-bytes-go-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/04-verbs-as-the-type.md",
@@ -93,7 +110,8 @@
           "id": "bn-ddf6e38434ec",
           "url": "https://telegra.ph/04--ZAKOs-verbs-as-the-records-type-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/05-lineage-concepts-bundy-to-pacioli.md",
@@ -105,7 +123,8 @@
           "id": "bn-541025d88f8f",
           "url": "https://telegra.ph/05--Do-the-named-concepts-change-how-records-are-made-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
@@ -117,7 +136,8 @@
           "id": "bn-ed212698decf",
           "url": "https://telegra.ph/06--The-remaining-names-and-the-cost-of-balances-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/07-traceability.md",
@@ -129,7 +149,8 @@
           "id": "bn-e5c6dbf6da1e",
           "url": "https://telegra.ph/07--Tracing-every-change-to-its-source-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/08-single-letters-and-profiles.md",
@@ -141,7 +162,8 @@
           "id": "bn-556892304ba1",
           "url": "https://telegra.ph/08--What-the-single-letters-are-for-now-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/09-ascii-and-control-characters.md",
@@ -153,7 +175,8 @@
           "id": "bn-3e6dc3df3cad",
           "url": "https://telegra.ph/09--ASCII-control-characters-and-split-bytes-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/10-verbs-and-phases.md",
@@ -165,7 +188,8 @@
           "id": "bn-6b9279e669e2",
           "url": "https://telegra.ph/10--The-6-bit-and-2-bit-split-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/11-formulas.md",
@@ -177,7 +201,8 @@
           "id": "bn-f2bc16e4ee04",
           "url": "https://telegra.ph/11--The-system-as-a-formula-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/12-the-books.md",
@@ -189,7 +214,8 @@
           "id": "bn-587c819c1056",
           "url": "https://telegra.ph/12--The-Books-in-detail-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/13-relativity-of-data.md",
@@ -201,7 +227,8 @@
           "id": "bn-5e6d62334e4a",
           "url": "https://telegra.ph/13--A-general-theory-of-data-relativity-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/14-everything-is-an-entry.md",
@@ -213,7 +240,8 @@
           "id": "bn-666df50d77a5",
           "url": "https://telegra.ph/14--Only-a-log-views-and-caches-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/15-language-choice.md",
@@ -225,7 +253,8 @@
           "id": "bn-ef2e79cccb00",
           "url": "https://telegra.ph/15--Which-language-to-build-it-in-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/16-first-implementation.md",
@@ -237,7 +266,8 @@
           "id": "bn-763628c1f593",
           "url": "https://telegra.ph/16--The-first-Rust-build-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/17-interface-design.md",
@@ -249,28 +279,41 @@
           "id": "bn-5adeb677f33d",
           "url": "https://telegra.ph/17--Interface-design-from-the-primitives-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/analysis/README.md",
       "sha256": "822f8721fdc98e57bb98baff1370e7e3593012d878c27f77edd0a21368128862",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/creation/lineage/lineage.json",
       "sha256": "72555ef0ce6296334c4ed92909ec031f98e956c6b54aca5b1b95be0bd9376c54",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/lineage/lineage.py",
       "sha256": "42df4885ef7ba592b983c08b52a06acc7ca361276e5b55aaa341830505a5cacd",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/process/2026-11-26-seed-boundary.md",
@@ -282,7 +325,8 @@
           "id": "bn-2842478ecee1",
           "url": "https://telegra.ph/Process-log-the-seed-boundary-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/process/2026-11-27-finite-seed-model.md",
@@ -294,49 +338,74 @@
           "id": "bn-92190147b0d5",
           "url": "https://telegra.ph/Process-log-finite-seed-model-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/process/README.md",
       "sha256": "a73d47572dadeed5d208c6d6799b035ec5ef04b33c36dcaa282bae97a5f84a1f",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/creation/process/probes/Cargo.lock",
       "sha256": "1599c934fa26f66debdc627f17936788197c733679ff2e41a6a89c352777eb83",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/process/probes/Cargo.toml",
       "sha256": "f3f4eaf62083b23dc2e20dd385f4c300c8e8fe1134d7a3e75e7a453fc03aadc9",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/process/probes/finite_seed_enumerator.py",
       "sha256": "c025a56113d4bdbf2fe97d94b7ae6dea01b1b33412bb57de507aad37e6cfe477",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/process/probes/seed_transition_probe.py",
       "sha256": "c37956de4822044066380dbdb070000051f0a9e808e0ba98c648bc2bcd93dc54",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/process/probes/src/main.rs",
       "sha256": "41455e4a6cbf68c05c1c905933b42ac62536bb1a712ccf756cbfecf65677efd1",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/creation/process/seed-workbook.md",
@@ -348,7 +417,8 @@
           "id": "bn-fe781e40dbbe",
           "url": "https://telegra.ph/Seed-workbook-finite-candidate-model-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/01-structured-reading.md",
@@ -360,7 +430,8 @@
           "id": "bn-10620ee37532",
           "url": "https://telegra.ph/01--Structured-reading-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/02-model-map-and-repository.md",
@@ -372,7 +443,8 @@
           "id": "bn-1bcf13da9c6b",
           "url": "https://telegra.ph/02--Model-map-and-repository-relationship-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/03-claims-evidence-questions.md",
@@ -384,7 +456,8 @@
           "id": "bn-8ed116060c2c",
           "url": "https://telegra.ph/03--Claims-evidence-and-questions-to-carry-forward-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/04-originality-criticality-and-equation.md",
@@ -396,7 +469,8 @@
           "id": "bn-5776387cc251",
           "url": "https://telegra.ph/04--Originality-societal-role-and-candidate-equation-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/05-foundations-and-minimal-bootstrap.md",
@@ -408,7 +482,8 @@
           "id": "bn-08f95d35aa34",
           "url": "https://telegra.ph/05--Foundations-and-a-smaller-bootstrap-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/06-spencer-browns-paradox-and-stream.md",
@@ -420,7 +495,8 @@
           "id": "bn-7fdcfb859f66",
           "url": "https://telegra.ph/06--Spencer-Browns-Paradox--interpretive-reading-and-implications-for-STREAM-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/07-conceptual-notes-for-assemble.md",
@@ -432,7 +508,8 @@
           "id": "bn-c503e859ef33",
           "url": "https://telegra.ph/07--Conceptual-notes-for-a-later-return-to-Assemble-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/08-relations-as-operators-first-formal-attempt.md",
@@ -444,7 +521,8 @@
           "id": "bn-36372878d06a",
           "url": "https://telegra.ph/08--Relations-as-operators--first-formal-attempt-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/09-mov-register-machine-as-relational-seed.md",
@@ -456,7 +534,8 @@
           "id": "bn-bd0c8209d8c5",
           "url": "https://telegra.ph/09--MOV-and-the-register-machine-as-a-relational-seed-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/10-response-to-grok-review.md",
@@ -468,7 +547,8 @@
           "id": "bn-b8a5ba1cf3a6",
           "url": "https://telegra.ph/10--Response-to-Groks-review-of-the-unfolding-kernel-summary-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/11-audit-of-integrated-achievement-assessment.md",
@@ -480,7 +560,8 @@
           "id": "bn-991bd9b748ff",
           "url": "https://telegra.ph/11--Audit-of-the-integrated-achievement-assessment-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/12-codeable-unfolding-kernel-plan.md",
@@ -492,7 +573,8 @@
           "id": "bn-7ec0a8e43efa",
           "url": "https://telegra.ph/12--Codeable-plan-for-the-unfolding-kernel-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/13-web-interface-design-guidance-input.md",
@@ -504,7 +586,8 @@
           "id": "bn-73d9c236e846",
           "url": "https://telegra.ph/13--Candidate-input-for-future-web-interface-design-guidance-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
@@ -516,7 +599,8 @@
           "id": "bn-894935e6692f",
           "url": "https://telegra.ph/14--Human-agent-foundations-predictive-work-and-primitive-review-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/15-candidate-seed-language-and-activation.md",
@@ -528,7 +612,8 @@
           "id": "bn-0f3d95eacaac",
           "url": "https://telegra.ph/15--Candidate-seed-language-and-sequential-activation-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/16-foundational-design-synthesis.md",
@@ -540,7 +625,8 @@
           "id": "bn-a5dbae28a31f",
           "url": "https://telegra.ph/16--STREAM-foundations-and-sequential-realization-of-logic-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
@@ -552,7 +638,8 @@
           "id": "bn-62ce6866f0d2",
           "url": "https://telegra.ph/16--Seed-dependencies-and-bootstrap-transcript-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/17-conversation-coverage-and-open-obligations.md",
@@ -564,7 +651,8 @@
           "id": "bn-9073211ab2a9",
           "url": "https://telegra.ph/17--Conversation-coverage-and-open-design-obligations-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/18-seed-reduction-against-the-transcript.md",
@@ -576,7 +664,8 @@
           "id": "bn-6c25ff933c94",
           "url": "https://telegra.ph/18--Seed-reduction-against-the-bootstrap-transcript-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/19-generative-world-model-and-matrix.md",
@@ -588,28 +677,41 @@
           "id": "bn-b70de1719e66",
           "url": "https://telegra.ph/19--Generative-world-model-and-the-relationship-matrix-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/creation/review/README.md",
       "sha256": "421f04a01df8d80934785f9605b0b90c07d935240b0a55f57df86f8a4d05091c",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/kernel-model/DIAGRAMS.md",
       "sha256": "83c06ae824fd9147c5329d485362cc1ab8a1ac6561a2b3ff88ee03a03955a519",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+      }
     },
     {
       "path": "docs/kernel-model/DIGEST.md",
       "sha256": "d91ec8848ddc6c8fabe7c50dff4dae6e04a3e6d464f5b21ea3d8dfbc21dd0287",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "hold",
+        "reason": "Contains historical operational instructions or links described as private; use an appropriately sourced adaptation if needed."
+      }
     },
     {
       "path": "docs/kernel-model/OVERVIEW.md",
@@ -621,105 +723,138 @@
           "id": "bn-9251a9f97fc1",
           "url": "https://telegra.ph/The-Stream-kernel-inquiry-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/kernel-model/README.md",
       "sha256": "242a896fb39c88e50a709cfe72c28bb3905114840ab37a84f4fff0c8c4014ceb",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
-    },
-    {
-      "path": "docs/kernel-model/test/__pycache__/model.cpython-311.pyc",
-      "sha256": "58e57e736a6295a344c33ca72ff8bb936f70a13304fabf03e1d4627fd7d44d22",
-      "tracked": false,
-      "status": "unreviewed",
-      "posts": []
+      "status": "adapted",
+      "posts": [
+        {
+          "id": "bn-9251a9f97fc1",
+          "url": "https://telegra.ph/The-Stream-kernel-inquiry-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/kernel-model/test/corpus.json",
       "sha256": "4d1dc36e388222af3e0b4cf1985bc189e83662f4d3c4206d6fb31d55eb2827ec",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/kernel-model/test/demo.json",
       "sha256": "e1571cc9f87e4876517c897c6ee2ded82ee4c465daa7efe11162fcdc002bac79",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/kernel-model/test/gen.mjs",
       "sha256": "a4208e8c3525c890a6e609b19efd43cc2c178e2e24b43a17542ce8398ad32eab",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/kernel-model/test/model.py",
       "sha256": "53b72c36e5f9dbe64e2286bfbf53e7398eb15767b0621a1dfb0e99fde4f39a1f",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/kernel-model/test/test_books.py",
       "sha256": "599d5fecd63ba3a3734f6bf661a853b5d0e37c3f9520098df470dddf970c4ba2",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/kernel-model/test/test_roundtrip.py",
       "sha256": "de30b53859537bc44ee7688da983f75578fd7523838a4e595151569d02b07601",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "docs/labs/README.md",
       "sha256": "9aedf8f10f1f9b6be8ffcb2dff70d18c6766c3e3d3e603ebe6cb7a6e7064ce98",
       "tracked": true,
       "status": "deferred-labs",
-      "posts": []
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "docs/labs/stream-bitpack-header-lab.html",
       "sha256": "de17e14559b83f9eef72e97a6e00e899f52662a5943ab26e78471502f792508e",
       "tracked": true,
       "status": "deferred-labs",
-      "posts": []
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "docs/labs/stream-caps-header-lab.html",
       "sha256": "ee8a0c9e2ee368a5daad640c82b5a46d94349ebc1117295a2d82d34a7708f8a6",
       "tracked": true,
       "status": "deferred-labs",
-      "posts": []
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "docs/labs/stream-grammar-header-lab.html",
       "sha256": "96139cd338e4154242b616ab310b0db096af304d605ebdb5a13d293c5bcb789b",
       "tracked": true,
       "status": "deferred-labs",
-      "posts": []
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "docs/labs/stream-views-time-slider-demo.html",
       "sha256": "758b6badb87347ee9a9dd4bbffd15965772c3589739fe7714ee469c24882edb8",
       "tracked": true,
       "status": "deferred-labs",
-      "posts": []
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "docs/labs/v0.2-exploration.md",
       "sha256": "8d5955287dddcc1c750af726a70a751590589d034fa6fdc22cd16815cbe65574",
       "tracked": true,
       "status": "deferred-labs",
-      "posts": []
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "docs/loom/LOOM-DESIGN-v0.1.md",
@@ -731,175 +866,324 @@
           "id": "bn-cf7725b9dd86",
           "url": "https://telegra.ph/Loom-a-proposed-language-for-Stream-applications-11-28"
         }
-      ]
+      ],
+      "disposition": null
     },
     {
       "path": "docs/loom/README.md",
       "sha256": "3e539e0df8e6fc6c5aacbd79f7bfe2acf21aeb65d23516528dc310c329792111",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "adapted",
+      "posts": [
+        {
+          "id": "bn-cf7725b9dd86",
+          "url": "https://telegra.ph/Loom-a-proposed-language-for-Stream-applications-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/overview/README.md",
       "sha256": "4c4934db51745e5593acbcb96630c549804ab04f91fbf5624d00fdef0c59e4f3",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/overview/current-design-vision.md",
       "sha256": "6539f6d93430bca7411816b6010194649c4b37c3dbe8b92c5acb8f3fb238afdc",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-9251a9f97fc1",
+          "url": "https://telegra.ph/The-Stream-kernel-inquiry-11-28"
+        },
+        {
+          "id": "bn-e3d81cc6d342",
+          "url": "https://telegra.ph/Stream-current-design-vision-26-November-2026-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     },
     {
       "path": "docs/overview/interface/README.md",
       "sha256": "c6b299bb4f55589e34dce57b069f2efc4cd8f1e38c60d7a2fde1f798dea5c4c1",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/overview/interface/now-agent-operator.dc.html",
       "sha256": "44fb9da1b6fb2fd9b8404b8a71be71825997a799857d31d9b4665406219a4308",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+      }
     },
     {
       "path": "docs/overview/interface/the-64-acts.dc.html",
       "sha256": "4ad3ac6a800ece597ac5bb0d7842b6d4c5a5aa325d3ba6273638266bef389e11",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+      }
     },
     {
       "path": "docs/overview/one-log.md",
       "sha256": "5ab7eca516f1bbb1f8337d3da73528443720fc2091f2212a8667bd733e26f811",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-4a8c4171dedd",
+          "url": "https://telegra.ph/One-Log-kernel-packs-logs-and-caches-November-2026-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     },
     {
       "path": "docs/overview/stream-overview.md",
       "sha256": "8bb449752737b8f83991d4a033226be2dac8141006bd626fa3934f70e13021e9",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-2e13fef087c7",
+          "url": "https://telegra.ph/Stream-overview-November-2026-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     },
     {
       "path": "docs/overview/the-log-and-the-books.md",
       "sha256": "37c9c4c04cdb3fc21b5ade47e6bbdd27cbceb217da56869a29eb131739d7396b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-aaf64321bd0c",
+          "url": "https://telegra.ph/The-Log-and-the-Books-one-record-of-work-November-2026-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     },
     {
       "path": "docs/overview/the-relativity-of-data.md",
       "sha256": "267506a977b75dbf508ce4e7bf63889db35a8ba46d71f07dd7456fc3894e1a74",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-2d34d64bce01",
+          "url": "https://telegra.ph/The-Relativity-of-Data-November-2026-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     },
     {
       "path": "spec/conformance/01-minimal/seg-000001.log",
       "sha256": "09547c9b98a55e4026dfe4dde769b3a5840178e20a2f9e258663aede8388cb0a",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/02-sealed/seg-000001.log",
       "sha256": "c75a428a69f55b1a4df88777f9d9599b85fedeae70fddd39a1e7c73eeda1af9b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/02-sealed/seg-000002.log",
       "sha256": "8f1ffd7e7d10678cad0d8e97523970468a01b2cfe3435bbdf95eef0abe16229b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/03-tampered/seg-000001.log",
       "sha256": "b336f6d7f3ad94cb3d21fde09cf8e4bee42ca0477c7159ddb4ef256f3c380596",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/03-tampered/seg-000002.log",
       "sha256": "8f1ffd7e7d10678cad0d8e97523970468a01b2cfe3435bbdf95eef0abe16229b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/04-not-canonical/seg-000001.log",
       "sha256": "f9e3c4f96f8af4bc380d5e6d0d7afb3d48ad491e57c18cedc92056e3fd376729",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/05-unknown-kernel/seg-000001.log",
       "sha256": "9892bc57f426560d42cbe42b03ce038afafdf7e66514d28695a54cbd6a461d7f",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/06-broken-chain/seg-000001.log",
       "sha256": "c75a428a69f55b1a4df88777f9d9599b85fedeae70fddd39a1e7c73eeda1af9b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/06-broken-chain/seg-000002.log",
       "sha256": "d94ccb34b0d7ef9eab917542cc6d50ced377d40b6d46168778266f2a2cfdf7e9",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/EXPECTED",
       "sha256": "d8566445a71b87eb97fe237b38e775561683918c10cf8e0e1a1ff5a745abac61",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/conformance/README.md",
       "sha256": "3d45a5f26e25f373e2f7748b263e24a4047e8e0867f1fdec92a71522464dde6f",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "spec/kernel.descriptor",
       "sha256": "fed5b36e80bad10c0545aa82ad5996175cebeb56e0af166162ddb5ff0c09202b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "source-data",
+        "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+      }
     },
     {
       "path": "spec/loom/LOOM-PACK-FORMAT.md",
       "sha256": "38ee001a8b44d0e3c04144c639301b574de6e849f8d17af28b63298e8c94b0b0",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-cf7725b9dd86",
+          "url": "https://telegra.ph/Loom-a-proposed-language-for-Stream-applications-11-28"
+        },
+        {
+          "id": "bn-2e77f7ab16fc",
+          "url": "https://telegra.ph/Loom-pack-format-PACK1-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     },
     {
       "path": "spec/loom/LOOM-RUN-FORM.md",
       "sha256": "940e6565df05afbfde8dc0185c6c22195836ee65871d5d5d4b10134883598f8b",
       "tracked": true,
-      "status": "unreviewed",
-      "posts": []
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-cf7725b9dd86",
+          "url": "https://telegra.ph/Loom-a-proposed-language-for-Stream-applications-11-28"
+        },
+        {
+          "id": "bn-e8cce4fb7e65",
+          "url": "https://telegra.ph/Loom-run-form-11-28"
+        }
+      ],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
     }
   ]
 }

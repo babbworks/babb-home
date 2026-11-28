@@ -1,0 +1,552 @@
+{
+  "path": "Loom-run-form-11-28",
+  "url": "https://telegra.ph/Loom-run-form-11-28",
+  "title": "Loom run form",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "loom,encoding,run-form,specification"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-RUN-FORM.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The run form says shared context once, then only what changes. It is a\nspelling of canonical entries, not a different record: decoding it gives back\nthe canonical lines byte for byte. This page describes the format as\n",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-codec/src/lib.rs"
+          ]
+        },
+        " implements it today; where the code and this\npage disagree, the code is right and this page is wrong."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "@1752300096 %ps=1 iv=8 rec=meter:pdu-4 scope=host:build-01 u=J\n+0 MEASURE* pdu-4.out3 {\"q\":\"38\"}\n+8 MEASURE* pdu-4.out3 {\"q\":\"41\"}\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "decodes to"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "1752300096 MEASURE* pdu-4.out3 {\"iv\":8,\"ps\":1,\"q\":\"38\",\"rec\":\"meter:pdu-4\",\"scope\":\"host:build-01\",\"u\":\"J\"}\n1752300104 MEASURE* pdu-4.out3 {\"iv\":8,\"ps\":2,\"q\":\"41\",\"rec\":\"meter:pdu-4\",\"scope\":\"host:build-01\",\"u\":\"J\"}\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-one-normative-rule"
+      },
+      "children": [
+        "The one normative rule"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "decode(encode(lines)) == lines"
+          ]
+        },
+        ", byte for byte. Decoding is fixed by this\npage. Encoding is not: any encoder whose output decodes to the original lines\nis valid, and the bundled encoder is greedy, not optimal."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Lines"
+      },
+      "children": [
+        "Lines"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The text is LF-separated lines. Empty lines are skipped. Every other line is\na header or a row, and a row before the first header is an error."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Header"
+      },
+      "children": [
+        "Header"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "@<seconds>[ %ps=<n>][ <key>=<value>]…\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                {
+                  "tag": "code",
+                  "children": [
+                    "@<seconds>"
+                  ]
+                }
+              ]
+            },
+            " starts a run. It is whole Unix seconds and is the base\n  time for the first row."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                {
+                  "tag": "code",
+                  "children": [
+                    "%ps=<n>"
+                  ]
+                }
+              ]
+            },
+            " numbers the run's rows ",
+            {
+              "tag": "code",
+              "children": [
+                "n"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "n+1"
+              ]
+            },
+            ", … in the payload key ",
+            {
+              "tag": "code",
+              "children": [
+                "ps"
+              ]
+            },
+            ",\n  unless a row states its own ",
+            {
+              "tag": "code",
+              "children": [
+                "ps"
+              ]
+            },
+            " (below)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Shared items"
+              ]
+            },
+            " are added to the payload of every row in the run. A key\n  is not empty, does not start with ",
+            {
+              "tag": "code",
+              "children": [
+                "%"
+              ]
+            },
+            ", and contains no ",
+            {
+              "tag": "code",
+              "children": [
+                "="
+              ]
+            },
+            ", space or\n  control character. A value is written one of two ways:"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "bare:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "key=value"
+              ]
+            },
+            ". ",
+            {
+              "tag": "code",
+              "children": [
+                "true"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "false"
+              ]
+            },
+            " and ",
+            {
+              "tag": "code",
+              "children": [
+                "null"
+              ]
+            },
+            " read as those JSON\n    values, an integer written as it would be in canonical JSON reads as an\n    integer, and anything else reads as a string;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "JSON:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "key= <json>"
+              ]
+            },
+            ", with a space after ",
+            {
+              "tag": "code",
+              "children": [
+                "="
+              ]
+            },
+            ". Used for strings that\n    would otherwise read wrongly (empty, starting with ",
+            {
+              "tag": "code",
+              "children": [
+                "\""
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "{"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "["
+              ]
+            },
+            " or ",
+            {
+              "tag": "code",
+              "children": [
+                "%"
+              ]
+            },
+            ",\n    containing a space or control character, spelling ",
+            {
+              "tag": "code",
+              "children": [
+                "true"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "false"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "null"
+              ]
+            },
+            "\n    or an integer), and for arrays and objects."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A new header replaces the previous run's shared items and counter entirely."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Row"
+      },
+      "children": [
+        "Row"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "<+|-><seconds>[.<fraction>] <type> <object>[ <json object>]\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Time."
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "<seconds>"
+              ]
+            },
+            " is the change in whole seconds from the previous row,\n  or from the header for a run's first row. It may be negative, since entries\n  are not always in time order. ",
+            {
+              "tag": "code",
+              "children": [
+                "<fraction>"
+              ]
+            },
+            " is the entry's own sub-second\n  part, copied as written; it must be a valid kernel fraction (1 to 6 digits,\n  no trailing zero)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Type and object"
+              ]
+            },
+            " are copied unchanged."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Payload."
+              ]
+            },
+            " Start from the header's shared items, then add the row's JSON\n  object, if any. A key in the row replaces the shared value."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Sequence."
+              ]
+            },
+            " Only if the header has ",
+            {
+              "tag": "code",
+              "children": [
+                "%ps"
+              ]
+            },
+            ": a row without ",
+            {
+              "tag": "code",
+              "children": [
+                "ps"
+              ]
+            },
+            " gets the\n  counter, and then the counter becomes this row's ",
+            {
+              "tag": "code",
+              "children": [
+                "ps"
+              ]
+            },
+            " plus one, whether the\n  row stated it or not. Without ",
+            {
+              "tag": "code",
+              "children": [
+                "%ps"
+              ]
+            },
+            ", rows carry ",
+            {
+              "tag": "code",
+              "children": [
+                "ps"
+              ]
+            },
+            " only if they state it."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each decoded line is ",
+        {
+          "tag": "code",
+          "children": [
+            "<time> <type> <object> <canonical JSON>"
+          ]
+        },
+        " and must be a\nvalid entry, or decoding fails at that line."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Size"
+      },
+      "children": [
+        "Size"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "On 1,000 meter samples the bundled encoder is about 3.2 times smaller than\ncanonical lines. The Python trial in ",
+        {
+          "tag": "code",
+          "children": [
+            "ww-standard"
+          ]
+        },
+        " reaches about 28 times\nwith positional payloads and template rows, which are not yet in this\nformat."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Relation-to-Loom"
+      },
+      "children": [
+        "Relation to Loom"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Loom does not change the run form. It is listed here because a Loom view\nreads entries, whatever spelling they arrived in, and because packs and run\nform share the same rule: every spelling decodes to the same canonical lines."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

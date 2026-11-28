@@ -9,13 +9,28 @@
     {
       "tag": "aside",
       "children": [
-        "review,world-model,relationships,encoding"
+        "review, world-model, relationships, encoding"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/19-generative-world-model-and-matrix.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/creation/review/19-generative-world-model-and-matrix.md"
+          ]
+        }
       ]
     },
     {
@@ -527,7 +542,7 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://www.babb.tel/standards/stream/notes/?series=creation",
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/18-seed-reduction-against-the-transcript.md",
                 "target": "_blank"
               },
               "children": [
@@ -538,7 +553,8 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "/16--The-first-Rust-build-11-28"
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
+                "target": "_blank"
               },
               "children": [
                 "addressed bootstrap transcript"
@@ -554,7 +570,8 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "/13--A-general-theory-of-data-relativity-11-28"
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/13-web-interface-design-guidance-input.md",
+                "target": "_blank"
               },
               "children": [
                 "Original generative input"

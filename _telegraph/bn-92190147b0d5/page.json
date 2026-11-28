@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "process,foundations,formalization,experiments"
+        "process, foundations, formalization, experiments"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/process/2026-11-27-finite-seed-model.md"
           ]
         }
       ]

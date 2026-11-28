@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,human-agent-work,prediction,foundations"
+        "review, human-agent-work, prediction, foundations"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/14-human-agent-foundation-and-predictive-work.md"
           ]
         }
       ]

@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,kernel,implementation,planning"
+        "review, kernel, implementation, planning"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/12-codeable-unfolding-kernel-plan.md"
           ]
         }
       ]

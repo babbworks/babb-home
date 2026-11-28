@@ -1,0 +1,397 @@
+{
+  "path": "Loom-pack-format-PACK1-11-28",
+  "url": "https://telegra.ph/Loom-pack-format-PACK1-11-28",
+  "title": "Loom pack format: PACK/1",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "loom,packs,format,specification"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-PACK-FORMAT.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "A pack is a hashed bundle of declarations, adopted into a log with one BIND\nentry. It is the unit Loom compiles to. This page describes the format as\n",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-log/src/pack.rs"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-log/src/lib.rs"
+          ]
+        },
+        " implement\nit today; where the code and this page disagree, the code is right and this\npage is wrong."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Bytes"
+      },
+      "children": [
+        "Bytes"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A pack is a UTF-8 text file of LF-terminated lines."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "PACK/1 name=si-units@1\n0 CREATE unit:J {\"base\":true,\"conserved\":true,\"dimension\":\"energy\",\"kind\":\"unit\",\"rec\":\"pack:si-units@1\"}\n0 CREATE unit:kWh {\"conserved\":true,\"dimension\":\"energy\",\"equals\":\"3600000 J\",\"kind\":\"unit\",\"rec\":\"pack:si-units@1\"}\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Header."
+              ]
+            },
+            " The first line is exactly ",
+            {
+              "tag": "code",
+              "children": [
+                "PACK/1 name=<name>"
+              ]
+            },
+            ". The name is not\n   empty and contains no space. By convention it is ",
+            {
+              "tag": "code",
+              "children": [
+                "<name>@<version>"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Declarations."
+              ]
+            },
+            " Every later line is one entry in the kernel's grammar,\n   and:"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "it is canonical (the kernel's ",
+            {
+              "tag": "code",
+              "children": [
+                "check"
+              ]
+            },
+            " passes);"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "its verb is CREATE;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "its ",
+            {
+              "tag": "code",
+              "children": [
+                "rec"
+              ]
+            },
+            " is ",
+            {
+              "tag": "code",
+              "children": [
+                "pack:<name>"
+              ]
+            },
+            ", the pack's own name."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The payload's ",
+        {
+          "tag": "code",
+          "children": [
+            "kind"
+          ]
+        },
+        ", with the object, names what is declared. The parser\n   does not require ",
+        {
+          "tag": "code",
+          "children": [
+            "kind"
+          ]
+        },
+        "; a declaration without one is filed under an\n   empty kind.\n3. ",
+        {
+          "tag": "strong",
+          "children": [
+            "No blank lines."
+          ]
+        },
+        " A blank line is not an entry and makes the pack invalid.\n4. ",
+        {
+          "tag": "strong",
+          "children": [
+            "One meaning per name."
+          ]
+        },
+        " The same ",
+        {
+          "tag": "code",
+          "children": [
+            "(kind, object)"
+          ]
+        },
+        " may appear more than\n   once only if the lines are byte for byte identical.\n5. ",
+        {
+          "tag": "strong",
+          "children": [
+            "Time."
+          ]
+        },
+        " Each line needs a valid time to be an entry. The bundled packs\n   use ",
+        {
+          "tag": "code",
+          "children": [
+            "0"
+          ]
+        },
+        "; the time is not used when the pack is adopted."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Identity"
+      },
+      "children": [
+        "Identity"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A pack's identity is the SHA-256 of its bytes, in lowercase hex. Changing one\nbyte, including a trailing newline, makes a different pack. A log stores the\nbytes under that hash (",
+        {
+          "tag": "code",
+          "children": [
+            "blobs/<sha256>"
+          ]
+        },
+        " in a directory store) and never\nchanges them."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Adoption"
+      },
+      "children": [
+        "Adoption"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A pack enters a log through one BIND entry:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "1795484682.53 BIND log {\"name\":\"si-units@1\",\"pack\":\"sha256:42cefac1…\",\"rec\":\"human:ops-lead\"}\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Authority."
+              ]
+            },
+            " BIND needs a root or an admin grant."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Stored first."
+              ]
+            },
+            " The pack's bytes must already be stored under the hash\n  the entry names, or the BIND is refused."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Conflicts are refused."
+              ]
+            },
+            " If any declaration names a ",
+            {
+              "tag": "code",
+              "children": [
+                "(kind, object)"
+              ]
+            },
+            " the\n  Register already holds with a different payload (ignoring ",
+            {
+              "tag": "code",
+              "children": [
+                "rec"
+              ]
+            },
+            "), the BIND\n  is refused, naming the declaration and where the existing one came from.\n  Declaring the same thing identically is not a conflict, so adopting the\n  same pack twice is accepted."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Effect."
+              ]
+            },
+            " Each declaration enters the Register at the BIND's address,\n  marked with the pack's name. Later entries are read under it."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-Loom-adds"
+      },
+      "children": [
+        "What Loom adds"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Today a pack holds only CREATE declarations of units, profiles and views.\nThe Loom design draft (",
+        {
+          "tag": "code",
+          "children": [
+            "docs/loom/LOOM-DESIGN-v0.1.md"
+          ]
+        },
+        ") compiles kinds,\nviews, rules, acts, screens and automations into packs. Those declarations\nneed kinds the log does not yet act on, such as ",
+        {
+          "tag": "code",
+          "children": [
+            "rule"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "screen"
+          ]
+        },
+        ", and rules\nneed the log to run them at submission. Until then, a pack can carry them\nonly as declarations that nothing enforces."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}
