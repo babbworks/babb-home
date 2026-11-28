@@ -184,6 +184,10 @@ body.babb-redesign > .bn-photo-footer { flex: 0 0 auto; }
 .bn-icon-gallery { position:relative; border-bottom:0; padding-bottom:32px; }
 .bn-icon-gallery::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:#999b96; box-shadow:0 -2px 3px #0002; }
 .bn-icon-gallery::before { content:""; position:absolute; z-index:2; bottom:-8px; left:50%; transform:translateX(-50%); border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #666; }
+@media (min-width: 821px) {
+  .bn-card-filters,
+  .bn-icon-card[href*="heavymap"]::before { display:none; }
+}
 
 .sysbar-section-name { font-size: 15px; line-height: 1; color: var(--ink-2); }
 .sysbar-home-brand { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
@@ -192,6 +196,12 @@ body.babb-redesign > .bn-photo-footer { flex: 0 0 auto; }
 .sysbar-home-brand .sysbar-tagline { color:var(--ink-2); font-size:15px; line-height:1; letter-spacing:0; }
 .sysbar-home-brand .stream-status-dots { margin-left:0; }
 .stream-status-dots .green { background:#36a66a; }
+body.babb-redesign:not(.stream-page) > .sysbar,
+body.babb-redesign:not(.stream-page) > .sysbar a,
+body.babb-redesign:not(.stream-page) > .sysbar .ascii,
+body.babb-redesign:not(.stream-page) > .sysbar .sysbar-nav a,
+body.babb-redesign:not(.stream-page) > .sysbar select,
+body.babb-redesign:not(.stream-page) > .sysbar #clock { color:#111; }
 .stream-product-links { padding-left: max(18px, calc((100% - 1200px)/2)); padding-right: max(18px, calc((100% - 1200px)/2)); border-bottom:1px solid var(--bn-line); }
 /* Keep the Stream identity on one baseline beside the Babb wordmark. */
 .sysbar-brand:has(.sysbar-section-name) { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
