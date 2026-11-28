@@ -1,7 +1,7 @@
 (() => {
   const dialog = document.querySelector('[data-reader]'), open = document.querySelector('[data-reader-open]'); if (!dialog || !open) return;
   const close = dialog.querySelector('[data-reader-close]'), content = dialog.querySelector('[data-reader-content]'), status = dialog.querySelector('[data-reader-status]'), select = dialog.querySelector('[data-reader-category]'), picker = dialog.querySelector('[data-reader-note]'), search = dialog.querySelector('[data-reader-search]'), sort = dialog.querySelector('[data-reader-sort]'), section = dialog.querySelector('[data-reader-section]');
-  let posts = [], requestId = 0, matchIndex = -1, listView = false, savedView = false, highlightView = false, commentView = false, activePost = null;
+  let posts = [], requestId = 0, matchIndex = -1, listView = false, savedView = false, highlightView = false, commentView = false, expandedHighlightComments = false, commentOnlyView = false, activePost = null;
   let highlights = [], comments = [];
   let saved = new Map();
   const toggle = dialog.querySelector('[data-reader-view]');
@@ -56,13 +56,14 @@
     return (list.children || []).map(item => { const parts = item.children || [], a = parts.find(x => x?.tag === 'a'); let url; try { url = new URL(a?.attrs?.href, 'https://telegra.ph'); } catch { return null; } if (url.hostname !== 'telegra.ph') return null; const path = url.pathname.replace(/^\/+|\/+$/g, ''); if (!pathOk(path)) return null; const stop = parts.findIndex(x => x?.tag === 'br'), meta = parts.slice(0,stop < 0 ? undefined : stop).filter(x => typeof x === 'string').join(' '), match = meta.match(/(\d{4}-\d{2}-\d{2})(?:\s*·\s*\d+\s*min)?(?:\s*·\s*(.*))?/), tags = (match?.[2] || '').split(',').map(x => x.trim()).filter(Boolean); if (tags.some(x => ['site','web','nav'].includes(x.toLowerCase()))) return null; return {path,title:text(a),excerpt:stop < 0 ? '' : parts.slice(stop+1).map(text).join(' ').trim(),section:'stream',date:match?.[1] || '', tags:tags.filter(x => !x.startsWith('series-') && !x.startsWith('part-')),series:tags.find(x => x.startsWith('series-'))?.slice(7) || '', order:Number(tags.find(x => /^part-\d+$/.test(x))?.slice(5) || 0)}; }).filter(Boolean);
   }
   function render(nodes,parent) {
-    const allowed = new Set(['p','h3','h4','strong','em','b','i','u','s','blockquote','pre','code','ul','ol','li','br','hr','a']);
+    const allowed = new Set(['p','h2','h3','h4','strong','em','b','i','u','s','blockquote','pre','code','ul','ol','li','br','hr','a']);
     for (const n of nodes || []) { if (typeof n === 'string') { parent.append(document.createTextNode(n)); continue; } if (!n || !allowed.has(n.tag)) continue;
       if (n.tag === 'pre' && typeof n.children?.[0] === 'string' && n.children[0].startsWith('babb-table/1\n')) { try { const rows = JSON.parse(n.children[0].split('\n')[1]); if (!Array.isArray(rows) || rows.length > 200 || rows.some(r => !Array.isArray(r) || r.length > 30)) throw Error(); const t = document.createElement('table'); rows.forEach((r,i) => { const tr = document.createElement('tr'); r.forEach(v => { const cell = document.createElement(i ? 'td' : 'th'); cell.textContent=String(v); tr.append(cell); }); t.append(tr); }); parent.append(t); continue; } catch {} }
       const e = document.createElement(n.tag); if (n.tag === 'a') { try { const u = new URL(n.attrs?.href,'https://telegra.ph'); if (['http:','https:'].includes(u.protocol)) {e.href=u.href;e.rel='noopener noreferrer';} } catch {} } render(n.children,e); parent.append(e);
     }
   }
   async function showLatest(chosenPath = '') {
+    syncViewButton();
     const id = ++requestId, category = select.value;
     const query = listView ? search.value.trim().toLocaleLowerCase() : '';
     const matches = scopedPosts().filter(p => (!section.value || p.section === section.value) && (!category || p.tags.some(t => t.toLowerCase() === category.toLowerCase())) && (!query || [p.title,p.excerpt,p.date,...p.tags].join(' ').toLocaleLowerCase().includes(query)));
@@ -78,15 +79,101 @@
     content.replaceChildren(); if (!matches.length) { picker.replaceChildren(); picker.disabled = true; status.textContent='No matching notes.'; return; } picker.disabled = false;
     picker.replaceChildren(...(highlightView ? [new Option('All highlighted articles','')] : []), ...matches.map(p => new Option(p.title, p.path)));
     if (commentView) {
-      activePost=null;picker.replaceChildren(new Option('All commented articles',''),...matches.map(p=>new Option(p.title,p.path)));picker.value=chosenPath && matches.some(p=>p.path===chosenPath)?chosenPath:'';const paths=new Set(matches.filter(p=>!picker.value || p.path===picker.value).map(p=>p.path));
-      const highlightEntries=highlights.flatMap(h=>highlightComments(h).map(c=>({post:h.post,text:c.text,date:c.createdAt||h.createdAt,quote:h.text,kind:'Highlight comment'})));const entries=[...comments.map(c=>({post:c.post,text:c.text,date:c.createdAt,kind:'Article comment'})),...highlightEntries].filter(c=>paths.has(c.post.path)).sort((a,b)=>b.date.localeCompare(a.date));
-      status.textContent=`${entries.length} ${entries.length===1?'comment':'comments'}`;const list=document.createElement('ul');list.className='reader-cards';entries.forEach(item=>{const li=document.createElement('li');li.className='reader-card';const label=document.createElement('time');label.className='reader-comment-date';label.dateTime=item.date;label.textContent=item.kind+' · '+formatCommentDate(item.date);const title=document.createElement('strong');title.textContent=shortTitle(item.post);const message=document.createElement('p');message.textContent=item.text;li.append(label,document.createElement('br'),title,articleMeta(item.post));if(item.quote){const quote=document.createElement('blockquote');quote.textContent=item.quote;li.append(quote);}li.append(message);list.append(li);});content.append(list);return;
+      activePost=null;
+      picker.replaceChildren(new Option('All commented articles',''),...matches.map(p=>new Option(p.title,p.path)));
+      picker.value=chosenPath && matches.some(p=>p.path===chosenPath)?chosenPath:'';
+      const paths=new Set(matches.filter(p=>!picker.value || p.path===picker.value).map(p=>p.path));
+      const highlightEntries=highlights.flatMap(highlight=>highlightComments(highlight).map(comment=>({
+        post:highlight.post,text:comment.text,date:comment.createdAt||highlight.createdAt,quote:highlight.text,
+        kind:'Highlight comment'
+      })));
+      const entries=[...comments.map(comment=>({post:comment.post,text:comment.text,date:comment.createdAt,kind:'Article comment'})),...highlightEntries]
+        .filter(item=>paths.has(item.post.path)).sort((a,b)=>b.date.localeCompare(a.date));
+      status.textContent=`${entries.length} ${entries.length===1?'comment':'comments'}`;
+      const list=document.createElement('ul');list.className='reader-cards';
+      entries.forEach(item=>{
+        const li=document.createElement('li');li.className='reader-card reader-comment-card';
+        const message=document.createElement('p');message.className='reader-comment-primary';message.textContent=item.text;
+        const label=document.createElement('time');label.className='reader-comment-date';label.dateTime=item.date;label.textContent=formatCommentDate(item.date);
+        if(commentOnlyView){li.classList.add('reader-comment-only');li.append(message,label);list.append(li);return;}
+        if(item.quote){
+          const source=new URL('/standards/stream/notes/',location.origin);source.hash=item.post.path;
+          const quote=document.createElement('a');quote.className='reader-comment-highlight-link';quote.href=source.href;quote.textContent=item.quote;quote.title='Open the article containing this highlight';
+          const context=document.createElement('div');context.className='reader-comment-context';
+          const title=document.createElement('strong');title.textContent=shortTitle(item.post);context.append(title,articleMeta(item.post));
+          li.append(message,label,quote,context);
+        } else {
+          const title=document.createElement('strong');title.textContent=shortTitle(item.post);
+          li.append(label,title,articleMeta(item.post),message);
+        }
+        list.append(li);
+      });
+      content.append(list);return;
     }
     if (highlightView) {
       picker.value = chosenPath && matches.some(p=>p.path===chosenPath) ? chosenPath : '';
-      activePost=null; const paths=new Set(matches.filter(p=>!picker.value || p.path===picker.value).map(p=>p.path)); const entries=highlights.filter(h=>paths.has(h.post.path)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
-      status.textContent=`${entries.length} ${entries.length===1?'highlight':'highlights'}`;const list=document.createElement('ul');list.className='reader-cards';
-      entries.forEach(item=>{const li=document.createElement('li');li.className='reader-card reader-highlight-card';const top=document.createElement('div');top.className='reader-card-top';const info=document.createElement('div');const date=document.createElement('time');date.dateTime=item.createdAt;date.textContent=item.createdAt.slice(0,10);info.append(date,document.createTextNode(' '),articleMeta(item.post));const comment=document.createElement('button');comment.type='button';comment.className='reader-comment-button';comment.setAttribute('aria-label','Open highlight comments');comment.title='Comments';const hasComments=highlightComments(item).length>0;comment.classList.toggle('has-comments',hasComments);comment.setAttribute('aria-expanded','false');comment.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';top.append(info,comment);const quote=document.createElement('blockquote');quote.textContent=item.text;const panel=document.createElement('section');panel.className='reader-highlight-comment-panel';panel.hidden=true;const composer=document.createElement('div');composer.className='reader-highlight-comment-composer';const input=document.createElement('textarea');input.setAttribute('aria-label','Write a comment on this highlight');input.placeholder='Write a comment…';const save=document.createElement('button');save.type='button';save.textContent='Add comment';const previous=document.createElement('ol');previous.className='reader-highlight-comments';const drawComments=()=>{const existing=highlightComments(item);previous.replaceChildren();existing.forEach(entry=>{const row=document.createElement('li');const message=document.createElement('p');message.textContent=entry.text;const stamp=document.createElement('time');stamp.dateTime=entry.createdAt||item.createdAt;stamp.textContent=formatCommentDate(entry.createdAt||item.createdAt);row.append(message,stamp);previous.append(row);});previous.hidden=!existing.length;comment.classList.toggle('has-comments',existing.length>0);comment.setAttribute('aria-label',existing.length?`${existing.length} highlight comments`:'Comment on highlight');};drawComments();save.addEventListener('click',async()=>{const text=input.value.trim();if(!text)return;try{const next=highlightComments(item);next.push({id:crypto.randomUUID(),text,createdAt:new Date().toISOString()});item.comments=next;delete item.comment;await putHighlight(item);input.value='';drawComments();}catch{status.textContent='Could not save the highlight comment in this browser.';}});comment.addEventListener('click',()=>{panel.hidden=!panel.hidden;comment.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus();});composer.append(input,save);panel.append(composer,previous);li.append(top,quote,panel);list.append(li);});content.append(list);return;
+      activePost=null;
+      const paths=new Set(matches.filter(p=>!picker.value || p.path===picker.value).map(p=>p.path));
+      const entries=highlights.filter(h=>paths.has(h.post.path)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+      status.textContent=`${entries.length} ${entries.length===1?'highlight':'highlights'}`;
+      const list=document.createElement('ul');list.className='reader-cards';
+      entries.forEach(item=>{
+        const li=document.createElement('li');li.className='reader-card reader-highlight-card';
+        const top=document.createElement('div');top.className='reader-card-top';
+        const info=document.createElement('div');
+        const date=document.createElement('time');date.dateTime=item.createdAt;date.textContent=item.createdAt.slice(0,10);
+        info.append(date,document.createTextNode(' '),articleMeta(item.post));
+        const comment=document.createElement('button');comment.type='button';comment.className='reader-comment-button';
+        comment.setAttribute('aria-label','Open highlight comments');comment.title='Comments';
+        const hasComments=highlightComments(item).length>0;comment.classList.toggle('has-comments',hasComments);
+        comment.setAttribute('aria-expanded',String(expandedHighlightComments));
+        comment.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
+        top.append(info,comment);
+        const quote=document.createElement('blockquote');quote.textContent=item.text;
+        const panel=document.createElement('section');panel.className='reader-highlight-comment-panel';panel.hidden=!expandedHighlightComments;
+        const composer=document.createElement('div');composer.className='reader-highlight-comment-composer';
+        const input=document.createElement('textarea');input.setAttribute('aria-label','Write a comment on this highlight');input.placeholder='Write a comment…';
+        const save=document.createElement('button');save.type='button';save.textContent='Add comment';
+        const previous=document.createElement('ol');previous.className='reader-highlight-comments';
+        const drawComments=()=>{
+          const existing=highlightComments(item);previous.replaceChildren();
+          existing.forEach((entry,index)=>{
+            const row=document.createElement('li');row.className='reader-highlight-comment-entry';
+            const message=document.createElement('p');message.textContent=entry.text;
+            const stamp=document.createElement('time');const stampDate=entry.updatedAt||entry.createdAt||item.createdAt;stamp.dateTime=stampDate;
+            stamp.textContent=entry.updatedAt?'Edited '+formatCommentDate(stampDate):formatCommentDate(stampDate);
+            const edit=document.createElement('button');edit.type='button';edit.className='reader-highlight-comment-edit';edit.textContent='Edit';
+            const editor=document.createElement('div');editor.className='reader-highlight-comment-editor';editor.hidden=true;
+            const field=document.createElement('textarea');field.value=entry.text;field.setAttribute('aria-label','Edit comment');
+            const controlsRow=document.createElement('div');controlsRow.className='reader-highlight-edit-actions';
+            const saveEdit=document.createElement('button');saveEdit.type='button';saveEdit.textContent='Save';
+            const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';
+            edit.addEventListener('click',()=>{field.value=entry.text;editor.hidden=false;edit.hidden=true;message.hidden=true;field.focus();});
+            cancel.addEventListener('click',()=>{editor.hidden=true;edit.hidden=false;message.hidden=false;});
+            saveEdit.addEventListener('click',async()=>{
+              const value=field.value.trim();if(!value)return;
+              try{
+                const next=highlightComments(item).map(comment=>({...comment,id:comment.id||crypto.randomUUID()}));
+                const target=next[index];if(!target)return;target.text=value;target.updatedAt=new Date().toISOString();
+                item.comments=next;delete item.comment;await putHighlight(item);drawComments();
+              }catch{status.textContent='Could not update this highlight comment.';}
+            });
+            controlsRow.append(saveEdit,cancel);editor.append(field,controlsRow);
+            row.append(message,stamp,edit,editor);previous.append(row);
+          });
+          previous.hidden=!existing.length;comment.classList.toggle('has-comments',existing.length>0);
+          comment.setAttribute('aria-label',existing.length?`${existing.length} highlight comments`:'Comment on highlight');
+        };
+        drawComments();
+        save.addEventListener('click',async()=>{
+          const text=input.value.trim();if(!text)return;
+          try{const next=highlightComments(item);next.push({id:crypto.randomUUID(),text,createdAt:new Date().toISOString()});item.comments=next;delete item.comment;await putHighlight(item);input.value='';drawComments();}
+          catch{status.textContent='Could not save the highlight comment in this browser.';}
+        });
+        comment.addEventListener('click',()=>{panel.hidden=!panel.hidden;comment.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus();});
+        composer.append(input,save);panel.append(composer,previous);li.append(top,quote,panel);list.append(li);
+      });
+      content.append(list);return;
     }
     if (listView) {
       status.textContent = `${matches.length} ${matches.length === 1 ? 'note' : 'notes'}`;
@@ -126,16 +213,26 @@
     count.textContent = `${total} ${total === 1 ? 'match' : 'matches'} in this article`;
     if (scroll && first) first.classList.add('reader-match-first');
   }
+  function syncViewButton() {
+    const card=toggle.querySelector('[data-card-icon]'), list=toggle.querySelector('[data-list-icon]'), comment=toggle.querySelector('[data-comment-icon]');
+    let active=false,label='Switch to list view',icon=card;
+    if(highlightView){active=expandedHighlightComments;label=active?'Collapse all highlight comments':'Expand all highlight comments';icon=active?card:comment;}
+    else if(commentView){active=commentOnlyView;label=active?'Show full comment cards':'Show comments only';icon=active?card:comment;}
+    else {icon=listView?list:card;label=listView?'Switch to article view':'Switch to list view';}
+    card.hidden=icon!==card;list.hidden=icon!==list;comment.hidden=icon!==comment;
+    toggle.classList.toggle('is-active',active);toggle.setAttribute('aria-pressed',String(active));
+    toggle.setAttribute('aria-label',label);toggle.title=label;
+  }
   function setView(isList) {
     listView = isList;
     search.value = ''; search.placeholder = isList ? 'Search articles' : 'Search article'; search.setAttribute('aria-label', search.placeholder); dialog.querySelector('[data-reader-search-count]').textContent = '';
-    toggle.setAttribute('aria-pressed', String(isList));
-    toggle.setAttribute('aria-label', isList ? 'Switch to article view' : 'Switch to list view');
-    toggle.title = isList ? 'Switch to article view' : 'Switch to list view';
-    toggle.querySelector('[data-card-icon]').hidden = isList;
-    toggle.querySelector('[data-list-icon]').hidden = !isList;
+    syncViewButton();
   }
-  toggle.addEventListener('click', () => { setView(!listView); showLatest(picker.value); });
+  toggle.addEventListener('click', () => {
+    if(highlightView){expandedHighlightComments=!expandedHighlightComments;syncViewButton();showLatest(picker.value);return;}
+    if(commentView){commentOnlyView=!commentOnlyView;syncViewButton();showLatest(picker.value);return;}
+    setView(!listView);showLatest(picker.value);
+  });
   function populateBar(page) {
     if (document.querySelector('[data-stream-notes]')) return; // Notes owns its scoped controls.
     const menu = document.querySelector('[data-category-menu]'), elsewhere = document.querySelector('[data-elsewhere-menu]'), globe = document.querySelector('[data-elsewhere]');
@@ -144,7 +241,7 @@
   }
   async function loadIndex() { const page = await getPage(dialog.dataset.index); posts = parse(page); const tags = [...new Set(posts.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b)); const selected = select.value; select.replaceChildren(new Option('Categories','')); tags.forEach(tag=>select.add(new Option(tag,tag))); select.value = tags.includes(selected) ? selected : ''; categoryTags = tags; syncCategory(); populateBar(page); }
   open.addEventListener('click', async () => { dialog.showModal(); status.textContent='Loading notes…'; try { saved=new Map((await allSaved()).map(p=>[p.path,p])); await loadIndex(); refreshFilters(); await showLatest(); } catch { status.textContent='Unable to load notes right now.'; } });
-  savedButton.addEventListener('click',async()=>{try{saved=new Map((await allSaved()).map(p=>[p.path,p]));highlightView=false;dialog.querySelector('[data-reader-highlights]').setAttribute('aria-pressed','false');commentView=false;dialog.querySelector('[data-reader-comments]').setAttribute('aria-pressed','false');savedView=!savedView;savedButton.setAttribute('aria-pressed',String(savedView));savedButton.setAttribute('aria-label',savedView?'Show all articles':'Show saved articles');refreshFilters();showLatest();}catch{status.textContent='Saved articles are unavailable in this browser.';}});
+  savedButton.addEventListener('click',async()=>{try{saved=new Map((await allSaved()).map(p=>[p.path,p]));highlightView=false;expandedHighlightComments=false;commentOnlyView=false;dialog.querySelector('[data-reader-highlights]').setAttribute('aria-pressed','false');commentView=false;dialog.querySelector('[data-reader-comments]').setAttribute('aria-pressed','false');savedView=!savedView;savedButton.setAttribute('aria-pressed',String(savedView));savedButton.setAttribute('aria-label',savedView?'Show all articles':'Show saved articles');refreshFilters();showLatest();}catch{status.textContent='Saved articles are unavailable in this browser.';}});
   dialog.querySelector('[data-share-close]').addEventListener('click',()=>{dialog.querySelector('[data-reader-share]').hidden=true;});
   const settings=dialog.querySelector('[data-reader-settings-panel]');dialog.querySelector('[data-reader-settings]').addEventListener('click',()=>{settings.hidden=false;});dialog.querySelector('[data-reader-settings-close]').addEventListener('click',()=>{settings.hidden=true;});dialog.querySelector('[data-reader-export]').addEventListener('click',async()=>{try{
     const kind=dialog.querySelector('[data-export-content]').value,format=dialog.querySelector('[data-export-format]').value;
@@ -154,15 +251,44 @@
     let result, mime;if(format==='json'){result=JSON.stringify({version:1,articles,highlights:marks,comments:articleComments},null,2);mime='application/json';}else if(format==='csv'){const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';result=[['type','title','date','text','comment'],...rows.map(r=>[r.type,r.title,r.date,r.text,r.comment])].map(r=>r.map(esc).join(',')).join('\r\n');mime='text/csv';}else{result=rows.map(r=>[r.type.toUpperCase(),r.title,r.date,r.text,r.comment?'Comment: '+r.comment:''].filter(Boolean).join('\n')).join('\n\n---\n\n');mime='text/plain';}
     const url=URL.createObjectURL(new Blob([result],{type:mime+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='babb-reader.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch{status.textContent='Unable to export saved content.';}});
-  dialog.querySelector('[data-reader-highlights]').addEventListener('click',async event=>{const button=event.currentTarget;try{highlights=await readHighlights();highlightView=!highlightView;savedView=false;commentView=false;dialog.querySelector('[data-reader-comments]').setAttribute('aria-pressed','false');savedButton.setAttribute('aria-pressed','false');button.setAttribute('aria-pressed',String(highlightView));refreshFilters();showLatest();}catch{status.textContent='Highlights are unavailable in this browser.';}});
+  dialog.querySelector('[data-reader-highlights]').addEventListener('click',async event=>{const button=event.currentTarget;try{highlights=await readHighlights();highlightView=!highlightView;savedView=false;commentView=false;expandedHighlightComments=false;commentOnlyView=false;dialog.querySelector('[data-reader-comments]').setAttribute('aria-pressed','false');savedButton.setAttribute('aria-pressed','false');button.setAttribute('aria-pressed',String(highlightView));refreshFilters();showLatest();}catch{status.textContent='Highlights are unavailable in this browser.';}});
   const commentPanel=dialog.querySelector('[data-article-comment-panel]'), commentText=dialog.querySelector('[data-article-comment-text]');
   dialog.querySelector('[data-article-comment]').addEventListener('click',()=>{if(!activePost)return;commentText.value='';commentPanel.hidden=false;commentText.focus();});
   dialog.querySelector('[data-article-comment-close]').addEventListener('click',()=>{commentPanel.hidden=true;});
   dialog.querySelector('[data-article-comment-save]').addEventListener('click',async()=>{const value=commentText.value.trim();if(!value||!activePost)return;try{await putComment({id:crypto.randomUUID(),post:activePost,text:value,createdAt:new Date().toISOString()});commentPanel.hidden=true;status.textContent='Comment saved.';}catch{status.textContent='Could not save comment in this browser.';}});
-  dialog.querySelector('[data-reader-comments]').addEventListener('click',async event=>{const button=event.currentTarget;try{comments=await readComments();highlights=await readHighlights();commentView=!commentView;highlightView=false;savedView=false;savedButton.setAttribute('aria-pressed','false');dialog.querySelector('[data-reader-highlights]').setAttribute('aria-pressed','false');button.setAttribute('aria-pressed',String(commentView));refreshFilters();showLatest();}catch{status.textContent='Comments are unavailable in this browser.';}});
-  let selectionTimer;content.addEventListener('mouseup',()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(()=>{const selection=window.getSelection(),value=selection.toString().trim();if(!activePost||listView||highlightView||commentView||!value||!selection.rangeCount||!content.contains(selection.anchorNode)||!content.contains(selection.focusNode))return;const prior=dialog.querySelector('[data-highlight-action]');if(prior)prior.remove();const rect=selection.getRangeAt(0).getBoundingClientRect();const action=document.createElement('button');action.type='button';action.dataset.highlightAction='';action.className='reader-highlight-action';action.textContent='Save highlight';action.style.top=Math.max(5,rect.bottom-dialog.getBoundingClientRect().top+dialog.scrollTop+5)+'px';action.style.left=Math.max(8,Math.min(dialog.clientWidth-145,rect.left-dialog.getBoundingClientRect().left))+'px';action.addEventListener('click',async()=>{try{const item={id:crypto.randomUUID(),post:activePost,text:value,createdAt:new Date().toISOString(),comment:''};await putHighlight(item);action.textContent='Highlight saved';action.title='Saved';setTimeout(()=>action.remove(),1600);}catch{action.textContent='Could not save highlight';}});dialog.append(action);},50);});
+  dialog.querySelector('[data-reader-comments]').addEventListener('click',async event=>{const button=event.currentTarget;try{comments=await readComments();highlights=await readHighlights();commentView=!commentView;highlightView=false;savedView=false;expandedHighlightComments=false;commentOnlyView=false;savedButton.setAttribute('aria-pressed','false');dialog.querySelector('[data-reader-highlights]').setAttribute('aria-pressed','false');button.setAttribute('aria-pressed',String(commentView));refreshFilters();showLatest();}catch{status.textContent='Comments are unavailable in this browser.';}});
+  const removeHighlightAction = () => dialog.querySelector('[data-highlight-action]')?.remove();
+  let selectionTimer;
+  content.addEventListener('mouseup',()=>{
+    clearTimeout(selectionTimer);
+    selectionTimer=setTimeout(()=>{
+      const selection=window.getSelection(),value=selection.toString().trim();
+      const isArticleSelection=activePost&&!listView&&!highlightView&&!commentView&&value&&selection.rangeCount&&content.contains(selection.anchorNode)&&content.contains(selection.focusNode);
+      if(!isArticleSelection){removeHighlightAction();return;}
+      removeHighlightAction();
+      const rect=selection.getRangeAt(0).getBoundingClientRect();
+      const action=document.createElement('button');action.type='button';action.dataset.highlightAction='';action.className='reader-highlight-action';action.textContent='Save highlight';
+      action.style.top=Math.max(5,rect.bottom-dialog.getBoundingClientRect().top+dialog.scrollTop+5)+'px';
+      action.style.left=Math.max(8,Math.min(dialog.clientWidth-145,rect.left-dialog.getBoundingClientRect().left))+'px';
+      action.addEventListener('mousedown',event=>event.preventDefault());
+      action.addEventListener('click',async()=>{
+        try{const item={id:crypto.randomUUID(),post:activePost,text:value,createdAt:new Date().toISOString(),comment:''};await putHighlight(item);action.textContent='Highlight saved';action.title='Saved';setTimeout(()=>action.remove(),1200);}
+        catch{action.textContent='Could not save highlight';}
+      });
+      dialog.append(action);
+      setTimeout(()=>action.remove(),5000);
+    },50);
+  });
+  document.addEventListener('selectionchange',()=>{
+    clearTimeout(selectionTimer);
+    selectionTimer=setTimeout(()=>{
+      const selection=window.getSelection();
+      if(!selection||selection.isCollapsed||!selection.toString().trim()||!selection.rangeCount||!content.contains(selection.anchorNode)||!content.contains(selection.focusNode))removeHighlightAction();
+    },80);
+  });
 
-  dialog.addEventListener('scroll',()=>dialog.classList.toggle('reader-scrolled',dialog.scrollTop>45),{passive:true});
+
+  dialog.addEventListener('scroll',()=>{dialog.classList.toggle('reader-scrolled',dialog.scrollTop>45);removeHighlightAction();},{passive:true});
   close.addEventListener('click',()=>dialog.close()); dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();}); select.addEventListener('change',()=>showLatest()); picker.addEventListener('change',()=>showLatest(picker.value)); sort.addEventListener('change',()=>showLatest()); search.addEventListener('input',()=>listView ? showLatest() : findInArticle(false)); section.addEventListener('change',()=>showLatest());
   search.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || listView) return;
