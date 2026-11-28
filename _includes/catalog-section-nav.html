@@ -1,0 +1,33 @@
+{% assign nav_catalog_id = include.catalog_id | default: page.catalog_id | default: page.product_id %}
+{% assign catalog_entry = site.data.catalog.items | where: "id", nav_catalog_id | first %}
+{% assign catalog_posts = site.data.telegraph.posts | where: "section", nav_catalog_id | where: "status", "live" %}
+{% assign notes_path = catalog_entry.notes_path | default: "" %}
+{% if notes_path == "" %}{% assign notes_path = catalog_entry.path | append: "notes/" %}{% endif %}
+<nav class="stream-product-links" aria-label="{{ catalog_entry.name }} sections">
+  <a href="{{ catalog_entry.path | relative_url }}"{% if page.catalog_section == "start" or page.url == catalog_entry.path %} aria-current="page"{% endif %}>Start</a>
+  {% if catalog_entry.family == "product" %}
+    {% assign design_path = catalog_entry.design_path | default: "" %}
+    {% if design_path == "" %}{% assign design_path = catalog_entry.path | append: "design/" %}{% endif %}
+    {% assign handbook_path = catalog_entry.handbook_path | default: "" %}
+    {% if handbook_path == "" %}{% assign handbook_path = catalog_entry.path | append: "handbook/" %}{% endif %}
+    <a href="{{ design_path | relative_url }}"{% if page.catalog_section == "design" %} aria-current="page"{% endif %}>Design</a>
+    <a href="{{ handbook_path | relative_url }}"{% if page.catalog_section == "handbook" %} aria-current="page"{% endif %}>Handbook</a>
+  {% else %}
+    <a href="{{ catalog_entry.path | append: "design/" | relative_url }}"{% if page.catalog_section == "design" %} aria-current="page"{% endif %}>Design</a>
+    <a href="{{ catalog_entry.path | append: "handbook/" | relative_url }}"{% if page.catalog_section == "handbook" %} aria-current="page"{% endif %}>Handbook</a>
+  {% endif %}
+  <a href="{{ notes_path | relative_url }}"{% if page.catalog_section == "notes" %} aria-current="page"{% endif %}>Notes</a>
+  <a href="{{ catalog_entry.path | append: "code/" | relative_url }}"{% if page.catalog_section == "code" %} aria-current="page"{% endif %}>Code</a>
+  {% assign docs_path = catalog_entry.docs_path | default: "" %}
+  {% if docs_path == "" %}{% assign docs_path = catalog_entry.path | append: "docs/" %}{% endif %}
+  <a href="{{ docs_path | relative_url }}"{% if page.catalog_section == "docs" %} aria-current="page"{% endif %}>Docs</a>
+  <a href="{{ catalog_entry.path | append: "specification/" | relative_url }}"{% if page.catalog_section == "specification" %} aria-current="page"{% endif %}>Spec</a>
+  <span class="stream-nav-tools">
+    <details class="stream-nav-dropdown" data-categories data-category-posts='{{ catalog_posts | jsonify | escape }}' data-notes-url="{{ notes_path | relative_url }}">
+      <summary>Categories</summary>
+      <div class="stream-nav-panel" data-category-menu><span>Loading…</span></div>
+    </details>
+    <span class="stream-nav-separator" aria-hidden="true">|</span>
+    {% include elsewhere-menu.html catalog_id=nav_catalog_id %}
+  </span>
+</nav>

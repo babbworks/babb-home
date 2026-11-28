@@ -1,4 +1,30 @@
 (() => {
+  const dismissibleMenus = [...document.querySelectorAll('[data-categories], [data-elsewhere]')];
+  const closeMenus = () => dismissibleMenus.forEach(menu => { menu.open = false; });
+  document.addEventListener('click', event => dismissibleMenus.forEach(menu => { if (!menu.contains(event.target)) menu.open = false; }));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenus(); });
+  window.addEventListener('scroll', closeMenus, { passive: true });
+
+  document.querySelectorAll('[data-categories][data-category-posts]').forEach(menu => {
+    const panel = menu.querySelector('[data-category-menu]');
+    if (!panel) return;
+    let posts = [];
+    try { posts = JSON.parse(menu.dataset.categoryPosts || '[]'); } catch {}
+    if (!Array.isArray(posts) || posts.length === 0) {
+      panel.replaceChildren();
+      const empty = document.createElement('span'); empty.textContent = 'No categories yet.'; panel.append(empty);
+      return;
+    }
+    panel.replaceChildren();
+    const notesUrl = menu.dataset.notesUrl || '#';
+    const all = document.createElement('a'); all.href = notesUrl; all.textContent = 'All notes'; panel.append(all);
+    const counts = new Map();
+    posts.forEach(post => (post.tags || []).forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
+    [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([tag, count]) => {
+      const link = document.createElement('a'); link.href = `${notesUrl}?tag=${encodeURIComponent(tag)}`; link.textContent = `${tag} (${count})`; panel.append(link);
+    });
+  });
+
   const safeUrl = value => {
     try {
       const url = new URL(value);
@@ -35,10 +61,6 @@
   document.querySelectorAll('[data-elsewhere]').forEach(menu => {
     const panel = menu.querySelector('[data-elsewhere-menu]');
     if (!panel) return;
-    const closeMenu = () => { menu.open = false; };
-    document.addEventListener('click', event => { if (!menu.contains(event.target)) closeMenu(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-    window.addEventListener('scroll', closeMenu, { passive: true });
     panel.replaceChildren();
     const links = [];
     const repo = safeUrl(menu.dataset.repo);

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+{%- include head.html -%}
+{% assign section_catalog_id = page.catalog_id | default: page.product_id %}
+{% assign section_catalog = site.data.catalog.items | where: "id", section_catalog_id | first %}
+<body class="babb-redesign stream-page catalog-section-page">
+  {%- include sysbar.html section_name=section_catalog.name catalog_id=section_catalog_id -%}
+  {%- include catalog-section-nav.html catalog_id=section_catalog_id -%}
+  <main id="main">{{ content }}</main>
+  {%- include babb-photo-footer.html -%}
+</body>
+</html>
