@@ -2,6 +2,7 @@
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 {%- include head.html -%}
 <body class="babb-redesign stream-page">
+  {%- include babb-global-nav.html -%}
   {%- include stream-nav.html -%}
   <main id="main">{{ content }}</main>
   {%- include babb-photo-footer.html -%}
