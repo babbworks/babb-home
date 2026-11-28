@@ -11,10 +11,9 @@
 
   <!-- head circle on top — white fill covers tops of pillars and gap between them -->
   <circle cx="140" cy="140" r="126" fill="white" stroke="black" stroke-width="12"/>
-  <!-- left eye: longer dash, outer end dips -->
-  <line x1="78"  y1="114" x2="118" y2="122" stroke="black" stroke-width="7.5" stroke-linecap="round"/>
-  <!-- right eye: mirror -->
-  <line x1="162" y1="122" x2="202" y2="114" stroke="black" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- straight eye slits -->
+  <line x1="78" y1="118" x2="118" y2="118" stroke="black" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="162" y1="118" x2="202" y2="118" stroke="black" stroke-width="7.5" stroke-linecap="round"/>
   <!-- smile -->
   <path d="M 92 178 Q 140 218 188 178" fill="none" stroke="black" stroke-width="6" stroke-linecap="round"/>
 </svg>
