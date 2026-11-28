@@ -1,0 +1,899 @@
+{
+  "path": "09--MOV-and-the-register-machine-as-a-relational-seed-11-28",
+  "url": "https://telegra.ph/09--MOV-and-the-register-machine-as-a-relational-seed-11-28",
+  "title": "09 · MOV and the register machine as a relational seed",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "review,relations,mov,register-machine"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/09-mov-register-machine-as-relational-seed.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Status:"
+          ]
+        },
+        " exploratory model, 2026-11-25. This reframes the relation question around machine-state transitions. It is not an approved STREAM or Assemble specification."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-useful-shift"
+      },
+      "children": [
+        "The useful shift"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Start not with a list of relation names, but with a state and an instruction that changes it. Let ",
+        {
+          "tag": "code",
+          "children": [
+            "Loc"
+          ]
+        },
+        " be the set of locations, partitioned into registers, memory locations, and any other architecture-defined regions. A machine state is a valuation:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "σ : Loc → Value\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For a simple register-to-register move, the meaning is a state transformer:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "MOV(d,s)(σ) = σ[d ↦ σ(s)]\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Equivalently, the transition ",
+        {
+          "tag": "code",
+          "children": [
+            "σ → σ'"
+          ]
+        },
+        " must satisfy:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "σ'(d) = σ(s)\n∀ℓ ≠ d: σ'(ℓ) = σ(ℓ)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This is already relational meaning as mathematics: it relates a source location, a destination location, the old state, and the new state. The equation says what the instruction accomplishes and what it leaves unchanged. An instruction sequence is composition of these state transformers; derivation is replay of the composed transitions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Real instruction sets define precise operand, width, address, and fault rules. For example, Intel documents ",
+        {
+          "tag": "code",
+          "children": [
+            "MOV"
+          ]
+        },
+        " as copying the source operand to the destination, with permitted operand classes and size constraints. The specific ISA supplies those rules; the idea of a state transformer does not depend on x86 syntax. (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://cdrdv2-public.intel.com/858447/253667-088-sdm-vol-2b.pdf",
+            "target": "_blank"
+          },
+          "children": [
+            "Intel instruction reference"
+          ]
+        },
+        ")"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-in,-is,-may,-and-to-enter"
+      },
+      "children": [
+        "Where ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " enter"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The four relations can be recovered as different predicates or updates over this machine state—not four arbitrary payload slots:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "in:-location-belongs-to-a-region"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        ": location belongs to a region"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Let ",
+        {
+          "tag": "code",
+          "children": [
+            "R ⊆ Loc"
+          ]
+        },
+        " be a region such as the register bank, a stack frame, a log segment, or an authority scope. Then:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "In(ℓ,R) ⇔ ℓ ∈ R\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The region can itself be nested or derived. A memory operand’s effective address may be in a segment or page; a STREAM address may be in a log and segment. Region membership is a relation between a location and a boundary. It is not supplied by ",
+        {
+          "tag": "code",
+          "children": [
+            "MOV"
+          ]
+        },
+        " alone: the architecture or system defines the regions and address interpretation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "is:-a-state-value-satisfies-a-predicate"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        ": a state value satisfies a predicate"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For a predicate ",
+        {
+          "tag": "code",
+          "children": [
+            "P"
+          ]
+        },
+        " over values:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "Is(ℓ,P,σ) ⇔ P(σ(ℓ))\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "After a move, the destination inherits the source’s value under the transition equation, so any value predicate true of the source before the move is true of the destination afterward (assuming compatible width/conversion semantics). This gives a derivation rule, not merely a field called “kind.”"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "may:-transition-is-enabled-by-the-machine’s-rules"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        ": transition is enabled by the machine’s rules"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An instruction transition is permitted only if its preconditions hold:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "May(a, op, σ) ⇔ Guard(a,op,σ) = true\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "Guard"
+          ]
+        },
+        " can check operand validity, privilege, bounds, authority, and phase. This connects permission to executable state change: a forbidden transition has no successor state, or produces a defined refusal/fault record. The access-control rules still have to be specified; they do not arise from registers alone."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "to:-transition-targets-a-location"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        ": transition targets a location"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " identifies the destination of a state update. For ",
+        {
+          "tag": "code",
+          "children": [
+            "MOV"
+          ]
+        },
+        ", the destination receives a copy and the source remains unchanged. That is crucial: ordinary ",
+        {
+          "tag": "code",
+          "children": [
+            "MOV"
+          ]
+        },
+        " is ",
+        {
+          "tag": "strong",
+          "children": [
+            "copy"
+          ]
+        },
+        ", not a conserved transfer or ownership move. If STREAM ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " means a transfer that debits one side and credits another, it needs different semantics, such as a paired delta:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "h' = h + q(e_destination - e_source)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "So the machine analogy clarifies that destination-ness is general, while conservation is a special operator contract. Confusing them would make ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " semantically overloaded."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-seed-and-what-it-can-derive"
+      },
+      "children": [
+        "The seed and what it can derive"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The minimal seed need not begin with a catalog of named relations. It can begin with:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "a state ",
+            {
+              "tag": "code",
+              "children": [
+                "σ"
+              ]
+            },
+            " over distinguishable locations;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "a boundary/region predicate that says which locations are in scope;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "a transition form ",
+            {
+              "tag": "code",
+              "children": [
+                "op : State → State"
+              ]
+            },
+            " (possibly partial, when preconditions fail);"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "a trace that records the transition and enough context to replay it."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "From these, derive:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "containment:"
+              ]
+            },
+            " location or form belongs to a region (",
+            {
+              "tag": "code",
+              "children": [
+                "in"
+              ]
+            },
+            ");"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "valuation:"
+              ]
+            },
+            " the state at a location satisfies a predicate (",
+            {
+              "tag": "code",
+              "children": [
+                "is"
+              ]
+            },
+            ");"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "admissibility:"
+              ]
+            },
+            " an actor may perform a transition under a guard (",
+            {
+              "tag": "code",
+              "children": [
+                "may"
+              ]
+            },
+            ");"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "targeting:"
+              ]
+            },
+            " a transition writes or projects to a destination (",
+            {
+              "tag": "code",
+              "children": [
+                "to"
+              ]
+            },
+            ");"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "history:"
+              ]
+            },
+            " the ordered composition of transitions, with before/after states;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "views:"
+              ]
+            },
+            " folds or projections of that history."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The operational core is therefore not “a thing plus labels,” but a ",
+        {
+          "tag": "strong",
+          "children": [
+            "bounded state plus legal transitions plus replayable trace"
+          ]
+        },
+        ". In an implementation, the register is the fast current state; the log is the durable transition history from which the register can be rebuilt and checked."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Implication-for-STREAM-and-Assemble"
+      },
+      "children": [
+        "Implication for STREAM and Assemble"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This may be a better bridge to Assemble because it describes how a system executes: resolve locations, check the guard, apply one state transition, record its operands/result, then compose the next transition. STREAM already has an append-only journal and derived Register/Books, so the analogy is particularly close to replay and incremental projections. It does not imply that every STREAM fact should imitate a CPU instruction or that its current verb byte should be replaced."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The important design question becomes: ",
+        {
+          "tag": "strong",
+          "children": [
+            "what is the smallest abstract machine whose instructions are the irreducible relation operators, and whose state contains only what is necessary to make their transitions deterministic and auditable?"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Candidate abstract instruction signatures:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "ENTER(region, location)            // establish membership/binding\nASSERT(location, predicate, value) // state valuation\nAUTHORIZE(principal, transition, scope, expiry)\nAPPLY(op, operands)                // guarded state transition\nEMIT(destination, value, mode)     // copy, transfer, or derived projection\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "These names are provisional. A stronger design would reduce them further, perhaps making ",
+        {
+          "tag": "code",
+          "children": [
+            "ENTER"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "ASSERT"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "AUTHORIZE"
+          ]
+        },
+        " instances of a common guarded write, while preserving their distinct invariants. Whether that reduction works is a proof obligation, not a naming decision."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Limits-of-the-analogy"
+      },
+      "children": [
+        "Limits of the analogy"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Registers are already defined by an architecture. They do not explain how the first boundary, location identity, actor, or permission system comes into existence. Nor does ",
+        {
+          "tag": "code",
+          "children": [
+            "MOV"
+          ]
+        },
+        " derive those concepts; it operates after the machine model has declared them. The analogy gives a clean execution semantics and a way to test derivations, but the bootstrap must still account for the initial state and the rules that make locations addressable."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Likewise, a real CPU’s register file is volatile, bounded, and optimized for execution. A STREAM log is persistent, shared, and evidentiary. The useful correspondence is the ",
+        {
+          "tag": "strong",
+          "children": [
+            "state-transition semantics"
+          ]
+        },
+        ", not a literal equivalence between CPU registers and business records."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Questions-for-the-next-derivation"
+      },
+      "children": [
+        "Questions for the next derivation"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Is the primitive state a mapping from addresses to marks/values, or a set of relations whose current closure forms the state?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Does a “mark” create a location, distinguish a location, or write a value into a location? These must not be silently conflated."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Can ",
+            {
+              "tag": "code",
+              "children": [
+                "in"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "is"
+              ]
+            },
+            ", and ",
+            {
+              "tag": "code",
+              "children": [
+                "may"
+              ]
+            },
+            " all be represented as guarded state transitions while retaining their distinct laws?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Should ",
+            {
+              "tag": "code",
+              "children": [
+                "to"
+              ]
+            },
+            " mean destination, copy, transfer, or all three as separately typed modes?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Which facts are canonical transition instructions, and which are derived registers/views?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "What is the minimum trace needed so a second implementation computes the identical state and refusal outcomes?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Can hot telemetry projections update from each transition delta while a full replay remains the correctness oracle?"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Working-conclusion"
+      },
+      "children": [
+        "Working conclusion"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The MOV analogy improves the proposal because it turns relation semantics into a transition equation and makes the before/after state explicit. It also sharpens the distinctions: ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        " is region membership, ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        " is a predicate on state, ",
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        " is a transition guard, and ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " is a target/update mode; a copy is not automatically a conserved transfer. The relation tree should therefore be derived as the algebra of a small abstract machine, with each node justified by its state effect and laws."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

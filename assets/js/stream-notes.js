@@ -1,4 +1,5 @@
 (() => {
+  const seriesNames = {creation: 'How Stream Was Created', review: 'Foundational Review Notes'};
   const root = document.querySelector('[data-stream-notes]');
   if (!root) return;
   const indexView = root.querySelector('[data-stream-index]');
@@ -167,7 +168,7 @@
   function populateTools(posts) {
     const params = new URLSearchParams(location.search);
     let scoped = posts;
-    if (params.get('series') === 'creation') scoped = posts.filter(p => p.series === 'creation');
+    if (params.get('series')) scoped = posts.filter(p => p.series === params.get('series'));
     if (['research','making','editorial'].includes(params.get('category'))) scoped = posts.filter(p => p.category === params.get('category'));
     const counts = new Map(); scoped.forEach(post => (post.tags || []).forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
     const menu = document.querySelector('[data-category-menu]');
@@ -185,7 +186,7 @@
         const path = decodeURIComponent(location.hash.slice(1)); say('post     loading article');
         const page = await getPage(path); article.replaceChildren();
         let seriesName = '', currentPost = null;
-        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series === 'creation') seriesName = 'How Stream Was Created'; } catch {}
+        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series) seriesName = seriesNames[currentPost.series] || currentPost.series; } catch {}
         if (seriesName) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesName; kicker.append(label, name); article.append(kicker); }
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
@@ -198,7 +199,7 @@
         const entries = parseIndex(page);
         const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path));
         populateTools(posts);
-        if (new URLSearchParams(location.search).get('series') === 'creation' && !new URLSearchParams(location.search).has('tag')) { const series = posts.filter(p => p.series === 'creation').sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = 'How Stream Was Created'; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
+        if (new URLSearchParams(location.search).get('series') && !new URLSearchParams(location.search).has('tag')) { const seriesId = new URLSearchParams(location.search).get('series'); const series = posts.filter(p => p.series === seriesId).sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = seriesNames[seriesId] || seriesId; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const tag = new URLSearchParams(location.search).get('tag');
         if (tag) { const query = new URLSearchParams(location.search); const group = posts.filter(p => (!query.get('series') || p.series === query.get('series')) && (!query.get('category') || p.category === query.get('category')) && p.tags?.some(t => t.toLowerCase() === tag.toLowerCase())); indexView.replaceChildren(); const h = document.createElement('h1'); h.textContent = tag; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...group.map(card)); const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(h, list, back); addViewSearch(indexView, group, list); say(`ready    ${group.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const category = new URLSearchParams(location.search).get('category');

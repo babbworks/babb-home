@@ -1,0 +1,1221 @@
+{
+  "path": "Stream-bitpack-header--test-vectors-v01-11-28",
+  "url": "https://telegra.ph/Stream-bitpack-header--test-vectors-v01-11-28",
+  "title": "Stream bitpack header — test vectors v0.1",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "compact-header,bitpacking,conformance,test-vectors,draft"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/88e523e036cd0ffaf11cee5c651edb348d7896c0/docs/compact-header/bitpack-header-test-vectors-v0.1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Working draft, adopted 2026-11-27, not frozen."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This document is the test-vector set for the STREAM Bitpack Header Draft v0.1. A second implementation passes against this file only under the conformance rule at the end."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Header-format"
+      },
+      "children": [
+        "Header format"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Alphabet, most significant bit (MSB) first, 6 bits per character:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Short-header-—-5-characters,-30-bits"
+      },
+      "children": [
+        "Short header — 5 characters, 30 bits"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Bit order is MSB first."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Field\", \"Bits\"], [\"Position\", \"7\"], [\"Phase\", \"2\"], [\"Modality\", \"1\"], [\"Direction\", \"1\"], [\"Role-presence bitmap\", \"4\"], [\"Estimate\", \"1\"], [\"Change\", \"1\"], [\"Time delta\", \"12\"], [\"Extended-follows\", \"1\"]]\nField | Bits\nPosition | 7\nPhase | 2\nModality | 1\nDirection | 1\nRole-presence bitmap | 4\nEstimate | 1\nChange | 1\nTime delta | 12\nExtended-follows | 1"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Phase values: 0 instant, 1 begin, 2 end, 3 sample."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Modality values: 0 fact, 1 possible."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Direction values: 0 into, 1 out of."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Role-presence bitmap order: subject, object, kind, measure."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Time delta range: 0–4095 seconds."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Extended-header-—-5-more-characters,-60-bits-total"
+      },
+      "children": [
+        "Extended header — 5 more characters, 60 bits total"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An extended header is 10 characters in total: the 5-character short header plus 5 more characters."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Field\", \"Bits\"], [\"Absence kind per role\", \"3 each, 12 total\"], [\"Object/kind dictionary index\", \"12\"], [\"Check bits\", \"6\"]]\nField | Bits\nAbsence kind per role | 3 each, 12 total\nObject/kind dictionary index | 12\nCheck bits | 6"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Absence kind order: subject, object, kind, measure."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Absence kind values: 0 present, 1 not-yet, 2 unknown, 3 withheld, 4 not-applicable, 5 refused, 6 ambiguous, 7 reserved."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Check bits: 6 bits computed by XOR-folding bits 59–6 into nine 6-bit groups."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Valid-vectors"
+      },
+      "children": [
+        "Valid vectors"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V01-—-ACT-end-steel,-delta-60"
+      },
+      "children": [
+        "V01 — ACT end steel, delta 60"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QToB4"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 32"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: end"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Modality: fact"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Direction: out"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: subject + object + measure"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Estimate: no"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Change: no"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 60"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Extended: no"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V02-—-Position-0,-instant,-all-roles-absent,-delta-0"
+      },
+      "children": [
+        "V02 — Position 0, instant, all roles absent, delta 0"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "AAAAA"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 0"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: instant"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: all roles absent"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 0"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V03-—-Position-127,-sample,-possible,-all-roles-present,-estimate-and-change,-delta-4095"
+      },
+      "children": [
+        "V03 — Position 127, sample, possible, all roles present, estimate and change, delta 4095"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "____-"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 127"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: sample"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Modality: possible"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: all roles present"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Estimate: yes"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Change: yes"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 4095"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The header is four underscores then a hyphen."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V04-—-Begin,-into,-subject-only,-delta-1"
+      },
+      "children": [
+        "V04 — Begin, into, subject only, delta 1"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "CpAAC"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 5"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: begin"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Direction: into"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: subject only"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 1"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V05-—-End,-possible,-object-and-kind,-delta-3600"
+      },
+      "children": [
+        "V05 — End, possible, object and kind, delta 3600"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "I0zwg"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 17"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: end"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Modality: possible"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: object + kind"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 3600"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V06-—-ATTEND-begin,-measure-unknown"
+      },
+      "children": [
+        "V06 — ATTEND begin, measure unknown"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "UpgALACAHT"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 41"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: begin"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: subject + object"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 5"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Absence (subject / object / kind / measure): present / present / present / unknown"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Object/kind dictionary index: 7"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V07-—-FAIL-sample,-actor-withheld"
+      },
+      "children": [
+        "V07 — FAIL sample, actor withheld"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "I5wlhYAADe"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 17"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Phase: sample"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Roles: subject + object + kind"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 1200"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Absence (subject / object / kind / measure): withheld / present / present / present"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Object/kind dictionary index: 3"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V08-—-All-absence-kinds-in-one-header"
+      },
+      "children": [
+        "V08 — All absence kinds in one header"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QSAB5KcBkJ"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 32"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Absence (subject / object / kind / measure): not-yet / unknown / withheld / not-applicable"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Object/kind dictionary index: 100"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V09-—-Absence-refused-and-ambiguous,-object/kind-index-4095"
+      },
+      "children": [
+        "V09 — Absence refused and ambiguous, object/kind index 4095"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "Up8ABuA__u"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 41"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Absence (subject / object / kind / measure): refused / ambiguous / present / present"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Object/kind dictionary index: 4095"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "V10-—-Extended,-all-roles-present,-delta-0,-object/kind-index-0"
+      },
+      "children": [
+        "V10 — Extended, all roles present, delta 0, object/kind index 0"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "AB4ABAAAA4"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Position: 0"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Delta: 0"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Absence: all present"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Object/kind dictionary index: 0"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Invalid-vectors"
+      },
+      "children": [
+        "Invalid vectors"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X01-—-Check-bit-failure"
+      },
+      "children": [
+        "X01 — Check-bit failure"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "UpgALACAHB"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — XOR-fold check bits mismatch"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X02-—-Character-outside-alphabet"
+      },
+      "children": [
+        "X02 — Character outside alphabet"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QTo+4"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — character not in 64-symbol alphabet"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X03-—-Wrong-length,-4-character-short-header"
+      },
+      "children": [
+        "X03 — Wrong length, 4-character short header"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QToB"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — short header must be exactly 5 characters"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X04-—-Wrong-length,-9-character-extended-header"
+      },
+      "children": [
+        "X04 — Wrong length, 9-character extended header"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "UpgALACAH"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — extended header must be exactly 10 characters"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X05-—-Reserved-absence-code-7"
+      },
+      "children": [
+        "X05 — Reserved absence code 7"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QSAB54AAAC"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — absence code 7 is reserved"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Its check bits are valid; the rejection is for the reserved code."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X06-—-Delta-overflow"
+      },
+      "children": [
+        "X06 — Delta overflow"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: none"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: DECISION PENDING (freeze gate) — encoder must reject delta greater than 4095; no saturating or wrap encoding is defined in v0.1"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X07-—-Extended-follows-bit-set-but-no-extension-present"
+      },
+      "children": [
+        "X07 — Extended-follows bit set but no extension present"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QToB5"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — extended-follows = 1 but header is only 5 characters"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "X08-—-Extension-present-but-extended-follows-=-0"
+      },
+      "children": [
+        "X08 — Extension present but extended-follows = 0"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Header: ",
+            {
+              "tag": "code",
+              "children": [
+                "QToB4AAAAA"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Expected: REJECT — 10 characters present but extended-follows = 0"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Conformance-for-a-second-implementation"
+      },
+      "children": [
+        "Conformance for a second implementation"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A second implementation (Rust, in ",
+        {
+          "tag": "code",
+          "children": [
+            "stream-codec"
+          ]
+        },
+        ") must use this file as follows: it passes only if it decodes all V01–V10 to the stated fields and rejects all X01–X05, X07 and X08 for the stated reasons, and treats X06 as undecided."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Lab-verification-note"
+      },
+      "children": [
+        "Lab verification note"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The three lab presets V01, V06 and V07 were verified against the lab (2,000 random round-trips, single-character corruption rejected)."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The XOR-fold check is not a CRC."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}
