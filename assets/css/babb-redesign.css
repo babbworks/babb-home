@@ -185,4 +185,4 @@ body.babb-redesign > .bn-photo-footer { flex: 0 0 auto; }
 .bn-icon-card[href*="heavymap"]::before { content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:#36a66a; box-shadow:0 -10px 0 #d9a529, 0 -20px 0 #2c79c7; }
 .bn-icon-gallery { position:relative; border-bottom:0; padding-bottom:32px; }
 .bn-icon-gallery::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:#999b96; box-shadow:0 -2px 3px #0002; }
-.bn-icon-gallery::before { content:""; position:absolute; z-index:2; bottom:-1px; left:50%; transform:translateX(-50%); border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #666; }
+.bn-icon-gallery::before { content:""; position:absolute; z-index:2; bottom:-8px; left:50%; transform:translateX(-50%); border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #666; }
