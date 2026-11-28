@@ -35,6 +35,10 @@
   document.querySelectorAll('[data-elsewhere]').forEach(menu => {
     const panel = menu.querySelector('[data-elsewhere-menu]');
     if (!panel) return;
+    const closeMenu = () => { menu.open = false; };
+    document.addEventListener('click', event => { if (!menu.contains(event.target)) closeMenu(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    window.addEventListener('scroll', closeMenu, { passive: true });
     panel.replaceChildren();
     const links = [];
     const repo = safeUrl(menu.dataset.repo);
