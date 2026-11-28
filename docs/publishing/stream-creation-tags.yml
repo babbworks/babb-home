@@ -1,0 +1,20 @@
+# Reviewed from each source document; 3–5 topical tags per article.
+series: creation
+posts:
+  1: [origins, workwarrior, journal, record-validation]
+  2: [journal, prototyping, conformance, compact-encoding]
+  3: [acts, resource-accounting, record-size, encoding]
+  4: [zako, verbs, phases, record-types]
+  5: [lineage, record-design, accounting, traceability]
+  6: [lineage, balances, resource-accounting, replay]
+  7: [traceability, lineage, versioning, evidence]
+  8: [operation-codes, profiles, vocabulary, records]
+  9: [ascii, control-characters, binary-framing, encoding]
+  10: [verbs, phases, codebook, encoding]
+  11: [formulas, log, views, accounting]
+  12: [books, accounting, units, resource-allocation]
+  13: [data-relativity, frames, invariants, encoding]
+  14: [log, kernel, views, declarations]
+  15: [rust, webassembly, architecture, language-choice]
+  16: [rust, implementation, conformance, kernel]
+  17: [interface-design, primitives, verbs, interaction]

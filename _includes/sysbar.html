@@ -1,6 +1,6 @@
 <div class="sysbar" id="sysbar">
   <div class="shell row">
-    <a class="sysbar-brand" href="/" aria-label="Babb home">{% include babb-logo.html %}<span class="ascii"> / </span>tools for the frontier</a>
+    {% if include.section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name">{{ include.section_name }}</span><span class="stream-status-dots" aria-label="Standard status"><i class="blue"></i><i class="red"></i></span></div>{% else %}<a class="sysbar-brand" href="/" aria-label="Babb home">{% include babb-logo.html %}<span class="ascii"> / </span>tools for the frontier</a>{% endif %}
     <nav class="sysbar-nav" aria-label="Babb navigation">
       <a href="/products/">Products</a>
       <a href="/standards/">Standards</a>
@@ -25,8 +25,10 @@
       <span class="ascii">·</span>
       <a href="/feed.xml">RSS</a>
     </div>
+    {% if include.section_name == 'Stream' %}<button type="button" class="stream-reader-open" aria-label="Open Reader" title="Reader" data-reader-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5c-2.4-2-5.5-2-9-1v13c3.5-1 6.6-1 9 1m0-13c2.4-2 5.5-2 9-1v13c-3.5-1-6.6-1-9 1m0-13v13"/></svg></button>{% endif %}
   </div>
 </div>
+{% if include.section_name == 'Stream' %}{% include stream-reader.html %}{% endif %}
 
 <img id="mascot"       src="/assets/img/mascot.png"       alt="mascot" style="cursor:pointer;">
 <img id="mascot-front" src="/assets/img/mascot-front.svg" alt="mascot" style="cursor:pointer;">

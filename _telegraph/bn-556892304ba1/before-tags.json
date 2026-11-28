@@ -1,0 +1,351 @@
+{
+  "path": "08--What-the-single-letters-are-for-now-11-28",
+  "url": "https://telegra.ph/08--What-the-single-letters-are-for-now-11-28",
+  "title": "08 · What the single letters are for now",
+  "description": "2026-11-23.\nFirst question: what other single-letter op codes might be useful?\nOnce verbs carry what an act is, a letter earns one of the 26 slots only if it names a family. A family needs three things:- a distinct claim that views want to select as a group;- a replay behaviour its verbs share;- context that the letter implies, so ctx doesn't have to repeat it.\nStrong candidates:\nbabb-table/1\n[[\"Letter\", \"Family\", \"Why\"], [\"Q\", \"Queue / wait\", \"Time spent waiting is invisible today. Lead time is waiting plus…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "First-question:-what-other-single-letter-op-codes-might-be-useful?"
+      },
+      "children": [
+        "First question: what other single-letter op codes might be useful?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Once verbs carry ",
+        {
+          "tag": "em",
+          "children": [
+            "what"
+          ]
+        },
+        " an act is, a letter earns one of the 26 slots only if it names a ",
+        {
+          "tag": "strong",
+          "children": [
+            "family"
+          ]
+        },
+        ". A family needs three things:\n- a distinct claim that views want to select as a group;\n- a replay behaviour its verbs share;\n- context that the letter implies, so ",
+        {
+          "tag": "code",
+          "children": [
+            "ctx"
+          ]
+        },
+        " doesn't have to repeat it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Strong candidates:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Letter\", \"Family\", \"Why\"], [\"Q\", \"Queue / wait\", \"Time spent waiting is invisible today. Lead time is waiting plus working, and waiting is where most elapsed time goes.\"], [\"C\", \"Commitment\", \"Promises, orders and due dates: the output side owed to people. Lateness is the comparison against what actually happened.\"], [\"P\", \"Power\", \"Mode changes, gating and supply events explain the energy readings. ZAKO is a power-oriented OS.\"], [\"I\", \"Identity / declaration\", \"The home for declaring objects (05), and for grants as replayable records\"], [\"X\", \"Exchange / hand-off\", \"Delegations and approvals, where time and context get lost\"], [\"V\", \"Verification\", \"Tests, inspections, review. Efficiency without quality is false.\"], [\"O\", \"Output\", \"The numerator of efficiency\"]]\nLetter | Family | Why\nQ | Queue / wait | Time spent waiting is invisible today. Lead time is waiting plus working, and waiting is where most elapsed time goes.\nC | Commitment | Promises, orders and due dates: the output side owed to people. Lateness is the comparison against what actually happened.\nP | Power | Mode changes, gating and supply events explain the energy readings. ZAKO is a power-oriented OS.\nI | Identity / declaration | The home for declaring objects (05), and for grants as replayable records\nX | Exchange / hand-off | Delegations and approvals, where time and context get lost\nV | Verification | Tests, inspections, review. Efficiency without quality is false.\nO | Output | The numerator of efficiency"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Weaker:"
+          ]
+        },
+        " J (private journal), E (error and retry), K (clock sync)."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Two observations:"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The candidates rediscover ZAKO's own blocks."
+          ]
+        },
+        " Thinking about families independently leads back to ZAKO's grouping. That argues for one namespace, not two, and exposes a collision: ZAKO block letters would take R and S, which Workwarrior already uses.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Case could carry how a value is known."
+          ]
+        },
+        " Uppercase for observed, lowercase for derived (",
+        {
+          "tag": "code",
+          "children": [
+            "M"
+          ]
+        },
+        " measure, ",
+        {
+          "tag": "code",
+          "children": [
+            "m"
+          ]
+        },
+        " estimate), at zero cost."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Lineage names for the new views:"
+          ]
+        },
+        "\n- Erlang for queues;\n- Gantt for plan against actual;\n- Shewhart for quality;\n- Watt for power;\n- the Gilbreths' ",
+        {
+          "tag": "em",
+          "children": [
+            "therbligs"
+          ]
+        },
+        ", about 18 elemental motions including ",
+        {
+          "tag": "em",
+          "children": [
+            "avoidable"
+          ]
+        },
+        " and ",
+        {
+          "tag": "em",
+          "children": [
+            "unavoidable delay"
+          ]
+        },
+        ". They are the nearest historical precedent to a universal vocabulary of the smallest acts."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Second-question:-setting-the-candidates-aside,-what-role-do-letters-play-now?"
+      },
+      "children": [
+        "Second question: setting the candidates aside, what role do letters play now?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The letters stop being the record's type. They lose four jobs:\n- saying what kind of act (now the verb);\n- open, close or instant (now the phase);\n- setting the domain (now per run);\n- defining the payload (now the vocabulary)."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "They keep three roles:"
+          ]
+        },
+        "\n1. ",
+        {
+          "tag": "strong",
+          "children": [
+            "The compatibility spelling in the canonical line."
+          ]
+        },
+        " Every existing lens filters on the letter, and the vocabulary maps (letter, action) to a type.\n2. ",
+        {
+          "tag": "strong",
+          "children": [
+            "A profile:"
+          ]
+        },
+        " which local rules apply. ATTEND means one thing for a punch clock and another for a meeting. ESTIMATE about a person's focus brings privacy and method rules.\n3. ",
+        {
+          "tag": "strong",
+          "children": [
+            "The lineage and view name."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What becomes of each letter:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Letter\", \"Becomes\"], [\"T\", \"Profile for work items\"], [\"B\", \"Presence (ATTEND, paired by interval); the Bundy view\"], [\"F\", \"State changes against a declared state machine; Frick\"], [\"D\", \"Derived signal series, restricted; Dey\"], [\"A\", \"NOTE\"], [\"H, S\", \"Retire; their jobs pass to the log's own verbs\"]]\nLetter | Becomes\nT | Profile for work items\nB | Presence (ATTEND, paired by interval); the Bundy view\nF | State changes against a declared state machine; Frick\nD | Derived signal series, restricted; Dey\nA | NOTE\nH, S | Retire; their jobs pass to the log's own verbs"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Recommendation: one meaning per letter."
+          ]
+        },
+        " Letters are Workwarrior profiles. The printable type should use something else (verb names or codes), not ZAKO block letters."
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "Verbs make every act comparable; profiles keep the local rules that make each act correct."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Third-question:-what-is-a-profile?"
+      },
+      "children": [
+        "Third question: what is a profile?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "A single letter that adds local rules to a universal verb."
+          ]
+        },
+        " It's declared once in the Codebook and can carry:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "pairing rules:"
+          ]
+        },
+        " for example, B pairs by interval, never by object alone;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "required details:"
+          ]
+        },
+        " for example, D needs method and window;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "privacy;"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "a state machine;"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "the view it feeds."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "In compact and binary forms, the letter appears only when it adds a rule the verb doesn't already imply."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "In-the-code"
+      },
+      "children": [
+        "In the code"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The Rust kernel's type token is ",
+        {
+          "tag": "code",
+          "children": [
+            "[P:]VERB[phase]"
+          ]
+        },
+        ", with an optional profile letter."
+      ]
+    }
+  ],
+  "views": 0
+}

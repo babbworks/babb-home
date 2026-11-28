@@ -1,0 +1,377 @@
+{
+  "path": "17--Interface-design-from-the-primitives-11-28",
+  "url": "https://telegra.ph/17--Interface-design-from-the-primitives-11-28",
+  "title": "17 · Interface design from the primitives",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "interface-design, primitives, verbs, interaction"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23. The question: how can we imagine interface design if it derives its primitives from STREAM, with a natural focus on the 64 codes as the building blocks? A mock-up followed; see ",
+            {
+              "tag": "code",
+              "children": [
+                "../../overview/interface/"
+              ]
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-principle"
+      },
+      "children": [
+        "The principle"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Every element on screen is a STREAM primitive made visible."
+          ]
+        },
+        " Nothing exists in the interface that isn't in the log, the Codebook, the Register or a view."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Primitive\", \"On screen\"], [\"Verb (64)\", \"An action: button, command, gesture, voice phrase\"], [\"Block (8)\", \"A family of actions, with one colour and shape family everywhere\"], [\"Phase\", \"The kind of control\"], [\"Object (Register)\", \"A noun: card, picker entry, row\"], [\"Payload layout\", \"A form with exactly the needed fields, typed by unit, with an estimate switch\"], [\"Profile\", \"Local behaviour and wording (\\\"Clock in\\\")\"], [\"Grant\", \"What each person or agent can see and do\"], [\"View\", \"A screen\"], [\"Receipt\", \"Feedback: saved, already saved, refused with a reason\"], [\"Gaps and spool\", \"Sync state\"], [\"AMEND\", \"Correction. Nothing can be deleted, only visibly superseded.\"], [\"Time\", \"The shared canvas; \\\"as of\\\" is always shown\"]]\nPrimitive | On screen\nVerb (64) | An action: button, command, gesture, voice phrase\nBlock (8) | A family of actions, with one colour and shape family everywhere\nPhase | The kind of control\nObject (Register) | A noun: card, picker entry, row\nPayload layout | A form with exactly the needed fields, typed by unit, with an estimate switch\nProfile | Local behaviour and wording (\"Clock in\")\nGrant | What each person or agent can see and do\nView | A screen\nReceipt | Feedback: saved, already saved, refused with a reason\nGaps and spool | Sync state\nAMEND | Correction. Nothing can be deleted, only visibly superseded.\nTime | The shared canvas; \"as of\" is always shown"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-phase-decides-the-control"
+      },
+      "children": [
+        "The phase decides the control"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Phase\", \"Control\"], [\"Instant\", \"Button\"], [\"Begin and end\", \"Toggle with a running state and timer\"], [\"Sample\", \"Gauge or sparkline\"]]\nPhase | Control\nInstant | Button\nBegin and end | Toggle with a running state and timer\nSample | Gauge or sparkline"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "That gives the most important list for free: ",
+        {
+          "tag": "strong",
+          "children": [
+            "what is happening now"
+          ]
+        },
+        ", meaning every interval begun and not ended."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-8×8-palette"
+      },
+      "children": [
+        "The 8×8 palette"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "One action palette, laid out the same in every application. Each block has a colour and a glyph shape, never colour alone:\n- System: slate square;\n- Identity: violet circle;\n- Structural: grey bars;\n- Exchange: green diamond;\n- Work: blue triangle;\n- Observe: teal ring;\n- Schedule: amber hexagon;\n- Learning: rose plus."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Profiles and grants narrow it to a handful per role. ",
+        {
+          "tag": "strong",
+          "children": [
+            "The verb is the meaning; the label is local"
+          ]
+        },
+        " and comes from packs, per locale."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "One-grammar-for-people-and-agents"
+      },
+      "children": [
+        "One grammar for people and agents"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "[who] VERB-phase OBJECT  amounts  (measured / estimated / claimed)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The same sentence, reached in several ways:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "tap:"
+          ]
+        },
+        " object then verb, or verb then object;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "type:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "attend lathe-01"
+          ]
+        },
+        ";\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "voice:"
+          ]
+        },
+        " \"start irrigating north field\";\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "an agent proposing:"
+          ]
+        },
+        " a person confirms, amends or refuses it on the same screens."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Default-screens,-generated-from-declarations"
+      },
+      "children": [
+        "Default screens, generated from declarations"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Screen\", \"Shows\"], [\"Now\", \"Open intervals, live samples, alerts\"], [\"Act\", \"The palette, with generated forms\"], [\"Timeline\", \"Entries, filterable by block, verb, object, actor\"], [\"Books\", \"Balances, remainders, estimate against measured\"], [\"Things\", \"The Register\"], [\"Attention\", \"Refusals, conflicts, orphans, gaps, over-attribution\"], [\"This app\", \"The application's own declarations and their history\"]]\nScreen | Shows\nNow | Open intervals, live samples, alerts\nAct | The palette, with generated forms\nTimeline | Entries, filterable by block, verb, object, actor\nBooks | Balances, remainders, estimate against measured\nThings | The Register\nAttention | Refusals, conflicts, orphans, gaps, over-attribution\nThis app | The application's own declarations and their history"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Layers:"
+          ]
+        },
+        "\n1. the generated baseline;\n2. pack templates;\n3. an organisation theme."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "All three are entries, so the interface has a history too."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "From-one-byte-to-a-full-screen"
+      },
+      "children": [
+        "From one byte to a full screen"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A one-LED device:"
+              ]
+            },
+            " block colour plus phase (amber steady means attending)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A watch tile:"
+              ]
+            },
+            " the open interval and a stop button."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A pair of hardware buttons:"
+              ]
+            },
+            " begin and end."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The web shell:"
+              ]
+            },
+            " everything."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The meaning is the same at every size."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Principles"
+      },
+      "children": [
+        "Principles"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Every action writes one entry, and every display is a view."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Undo is correction, never deletion."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Show how a number is known."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Show what is missing, never fill it in silently."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Time is always visible."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Universal underneath, local on the surface."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The main risk:"
+          ]
+        },
+        " 64 abstract verbs feel bureaucratic. Profiles, labels and grants keep the surface in the user's own words. The universal grid shows itself only where comparison helps."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

@@ -1,0 +1,575 @@
+{
+  "path": "11--The-system-as-a-formula-11-28",
+  "url": "https://telegra.ph/11--The-system-as-a-formula-11-28",
+  "title": "11 · The system as a formula",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "formulas, log, views, accounting"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23. Four questions in sequence: can the system be expressed as a formula? Wouldn't computing amounts that way be slow at scale? What is the master formula? And, asked twice more, \"again\", each time for a simpler form."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "First-pass:-the-system-as-a-set-of-formulas"
+      },
+      "children": [
+        "First pass: the system as a set of formulas"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The core:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "L(n+1) = L(n) ∥ e     if valid(e | Codebook, Register)\nV = f_θ(L)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The log only grows by appending a valid entry, and every view is a function of the log under versioned rules θ."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "An entry:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "e = (t, τ, o, q, k)\nτ = (φ ≪ 6) | v\nv = 8·block + index\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Time, type, object, amounts, and how the value is known. The type packs the phase φ and the verb v."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Saying things once:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "size(e) ≈ H(e | Codebook, Register, session, run)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An entry costs only the information its frame doesn't already supply."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The Books."
+          ]
+        },
+        " Each posting's legs sum to zero per unit and book:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "Σ_legs q(u, b) = 0\nB(a, u, T) = Σ q_e(a, u)    over entries e with t_e ≤ T that are not superseded\nC_T = hash(B_T)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The balance of account a in unit u at time T sums every movement up to T, and a Close commits to the balance table by its hash."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The cascade:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "U_parent = Σ U_children + R,   R ≥ 0\nρ = X_parent / T_parent        (utilisation)\nπ = Σ T_children / T_parent    (parallelism)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A parent's use is its children's plus a remainder. X is CPU time and T is wall time."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Trust:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "s_k = hash(s_(k−1) ∥ hash(segment_k))\nretry(e1, e2)  ⇔  rec1 = rec2 ∧ ps1 = ps2\ngaps(r) = {1 … max ps_r} ∖ {ps_e : e from r}\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each seal chains onto the last. Two submissions are the same retry when recorder and producer sequence match. A recorder's gaps are the sequence numbers the log never received."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Efficiency:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "η = Output / Σ_u Input_u\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Computed per unit. Combining units needs a price table, which is a view, never a conversion."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Wouldn&#39;t-this-be-slow-at-scale?"
+      },
+      "children": [
+        "Wouldn't this be slow at scale?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "No. The formula defines what an amount ",
+            {
+              "tag": "em",
+              "children": [
+                "is"
+              ]
+            },
+            ", not how it is computed."
+          ]
+        },
+        " The rule is only that whatever is computed must match a full replay. How it stays fast:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Running totals."
+              ]
+            },
+            " Each entry updates only the accounts it touches: ",
+            {
+              "tag": "code",
+              "children": [
+                "B(a,u) ← B(a,u) + q"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Checkpoints."
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "B_now = B_close + Σ entries since the close"
+              ]
+            },
+            ", so replay covers only the open period."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The Close hash makes caches safe."
+              ]
+            },
+            " A cache can always be checked against the Close; one that fails is rebuilt."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Sums split and merge."
+              ]
+            },
+            " Totals can be computed per account, segment or period in parallel. Late entries just add to the right total."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Corrections are deltas."
+              ]
+            },
+            " A correction applies −old + new."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Compact runs are summed without being expanded."
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Recording depth keeps volume down."
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The Close hash updates incrementally"
+              ]
+            },
+            " if the balance table is kept as a tree."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Where it does cost:"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Full rebuilds"
+          ]
+        },
+        " happen only on a rule change, an audit or a suspect cache. They are linear in the size of the log, parallel, and start from a trusted seal.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Some statistics don't merge."
+          ]
+        },
+        " Medians and distinct counts need period summaries designed for them.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Late entries for a closed period"
+          ]
+        },
+        " are a policy question. They are posted as an adjustment in the open period."
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "The formula is the contract; running totals are the engine."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-master-formula,-three-times"
+      },
+      "children": [
+        "The master formula, three times"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "First:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "S = f_θ(L) = fold(step_θ, S₀, L)\nwhere L = e₁ ∥ … ∥ eₙ, each eᵢ valid under (K, G), carrying only H(eᵢ | K, G, context)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The definition and the computation must always agree. That equality is the central guarantee, and the reason checkpoints and caches are safe."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Again, simpler:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "S = Σ L          any state is the sum of the log\nSₙ₊₁ = Sₙ + eₙ₊₁\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "\"Sum\" means any combining done one entry at a time:\n- money and energy add up into balances;\n- tasks accumulate into a board;\n- spans nest into a run tree;\n- seals chain into a fingerprint."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Again, with time at the centre:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "S(T) = ∫₀ᵀ ε(t) dt  =  Σ_{tᵢ ≤ T} eᵢ        dS/dT = ε(T)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The state at T is the flow of acts up to T, so answers about the past never change. Rates (power, utilisation, throughput) are the flow itself."
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "The log records the flow of work over time, and every answer is that flow summed up to the moment you ask about."
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

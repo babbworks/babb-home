@@ -1,0 +1,428 @@
+{
+  "path": "16--The-first-Rust-build-11-28",
+  "url": "https://telegra.ph/16--The-first-Rust-build-11-28",
+  "title": "16 · The first Rust build",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "rust, implementation, conformance, kernel"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23. The request: \"Okay code our system in rust.\" This records how the first version was built and what building it found. The code in this repository has moved on since; see the root README and ",
+            {
+              "tag": "code",
+              "children": [
+                "spec/"
+              ]
+            },
+            " for its current state."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-was-built-(five-crates,-about-3,000-lines,-18-tests)"
+      },
+      "children": [
+        "What was built (five crates, about 3,000 lines, 18 tests)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Crate\", \"Contents\"], [\"stream-kernel\", \"Grammar, strict canonical JSON, exact decimals, the 64 verbs and the type byte, addresses, seals. no_std, depends only on sha2; built for wasm32-unknown-unknown and thumbv7em-none-eabihf.\"], [\"stream-log\", \"Segments, receipts, retries by (rec, ps), rejections journaled as ACK, authority from roots and grants, the Register, packs, seals, verification, gaps\"], [\"stream-books\", \"Balances from explicit legs and implied use, Close by hash, span pairing, attribution\"], [\"stream-codec\", \"Run form: shared context plus time deltas, lossless\"], [\"stream-cli\", \"init, append, adopt, seal, close, verify, view, encode, decode, kernel\"]]\nCrate | Contents\nstream-kernel | Grammar, strict canonical JSON, exact decimals, the 64 verbs and the type byte, addresses, seals. no_std, depends only on sha2; built for wasm32-unknown-unknown and thumbv7em-none-eabihf.\nstream-log | Segments, receipts, retries by (rec, ps), rejections journaled as ACK, authority from roots and grants, the Register, packs, seals, verification, gaps\nstream-books | Balances from explicit legs and implied use, Close by hash, span pairing, attribution\nstream-codec | Run form: shared context plus time deltas, lossless\nstream-cli | init, append, adopt, seal, close, verify, view, encode, decode, kernel"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Also built:"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "code",
+          "children": [
+            "spec/kernel.descriptor"
+          ]
+        },
+        ", the kernel itself, one page;\n- six conformance logs with ",
+        {
+          "tag": "code",
+          "children": [
+            "EXPECTED"
+          ]
+        },
+        ";\n- starter packs ",
+        {
+          "tag": "code",
+          "children": [
+            "si-units@1"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "agent-ops@1"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-building-it-found"
+      },
+      "children": [
+        "What building it found"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The trial's failure cases held."
+              ]
+            },
+            " Overlapping punches stayed separate, a forged punch was refused and the refusal journaled, retries returned the original receipt, gaps were reported, and cancelling errors were each refused. The agent cascade's figures matched the Python trial exactly: remainder 2.5 CPU-s and ~55 J, utilisation 0.683, parallelism 0.969."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Two test bugs were the tests' fault, not the code's."
+              ]
+            },
+            " One test input had its escape sequence decoded before it reached the file. Another had keys out of order, which the strict parser rightly refused."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A real ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "no_std"
+                  ]
+                },
+                " catch."
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "f64::powi"
+              ]
+            },
+            " doesn't exist without the standard library. The codec builds the kernel without ",
+            {
+              "tag": "code",
+              "children": [
+                "std"
+              ]
+            },
+            ", so the build caught it."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A codec bug."
+              ]
+            },
+            " The encoder first treated a varying value as shared context, so runs broke after one row (95,737 against 109,737 bytes). Restricting shared context to what consecutive rows have in common fixed it, at about 3.2× smaller. Reaching the trial's ~28× needs positional payloads and template rows."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A demo mistake, noted honestly."
+              ]
+            },
+            " A deliberately \"intruding\" agent was correctly accepted, because the grant covered ",
+            {
+              "tag": "code",
+              "children": [
+                "agent:*"
+              ]
+            },
+            ". A tamper test first edited the wrong line, and was redone."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Decisions-made-in-code"
+      },
+      "children": [
+        "Decisions made in code"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Unique verb names:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "ASSIGN_CLASS"
+              ]
+            },
+            " (0x05) and ",
+            {
+              "tag": "code",
+              "children": [
+                "DELEGATE_EVENT"
+              ]
+            },
+            " (0x37). Mapping to ZAKO is by code."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Four fields"
+              ]
+            },
+            " (",
+            {
+              "tag": "code",
+              "children": [
+                "time type object payload"
+              ]
+            },
+            ") instead of v1's five, so v1 logs need an importer."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Integers only in canonical JSON."
+              ]
+            },
+            " Quantities are decimal strings, and ",
+            {
+              "tag": "code",
+              "children": [
+                "~"
+              ]
+            },
+            " marks an estimate."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Implied postings"
+              ]
+            },
+            " from ",
+            {
+              "tag": "code",
+              "children": [
+                "use"
+              ]
+            },
+            " + ",
+            {
+              "tag": "code",
+              "children": [
+                "pool"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "AMEND of a declaration"
+              ]
+            },
+            " carries ",
+            {
+              "tag": "code",
+              "children": [
+                "set"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Authority."
+              ]
+            },
+            " CREATE, BIND, GRANT, REVOKE and COMMIT need a root or an admin grant. Recording for another actor needs a matching ",
+            {
+              "tag": "code",
+              "children": [
+                "record"
+              ]
+            },
+            " grant."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Next-steps-listed-then"
+      },
+      "children": [
+        "Next steps listed then"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A WebAssembly view host."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Positional payloads and template rows."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Packed binary and control-character framing."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A declarative view language."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The web shell."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Importers."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A C interface for devices."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The Python trial run against the conformance logs."
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

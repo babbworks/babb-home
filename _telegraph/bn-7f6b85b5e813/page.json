@@ -1,0 +1,472 @@
+{
+  "path": "01--The-starting-inquiry-11-28",
+  "url": "https://telegra.ph/01--The-starting-inquiry-11-28",
+  "title": "01 · The starting inquiry",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "origins, workwarrior, journal, record-validation"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-22. The conversation opened with a summary of earlier work, and a request to continue it toward \"an ultimate logging standard\"."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-the-inquiry-stood"
+      },
+      "children": [
+        "Where the inquiry stood"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The earlier inquiry had examined two repositories, ",
+        {
+          "tag": "strong",
+          "children": [
+            "Workwarrior"
+          ]
+        },
+        " (at ",
+        {
+          "tag": "code",
+          "children": [
+            "ce7379f"
+          ]
+        },
+        ") and ",
+        {
+          "tag": "strong",
+          "children": [
+            "MobileOS"
+          ]
+        },
+        " (at ",
+        {
+          "tag": "code",
+          "children": [
+            "8c33c65"
+          ]
+        },
+        "), which contains the ZAKO work. It had reached a direction:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "A journal with Workwarrior's readable event structure, ZAKO's vocabulary, BitPads' compact framing, and BitLedger's accounting discipline. A machine, person, or process can write a small record. The record type determines what it claims, what context it needs, and what the journal must validate before accepting it. Task boards, machine histories, agent run traces, and account balances can then be rebuilt from the same accepted history."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-Workwarrior&#39;s-Stream-already-had"
+      },
+      "children": [
+        "What Workwarrior's Stream already had"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "One occurrence per line, in ",
+        {
+          "tag": "code",
+          "children": [
+            "stream.log"
+          ]
+        },
+        ":"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "<timestamp> <OP> <action> <object> <ctx_json>\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "OP"
+              ]
+            },
+            " is a broad family: T tasks, B Bundy punches, F Frick transitions, D Dey signals, A annotations, H and S positional and system records."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "ctx"
+              ]
+            },
+            " already did real work: actor, profile, project, signal fields, reconciliation."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Lenses"
+          ]
+        },
+        " derived views from the log:\n- Burroughs: the sequence.\n- Bundy: intervals.\n- Board: open punches.\n- Frick: transitions.\n- Hollerith: a time-by-object grid.\n- Pacioli: running counts.\n- Felt: density.\n- Dey: intensity, stability and fragmentation.\n- Cooper: a polar projection.\n- Sessions: gap-split groups."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Three limitations"
+          ]
+        },
+        " for a journal of record:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Dedup drops actors."
+          ]
+        },
+        " Ingest deduplicated on ",
+        {
+          "tag": "code",
+          "children": [
+            "(timestamp, OP, action, object)"
+          ]
+        },
+        ", so a different actor at the same second could be lost.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Overlaps merge."
+          ]
+        },
+        " Bundy and Board paired punches by object alone, so overlapping work was reconstructed wrongly.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "History was rewritten."
+          ]
+        },
+        " Ingest sorted the file in place, and a reset truncated it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The adapters recorded ",
+        {
+          "tag": "em",
+          "children": [
+            "that"
+          ]
+        },
+        " a ledger posting happened, but not its amount."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-ZAKO,-BitPads-and-BitLedger-add"
+      },
+      "children": [
+        "What ZAKO, BitPads and BitLedger add"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "BitPads:"
+              ]
+            },
+            " framing, from one-byte signals up to full records, with session and batch headers that state context once."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "BitLedger:"
+              ]
+            },
+            " a compact accounting component (40 bits) and a balance check across a group."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "ZAKO:"
+              ]
+            },
+            " shared meanings. A Codebook of 64 verbs in 8 blocks, domains, quantity types, account pairs. Wire conventions for compound groups, corrections, signatures and hash-linked history."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-hard-part:-claims,-not-shapes"
+      },
+      "children": [
+        "The hard part: claims, not shapes"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Mapping fields was easy. Mapping ",
+        {
+          "tag": "em",
+          "children": [
+            "claims"
+          ]
+        },
+        " was not:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "A punch-out isn't FINISH."
+          ]
+        },
+        " A Workwarrior punch-out says an interval ended; ZAKO's FINISH says the work item was completed. An operator can leave a machine while the job stays open.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The actor isn't always the recorder."
+          ]
+        },
+        " A host may record an act performed by an agent, so the record must keep both."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-the-proposed-service-would-own"
+      },
+      "children": [
+        "What the proposed service would own"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Component\", \"Responsibility\"], [\"Capture\", \"Accept records and batches, allow offline spooling, and use a retry cursor so a lost acknowledgement returns the original receipt\"], [\"Vocabulary and validation\", \"A versioned definition per OP + action; a check of the recorder's authority\"], [\"Journal\", \"Commit in stream order, keep occurrence time separate from arrival, append corrections\"], [\"Replay and views\", \"Rebuild state with versioned rules, and explain each figure\"], [\"Binary exchange and evidence\", \"A BitPads profile where the mapping is defined; original signed bytes kept as evidence\"]]\nComponent | Responsibility\nCapture | Accept records and batches, allow offline spooling, and use a retry cursor so a lost acknowledgement returns the original receipt\nVocabulary and validation | A versioned definition per OP + action; a check of the recorder's authority\nJournal | Commit in stream order, keep occurrence time separate from arrival, append corrections\nReplay and views | Rebuild state with versioned rules, and explain each figure\nBinary exchange and evidence | A BitPads profile where the mapping is defined; original signed bytes kept as evidence"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Two-threads-that-ran-through-everything-after"
+      },
+      "children": [
+        "Two threads that ran through everything after"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Accounting discipline."
+              ]
+            },
+            " Keep observations, postings and reconciliations apart. Validate each transaction on its own; a batch total can hide two errors that cancel. Balance within a unit. A run can involve kilograms, joules and dollars at once, each with its own evidence."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Record size."
+              ]
+            },
+            " The readable event is separate from its compact representation. Shared context, per-operation schemas, codebooks, implicit position and timing, and bit-packing were all candidate techniques. A worked example used three energy readings (38, 41, 36 J, 8 s apart): 294 bytes as full lines, 3 bytes as packed values."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-stated-test-of-the-architecture"
+      },
+      "children": [
+        "The stated test of the architecture"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Take an agent or machine run with:\n- an offline recorder;\n- a duplicate upload;\n- a late observation;\n- overlapping activities;\n- one corrected posting."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Discard the projections and replay. The same history and balances should come back, the overlap should be preserved, gaps accounted for, and the correction traced to its evidence. The compact form must pass the same test after decoding."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "That test became the first trial (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/02--A-first-journal-draft-and-a-trial-11-28"
+          },
+          "children": [
+            "02"
+          ]
+        },
+        ")."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Verified-in-the-repositories"
+      },
+      "children": [
+        "Verified in the repositories"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "These were checked directly, not assumed:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The BitPads core and session suites passed."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The ledger daemon doesn't compile against its store:"
+          ]
+        },
+        " its calls to ",
+        {
+          "tag": "code",
+          "children": [
+            "lds_append"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "lds_batch_open"
+          ]
+        },
+        " don't match the store API.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The specifications disagree"
+          ]
+        },
+        " with each other on some verb numbers and on the meaning of the direction bit."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

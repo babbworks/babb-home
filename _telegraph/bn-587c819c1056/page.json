@@ -1,0 +1,427 @@
+{
+  "path": "12--The-Books-in-detail-11-28",
+  "url": "https://telegra.ph/12--The-Books-in-detail-11-28",
+  "title": "12 · The Books in detail",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "books, accounting, units, resource-allocation"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23. The request: \"Let's study books in more detail.\""
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The Books answer one question: ",
+        {
+          "tag": "strong",
+          "children": [
+            "where did every conserved quantity come from, and where did it go?"
+          ]
+        },
+        " That covers money and equally energy, compute, tokens, material and people's hours. Entries record movements. Balances are always computed, never written."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-the-Books-are-made-of"
+      },
+      "children": [
+        "What the Books are made of"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Part\", \"What it is\", \"Declared\"], [\"Unit\", \"A kind of quantity, with a dimension and a base unit\", \"Register\"], [\"Account\", \"A place a quantity sits or passes through\", \"Register\"], [\"Book\", \"A boundary of accountability (an entity, site, project or household). A balance is per (book, account, unit).\", \"Register\"], [\"Pool\", \"An account that supplies: host energy, a token allowance, shift hours, cash\", \"Register; named per run\"], [\"Movement\", \"A signed amount between accounts\", \"Log entries\"], [\"Close\", \"A sealed period, committed by hash\", \"Log entry\"]]\nPart | What it is | Declared\nUnit | A kind of quantity, with a dimension and a base unit | Register\nAccount | A place a quantity sits or passes through | Register\nBook | A boundary of accountability (an entity, site, project or household). A balance is per (book, account, unit). | Register\nPool | An account that supplies: host energy, a token allowance, shift hours, cash | Register; named per run\nMovement | A signed amount between accounts | Log entries\nClose | A sealed period, committed by hash | Log entry"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Account roles:"
+          ]
+        },
+        " sources and pools, activities, stocks, outputs, parties."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Two-kinds-of-movement"
+      },
+      "children": [
+        "Two kinds of movement"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Explicit postings"
+              ]
+            },
+            " are entries whose whole claim is a transfer (a purchase, a payment, a budget). They carry legs that balance per unit:\n  ",
+            {
+              "tag": "code",
+              "children": [
+                "inv:raw −100 kg  →  inv:product +92 kg, inv:scrap +8 kg"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Implied postings"
+              ]
+            },
+            " come from acts. When a span closes with ",
+            {
+              "tag": "code",
+              "children": [
+                "use: 33.1 CPU-s, ~480 J"
+              ]
+            },
+            " and its run declared ",
+            {
+              "tag": "code",
+              "children": [
+                "pool = host:build-01"
+              ]
+            },
+            ", the movement pool → activity is already fully stated. ",
+            {
+              "tag": "strong",
+              "children": [
+                "The Books derive it, and nothing extra is written."
+              ]
+            },
+            " Consumption is the most frequent movement, so this keeps it at zero extra bytes. The Rust ",
+            {
+              "tag": "code",
+              "children": [
+                "stream-books"
+              ]
+            },
+            " crate implements exactly this."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Units,-and-why-value-isn&#39;t-converted"
+      },
+      "children": [
+        "Units, and why value isn't converted"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A conversion holds within a dimension, always"
+              ]
+            },
+            " (1 kWh = 1000 Wh), so it belongs in the Register."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A price crosses dimensions and is contingent"
+              ]
+            },
+            " (an hour is worth $50), so it belongs in a view."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Workwarrior's ",
+        {
+          "tag": "code",
+          "children": [
+            "units-v1"
+          ]
+        },
+        " already enforces this split. Cost, value and margin are views over a versioned price table, and repricing never touches the Books."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Measured,-estimated,-settled"
+      },
+      "children": [
+        "Measured, estimated, settled"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A movement carries how it is known:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "measured:"
+          ]
+        },
+        " a meter, cgroup counters, API usage;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "estimated,"
+          ]
+        },
+        " marked ",
+        {
+          "tag": "code",
+          "children": [
+            "~"
+          ]
+        },
+        ": a run's share of host energy, a provisional charge;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "settled:"
+          ]
+        },
+        " an invoice."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An invoice supersedes the provisional charge, and the difference shows as a correction."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Time-and-periods"
+      },
+      "children": [
+        "Time and periods"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Balance at any time:"
+              ]
+            },
+            " the last Close plus the movements since."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A late entry for a closed period:"
+              ]
+            },
+            " posted as an adjustment in the open period, referencing the closed one (recommended)."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Time-as-a-balance"
+      },
+      "children": [
+        "Time as a balance"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "People's hours, machine uptime and an agent's budget are ",
+        {
+          "tag": "strong",
+          "children": [
+            "capacity"
+          ]
+        },
+        ", conserved per actor. Wall time is not conserved. Elapsed time is not the same as time spent from someone's capacity."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Open:"
+          ]
+        },
+        " an operator clocked onto two machines at once. Split their hours, or flag the overlap? The recommendation is to flag it, unless a declared rule says how to split."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Allotment:-the-managerial-payoff"
+      },
+      "children": [
+        "Allotment: the managerial payoff"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A budget is a posting from a pool to an allotment account:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "host:build-01:energy  −900 J  →  allot:k42  +900 J\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Consumption draws against it. Three views follow:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Variance:"
+          ]
+        },
+        " allotted against used.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Headroom:"
+          ]
+        },
+        " the surplus left in each pool.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Efficiency:"
+          ]
+        },
+        " output per unit of input."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "These are the figures that let an undertaking hold output steady on less input, or put surplus to work."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Worked-example:-one-agent-task"
+      },
+      "children": [
+        "Worked example: one agent task"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Account\", \"J\", \"CPU-s\", \"Input tokens\"], [\"host:build-01 (pool)\", \"−610\", \"−41.0\", \"\"], [\"provider allowance (pool)\", \"\", \"\", \"−18,000\"], [\"run:k42 (activity)\", \"+610\", \"+41.0\", \"+18,000\"], [\"↳ remainder (overhead)\", \"~55\", \"2.5\", \"0\"]]\nAccount | J | CPU-s | Input tokens\nhost:build-01 (pool) | −610 | −41.0 | \nprovider allowance (pool) |  |  | −18,000\nrun:k42 (activity) | +610 | +41.0 | +18,000\n↳ remainder (overhead) | ~55 | 2.5 | 0"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each column balances on its own. A dollar figure is a priced view until an invoice settles it."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

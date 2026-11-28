@@ -1,0 +1,4052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telepatch</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAALh0lEQVR42o2X649c9X3GP+c6c87MmdvO7s7s3bu2d71rG9uLjR0MBhIuSlEQLW2jEqCtGpVS+qJV06qVSIXaF62qtEnzolWlVo1QQmglaEsQLk3kGAg22As2NrbjXe/Ne/Hs7Nxnzv3SF3awESjp7w84z+d7OV89j8D/80miSBCGAGiaxmMP3z9++MDO35nc1v94PAx7B4oZMZVPIwYx/KCGbYJkDLO03ubl137EezMzHLljD+c++ohQkLnrzkM8+6d/Jsi/SFgQBERRJAgCAJ566qmxJ37p8Des5vojdrvGSD5Jz8AoimohdDZorpWpV5toqoBXmiXrOxwck4iL+6hV63zh/vsZHhyk1Wpf//7PrVqSPhY+ePCO5F987Xf/Oie0fv8/X/l3BgcG/Me/8gQ4tqzpIn6zit+sI/g2tlVhs9lBkiJkOaCrJ0/Z7uKqaXBu3uLs+fPMzs7y5om3P7sDoigSRRFBENDb2yM+99zXH/v1h6ZfKC98oJ46ecqd2Doifm56WhbMTYxsSGelTLNWI/I7+KGIH5gEXgtZiMjlM4hxj2KyxdhwD3NLH/Laa68zOFC4XuRniYc3Zv3MM8/sfPHFF9+4777pZwW3JEXNa25MENSNjZr49skZ3jlxnM2VebKaSK3WoNMJiOIBLdemp5AmEQuJKy6JXBI5IeO2bA48eCf7Rrej60WOvfOT5+XPWrTp6Wn9W9/6m29MFrWnF0++wIkLH9iqGMVX1iuqlkwRVyJ2DOk4tsfCygbXKh36ursZ6M4QwycWi1CSCl25HohcIllGyGQIKw5epcN9h/tQhOvTl2+tPAhDHrr3rm3f++bvnZm9dFL/+3/8kevbHdmTMvF0vo/ldYV0SmZqxzixqIrvrXLnvgIrqxvExTZaVw96xiCbUYhpCr4YQxIEwkBF8jUEXSOorFMPPdzK2ZsAoiAQhiG7Jsbzf/Do9OWZoy+Hb12w3MzwAXXm9PtkMwbllQrFQh/l9XUqdYvxyf1s2Dmc3CDtjffxGxfZ5tToGthLIp8hrK1DeoCo3UQKKgiaQePS+7RKK8zV4OT50k2ACEil0uKfPPHge61KKTz6bjVM54sqlQ2KhW5kWeLIvXdjehEfzJxm1207CQOb0LdYXq+iF3bSuKZx7vJFAvdduneM07VrD0HHRBrcyuJb16idegMn8FlbbzBzaY2zC61bAKKIJx998OGBrLBlrjlut71r8Y3Ll9i5azeJrjy5XBevHj3Gpfl5utMGb5/6gDNzS3QaNe46uI+BVIJA0vnx5QSyYbD4+mmG1+rsuPsgkW2iprLMz8/SCnzqbQkZifiN9ZcB8vlu8UuHp/4uiCXDN994Uz185+0cf/s0H15ZYHR0lJd/8L9Uak30RILVjRqiCM1mg0Iuw+E79rK4eJUdE9tYXV5m3hqioETUT17ACkT23bOLVqVM02/TldJYXGvhEEcUxJsAXzxyYGfge2PHz13xT8zMyPNLi3RMn0qjxcW5q8RjMfLpBLZtk9JjNFotBop9tC2Tf/iX72OaJr/9+GNkMhl0XSFK7CIdq/Ef33uD8uISekJn7uoGHwUC1yoWUQC2594EuHvv2Jcuzq+GRmYw3DG6he60weLaJpvVBp5vYnUaJJUINxTwLIu9I93EVZmVik/bB8t2KZXKDO+dolmv4kd55hZg70SBl16/SKY3R8rQuHq1yvpmm6G8fn3xfnaInnzkyF+6GCOLS+tCoadXOHPxCjXLJQgjKpUSbbPF3u1DZI0EYhBQSEg0WiZRGCIKIvFYjPOzC1xZXmOsv5uEIqGkhhjfOoholzj+/god/7qg7XhoqkpS1zlzpfK8CNBsS2OJVDfphCYuLy3RbLWwzDZS6BFEIb2Gjhb6uO0WqhRxYb3FZt3CsT0IA/qySRKqxMrqNdY321TLVRKaSpSZ4nN7hhnIKHimTbXWQVclthaSfPmesZsjiCuRZjoukhDR7rRx/ADbNDFbNbwgIK0Z1Doel641sTwPx/cIwoA+I0E8FkdRRMZ6s/x0vU6l0eCRB45gey7LyyXG9QwHJrv57xNrbB/OsncsxfR4D93Z+E0A02o3NltmrmU5YSQpYiQKWJaJ53tEQKnl4oseW3M6+8cGCIBLpQrHLi6iWTaJRJxuQyMhhpw6cx7bsnn4C4c5dX6OD7xZHj3Qw/EzJfZPbeGB/Tmi0MFIxq5fYABf0s7WGw0ajXrYatYJXYcwDHDDkIgINwzYbHXYP1qkqIkcmRjk4LZhDF3D9gPqLZOVaodYPA5RyEajzclTZ9i7cztaYS8LJYeDU71oSkg8oaIbCVph100AAe+0FlMIfD88dPseivkudD2BHUZAhOv7DOR0rmxWKZsuxy4us9GwGMkaKLKM6/mYXoAnykRBgOd6SLKMYRhs3TbJUjPN7tEcmhLSsX3iWoyOr90EOPPTxdcLvXnUmIYgx7ACEBUVWRSIbvwusijhBBGrzTZNy6OQSbJaaxOPxRkfKlBI6yRVEVWCcqWC6fgU+wdQFZVdw0kiBMTIpdEIaTspbEe4CfCTM5cuxGOyPTU5oQ6PjLJZreOHAl2ZPKIg4AU+c9cqlBsmpxc2mFne5L2lMsl4jH3DRdKaxkajg+O41Op1ErpOJMZo1+sc++EPaTYqpDIZ1LgGYhzT0Yirtyzh+Y8u28tray/V6sETjXrd37NtQI1UjSuXZ2k2qlhBQMu2KTVEICKri2iKyKGhLI1Wk1K7gx+JlBodOrbHnWNb2L19hHMzpwk8j7KZ5LY4hOgk0wkiZGLyLR0Iw5BLCyvf3jLYJabz+TBrJDh02wRKLIYoK+ixGIIgUHcc/DDEtjosb2yyavrM1myqlkOz08FybJKpDPNLqyRTKaIootjbg+t7NNsdREkinuoh2dWDqqU/aUiOvv3u+4/cNbngSsXBjy5eCKNLl8WWaVPo7WezUsJxXbwgoBoENF2XtXodWZYRBRE9ptAyHVLJFEkjw86dUzi+R6Qo+I5DT14mCj1MKwQxTUxLgiq4H3dAEkUqlUb0P++e/9UdRVE2Mjk7bqS5b/9uugwNRU1iGFkURUUCgjDCi8DyfDquS7nVIZ3pwgsjujIJHnnoHrSERq6ngGIvcfuoihZXKBa7iCeM0BONUMuNqR93IIwiREHgO6/8eGZrX/afJgezT9dM0XYiM76l2M3iegktrlPoKVCtbiJJEgIRYQie5xGLxZAUFVGU2T42jGN1KPR0Y9sebjaOKoVcqwekixlfiedlS8rz9W++8MAnXfENW3ZuvnT084emD/QPDE0sXF2z00ZS1lSZ3VMTLK+soagxBAR03SAIIiRZRhAldk9u5bEv3kuz1WZwYIBOqwNRxOEJCSly8ETD3j79oNoIc82v/vHzO/71uy/OfMqWi6JAu2NGFxauvjQ1YBxyHH/cCxWzr9CrWKZFNm2wfcswVrOBpqmslUqkDZ3As/jNr3wZ27JQRIlt4+PMza+Ss8/SnyjTcmP2tn33x5c66WO/8lvP7j/+zokNWZIIo+iTAFF0HaLRbIcfzi59d9fWwtDQYPHA4tWyG7pOkNR1SZIEbMskmzLYNTHGlv4CQ/192I6D77hMjG+nu38r5955hfumfN/ypDDbPaIePdd67jee/tpXF5eXnVsT16eCyXUIkY5lR+cX1v9rfCS/PD468suVWlPyfS+MaXqQNJKiIIqMDA9RqdUolcsEro+IRK3ZBnOdB6d1N51KKVJiUPz2qxfuf+5v//nfbNuKbg25PzcbCoJAdOMO798zmT84NfLnstX4w3IrotoJUDWdSrVBMqHT31dEJKJRmueB/UXiso2e28JqU3r1Oz9468lTZy7URUEgumGAP6Hzi5IxUfQz98SRA1PDk8PFv7KazV9LGzG5bXliNpPGSCRYWa/Rnw1DTVNYbshX5tYaf/TW6bOvmab5qapvff8H6Gie+LouPpkAAAAASUVORK5CYII=">
+<meta name="description" content="A publication assembled from a single Telegraph page. No server, no database.">
+<style>
+/* ---------------------------------------------------------------
+   Telepatch — telephone-exchange palette. Enamelled steel, bakelite
+   ink, patch-cord green, and one indicator lamp used only for live
+   and active states. System fonts only: the site makes zero
+   third-party requests, which is the point. The one script it loads,
+   highlight.js, is served from this site and only on code pages.
+----------------------------------------------------------------*/
+:root{
+  --paper:#E8EAE6;
+  --panel:#DEE1DC;
+  --ink:#14181A;
+  --graphite:#5C6562;
+  --hair:#C6CAC4;
+  --patch:#1C5A4E;
+  --lamp:#C4342A;
+
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+
+  --col:52rem;
+  --pad:1.5rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0F1211; --panel:#171B1A; --ink:#DDE0DC; --graphite:#8A938F;
+    --hair:#2A302E; --patch:#6FBFA8; --lamp:#E46659;
+  }
+}
+*{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  /* Reserve the scrollbar track always, or the centred column shifts
+     sideways every time page height crosses the scrolling threshold: a
+     short nav page against a long index, or the narration collapsing.
+     overflow-y works everywhere; scrollbar-gutter is the tidier modern
+     form and wins where it is supported. */
+  overflow-y:scroll;
+  scrollbar-gutter:stable;
+  scroll-behavior:smooth;
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.6;
+  /* Footer sits at the bottom of the viewport when a page is short, and
+     flows normally when it is not. */
+  display:flex;flex-direction:column;
+  min-height:100vh;min-height:100dvh;
+}
+a{color:var(--patch)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+/* THE column. Every element carrying .col resolves to an identical inline
+   box, so the site title in the bar and the content below it share one left
+   edge. Logical longhands only - a `padding` shorthand here would outrank
+   the element-selector rules further down and silently zero their vertical
+   padding, which is exactly what used to happen. Nothing else in this
+   stylesheet may set padding-inline or margin-inline on a .col element. */
+.col{
+  width:min(100%,var(--col));
+  margin-inline:auto;
+  padding-inline:var(--pad);
+}
+
+/* ---- sticky bar: exactly one row of text tall ---- */
+.bar{
+  position:sticky;top:0;z-index:20;
+  background:var(--paper);
+  border-bottom:1px solid var(--hair);
+}
+.bar .col{
+  display:flex;align-items:baseline;gap:1.25rem;
+  padding-block:.6rem;
+  position:relative;
+}
+.brand{
+  font-family:var(--serif);
+  font-size:1rem;font-weight:700;letter-spacing:-.01em;
+  color:var(--ink);text-decoration:none;
+  flex:0 1 auto;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Telepatch's monogram, drawn rather than set: the face it is cut from is
+   not on anybody else's machine, so the glyphs are paths. Being paths it
+   also takes currentColor, which is what the cable photograph could not -
+   that needed a brightness filter to survive dark mode.
+
+   The publication's own title is a separate thing and keeps the left edge
+   it shares with the content, so this sits outside the column entirely,
+   pinned to the window in the gutter. */
+.mark{
+  position:absolute;left:1rem;top:50%;
+  transform:translateY(-50%);
+  height:1.35rem;width:auto;
+  color:var(--ink);pointer-events:none;
+}
+/* Below this the gutter cannot hold it without crowding the title, and
+   crowding the title is the one thing it must not do. */
+@media (max-width:62rem){ .mark{display:none} }
+.pages{display:flex;gap:1rem;flex:1;min-width:0}
+.pages a{
+  font-family:var(--sans);font-size:.8rem;
+  text-decoration:none;white-space:nowrap;
+}
+.pages a:hover{text-decoration:underline}
+/* Categories, divider and globe are one group, with their own small gap.
+   The bar's 1.25rem is right between the title and the pages; between two
+   controls that belong together it is a gulf. */
+.navtools{
+  margin-left:auto;flex:none;align-self:center;
+  display:flex;align-items:center;gap:.4rem;
+}
+.catbtn{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.08em;
+  background:none;border:0;padding:0;cursor:pointer;
+  color:var(--graphite);white-space:nowrap;
+}
+.catbtn[aria-expanded="true"],.catbtn.on{color:var(--lamp)}
+
+/* It separates this publication's own categories from the places outside
+   it, which is a real distinction. Nearly invisible when there is nothing
+   through there, plain when there is - so the bar tells you whether the
+   menu is worth opening before you open it. */
+.sep{
+  width:1px;align-self:stretch;
+  background:var(--hair);opacity:.35;
+  flex:none;
+  transition:opacity .2s ease;
+}
+.sep.live{opacity:1}
+
+/* Elsewhere: other Telepatch sites, and whatever else the publisher
+   wants within reach. Drawn rather than fetched, so it takes the bar's
+   own colour in either theme and stays sharp at any size - there is no
+   light version and dark version to keep in step. */
+/* Centred against the text beside it. Baseline alignment was the first
+   attempt and does not survive contact with a <button>: browsers
+   synthesise a button's baseline from its bottom margin edge rather than
+   from its content, so the icon floated above the words. Centring is
+   decided by the box, not by the engine's opinion of it. */
+.globe{
+  flex:none;display:flex;align-items:center;
+  background:none;border:0;padding:0;cursor:pointer;
+  color:var(--graphite);
+}
+.globe svg{width:1.05rem;height:1.05rem;display:block}
+/* Always there, so the bar does not change shape between publications.
+   Dimmed until something is behind it, and not clickable then either -
+   an enabled control that does nothing is worse than a quiet one. */
+.globe{opacity:.3;cursor:default;transition:opacity .2s ease}
+.globe.live{opacity:1;cursor:pointer;color:var(--ink)}
+.globe.live:hover{color:var(--patch)}
+.globe.live[aria-expanded="true"]{color:var(--lamp)}
+.globe .node{fill:var(--paper)}
+
+/* drops into the right gutter, past the column edge where there's room */
+.drop{
+  position:absolute;top:100%;right:var(--pad);
+  margin-right:-9rem;
+  width:15rem;max-width:calc(100vw - 2rem);
+  background:var(--panel);
+  border:1px solid var(--hair);
+  padding:.75rem 0;
+  display:none;
+  max-height:70vh;overflow-y:auto;
+}
+.drop.open{display:block}
+.drop h2{
+  font-family:var(--mono);font-size:.65rem;font-weight:400;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--graphite);margin:.5rem 0 .35rem;padding:0 .9rem;
+}
+.drop h2:first-child{margin-top:0}
+/* Between the collections and everything else. Faint, because the two
+   groups are already labelled - this only says where one ends. */
+.drop h2.after{
+  margin-top:.75rem;padding-top:.7rem;
+  border-top:1px solid var(--hair);
+}
+.drop button,.drop a{
+  display:flex;justify-content:space-between;gap:1rem;width:100%;
+  font-family:var(--sans);font-size:.85rem;text-align:left;
+  background:none;border:0;cursor:pointer;
+  padding:.3rem .9rem;color:var(--ink);text-decoration:none;
+}
+.drop button:hover,.drop a:hover{background:var(--paper)}
+.drop button.on{color:var(--lamp)}
+.drop .n{font-family:var(--mono);font-size:.7rem;color:var(--graphite)}
+.drop .inpanel{display:none}
+
+/* ---- narration: the page reporting its own assembly ---- */
+.boot{
+  font-family:var(--mono);font-size:.75rem;line-height:1.9;
+  color:var(--graphite);
+  margin:2.5rem 0 0;white-space:pre-wrap;word-break:break-word;
+}
+.boot .err{color:var(--lamp)}
+.boot::after{
+  content:"";display:inline-block;
+  width:.5em;height:1em;margin-left:.15em;
+  background:var(--lamp);vertical-align:-.15em;
+  animation:blink 1s steps(1) infinite;
+}
+.boot.done::after{display:none}
+@keyframes blink{50%{opacity:0}}
+.boot.done{
+  opacity:.45;font-size:.68rem;line-height:1.7;
+  margin-bottom:2rem;overflow:hidden;
+  transition:opacity .6s ease,font-size .5s ease,
+             max-height .6s ease,margin .6s ease;
+}
+/* Retires itself once read. The masthead animates between the narration's
+   height and the author line's, so the two swap in one continuous move
+   instead of collapsing to nothing and then shoving content back down. */
+.boot.fade{opacity:0}
+
+#masthead{overflow:hidden;transition:max-height .6s ease}
+
+.sitemeta{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.09em;
+  color:var(--graphite);
+  /* Equal margins put the author line midway between the bar above it and
+     the About heading below. #masthead has overflow:hidden, so neither
+     margin collapses out and the two gaps really are the same. */
+  margin:2rem 0;
+  opacity:0;transition:opacity .5s ease .15s;
+}
+.sitemeta.in{opacity:1}
+
+main{padding-block-end:6rem;min-height:0;flex:1 0 auto}
+
+/* The publisher's own introduction, set larger than the index it heads.
+   Named lede to avoid colliding with #masthead, which wraps the narration. */
+.lede{margin:0 0 2rem;font-size:1.12rem;line-height:1.6;max-width:42rem}
+/* Heads the introduction. Same size as the prose it introduces, so it reads
+   as a run-in heading rather than a second label under the author line. */
+.ledehead{
+  font-family:var(--serif);font-size:1.12rem;font-weight:700;
+  letter-spacing:-.01em;color:var(--ink);
+  margin:0 0 .35rem;
+}
+/* Spreads the lines of a short paragraph evenly instead of leaving two
+   words alone on the last one. Costs nothing and changes no type sizes;
+   browsers without it simply wrap normally. */
+.lede p{margin:0 0 .9rem;text-wrap:balance}
+.lede p:last-child{margin-bottom:0}
+.lede h3{font-size:1.2rem;margin:1.4rem 0 .5rem}
+.lede blockquote{
+  margin:1.2rem 0;padding-left:1.1rem;
+  border-left:2px solid var(--hair);color:var(--graphite);
+}
+
+/* ---- index ---- */
+.tools{
+  display:flex;align-items:baseline;gap:1rem;
+  margin:0 0 2rem;padding-bottom:.6rem;
+  border-bottom:1px solid var(--hair);
+}
+.search{
+  flex:1;min-width:0;
+  font-family:var(--serif);font-size:1rem;color:var(--ink);
+  background:none;border:0;padding:0;
+}
+.search::placeholder{color:var(--graphite)}
+.count{font-family:var(--mono);font-size:.7rem;color:var(--graphite);white-space:nowrap}
+
+/* Repositories are not posts. They are standing resources rather than
+   things published on a date, and a site is meant to collect them freely,
+   so they sit above the reading list as a row that grows sideways instead
+   of pushing the writing down the page. */
+.shelf{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 2rem}
+.tools.tight{margin-bottom:1rem}
+
+/* One mark for the row rather than one per button: it labels where all of
+   these live, and repeating it would only crowd the addresses. */
+.ghmark{
+  flex:none;width:1.15rem;height:1.15rem;
+  margin-right:.3rem;color:var(--graphite);
+}
+.chip{
+  display:inline-flex;align-items:baseline;
+  padding:.4rem .75rem;
+  background:var(--panel);
+  border:1px solid var(--hair);border-radius:.2rem;
+  font-family:var(--mono);line-height:1.25;
+  color:var(--ink);text-decoration:none;
+}
+.chip:hover{border-color:var(--patch);color:var(--patch)}
+/* The owner is context; the repository is the name of the thing. */
+.chip .ns{font-size:.75rem;color:var(--graphite)}
+.chip .repo{font-size:.95rem;font-weight:700}
+.chip:hover .ns{color:var(--patch)}
+
+.index{list-style:none;margin:0;padding:0}
+.item{padding:1.15rem 0;border-bottom:1px solid var(--hair)}
+.item a{
+  display:block;font-size:1.3rem;line-height:1.3;
+  color:var(--ink);text-decoration:none;text-wrap:balance;
+}
+.item a:hover{color:var(--patch)}
+.tags{margin-top:.4rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.tag{
+  font-family:var(--mono);font-size:.68rem;
+  text-transform:uppercase;letter-spacing:.07em;
+  background:none;border:0;padding:0;cursor:pointer;
+  color:var(--graphite);
+}
+.tag:hover{color:var(--patch)}
+.tag.on{color:var(--lamp)}
+.date{
+  font-family:var(--mono);font-size:.68rem;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:var(--graphite);
+}
+
+/* Inherits the byline's type so it reads as part of the line, not a widget. */
+.share{
+  font:inherit;letter-spacing:inherit;text-transform:inherit;
+  background:none;border:0;padding:0;cursor:pointer;color:var(--patch);
+}
+.share:hover{color:var(--lamp)}
+.share[disabled]{color:var(--graphite);cursor:default}
+
+/* Reading order comes from the master post, so the publisher controls it. */
+.pager{
+  display:flex;justify-content:space-between;gap:2rem;
+  margin:3rem 0 0;padding-top:1.5rem;
+  border-top:1px solid var(--hair);
+}
+.pager a{
+  display:flex;flex-direction:column;gap:.3rem;
+  text-decoration:none;max-width:47%;
+}
+.pager .next{text-align:right;margin-left:auto}
+.pager .dir{
+  font-family:var(--mono);font-size:.65rem;
+  text-transform:uppercase;letter-spacing:.09em;color:var(--graphite);
+}
+.pager .t{font-size:1.02rem;line-height:1.3;color:var(--ink)}
+.pager a:hover .t{color:var(--patch)}
+
+.excerpt{
+  margin:.4rem 0 0;font-size:.96rem;line-height:1.5;color:var(--graphite);
+  max-width:42rem;
+}
+
+.empty{font-family:var(--sans);font-size:.9rem;color:var(--graphite);padding:2rem 0}
+
+/* ---- article, rendered here rather than sent away ---- */
+.back{
+  display:inline-block;margin:2.5rem 0 1.25rem;
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.08em;
+  text-decoration:none;
+}
+.back:hover{color:var(--lamp)}
+/* A nav page has no back link above it, so it carries its own top space
+   rather than hugging the sticky bar. */
+.article.bare{margin-top:3.25rem}
+.article h1{
+  font-size:2.3rem;line-height:1.12;letter-spacing:-.015em;
+  margin:0 0 .6rem;text-wrap:balance;
+}
+.byline a{color:var(--patch);text-decoration:none}
+.byline a:hover{color:var(--lamp)}
+.byline{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--graphite);
+  margin:0 0 .5rem;
+}
+.article .tags{margin:0 0 1.5rem}
+/* An article's own intro: the first blockquote, lifted out and set as a
+   standfirst rather than left looking like a pull quote in the body. */
+.standfirst{
+  font-size:1.18rem;line-height:1.55;color:var(--graphite);
+  margin:0 0 2rem;max-width:42rem;text-wrap:balance;
+}
+
+/* Contents, built from the h3 and h4 headings Telegraph allows. */
+.toc{
+  margin:0 0 2.2rem;padding:.9rem 0 1rem;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+}
+.toclabel{
+  font-family:var(--mono);font-size:.65rem;font-weight:400;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--graphite);margin:0 0 .55rem;
+}
+.toclist{list-style:none;margin:0;padding:0}
+.toclist li{margin:.22rem 0}
+.toclist li.sub{padding-left:1.2rem}
+.toclist a{font-size:.98rem;line-height:1.35;color:var(--ink);text-decoration:none}
+.toclist a:hover{color:var(--patch)}
+/* Clear the sticky bar when jumping to a heading. */
+.body h3,.body h4{scroll-margin-top:4rem}
+.body{font-size:1.06rem;line-height:1.72}
+.body p{margin:0 0 1.25rem}
+.body h3{font-size:1.45rem;line-height:1.25;margin:2.4rem 0 .7rem}
+.body h4{font-size:1.12rem;margin:2rem 0 .5rem}
+.body ul,.body ol{margin:0 0 1.25rem;padding-left:1.4rem}
+.body li{margin:.3rem 0}
+.body blockquote{
+  margin:1.6rem 0;padding-left:1.2rem;
+  border-left:2px solid var(--hair);color:var(--graphite);
+}
+.body aside{
+  margin:2rem 0;text-align:center;font-style:italic;color:var(--graphite);
+}
+.body figure{margin:2.2rem 0;text-align:center}
+.body img,.body video{max-width:100%;height:auto;display:block;margin:0 auto}
+.body iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.body figcaption{
+  font-family:var(--sans);font-size:.8rem;color:var(--graphite);
+  margin-top:.6rem;
+}
+.body pre{
+  background:var(--panel);padding:1rem;overflow-x:auto;
+  font-family:var(--mono);font-size:.82rem;line-height:1.55;
+}
+.body code{font-family:var(--mono);font-size:.9em;background:var(--panel);padding:.1em .3em}
+.body pre code{background:none;padding:0}
+.body hr{border:0;border-top:1px solid var(--hair);margin:2.6rem 0}
+.body a{overflow-wrap:anywhere}
+/* Tables come from Markdown sources; a Telegraph page cannot hold one.
+   The wrapper scrolls so a wide table never widens the page itself. */
+.body .tablewrap{overflow-x:auto;margin:0 0 1.5rem}
+.body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.body th,.body td{
+  text-align:left;vertical-align:top;
+  padding:.5rem 1.2rem .5rem 0;
+  border-bottom:1px solid var(--hair);
+}
+.body th{
+  font-family:var(--mono);font-size:.66rem;font-weight:400;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--graphite);
+  border-bottom:1px solid var(--ink);white-space:nowrap;
+}
+.body tbody tr:last-child td{border-bottom:0}
+.body td code{white-space:nowrap}
+
+/* Token colours drawn from the exchange palette rather than added to it,
+   and kept few. Quiet enough to read a whole file through. */
+:root{
+  --tok-num:#7A5B2E; --tok-key:#5B3E6B;
+  --tok-fn:#2B5D7D;  --tok-type:#7A3E5B;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tok-num:#C9A96A; --tok-key:#B79BC7;
+    --tok-fn:#8FC1E3;  --tok-type:#D79BB8;
+  }
+}
+
+/* The fallback lexer's four classes. */
+.tk-c{color:var(--graphite);font-style:italic}
+.tk-s{color:var(--patch)}
+.tk-n{color:var(--tok-num)}
+.tk-k{color:var(--tok-key)}
+
+/* highlight.js, wearing this site's colours instead of shipping its own
+   theme - a stylesheet built for a different palette would fight the page
+   in dark mode and win. */
+.hljs-comment,.hljs-quote{color:var(--graphite);font-style:italic}
+.hljs-string,.hljs-regexp,.hljs-addition,.hljs-char.escape_,
+.hljs-template-variable,.hljs-subst{color:var(--patch)}
+.hljs-number,.hljs-literal,.hljs-symbol,.hljs-bullet{color:var(--tok-num)}
+.hljs-keyword,.hljs-selector-tag,.hljs-built_in,.hljs-meta,
+.hljs-doctag,.hljs-operator{color:var(--tok-key)}
+.hljs-title,.hljs-section,.hljs-name,.hljs-selector-id,
+.hljs-selector-class,.hljs-selector-attr,.hljs-selector-pseudo,
+.hljs-attr,.hljs-attribute,.hljs-property,
+.hljs-variable{color:var(--tok-fn)}
+.hljs-type,.hljs-params,.hljs-tag,.hljs-title.class_{color:var(--tok-type)}
+.hljs-deletion{color:var(--lamp)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+
+/* ---- repository dashboard ---- */
+
+/* A repository page is a denser thing than an article and wants more room.
+   --col is the only width control on this site, so this changes that one
+   value rather than introducing a second column: every .col element still
+   resolves to an identical inline box, and the bar and the content still
+   share one left edge. Nothing here sets padding-inline or margin-inline —
+   see the note above .col, which this must not break. */
+body.wide{--col:68rem}
+
+/* The sections of a repository. Mono uppercase like every other small label
+   here, and the lamp marks the section you are in — an active state, which
+   is the only kind of thing it is allowed to mark. */
+.rail{
+  display:flex;gap:1.25rem;
+  border-bottom:1px solid var(--hair);
+  padding-block:.45rem;margin-bottom:1.2rem;
+  overflow-x:auto;scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail a{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--graphite);text-decoration:none;white-space:nowrap;
+}
+.rail a:hover{color:var(--ink)}
+.rail a[aria-current]{
+  color:var(--ink);
+  box-shadow:0 .4rem 0 -.32rem var(--lamp);
+}
+.rail sup{font-size:.85em;margin-left:.15rem}
+
+/* Narrow enough that the rail cannot hold every section: it scrolls, and
+   the mask says so rather than a scrollbar nobody can see on a phone. */
+@media (max-width:40rem){
+  .rail{
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,#000 88%,transparent);
+  }
+}
+
+.strip{
+  font-family:var(--mono);font-size:.65rem;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:var(--graphite);
+  display:flex;gap:1rem;flex-wrap:wrap;
+  margin:0 0 .7rem;
+}
+.strip b{font-weight:400;color:var(--ink)}
+.strip .live{color:var(--lamp)}
+
+/* The dashboard's two tracks. Below the width that fits a 15rem rail the
+   grid collapses to one column and the rail's contents go above the list. */
+/* minmax(0,…) rather than 1fr, which means minmax(auto,1fr) and so refuses
+   to shrink below the widest issue title. A row's title is set nowrap so it
+   can ellipsis, which makes that floor the full string: the track then
+   overflows its own container and the page scrolls sideways. Measured at a
+   700px column: 664px demanded against 652px available, 386px after. */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:1.6rem;align-items:start}
+@media (max-width:48rem){ .dash{grid-template-columns:minmax(0,1fr);gap:1rem} }
+
+.facts div{
+  display:flex;justify-content:space-between;gap:.75rem;
+  font-family:var(--mono);font-size:.66rem;
+  text-transform:uppercase;letter-spacing:.05em;
+  color:var(--graphite);
+  padding-block:.25rem;border-bottom:1px solid var(--hair);
+}
+.facts div b{font-weight:400;color:var(--ink);text-align:right}
+.facts div:last-child{border-bottom:0}
+
+.dash h3,.pane h3{
+  font-family:var(--mono);font-size:.65rem;font-weight:400;
+  text-transform:uppercase;letter-spacing:.09em;
+  color:var(--graphite);
+  display:flex;gap:.6rem;margin:1.4rem 0 .35rem;
+}
+.dash h3:first-child,.pane h3:first-child{margin-top:0}
+/* The date of a release, and the "all →" of a block, both sit at the far
+   end of their heading rather than against the title. */
+.dash h3 a,.pane h3 a,.pane h3 span{margin-left:auto;text-decoration:none}
+
+/* Not scoped to .rows: the timeline and the release assets append rows
+   straight into their pane, and a row must look the same wherever it is. */
+.row{
+  display:flex;gap:.55rem;align-items:baseline;
+  padding-block:.3rem;border-bottom:1px solid var(--hair);
+}
+.rows .row:last-child{border-bottom:0}
+.row .n{
+  font-family:var(--mono);font-size:.7rem;color:var(--graphite);
+  flex:none;min-width:3.2rem;
+}
+.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t a{text-decoration:none}
+.row .tag{
+  font-family:var(--mono);font-size:.6rem;flex:none;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--graphite);
+  border:1px solid var(--hair);border-radius:2px;padding-inline:.25rem;
+}
+.row .when{font-family:var(--mono);font-size:.62rem;color:var(--graphite);flex:none}
+
+/* ---- filtering ---- */
+.find{
+  width:100%;font-family:var(--mono);font-size:.85rem;
+  background:none;color:var(--ink);
+  border:0;border-bottom:1px solid var(--ink);
+  padding-block:.3rem;
+}
+.find::placeholder{color:var(--graphite);opacity:1}
+.active{
+  font-family:var(--mono);font-size:.62rem;
+  text-transform:uppercase;letter-spacing:.06em;
+  color:var(--graphite);display:flex;gap:.6rem;align-items:baseline;
+  margin:.45rem 0 .7rem;
+}
+.active .clear{
+  background:none;border:0;padding:0;cursor:pointer;
+  font:inherit;color:var(--lamp);margin-left:auto;
+}
+.tokenbox{max-width:34rem;margin-top:1.2rem}
+.tokenbox .active{display:block;text-transform:none;letter-spacing:0;line-height:1.5}
+.tokenbox .active b{color:var(--lamp);font-weight:400}
+.tokenbox .clear{margin-left:.5rem}
+.facets h4{
+  font-family:var(--mono);font-size:.62rem;font-weight:400;
+  text-transform:uppercase;letter-spacing:.09em;
+  color:var(--graphite);margin:.9rem 0 .25rem;
+}
+.facets h4:first-child{margin-top:0}
+.facets a{
+  display:flex;justify-content:space-between;gap:.5rem;
+  font-family:var(--mono);font-size:.66rem;
+  color:var(--ink);text-decoration:none;
+  padding-block:.18rem;border-bottom:1px solid var(--hair);
+}
+.facets a span:last-child{color:var(--graphite)}
+.facets a.on,.facets a.on span:last-child{color:var(--patch)}
+.facets a.dim{opacity:.35}
+
+/* Narrow: the facet rail becomes a chip row above the list. It is the same
+   markup restyled — one component, not a second one built for phones —
+   because a filter nobody can see is a filter nobody uses. */
+@media (max-width:48rem){
+  .facets{display:flex;flex-wrap:wrap;gap:.35rem;order:-1;margin-bottom:.6rem}
+  .facets h4{display:none}
+  .facets a{
+    border:1px solid var(--hair);border-radius:2px;
+    padding:.06rem .35rem;font-size:.62rem;gap:.3rem;
+  }
+  .facets a.on{background:var(--patch);border-color:var(--patch);color:var(--paper)}
+  .facets a.on span:last-child{color:var(--paper);opacity:.65}
+}
+
+/* ---- repository listing ---- */
+.crumb{
+  font-family:var(--mono);font-size:.7rem;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:var(--graphite);margin:0 0 1.4rem;overflow-wrap:anywhere;
+}
+.crumb a{color:var(--patch);text-decoration:none}
+.crumb a:hover{color:var(--lamp)}
+.tree{list-style:none;margin:0;padding:0}
+.tree li{
+  display:flex;gap:1rem;align-items:baseline;
+  padding:.4rem 0;border-bottom:1px solid var(--hair);
+}
+.tree a{
+  flex:1;min-width:0;font-family:var(--mono);font-size:.9rem;
+  color:var(--ink);text-decoration:none;overflow-wrap:anywhere;
+}
+.tree a:hover{color:var(--patch)}
+.tree a.dir{font-weight:700}
+.tree .size{
+  font-family:var(--mono);font-size:.68rem;color:var(--graphite);
+  white-space:nowrap;
+}
+/* A repository leads with its contents and carries the README underneath,
+   so the page answers "what is in here" before "what does it say". The
+   rule is what separates the two. */
+.seclabel{
+  font-family:var(--mono);font-size:.65rem;font-weight:400;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--graphite);margin:0 0 .9rem;
+}
+.seclabel.rule{
+  margin-top:2.8rem;padding-top:1.3rem;border-top:1px solid var(--hair);
+}
+.body pre.code{
+  font-size:.8rem;line-height:1.6;
+  max-height:none;white-space:pre;
+}
+.origin{
+  margin:3.5rem 0 0;padding-top:1.2rem;border-top:1px solid var(--hair);
+  font-family:var(--sans);font-size:.8rem;color:var(--graphite);
+}
+.loading{font-family:var(--mono);font-size:.75rem;color:var(--graphite);margin:2.5rem 0}
+
+/* ---- landing, when no publication is named ---- */
+.intro h1{
+  font-size:2.6rem;line-height:1.05;letter-spacing:-.02em;
+  margin:3rem 0 1rem;text-wrap:balance;
+}
+.intro p{margin:0 0 1.1rem;max-width:34rem}
+.intro .lead{font-size:1.15rem}
+.intro code{font-family:var(--mono);font-size:.85em;background:var(--panel);padding:.12em .4em}
+.intro .demo-link{display:flex;gap:.7rem;align-items:center;max-width:42rem;width:100%;margin:1.2rem 0 1.8rem;padding:.8rem 1rem;border:1px solid var(--hair);border-radius:.6rem;background:var(--panel)}
+.intro .demo-link label{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite);white-space:nowrap}
+.intro .demo-link input{flex:1;min-width:0;border:1px solid var(--hair);border-radius:.45rem;padding:.65rem .75rem;font:inherit;background:var(--paper);color:var(--ink)}
+.intro .demo-link button{border:0;border-radius:.45rem;padding:.65rem .95rem;font:inherit;font-weight:600;background:var(--patch);color:var(--paper);cursor:pointer}
+.intro .demo-link button:hover{filter:brightness(.95)}
+.steps{list-style:none;margin:2rem 0;padding:0;border-top:1px solid var(--hair)}
+.steps li{
+  display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;
+  padding:.9rem 0;border-bottom:1px solid var(--hair);
+}
+.steps code{background:none;padding:0;color:var(--patch)}
+.steps span{font-family:var(--sans);font-size:.92rem}
+
+footer{
+  flex:0 0 auto;
+  border-top:1px solid var(--hair);
+  margin-top:4rem;
+  padding-block:1.6rem 3rem;
+  font-family:var(--sans);font-size:.75rem;color:var(--graphite);
+}
+footer p{margin:0 0 .4rem}
+footer a{color:var(--graphite)}
+/* Each sentence wraps as one unit. They sit on a single line when there is
+   room and stack into three when there is not. */
+footer .fpart{display:inline-block;margin-right:.4rem}
+/* The publisher's own footer, set in the reading face and a shade darker
+   than the attribution line beneath it. */
+.sitefoot{
+  font-family:var(--serif);font-size:.95rem;line-height:1.55;
+  color:var(--ink);max-width:42rem;
+  margin:0 0 1.1rem;padding-bottom:1.1rem;
+  border-bottom:1px solid var(--hair);
+}
+.sitefoot p{margin:0 0 .6rem}
+.sitefoot p:last-child{margin-bottom:0}
+footer .fpart:last-child{margin-right:0}
+
+/* The gutter offset only fits once the viewport clears the column plus
+   both margins; below that it would push the page sideways. */
+.intro .hero{
+  display:flex;align-items:center;gap:.9rem;
+  margin:2.2rem 0 1.1rem;
+}
+.intro .hero-mark{
+  display:flex;align-items:center;justify-content:center;
+  width:2.4rem;height:2.4rem;flex:none;
+  color:var(--ink);
+}
+.intro .hero-mark svg{display:block;width:100%;height:100%}
+.intro .hero h1{margin:0;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.1}
+@media (max-width:62rem){ .drop{margin-right:0} }
+@media (max-width:34rem){
+  :root{--pad:1.1rem}
+  .pages{display:none}
+  .drop .inpanel{display:block}
+  .intro h1{font-size:2rem}
+  .item a{font-size:1.15rem}
+  .article h1{font-size:1.75rem}
+  .pager{flex-direction:column;gap:1.5rem}
+  .pager a{max-width:100%}
+  .pager .next{text-align:left;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<style>
+/* Embedded repository viewer: Stream supplies the surrounding site navigation. */
+body > nav.bar, body > footer, #masthead, .back { display:none !important; }
+body { padding-top:0 !important; min-height:0 !important; background:#f4f3ec !important; }
+html { overflow:visible !important; scrollbar-gutter:auto !important; }
+:root { color-scheme:light; --paper:#f4f3ec; --panel:#DEE1DC; --ink:#14181A; --graphite:#5C6562; --hair:#C6CAC4; --patch:#1C5A4E; --lamp:#C4342A; }
+@media (prefers-color-scheme:dark) { :root { --paper:#f4f3ec; --panel:#DEE1DC; --ink:#14181A; --graphite:#5C6562; --hair:#C6CAC4; --patch:#1C5A4E; --lamp:#C4342A; } }
+main.col { padding-top:0 !important; }
+</style>
+</head>
+<body>
+
+<nav class="bar" hidden id="bar">
+  <svg class="mark" viewBox="24.3 42.6 137.8 140.1" aria-hidden="true" fill="currentColor">
+      <path d="m 42.65,79.85 -9.3,43.95 c -1.5,6.75 -1.5,7.2 -1.5,9.6 0,6 2.85,9.15 8.1,9.15 5.55,0 11.55,-2.7 19.95,-8.85 l 11.55,-8.55 -1.95,-3.9 -8.4,6 c -3.3,2.4 -5.25,3.15 -7.95,3.15 -2.85,0 -3.75,-1.05 -3.75,-4.2 0,-3.15 0.45,-6.45 1.35,-10.8 L 58.4,79.85 h 7.05 c 6.45,0 9.45,0.15 13.8,0.75 l 2.1,-8.4 -0.9,-0.75 -20.1,0.75 1.95,-8.4 c 1.05,-4.5 2.25,-8.7 4.65,-17.4 l -1.5,-1.8 -9.9,3.6 c -3,1.05 -5.25,1.65 -8.55,2.1 v 2.4 c 0,4.05 -0.45,7.5 -2.4,18.3 l -17.25,4.8 -1.05,4.05 z"/>
+      <path d="m 81.04989,180.65 c 1.95,-0.3 2.55,-0.45 4.8,-1.05 6.45,-1.35 9.3,-1.8 12,-2.1 0.6,-9.15 1.8,-14.7 7.2,-36 3.15,0.75 5.25,1.05 8.4,1.05 4.95,0 9.15,-0.9 12.9,-2.55 4.05,-1.95 12,-7.5 17.7,-12.3 9.75,-8.4 16.05,-25.35 16.05,-43.2 0,-9.9 -2.85,-14.85 -8.4,-14.85 -7.05,0 -14.1,3.15 -22.2,9.9 -6.45,5.55 -10.5,10.65 -17.55,22.5 l 1.35,-6.15 c 1.35,-5.85 2.1,-9 2.25,-9.75 1.2,-6.45 1.65,-9.15 1.65,-11.85 0,-3 -1.35,-4.65 -4.05,-4.65 -3.75,0 -8.55,2.25 -15.3,7.35 l -12.6,9.3 1.95,4.05 4.8,-3.3 c 2.4,-1.65 4.5,-2.55 6.15,-2.55 1.05,0 1.65,0.75 1.65,2.4 0,3.9 -1.8,15.75 -3.6,23.4 l -11.85,51 c -1.95,8.25 -3,12.3 -4.8,18.3 z m 27.9,-58.8 c 2.4,-10.5 4.2,-15.15 9.3,-22.95 7.05,-10.8 15,-17.55 20.55,-17.55 2.85,0 4.2,3 4.2,8.55 0,10.65 -4.35,27 -10.05,37.2 -2.85,5.1 -7.2,8.1 -12,8.1 -4.8,0 -9,-1.2 -14.1,-4.05 z"/>
+  </svg>
+  <div class="col">
+    <a class="brand" id="brand" href="./">Telepatch</a>
+    <span class="pages" id="pages"></span>
+    <span class="navtools">
+    <button class="catbtn" id="catbtn" aria-expanded="false" aria-controls="drop">Categories</button>
+    <span class="sep" id="sep"></span>
+    <button class="globe" id="globe" aria-expanded="false" aria-controls="elsedrop"
+            title="Elsewhere" aria-label="Elsewhere">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05"
+           stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <ellipse cx="12" cy="12" rx="4" ry="9"/>
+        <ellipse cx="12" cy="12" rx="9" ry="4"/>
+        <circle class="node" cx="16.6" cy="7.9" r="1.7"/>
+        <circle class="node" cx="7.2" cy="11.9" r="1.7"/>
+        <circle class="node" cx="13" cy="17.4" r="1.7"/>
+      </svg>
+    </button>
+    </span>
+    <div class="drop" id="drop"></div>
+    <div class="drop" id="elsedrop"></div>
+  </div>
+</nav>
+
+<main class="col" id="main">
+  <div id="masthead">
+    <pre class="boot" id="boot" aria-live="polite"></pre>
+    <p class="sitemeta" id="sitemeta" hidden></p>
+  </div>
+  <div id="view"></div>
+</main>
+
+<footer class="col" id="foot" hidden></footer>
+
+<script>
+(() => {
+"use strict";
+
+const API = "https://api.telegra.ph";
+const HOST = "https://telegra.ph";
+const SOURCE = "https://github.com/babbworks/telepatch";
+const BOT = "https://t.me/telepatchbot";
+const TELEGRAPH_API = "https://telegra.ph/api";
+
+/* Destination for the word "Assembled" in the footer — the page explaining
+   that these pages are built in the reader's browser. Empty until the
+   Telepatch project site exists; the word stays plain text until then, so
+   there is never a dead link. */
+const ASSEMBLED = "";
+
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, REDUCED ? 0 : ms));
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+/* ---------- routing ----------
+   #master                                        the index
+   #master/article                                one Telegraph article
+   #master/article/section                        a heading within it
+   #master/github.com/o/r                         a repository's README
+   #master/github.com/o/r/blob/HEAD/src/x.py      one file
+   #master/github.com/o/r/tree/HEAD/src           a directory listing
+
+   A GitHub resource is written the way github.com writes it, so its
+   separators are real "/" characters and the address is legible on sight.
+   The first version packed the whole thing into a single segment —
+   "gh:owner/repo" with the slashes percent-escaped — which broke as soon as
+   anything in the chain decoded %2F back to "/": a terminal, a chat client,
+   a URL normaliser. The route then split at the wrong places and the site
+   went looking for a Telegraph page called "gh:owner". Structural slashes
+   cannot be corrupted that way.
+
+   Internally a resource is still "gh:owner/repo/path" for a file and
+   "ght:owner/repo/dir" for a listing. Only the URL spelling changes. */
+
+/* ---------- pure: github ---------- */
+/* Everything between these markers is pure: no DOM, no fetch, no state. It
+   is sliced out and evaluated on its own by tests/site/extract.mjs, which is
+   only possible while that stays true. Anything needing a document or a
+   network belongs below the closing marker. */
+
+const GH_HOST = "github.com";
+
+const isGh = path => typeof path === "string" && path.startsWith("gh:");
+const isTree = path => typeof path === "string" && path.startsWith("ght:");
+const isResource = path => isGh(path) || isTree(path);
+
+/* "gh:owner/repo" and nothing further is a repository; anything longer is
+   one file inside one. A section suffix is cut first, so a repository's
+   Development page still counts as that repository on the index rather
+   than being mistaken for a file. */
+const isRepoPath = path =>
+  isGh(path) && path.slice(3).split("@")[0].split("/").length === 2;
+
+/* The sections of a repository, spelled the way github.com spells them, so
+   that putting "https://" in front of any of these routes lands on the same
+   thing at the source. There is deliberately no "readme": github has no such
+   path, and the README lives beneath Overview as it does there. */
+const GH_SECTIONS = ["issues", "releases", "pulse"];
+
+// URL segments (after the master) -> internal resource id, else null.
+function ghFromParts(parts) {
+  // Links written before this change arrive either whole or, if something
+  // decoded the escaped slashes, already split. Either way, rejoining is
+  // right: no Telegraph path begins "gh:".
+  const first = parts[0] || "";
+  if (first.startsWith("gh:") || first.startsWith("ght:")) return parts.join("/");
+
+  if (first !== GH_HOST || parts.length < 3) return null;
+  const owner = parts[1], repo = parts[2];
+  const base = "gh:" + owner + "/" + repo;
+  const kind = parts[3];                  // "blob", "tree", a section, or nothing
+
+  if (kind === "tree") {
+    const rest = parts.slice(5).join("/"); // parts[4] is the git ref
+    return "ght:" + owner + "/" + repo + (rest ? "/" + rest : "");
+  }
+  if (kind === "blob") {
+    const rest = parts.slice(5).join("/");
+    return rest ? base + "/" + rest : base;
+  }
+
+  // A section carries no git ref, so nothing is skipped here: in
+  // "issues/144" the 144 is the section's argument, not a path under a ref.
+  if (GH_SECTIONS.includes(kind)) {
+    const arg = parts[4];
+    return base + "@" + kind + (arg ? "/" + arg : "");
+  }
+
+  // Any other github path — /settings, /actions, /wiki — is not something
+  // this site renders. Landing on the repository beats a dead page.
+  return base;
+}
+
+/* Internal resource id -> URL segments. The ref is spelled out as HEAD so
+   that putting "https://" in front of the result is a working github.com
+   address — the same page, at the source. */
+function ghToParts(resource) {
+  if (isTree(resource)) {
+    const [owner, repo, ...rest] = resource.slice(4).split("/");
+    return [GH_HOST, owner, repo, "tree", "HEAD", ...rest];
+  }
+
+  const at = resource.indexOf("@");
+  if (at >= 0) {
+    const [owner, repo] = resource.slice(3, at).split("/");
+    return [GH_HOST, owner, repo, ...resource.slice(at + 1).split("/")];
+  }
+
+  const [owner, repo, ...rest] = resource.slice(3).split("/");
+  return rest.length ? [GH_HOST, owner, repo, "blob", "HEAD", ...rest]
+                     : [GH_HOST, owner, repo];
+}
+
+/* A resource id -> which repository, which section, and its argument.
+   Returns null for anything that is not a repository page: a file or a
+   directory is content, not a section of the dashboard. */
+function ghSection(resource) {
+  if (!isGh(resource)) return null;
+
+  const at = resource.indexOf("@");
+  const head = at < 0 ? resource.slice(3) : resource.slice(3, at);
+  if (head.split("/").length !== 2) return null;   // a path to a file
+
+  if (at < 0) return { repo: head, section: "overview", arg: null };
+
+  const [name, arg = null] = resource.slice(at + 1).split("/");
+  const section = name === "issues" && arg ? "issue" : name;
+  return { repo: head, section, arg };
+}
+
+/* A GitHub token is recognised by its shape, the same way the bot
+   recognises a pasted Telegraph token. gho_ is what `gh auth token` hands
+   out and carries write access to private repositories; github_pat_ is the
+   fine-grained kind that can be scoped to public reads. The difference is
+   worth saying out loud to whoever pastes one. */
+const GH_TOKEN = /^(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})$/;
+
+const looksLikeGhToken = text =>
+  typeof text === "string" && GH_TOKEN.test(text.trim());
+
+function ghTokenKind(text) {
+  if (!looksLikeGhToken(text)) return null;
+  return text.trim().startsWith("github_pat_") ? "fine" : "broad";
+}
+
+/* Each of the four calls may have failed on its own, so every source is
+   checked for shape before it is read. A section missing from a page is
+   better than a page that is not there. */
+const listOf = value => (Array.isArray(value) ? value : []);
+
+/* In GitHub's REST API a pull request is an issue carrying a pull_request
+   key, so one call answers both and the split happens here rather than in a
+   second request. */
+function splitIssues(list) {
+  const all = listOf(list);
+  return {
+    issues: all.filter(i => !i.pull_request),
+    pulls: all.filter(i => !!i.pull_request)
+  };
+}
+
+const labelsOf = i => (i.labels || []).map(l => (typeof l === "string" ? l : l.name));
+
+const authorOf = i => ((i && i.user) || {}).login || "";
+
+/* GitHub's `state` is only ever open or closed, which flattens four things
+   a reader needs kept apart: a merged pull request is not a rejected one,
+   and an issue closed as not planned is not a job done. Every one of these
+   is already in the payload; showing "closed" for all of them is the
+   display being wrong rather than merely thin. */
+function issueState(i) {
+  const item = i || {};
+  const pr = item.pull_request;
+
+  if (pr && pr.merged_at) return "merged";
+  if (pr && item.draft && item.state !== "closed") return "draft";
+  if (item.state === "closed") {
+    return item.state_reason === "not_planned" ? "not planned" : "closed";
+  }
+  return "open";
+}
+
+/* The only signal of enthusiasm GitHub gives, and it arrives with the
+   issue. Only reactions somebody actually left are listed — a row of
+   zeroes says nothing and costs a line. */
+const REACTIONS = [
+  ["+1", "👍"], ["heart", "❤️"], ["hooray", "🎉"], ["rocket", "🚀"],
+  ["eyes", "👀"], ["laugh", "😄"], ["confused", "😕"], ["-1", "👎"]
+];
+
+function reactionsOf(i) {
+  const r = (i || {}).reactions;
+  if (!r) return [];
+
+  return REACTIONS
+    .map(([key, glyph]) => [glyph, r[key] || 0])
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1]);
+}
+
+/* Sections are named for what somebody wants — bugs, ideas, what is done —
+   rather than for the query that finds them. A repository whose labels do
+   not match simply shows fewer of them; Open and Completed always work,
+   because state exists everywhere. */
+const SECTION_RULES = [
+  { key: "roadmap",   name: "Roadmap",       label: "roadmap", state: "open" },
+  { key: "bugs",      name: "Bugs",          label: "bug",     state: "open" },
+  { key: "features",  name: "Features",      label: "feature", state: "open" },
+  { key: "ideas",     name: "Ideas",         label: "idea",    state: "open" },
+  { key: "docs",      name: "Documentation", label: "docs",    state: "open" },
+  { key: "open",      name: "Open",          label: null,      state: "open" },
+  { key: "completed", name: "Completed",     label: null,      state: "closed" }
+];
+
+function deriveSections(issues) {
+  const all = listOf(issues);
+
+  return SECTION_RULES
+    .map(rule => ({
+      key: rule.key,
+      name: rule.name,
+      label: rule.label,
+      items: all.filter(i =>
+        i.state === rule.state &&
+        (rule.label === null || labelsOf(i).includes(rule.label)))
+    }))
+    .filter(section => section.items.length > 0);
+}
+
+/* "is:open", "label:bug" and bare words in one field. The prefixes are
+   understood so that somebody who knows them is not slowed down; nobody is
+   ever required to type one. */
+function parseFilterText(text) {
+  const out = { state: null, milestone: null, author: null, labels: [], words: [] };
+
+  for (const term of String(text || "").trim().split(/\s+/).filter(Boolean)) {
+    const [head, ...tail] = term.split(":");
+    const value = tail.join(":");
+    const key = head.toLowerCase();
+
+    if (value && key === "is") out.state = value.toLowerCase();
+    else if (value && key === "label") out.labels.push(value.toLowerCase());
+    else if (value && key === "milestone") out.milestone = value;
+    else if (value && (key === "author" || key === "by")) out.author = value.replace(/^@/, "");
+    else out.words.push(term.toLowerCase());
+  }
+
+  return out;
+}
+
+function filterIssues(issues, filter) {
+  const all = listOf(issues);
+  const f = filter || {};
+  const typed = parseFilterText(f.text);
+
+  const state = typed.state || f.state || "all";
+  const labels = [...(f.labels || []), ...typed.labels].map(l => l.toLowerCase());
+  const milestone = typed.milestone || f.milestone || null;
+  const author = (typed.author || f.author || "").toLowerCase();
+
+  return all.filter(i => {
+    if (state !== "all" && i.state !== state) return false;
+
+    const mine = labelsOf(i).map(l => l.toLowerCase());
+    if (labels.length && !labels.every(l => mine.includes(l))) return false;
+
+    if (milestone && (!i.milestone || i.milestone.title !== milestone)) return false;
+
+    if (author && authorOf(i).toLowerCase() !== author) return false;
+
+    if (typed.words.length) {
+      const hay = (i.title + " " + mine.join(" ")).toLowerCase();
+      if (!typed.words.every(w => hay.includes(w))) return false;
+    }
+
+    return true;
+  });
+}
+
+/* Both the facets and the field narrow the same set, so a facet's count is
+   what would remain if it were applied as well. A facet that falls to zero
+   is still listed — the rail keeps its shape, and the reader can see what
+   their typing excluded rather than watching options vanish. */
+function facetCounts(issues, filter) {
+  const all = listOf(issues);
+  const f = filter || {};
+  const countWith = extra => filterIssues(all, { ...f, ...extra }).length;
+
+  const labels = {};
+  for (const i of all) for (const l of labelsOf(i)) labels[l] = 0;
+  for (const l of Object.keys(labels)) {
+    labels[l] = countWith({ labels: [...(f.labels || []), l] });
+  }
+
+  const milestones = {};
+  for (const i of all) if (i.milestone) milestones[i.milestone.title] = 0;
+  for (const m of Object.keys(milestones)) milestones[m] = countWith({ milestone: m });
+
+  /* Authors are a facet like any other, but there can be a hundred of them
+     where there are a dozen labels. The rail shows the busiest; the field
+     takes "author:" for anybody else. */
+  const authors = {};
+  for (const i of all) { const a = authorOf(i); if (a) authors[a] = 0; }
+  for (const a of Object.keys(authors)) authors[a] = countWith({ author: a });
+
+  return {
+    state: {
+      open: countWith({ state: "open" }),
+      closed: countWith({ state: "closed" }),
+      all: countWith({ state: "all" })
+    },
+    labels,
+    milestones,
+    authors
+  };
+}
+
+/* One chronological stream instead of four lists. A commit, an issue, a
+   pull request and a release are the same kind of event to somebody asking
+   what has been happening here lately. */
+function mergeActivity(sources) {
+  const s = sources || {};
+  const out = [];
+
+  for (const c of listOf(s.commits)) {
+    const info = c.commit || {};
+    out.push({
+      kind: "commit",
+      id: String(c.sha || "").slice(0, 7),
+      title: String(info.message || "").split("\n")[0],
+      when: (info.author || {}).date || ""
+    });
+  }
+
+  for (const i of listOf(s.issues)) {
+    out.push({
+      kind: i.pull_request ? "pull" : "issue",
+      id: "#" + i.number,
+      title: i.title || "",
+      when: i.created_at || ""
+    });
+  }
+
+  for (const r of listOf(s.releases)) {
+    out.push({
+      kind: "release",
+      id: r.tag_name || "",
+      title: r.name || r.tag_name || "",
+      when: r.published_at || r.created_at || ""
+    });
+  }
+
+  // ISO 8601 in UTC sorts correctly as text, which is why no date is parsed
+  // here. One without a date is dropped rather than sorted arbitrarily.
+  return out.filter(e => e.when).sort((a, b) => (a.when < b.when ? 1 : -1));
+}
+
+/* /contributors would be a fifth call for one line of the facts rail. The
+   authors of the commits already in hand answer the question well enough,
+   and the rail says "recent" so the number is not claimed to be more. */
+function deriveContributors(commits) {
+  const tally = new Map();
+
+  for (const c of listOf(commits)) {
+    const name = ((c.commit || {}).author || {}).name;
+    if (name) tally.set(name, (tally.get(name) || 0) + 1);
+  }
+
+  return [...tally.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+function countSince(commits, iso) {
+  return listOf(commits).filter(c => {
+    const when = ((c.commit || {}).author || {}).date;
+    return when && when >= iso;
+  }).length;
+}
+
+/* ---------- end pure ---------- */
+
+function route() {
+  let h = location.hash.replace(/^#/, "").trim();
+  h = h.split("?")[0].replace(/^https?:\/\/telegra\.ph\//i, "");
+
+  // A second "#" carries a heading, exactly as it would on github.com.
+  // location.hash keeps everything after the first one, so this one is ours.
+  let anchor = null;
+  const cut = h.indexOf("#");
+  if (cut >= 0) { anchor = h.slice(cut + 1) || null; h = h.slice(0, cut); }
+
+  h = h.replace(/^\/+|\/+$/g, "");
+  if (!h) return {};
+
+  // Decoded per segment, not all at once, so an escaped "/" inside a
+  // filename can never be mistaken for a separator.
+  const parts = h.split("/").map(part => {
+    try { return decodeURIComponent(part); } catch (err) { return part; }
+  }).filter(Boolean);
+
+  const master = parts[0];
+  const resource = ghFromParts(parts.slice(1));
+  if (resource) return { master, article: resource, anchor };
+
+  // A heading also still reads as a third segment, the form this site used
+  // first, so links already shared keep working.
+  return { master, article: parts[1] || null, anchor: anchor || parts[2] || null };
+}
+
+/* A heading in a Telegraph article is a third path segment rather than a
+   normal "#id" fragment, because the fragment is already carrying the
+   route. A GitHub resource has no segment left to spare — it has claimed
+   everything after "github.com" — so its headings use the second "#",
+   which is where a reader would expect to find them anyway. */
+const link = (master, article, anchor) => {
+  const parts = [master];
+  if (article) parts.push(...(isResource(article) ? ghToParts(article) : [article]));
+  if (anchor && !isResource(article)) parts.push(anchor);
+
+  const base = "#" + parts.filter(Boolean).map(encodeURIComponent).join("/");
+  return anchor && isResource(article)
+    ? base + "#" + encodeURIComponent(anchor)
+    : base;
+};
+
+/* ---------- Telegraph helpers ---------- */
+
+const cache = new Map();
+
+/* A Map dies with the page, so a reload spends every request again. That
+   is merely wasteful for a Telegraph page and actually costly for a
+   GitHub tree, which is the one rate-limited call here - 60 an hour, and
+   a reader who refreshes twice has spent three of them.
+
+   sessionStorage lasts the life of the tab and no longer, which is the
+   right lifetime: long enough to survive a reload, short enough that
+   nobody is reading a stale repository tomorrow. It throws in Safari's
+   private mode and when full, so every use is guarded and failure just
+   means the request happens again. */
+const KEEP = "tp:";
+const KEEP_MAX = 512 * 1024;
+
+function remember(key, value) {
+  try {
+    const text = JSON.stringify(value);
+
+    // A big repository's tree can be well over a megabyte, and filling
+    // the quota would evict everything else. Memory still holds it.
+    if (text.length <= KEEP_MAX) sessionStorage.setItem(KEEP + key, text);
+
+  } catch (err) {
+    // Private mode, quota, disabled storage. None of it is worth a word
+    // to the reader: the page works, it is just less quick.
+  }
+}
+
+function recall(key) {
+  try {
+    const text = sessionStorage.getItem(KEEP + key);
+    return text ? JSON.parse(text) : null;
+
+  } catch (err) {
+    return null;
+  }
+}
+
+/* Memory first, then the tab's store, then the network.
+
+   Only what is rate limited earns a place in the store. A Telegraph page
+   is content its publisher edits, and holding one for the life of a tab
+   meant a reader who reloaded after an edit still saw the old page - the
+   globe stayed dim on a site that had just been pointed somewhere. The
+   GitHub tree is the opposite: 60 an hour, and a repository's shape does
+   not change while somebody reads it. */
+function cached(key, persist) {
+  if (cache.has(key)) return cache.get(key);
+
+  if (!persist) return null;
+
+  const kept = recall(key);
+  if (kept) cache.set(key, kept);
+
+  return kept;
+}
+
+function keep(key, value, persist) {
+  cache.set(key, value);
+  if (persist) remember(key, value);
+  return value;
+}
+
+async function getPage(path) {
+  const kept = cached(path);
+  if (kept) return kept;
+
+  const res = await fetch(
+    API + "/getPage?return_content=true&path=" + encodeURIComponent(path)
+  );
+  const raw = await res.text();
+  const data = JSON.parse(raw);
+  if (!data.ok) throw new Error(data.error || "unavailable");
+
+  data.result._bytes = raw.length;
+  data.result._status = res.status;
+
+  return keep(path, data.result);
+}
+
+/* Only schemes that cannot execute. A javascript: href used to be defused
+   by accident here — it failed the http test and got HOST glued to the
+   front — which worked but was not a decision. Anything with a scheme we
+   do not allow is now refused outright, and callers skip the attribute. */
+const SAFE_SCHEME = /^(?:https?:|mailto:)/i;
+
+const absolute = href => {
+  /* Control characters go first. A browser strips tabs, newlines and
+     carriage returns before it parses a URL, so "java<TAB>script:" reaches
+     the parser as "javascript:" while sailing past any scheme test that
+     did not strip them too. Removing them here means the test below sees
+     what the browser will see, rather than what the page said.
+
+     Such a href was already harmless, because an unrecognised scheme fell
+     through to the relative branch and came back prefixed with the host.
+     But it was harmless by accident, and the next person to touch that
+     branch would not have known they were holding it up. */
+  const value = String(href == null ? "" : href)
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .trim();
+
+  if (!value) return "";
+  if (SAFE_SCHEME.test(value)) return value;
+  if (value.startsWith("/")) return HOST + value;
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(value)) return "";
+  return HOST + "/" + value;
+};
+
+/* A telegra.ph article link becomes an internal route so readers stay here.
+   File and embed URLs are assets, not pages, and are left alone. */
+function internalPath(href) {
+  const abs = absolute(href);
+  if (!abs || !abs.startsWith(HOST + "/")) return null;
+  const rest = abs.slice(HOST.length + 1);
+  if (!rest || rest.startsWith("file/") || rest.startsWith("embed/")) return null;
+  return rest.split(/[?#]/)[0];
+}
+
+/* ---------- GitHub as a second kind of resource ----------
+
+   A repository link means "the README is the content", which is the
+   convention GitHub itself uses. A file link means that file. Either way
+   it is fetched when the reader opens it, so the article is whatever the
+   repository says today rather than a copy taken once.
+
+   raw.githubusercontent.com sends access-control-allow-origin:* and is not
+   rate limited, so this stays serverless. The API is touched only to learn
+   a README's filename when it is not README.md, and that is 60/hour. */
+
+const GH_PAGE = /^https?:\/\/(?:www\.)?github\.com\/([^/\s]+)\/([^/\s#?]+?)(?:\.git)?(?:\/(?:blob|tree)\/[^/]+\/(.+?))?\/?$/i;
+const GH_RAW = /^https?:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/[^/]+\/(.+)$/i;
+
+function ghResource(url) {
+  const raw = GH_RAW.exec(url);
+  if (raw) return "gh:" + raw[1] + "/" + raw[2] + "/" + raw[3];
+  const page = GH_PAGE.exec(url);
+  if (!page) return null;
+  return "gh:" + page[1] + "/" + page[2] + (page[3] ? "/" + page[3] : "");
+}
+
+// isGh, isTree, isResource and isRepoPath are defined in the pure region
+// above, beside the routing that uses them.
+
+/* Files that are not worth fetching as text. */
+const BINARY = new Set(["png","jpg","jpeg","gif","webp","ico","bmp","pdf","zip",
+  "gz","tar","woff","woff2","ttf","otf","eot","mp3","mp4","mov","wav","exe",
+  "dll","so","dylib","o","a","class","jar","wasm","psd","sketch"]);
+const IMAGE = new Set(["png","jpg","jpeg","gif","webp","ico","bmp","svg"]);
+const MARKDOWN = new Set(["md","markdown","mdown","mkd"]);
+const extOf = name => name.split(".").pop().toLowerCase();
+
+// Anything past this is linked to rather than pulled into the page.
+const MAX_FILE = 400 * 1024;
+
+/* One request returns a whole repository's structure, even a large one -
+   cpython's 6,435 entries come back untruncated. It is the only rate
+   limited call in the whole feature (60/hour), so it is cached and every
+   file afterwards comes from raw, which has no limit at all. */
+/* The token raises the ceiling from 60 requests an hour to 5,000. It does
+   not change what is asked for: the same calls are made either way. It
+   lives in sessionStorage, so it dies with the tab, and it is sent to
+   api.github.com and nowhere else. */
+const GH_TOKEN_KEY = "ghtoken";
+
+const ghToken = () => {
+  try { return sessionStorage.getItem(KEEP + GH_TOKEN_KEY) || null; }
+  catch (err) { return null; }
+};
+
+const ghAuth = () => {
+  const token = ghToken();
+  return token ? { headers: { Authorization: "Bearer " + token } } : undefined;
+};
+
+/* Its own type, so a pane can tell "the budget is gone" from "GitHub had
+   nothing", and offer the token box for the one and not the other. */
+class RateLimited extends Error {
+  constructor() {
+    super("GitHub is rate limiting this browser — try again in an hour, " +
+          "or paste a token to raise the limit");
+  }
+}
+
+async function ghApi(path) {
+  const key = "api:" + path;
+
+  const kept = cached(key, true);
+  if (kept) return kept;
+
+  const res = await fetch("https://api.github.com" + path, ghAuth());
+
+  // 403 and 429 both mean the budget is gone. 401 means the token itself
+  // was refused, and saying so is more use than saying "rate limited".
+  if (res.status === 401) throw new Error("that token was refused by GitHub");
+  if (res.status === 403 || res.status === 429) throw new RateLimited();
+  if (!res.ok) throw new Error("GitHub had nothing at " + path);
+
+  return keep(key, await res.json(), true);
+}
+
+/* The four calls a repository page costs, asked for at once. Each is
+   allowed to fail on its own: a reader who has run out of budget still gets
+   every section whose data arrived, and the README always, because that
+   comes from raw and is not rate limited at all. */
+/* The conversation on one issue. The only call in this feature spent on a
+   reader's behalf after arrival, which is why it is asked for rather than
+   fetched: the button says what it costs before it is pressed. */
+const ghComments = (repo, number) =>
+  ghApi("/repos/" + repo + "/issues/" + number + "/comments?per_page=100");
+
+async function ghRepoData(repo) {
+  const ask = path => ghApi("/repos/" + repo + path).catch(err => ({ error: err }));
+
+  const [meta, issues, releases, commits] = await Promise.all([
+    ask(""),
+    ask("/issues?state=all&per_page=100"),
+    ask("/releases?per_page=100"),
+    ask("/commits?per_page=100")
+  ]);
+
+  return { meta, issues, releases, commits };
+}
+
+async function ghTree(owner, repo) {
+  const key = "tree:" + owner + "/" + repo;
+
+  const kept = cached(key, true);
+  if (kept) return kept;
+
+  const res = await fetch("https://api.github.com/repos/" + owner + "/" +
+    repo + "/git/trees/HEAD?recursive=1", ghAuth());
+
+  if (res.status === 403 || res.status === 429) throw new RateLimited();
+  if (!res.ok) throw new Error("could not read that repository");
+
+  const data = await res.json();
+
+  // Only what a listing needs. The API sends a mode, a sha and a URL for
+  // every entry, which on a large repository is most of the payload and
+  // none of the use.
+  const entries = (data.tree || []).map(item => ({
+    path: item.path, type: item.type, size: item.size,
+  }));
+
+  return keep(key, { entries, truncated: !!data.truncated }, true);
+}
+
+async function ghFetch(resource) {
+  const [owner, repo, ...rest] = resource.slice(3).split("/");
+  const file = rest.join("/");
+  const raw = name =>
+    "https://raw.githubusercontent.com/" + owner + "/" + repo + "/HEAD/" + name;
+
+  if (file) {
+    const ext = extOf(file);
+
+    if (BINARY.has(ext)) {
+      return { binary: true, image: IMAGE.has(ext), name: file, owner, repo,
+               file: true, src: raw(file) };
+    }
+
+    const res = await fetch(raw(file));
+    if (!res.ok) throw new Error("that file is not in the repository");
+
+    const text = await res.text();
+
+    if (text.length > MAX_FILE) {
+      return { tooBig: true, name: file, owner, repo, file: true, src: raw(file) };
+    }
+
+    return { text, name: file, owner, repo, file: true,
+             code: !MARKDOWN.has(ext) };
+  }
+
+  let res = await fetch(raw("README.md"));
+  if (res.ok) return { text: await res.text(), name: "README.md", owner, repo };
+
+  /* Not README.md. The tree already names every file in the repository, so
+     the name is read from there rather than bought from /readme — one call
+     either way, and the tree is wanted the moment Code is opened anyway.
+     Only the root is considered: a readme inside a folder is that folder's,
+     not the repository's. */
+  const tree = await ghTree(owner, repo);
+  const found = (tree.entries || []).find(e =>
+    e.type === "blob" && e.path.indexOf("/") === -1 && /^readme(\.|$)/i.test(e.path));
+
+  if (!found) throw new Error("no README in that repository");
+
+  res = await fetch(raw(found.path));
+  if (!res.ok) throw new Error("no README in that repository");
+  return { text: await res.text(), name: found.path, owner, repo };
+}
+
+/* ---------- master post parsing ---------- */
+
+const textOf = n =>
+  typeof n === "string" ? n : (n.children || []).map(textOf).join("");
+
+const MONTHS = ["January","February","March","April","May","June","July",
+  "August","September","October","November","December"];
+
+/* Formatted by hand: `new Date("2026-07-27")` parses as UTC and can render
+   a day early west of Greenwich. */
+function fmtDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return "";
+  return +m[3] + " " + MONTHS[+m[2] - 1] + " " + m[1];
+}
+
+function toEntry(href, title, meta, excerpt) {
+  let rest = meta.replace(/^[\s—–\-·|:]+/, "");
+  let date = "";
+  let minutes = 0;
+
+  const stamp = /^(\d{4}-\d{2}-\d{2})\s*[·•,]?\s*/.exec(rest);
+  if (stamp) {
+    date = stamp[1];
+    rest = rest.slice(stamp[0].length);
+  }
+
+  const read = /^(\d+)\s*min\s*[·•,]?\s*/i.exec(rest);
+  if (read) {
+    minutes = +read[1];
+    rest = rest.slice(read[0].length);
+  }
+
+  const cats = rest.split(",").map(s => s.trim()).filter(Boolean);
+
+  const url = absolute(href);
+  if (!url) return null;
+
+  return {
+    title: (title || "").trim() || href,
+    url,
+    path: internalPath(href) || ghResource(url),
+    date,
+    minutes,
+    excerpt: (excerpt || "").trim(),
+    cats
+  };
+}
+
+function collect(nodes, out) {
+  for (const n of nodes || []) {
+    if (typeof n === "string" || !n) continue;
+    const kids = n.children || [];
+    const anchor = kids.find(k => k && typeof k === "object" && k.tag === "a");
+
+    if (anchor && anchor.attrs && anchor.attrs.href) {
+      // A <br> divides the machine-read half from the excerpt.
+      const cut = kids.findIndex(
+        k => k && typeof k === "object" && k.tag === "br");
+      const head = cut === -1 ? kids : kids.slice(0, cut);
+      const tail = cut === -1 ? [] : kids.slice(cut + 1);
+
+      const entry = toEntry(
+        anchor.attrs.href,
+        textOf(anchor),
+        head.filter(k => typeof k === "string").join(" "),
+        tail.map(textOf).join(" ")
+      );
+      if (entry) out.push(entry);
+      continue;
+    }
+    if (n.tag === "a" && n.attrs && n.attrs.href) {
+      const bare = toEntry(n.attrs.href, textOf(n), "");
+      if (bare) out.push(bare);
+      continue;
+    }
+    collect(kids, out);
+  }
+  return out;
+}
+
+/* Two reserved categories. "nav" makes an entry a top-bar page; this one
+   moves it out of the index entirely and into the elsewhere menu - other
+   Telepatch sites, and anything else worth reaching from here.
+
+   A reader cannot enumerate somebody's collections: getPageList needs the
+   token. So these links are authored, never discovered, which is the same
+   reason publishing an index has to be a deliberate act. */
+const SITE = "site";      // another Telepatch publication
+const WEB = "web";        // anywhere else worth reaching
+
+const RESERVED = new Set(["nav", SITE, WEB]);
+
+const isNav = e => e.cats.some(c => c.toLowerCase() === "nav");
+const isElsewhere = e =>
+  e.cats.some(c => c.toLowerCase() === SITE || c.toLowerCase() === WEB);
+const isSite = e => e.cats.some(c => c.toLowerCase() === SITE);
+
+const shown = e => e.cats.filter(c => !RESERVED.has(c.toLowerCase()));
+
+const MARKS = ["Index generated by Telepatch.", "Retired Telepatch index."];
+
+/* How the publisher wants bylines shown, recorded by the bot on the marker
+   line. A page carries only a name and a URL, so this cannot vary per
+   article — it is one choice for the whole publication. */
+const BYLINE_MODES = ["linked", "separate", "plain"];
+
+function readByline(nodes) {
+  for (const n of nodes || []) {
+    const text = textOf(n);
+    if (!text.includes(MARKS[0])) continue;
+    const found = /byline=(\w+)/.exec(text);
+    if (found && BYLINE_MODES.includes(found[1])) return found[1];
+  }
+  return "linked";
+}
+
+/* Split a master post into the publisher's introduction and the index list.
+
+   Entries are collected from the list only. Collecting from the whole page
+   would turn any link in the introduction into a phantom article. A master
+   post written by hand has no list, so it falls back to the old behaviour
+   and simply has no masthead. */
+function parseMaster(content) {
+  const nodes = content || [];
+  const cut = nodes.findIndex(n => n && n.tag === "ul");
+
+  const keep = n => !MARKS.some(m => textOf(n).includes(m));
+
+  const byline = readByline(nodes);
+
+  if (cut === -1) {
+    return { masthead: [], footer: [], byline, entries: collect(nodes, []) };
+  }
+
+  return {
+    masthead: nodes.slice(0, cut).filter(keep),
+    footer: nodes.slice(cut + 1).filter(keep),
+    byline,
+    entries: collect(nodes[cut].children, [])
+  };
+}
+
+/* ---------- syntax highlighting ----------
+
+   highlight.js does the work, served from this site rather than a CDN.
+   The promise is that nothing here reaches a third party, not that the
+   page never loads anything: hljs.min.js is one same-origin request, made
+   the first time somebody opens a code file and never on the index.
+
+   What follows it is a small lexer of our own - comments, strings,
+   numbers, keywords - kept as the fallback for when that script does not
+   arrive. It is worse, and on a site whose point is reading code, worse
+   beats blank. */
+
+const HLJS_SRC = "hljs.min.js";
+let hljsReady = null;
+
+function loadHljs() {
+  if (hljsReady) return hljsReady;
+
+  hljsReady = new Promise(resolve => {
+    if (window.hljs) { resolve(window.hljs); return; }
+
+    const script = document.createElement("script");
+    script.src = HLJS_SRC;
+    script.onload = () => resolve(window.hljs || null);
+    script.onerror = () => resolve(null);
+    document.head.appendChild(script);
+  });
+
+  return hljsReady;
+}
+
+const HL_LANG = {
+  js: "javascript", mjs: "javascript", cjs: "javascript", jsx: "javascript",
+  ts: "typescript", tsx: "typescript", json: "json",
+  py: "python", rb: "ruby", go: "go", rs: "rust", lua: "lua", r: "r",
+  java: "java", kt: "kotlin", swift: "swift", cs: "csharp", vb: "vbnet",
+  c: "c", h: "c", cpp: "cpp", cc: "cpp", cxx: "cpp", hpp: "cpp",
+  m: "objectivec", mm: "objectivec", php: "php", pl: "perl", pm: "perl",
+  sh: "bash", bash: "bash", zsh: "bash", ksh: "bash",
+  css: "css", scss: "scss", sass: "scss", less: "less",
+  html: "xml", htm: "xml", xml: "xml", svg: "xml", rss: "xml",
+  yml: "yaml", yaml: "yaml", ini: "ini", toml: "ini", cfg: "ini", conf: "ini",
+  sql: "sql", md: "markdown", markdown: "markdown",
+  diff: "diff", patch: "diff", graphql: "graphql", gql: "graphql",
+  wat: "wasm", wast: "wasm"
+};
+
+const hlLang = name => {
+  const base = name.split("/").pop().toLowerCase();
+  if (base === "makefile" || base.endsWith(".mk")) return "makefile";
+  if (base === "dockerfile" || base.startsWith(".env")) return "bash";
+  if (base.startsWith(".git") || base === ".editorconfig") return "ini";
+  return HL_LANG[base.split(".").pop()] || null;
+};
+
+/* highlight.js hands back a string of markup rather than nodes. It is
+   parsed inside a <template>, which is inert - nothing in it runs, loads
+   or fires - and then copied across a span-and-text whitelist. So a file
+   in somebody's repository stays a file, and cannot become markup on this
+   page even if the library one day gets its escaping wrong. */
+function hlNodes(html, parent) {
+  const holder = document.createElement("template");
+  holder.innerHTML = html;
+
+  const copy = (from, to) => {
+    for (const node of from.childNodes) {
+      if (node.nodeType === 3) { to.append(node.data); continue; }
+      if (node.nodeType !== 1 || node.tagName !== "SPAN") continue;
+
+      // hljs's whole vocabulary: a token class, a nested-language marker,
+      // and the trailing-underscore modifiers it compounds onto titles.
+      const cls = (node.getAttribute("class") || "").split(/\s+/)
+        .filter(c => /^(?:hljs-[a-z_-]+|language-[a-z0-9+#.-]+|[a-z]+_{1,2})$/.test(c))
+        .join(" ");
+
+      const span = el("span", cls || null);
+      copy(node, span);
+      to.appendChild(span);
+    }
+  };
+
+  copy(holder.content, parent);
+}
+
+/* Measured rather than guessed at. highlight.js itself is quick - 400 kB
+   of Python tokenises in about 200 ms on a laptop - but it produces
+   13,500 spans at that size, and it is building and laying out that many
+   nodes that stalls a phone, not the lexing.
+
+   Past this, the file is shown as plain text: one text node, instant, and
+   still perfectly readable. Colour is a convenience and responsiveness is
+   not. */
+const HL_MAX = 150 * 1024;
+
+async function paintCode(src, name, pre) {
+  if (src.length > HL_MAX) {
+    pre.append(src);
+    return;
+  }
+
+  const lib = await loadHljs();
+  const lang = hlLang(name);
+
+  if (lib && lang && lib.getLanguage(lang)) {
+    try {
+      hlNodes(lib.highlight(src, { language: lang, ignoreIllegals: true }).value, pre);
+      return;
+    } catch (err) {
+      // Fall through: a grammar that throws is not worth an empty page.
+    }
+  }
+
+  highlight(src, langOf(name), pre);
+}
+
+/* ---------- the fallback lexer ----------
+
+   Built as elements, never innerHTML, so a file's contents can never be
+   markup here. */
+
+const K_C = "break case catch class const continue default delete do else export extends finally for function if import in instanceof let new return static super switch this throw try typeof var void while yield async await of";
+const LANGS = {
+  js:   { line: ["//"], block: [["/*", "*/"]], str: ["\"", "'", "`"], kw: K_C },
+  ts:   { line: ["//"], block: [["/*", "*/"]], str: ["\"", "'", "`"], kw: K_C + " interface type enum implements readonly" },
+  json: { line: [], block: [], str: ["\""], kw: "true false null" },
+  py:   { line: ["#"], block: [['\"\"\"', '\"\"\"'], [", "]], str: ["\"", "'"], kw: "and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield True False None self" },
+  sh:   { line: ["#"], block: [], str: ["\"", "'"], kw: "if then else elif fi for while do done case esac function return export local read echo set unset trap exit" },
+  css:  { line: [], block: [["/*", "*/"]], str: ["\"", "'"], kw: "important media supports keyframes import charset font-face root" },
+  html: { line: [], block: [["<!--", "-->"]], str: ["\"", "'"], kw: "" },
+  yaml: { line: ["#"], block: [], str: ["\"", "'"], kw: "true false null yes no on off" },
+  toml: { line: ["#"], block: [], str: ["\"", "'"], kw: "true false" },
+  sql:  { line: ["--"], block: [["/*", "*/"]], str: ["'", "\""], kw: "select from where insert update delete create table drop alter join left right inner outer on group by order having limit offset union values into set null not and or as distinct" },
+  c:    { line: ["//"], block: [["/*", "*/"]], str: ["\"", "'"], kw: "auto break case char const continue default do double else enum extern float for goto if inline int long register return short signed sizeof static struct switch typedef union unsigned void volatile while include define ifdef ifndef endif" },
+  go:   { line: ["//"], block: [["/*", "*/"]], str: ["\"", "`", "'"], kw: "break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var nil true false" },
+  rs:   { line: ["//"], block: [["/*", "*/"]], str: ["\"", "'"], kw: "as break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self static struct super trait true type unsafe use where while async await" },
+  rb:   { line: ["#"], block: [], str: ["\"", "'"], kw: "def end class module if elsif else unless while until for do return yield begin rescue ensure raise require nil true false self attr_accessor" },
+  java: { line: ["//"], block: [["/*", "*/"]], str: ["\"", "'"], kw: "abstract boolean break byte case catch char class const continue default do double else enum extends final finally float for if implements import int interface long new package private protected public return short static super switch this throw throws try void while true false null" }
+};
+
+const EXT = {
+  js: "js", mjs: "js", cjs: "js", jsx: "js", ts: "ts", tsx: "ts",
+  json: "json", py: "py", sh: "sh", bash: "sh", zsh: "sh",
+  css: "css", scss: "css", html: "html", htm: "html", xml: "html", svg: "html",
+  yml: "yaml", yaml: "yaml", toml: "toml", ini: "toml", cfg: "toml",
+  sql: "sql", c: "c", h: "c", cpp: "c", hpp: "c", cc: "c",
+  go: "go", rs: "rs", rb: "rb", java: "java", kt: "java", swift: "java",
+  php: "c", pl: "sh", lua: "c", r: "sh", m: "c"
+};
+
+const langOf = name => {
+  const base = name.split("/").pop().toLowerCase();
+  if (base === "dockerfile" || base === "makefile") return "sh";
+  return EXT[base.split(".").pop()] || null;
+};
+
+const WORD = /[A-Za-z_$]/;
+
+function highlight(src, lang, parent) {
+  const rules = LANGS[lang];
+
+  if (!rules) { parent.append(src); return; }
+
+  const keys = new Set(rules.kw.split(" ").filter(Boolean));
+  let plain = "";
+
+  const flush = () => { if (plain) { parent.append(plain); plain = ""; } };
+  const emit = (cls, text) => { flush(); parent.appendChild(el("span", cls, text)); };
+
+  let i = 0;
+  while (i < src.length) {
+    const rest = src.slice(i);
+
+    const line = rules.line.find(m => rest.startsWith(m));
+    if (line) {
+      const end = src.indexOf("\n", i);
+      const stop = end === -1 ? src.length : end;
+      emit("tk-c", src.slice(i, stop));
+      i = stop;
+      continue;
+    }
+
+    const block = rules.block.find(pair => rest.startsWith(pair[0]));
+    if (block) {
+      const end = src.indexOf(block[1], i + block[0].length);
+      const stop = end === -1 ? src.length : end + block[1].length;
+      emit("tk-c", src.slice(i, stop));
+      i = stop;
+      continue;
+    }
+
+    const quote = rules.str.find(q => rest.startsWith(q));
+    if (quote) {
+      let j = i + quote.length;
+      while (j < src.length) {
+        if (src[j] === "\\") { j += 2; continue; }
+        if (src.startsWith(quote, j)) { j += quote.length; break; }
+        if (src[j] === "\n" && quote !== "`") { break; }
+        j++;
+      }
+      emit("tk-s", src.slice(i, j));
+      i = j;
+      continue;
+    }
+
+    if (/[0-9]/.test(src[i]) && !WORD.test(src[i - 1] || " ")) {
+      let j = i;
+      while (j < src.length && /[0-9a-fA-FxX._]/.test(src[j])) j++;
+      emit("tk-n", src.slice(i, j));
+      i = j;
+      continue;
+    }
+
+    if (WORD.test(src[i])) {
+      let j = i;
+      while (j < src.length && /[A-Za-z0-9_$]/.test(src[j])) j++;
+      const word = src.slice(i, j);
+      if (keys.has(word)) emit("tk-k", word);
+      else plain += word;
+      i = j;
+      continue;
+    }
+
+    plain += src[i];
+    i++;
+  }
+  flush();
+}
+
+/* ---------- Markdown ----------
+
+   Only what a Telegraph page could hold anyway, built as real elements so
+   nothing from a repository is ever interpreted as markup. A README with a
+   <script> in it arrives here as text and leaves as text. */
+
+const MD_INLINE = new RegExp(
+  "`([^`]+)`" +                                  // code
+  "|!\\[([^\\]]*)\\]\\(\\s*([^)\\s]+)[^)]*\\)" +      // image
+  "|\\[([^\\]]*)\\]\\(\\s*([^)\\s]+)[^)]*\\)" +       // link
+  "|\\*\\*([^*]+)\\*\\*|__([^_]+)__" +               // strong
+  "|\\*([^*]+)\\*|_([^_]+)_", "g");                  // emphasis
+
+/* ---------- pure: urls ---------- */
+
+/* Every address that reaches an href or a src in rendered markdown passes
+   through here first, and anything whose scheme is not http, https or
+   mailto leaves as an empty string — which every caller treats as "render
+   the text, make no link". javascript: and data: die here.
+
+   The obvious way round it, hiding a scheme behind a tab or a newline for
+   the URL parser to strip back out, cannot reach this function: the
+   markdown pattern captures the address with [^)\s]+, so whitespace ends
+   the capture before a scheme can be reassembled.
+
+   Fenced because this is the one place a stranger's text becomes a link,
+   and an invariant that matters that much should be pinned by a test
+   rather than by a comment. See tests/site/urls.test.mjs. */
+function mdUrl(raw, base) {
+  const value = String(raw == null ? "" : raw).trim();
+  if (!value || value.startsWith("#")) return "";
+  if (/^(?:https?:|mailto:)/i.test(value)) return value;
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(value)) return "";
+  try { return new URL(value, base).href; } catch (err) { return ""; }
+}
+
+/* ---------- end pure ---------- */
+
+/* Whether an image in markdown becomes an <img> or a link. See the note
+   where renderMarkdown sets it. */
+let mdImages = true;
+
+function mdInline(text, parent, base) {
+  MD_INLINE.lastIndex = 0;
+  let at = 0, m;
+
+  while ((m = MD_INLINE.exec(text))) {
+    if (m.index > at) parent.append(text.slice(at, m.index));
+
+    if (m[1] != null) parent.appendChild(el("code", null, m[1]));
+
+    else if (m[3] != null) {
+      const src = mdUrl(m[3], base);
+
+      if (src && !mdImages) {
+        /* Off for text the publisher did not write. On a public repository
+           anybody may open an issue, and an image in one is a request every
+           reader's browser would make to a host nobody here chose. The
+           address still reaches the reader, as a link they may follow. */
+        const a = el("a", null, m[2] || src);
+        a.href = src; a.target = "_blank"; a.rel = "noopener noreferrer nofollow";
+        parent.appendChild(a);
+
+      } else if (src) {
+        const img = document.createElement("img");
+        img.src = src; img.alt = m[2] || ""; img.loading = "lazy";
+        parent.appendChild(img);
+
+      } else parent.append(m[2] || "");
+    }
+
+    else if (m[5] != null) {
+      const href = mdUrl(m[5], base);
+      if (href) {
+        const a = el("a", null, m[4] || m[5]);
+        a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+        parent.appendChild(a);
+      } else parent.append(m[4] || "");
+    }
+
+    else if (m[6] != null || m[7] != null)
+      parent.appendChild(el("b", null, m[6] != null ? m[6] : m[7]));
+
+    else if (m[8] != null || m[9] != null)
+      parent.appendChild(el("i", null, m[8] != null ? m[8] : m[9]));
+
+    at = m.index + m[0].length;
+  }
+
+  if (at < text.length) parent.append(text.slice(at));
+}
+
+/* A pipe table. Telegraph has no table tag, so one could never be stored
+   in an article — but a GitHub page is rendered here directly, so it is
+   not bound by Telegraph's whitelist. Wide ones scroll inside their own
+   box rather than pushing the page sideways. */
+
+const TABLE_RULE = /^\s*\|?(?:\s*:?-{2,}:?\s*\|)*\s*:?-{2,}:?\s*\|?\s*$/;
+
+function splitRow(line) {
+  let text = line.trim();
+  if (text.startsWith("|")) text = text.slice(1);
+  if (text.endsWith("|")) text = text.slice(0, -1);
+
+  const cells = [];
+  let cell = "";
+
+  // Scanned by hand rather than with a lookbehind, which older Safari
+  // cannot even parse — it would throw before the page ran at all.
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "\\" && text[i + 1] === "|") { cell += "|"; i++; continue; }
+    if (text[i] === "|") { cells.push(cell.trim()); cell = ""; continue; }
+    cell += text[i];
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+
+function alignOf(spec) {
+  const text = spec.trim();
+  const left = text.startsWith(":");
+  const right = text.endsWith(":");
+  if (left && right) return "center";
+  if (right) return "right";
+  return "";
+}
+
+const startsTable = (line, next) =>
+  line && line.includes("|") && next != null && TABLE_RULE.test(next);
+
+function renderTable(header, aligns, rows, parent, base) {
+  const wrap = el("div", "tablewrap");
+  const table = el("table");
+
+  const thead = el("thead");
+  const hrow = el("tr");
+  header.forEach((cell, i) => {
+    const th = el("th");
+    if (aligns[i]) th.style.textAlign = aligns[i];
+    mdInline(cell, th, base);
+    hrow.appendChild(th);
+  });
+  thead.appendChild(hrow);
+  table.appendChild(thead);
+
+  const tbody = el("tbody");
+  for (const row of rows) {
+    const tr = el("tr");
+    for (let i = 0; i < header.length; i++) {
+      const td = el("td");
+      if (aligns[i]) td.style.textAlign = aligns[i];
+      mdInline(row[i] || "", td, base);
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody);
+
+  wrap.appendChild(table);
+  parent.appendChild(wrap);
+}
+
+function renderMarkdown(src, parent, base, opts) {
+  /* Held for the duration of one call rather than threaded through six
+     call sites. Rendering is synchronous from here to the last node, so
+     two of these can never interleave. */
+  mdImages = !(opts && opts.images === false);
+  try {
+    renderMarkdownInner(src, parent, base);
+  } finally {
+    mdImages = true;
+  }
+}
+
+function renderMarkdownInner(src, parent, base) {
+  const lines = String(src).replace(/\r\n?/g, "\n").split("\n");
+  let i = 0;
+
+  const para = buf => {
+    if (!buf.length) return;
+    const p = el("p");
+    mdInline(buf.join(" "), p, base);
+    parent.appendChild(p);
+  };
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (!line.trim()) { i++; continue; }
+
+    if (/^```/.test(line)) {
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      parent.appendChild(el("pre", null, buf.join("\n")));
+      continue;
+    }
+
+    const head = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (head) {
+      const h = el(head[1].length <= 2 ? "h3" : "h4");
+      mdInline(head[2].replace(/\s+#+\s*$/, ""), h, base);
+      parent.appendChild(h);
+      i++;
+      continue;
+    }
+
+    if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+      parent.appendChild(el("hr")); i++; continue;
+    }
+
+    if (/^\s*>\s?/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        buf.push(lines[i++].replace(/^\s*>\s?/, ""));
+      }
+      const q = el("blockquote");
+      renderMarkdown(buf.join("\n"), q, base);
+      parent.appendChild(q);
+      continue;
+    }
+
+    if (startsTable(line, lines[i + 1])) {
+      const header = splitRow(lines[i]);
+      const aligns = splitRow(lines[i + 1]).map(alignOf);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        rows.push(splitRow(lines[i++]));
+      }
+      renderTable(header, aligns, rows, parent, base);
+      continue;
+    }
+
+    const bullet = /^\s*(?:[-*+]|\d+[.)])\s+/;
+    if (bullet.test(line)) {
+      const ordered = /^\s*\d/.test(line);
+      const list = el(ordered ? "ol" : "ul");
+      while (i < lines.length && bullet.test(lines[i])) {
+        const li = el("li");
+        mdInline(lines[i++].replace(bullet, ""), li, base);
+        list.appendChild(li);
+      }
+      parent.appendChild(list);
+      continue;
+    }
+
+    const buf = [];
+    while (i < lines.length && lines[i].trim() &&
+           !/^(?:```|#{1,6}\s|\s*>|\s*(?:[-*+]|\d+[.)])\s)/.test(lines[i]) &&
+           !startsTable(lines[i], lines[i + 1])) {
+      buf.push(lines[i++].trim());
+    }
+    para(buf);
+  }
+}
+
+/* ---------- article rendering ----------
+   Telegraph's own tag whitelist, rebuilt as real elements so the article
+   inherits this site's type instead of an iframe's. */
+
+const OK = new Set(["a","aside","b","blockquote","br","code","em","figcaption",
+  "figure","h3","h4","hr","i","iframe","img","li","ol","p","pre","s","strong",
+  "u","ul","video"]);
+
+function renderNodes(nodes, parent, master) {
+  for (const n of nodes || []) {
+    if (typeof n === "string") {
+      parent.appendChild(document.createTextNode(n));
+      continue;
+    }
+    if (!n || !n.tag) continue;
+    if (!OK.has(n.tag)) { renderNodes(n.children, parent, master); continue; }
+
+    const node = document.createElement(n.tag);
+    const attrs = n.attrs || {};
+
+    if (n.tag === "a" && attrs.href) {
+      const inside = internalPath(attrs.href);
+      if (inside) {
+        node.href = link(master, inside);
+      } else {
+        const href = absolute(attrs.href);
+        if (href) {
+          node.href = href;
+          node.target = "_blank";
+          node.rel = "noopener noreferrer";
+        }
+      }
+    }
+
+    if (attrs.src && (n.tag === "img" || n.tag === "iframe" || n.tag === "video")) {
+      const src = absolute(attrs.src);
+      if (!src) continue;
+      node.src = src;
+      if (n.tag === "img") { node.loading = "lazy"; node.alt = ""; }
+      if (n.tag === "iframe") {
+        node.loading = "lazy";
+        node.setAttribute("allowfullscreen", "");
+        node.setAttribute("frameborder", "0");
+      }
+      if (n.tag === "video") { node.controls = true; node.playsInline = true; }
+    }
+
+    renderNodes(n.children, node, master);
+    parent.appendChild(node);
+  }
+}
+
+/* ---------- contents ----------
+   h3 and h4 are the only headings Telegraph accepts, so they are the whole
+   outline. Anything with two or more gets a table of contents; one heading
+   is not a structure worth listing. */
+
+function slugify(text, used) {
+  const base = text.toLowerCase().trim()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "") || "section";
+
+  let slug = base;
+  let n = 2;
+  while (used.has(slug)) slug = base + "-" + n++;
+  used.add(slug);
+  return slug;
+}
+
+function buildToc(body, path) {
+  const heads = [...body.querySelectorAll("h3, h4")];
+  if (heads.length < 2) return null;
+
+  const used = new Set();
+  const nav = el("nav", "toc");
+  nav.setAttribute("aria-label", "Contents");
+  nav.appendChild(el("h2", "toclabel", "Contents"));
+
+  const list = el("ul", "toclist");
+
+  for (const h of heads) {
+    h.id = slugify(h.textContent, used);
+    const li = el("li", h.tagName === "H4" ? "sub" : null);
+    const a = el("a", null, h.textContent);
+    a.href = link(master, path, h.id);
+    li.appendChild(a);
+    list.appendChild(li);
+  }
+
+  nav.appendChild(list);
+  return nav;
+}
+
+function scrollToAnchor(slug) {
+  const target = slug && document.getElementById(slug);
+  if (target) target.scrollIntoView();
+}
+
+/* The leading <aside> is the category line written by /post. It is shown
+   as tags under the title, so it is not repeated in the body. */
+function splitAside(content) {
+  const nodes = (content || []).slice();
+  let cats = [], intro = null;
+
+  if (nodes[0] && nodes[0].tag === "aside") {
+    cats = textOf(nodes[0]).split(",").map(s => s.trim()).filter(Boolean);
+    nodes.shift();
+  }
+
+  // A blockquote at the very top is the article's intro, whether it was
+  // typed as "> " in the bot or set with the quote button in Telegraph.
+  if (nodes[0] && nodes[0].tag === "blockquote") intro = nodes.shift();
+
+  return { cats, intro, nodes };
+}
+
+/* ---------- state ---------- */
+
+const boot = $("boot");
+let master = null, masterPage = null;
+let posts = [], repos = [], navItems = [], elseItems = [], cats = [], navPaths = new Set();
+let masthead = [], sitefoot = [];
+let bylineMode = "linked";
+let currentArticle = null;
+let active = null, query = "";
+
+async function say(text, cls) {
+  const line = el("span", cls);
+  line.textContent = text + "\n";
+  boot.appendChild(line);
+  await wait(90);
+}
+
+function resetBoot() {
+  const mast = $("masthead");
+  boot.replaceChildren();
+  boot.classList.remove("fade", "done");
+  boot.style.display = "";
+  if (!boot.isConnected && mast) mast.prepend(boot);
+}
+
+function matches(e) {
+  if (active && !e.cats.some(c => c.toLowerCase() === active)) return false;
+  if (!query) return true;
+  return (e.title + " " + e.cats.join(" ") + " " + e.excerpt)
+    .toLowerCase().includes(query);
+}
+
+/* ---------- views ---------- */
+
+/* The GitHub mark, drawn inline. A page that promises to make no outside
+   requests cannot go and fetch an icon, and an inline path costs nothing
+   to cache because it is already in the file. */
+function ghMark() {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "ghmark");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+
+  const path = document.createElementNS(NS, "path");
+  path.setAttribute("fill", "currentColor");
+  path.setAttribute("d", "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z");
+  svg.appendChild(path);
+  return svg;
+}
+
+function showIndex() {
+  currentArticle = null;
+  document.title = masterPage.title;
+  syncMeta();
+  const view = $("view");
+  view.replaceChildren();
+
+  if (masthead.length) {
+    const intro = el("div", "lede");
+    intro.appendChild(el("h2", "ledehead", "About"));
+    renderNodes(masthead, intro, master);
+    view.appendChild(intro);
+    fitLede();
+  }
+
+  const tools = el("div", "tools");
+  const search = el("input", "search");
+  search.type = "search";
+  search.value = query;
+  search.placeholder = "Search titles and categories";
+  search.setAttribute("aria-label", "Search titles and categories");
+  search.addEventListener("input", () => {
+    query = search.value.trim().toLowerCase();
+    paint();
+  });
+  const count = el("span", "count");
+  count.id = "count";
+  tools.append(search, count);
+  view.appendChild(tools);
+
+  // Not filtered by the search or the category dropdown: a shelf is meant
+  // to stay where it was put, and it holds too few things to hunt through.
+  if (repos.length) {
+    tools.classList.add("tight");
+    const shelf = el("div", "shelf");
+    shelf.appendChild(ghMark());
+
+    for (const e of repos) {
+      const [owner, repo] = e.path.slice(3).split("/");
+
+      const a = el("a", "chip");
+      a.href = link(master, e.path);
+      // The entry's own title is held back for now — an address says what
+      // this is more plainly than a headline does. It stays on the page
+      // itself, and here as the tooltip.
+      a.title = e.title;
+      a.appendChild(el("span", "ns", owner + "/"));
+      a.appendChild(el("span", "repo", repo));
+      shelf.appendChild(a);
+    }
+    view.appendChild(shelf);
+  }
+
+  const list = el("ul", "index");
+  list.id = "index";
+  view.appendChild(list);
+  paint();
+}
+
+function paint() {
+  const list = $("index");
+  if (!list) return;
+  const visible = posts.filter(matches);
+  list.replaceChildren();
+
+  for (const e of visible) {
+    const li = el("li", "item");
+    const a = el("a", null, e.title);
+    if (e.path) {
+      a.href = link(master, e.path);
+    } else {
+      a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    }
+    li.appendChild(a);
+
+    if (e.excerpt) li.appendChild(el("p", "excerpt", e.excerpt));
+
+    const tags = shown(e);
+    if (e.date || e.minutes || tags.length) {
+      const row = el("div", "tags");
+      if (e.date) row.appendChild(el("span", "date", fmtDate(e.date)));
+      if (e.minutes) row.appendChild(el("span", "date", e.minutes + " min"));
+      for (const c of tags) {
+        const b = el("button", "tag" + (active === c.toLowerCase() ? " on" : ""), c);
+        b.type = "button";
+        b.addEventListener("click", () => setCategory(c.toLowerCase()));
+        row.appendChild(b);
+      }
+      li.appendChild(row);
+    }
+    list.appendChild(li);
+  }
+
+  if (!visible.length) list.appendChild(el("li", "empty", "Nothing matches that."));
+
+  $("count").textContent =
+    visible.length + (visible.length === 1 ? " post" : " posts");
+  syncBar();
+  checkAlign();
+}
+
+async function showArticle(path) {
+  if (isTree(path)) return showTree(path);
+
+  // A section is its own pane. Overview is the bare repository route and
+  // keeps the ordinary article furniture, so it goes on to showGithub.
+  const part = ghSection(path);
+  if (part && part.section !== "overview") return showSection(path);
+
+  if (isGh(path)) return showGithub(path);
+  syncMeta();
+  const view = $("view");
+  view.replaceChildren(el("p", "loading", "fetching " + path + "…"));
+
+  let page;
+  try {
+    page = await getPage(path);
+  } catch (err) {
+    view.replaceChildren();
+    view.appendChild(backLink());
+    view.appendChild(el("p", "empty", "That article could not be loaded — " + err.message));
+    return;
+  }
+
+  document.title = page.title + " · " + masterPage.title;
+  const { cats: tags, intro, nodes } = splitAside(page.content);
+
+  // A nav page is furniture, not a post: no back link, no byline, no views.
+  const isPage = navPaths.has(path);
+
+  view.replaceChildren();
+  if (!isPage) view.appendChild(backLink());
+
+  const art = el("article", "article" + (isPage ? " bare" : ""));
+  art.appendChild(el("h1", null, page.title));
+
+  const entry = posts.find(e => e.path === path);
+
+  if (!isPage) {
+    const line = el("p", "byline");
+    const url = page.author_url ? absolute(page.author_url) : "";
+    const parts = [];
+
+    const outward = (text, href) => {
+      const a = el("a", null, text);
+      a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      return a;
+    };
+
+    if (page.author_name) {
+      parts.push(bylineMode === "linked" && url
+        ? outward(page.author_name, url)
+        : page.author_name);
+    }
+
+    if (bylineMode === "separate" && url) {
+      parts.push(outward(url.replace(/^https?:\/\//i, "").replace(/\/$/, ""), url));
+    }
+
+    if (entry && entry.date) parts.push(fmtDate(entry.date));
+    if (entry && entry.minutes) parts.push(entry.minutes + " min");
+    if (typeof page.views === "number") parts.push(page.views + " views");
+
+    const share = el("button", "share", "Share");
+    share.type = "button";
+    share.addEventListener("click", () => sharePage(page.title, share));
+    parts.push(share);
+
+    parts.forEach((part, i) => {
+      if (i) line.append(" · ");
+      if (typeof part === "string") line.append(part);
+      else line.appendChild(part);
+    });
+
+    art.appendChild(line);
+  }
+
+  const visible = isPage ? [] : tags.filter(c => c.toLowerCase() !== "nav");
+  if (visible.length) {
+    const row = el("div", "tags");
+    for (const c of visible) {
+      const b = el("button", "tag", c);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        active = c.toLowerCase();
+        location.hash = link(master);
+      });
+      row.appendChild(b);
+    }
+    art.appendChild(row);
+  }
+
+  if (intro) {
+    const lead = el("p", "standfirst");
+    renderNodes(intro.children, lead, master);
+    art.appendChild(lead);
+  }
+
+  const body = el("div", "body");
+  renderNodes(nodes, body, master);
+
+  const toc = buildToc(body, path);
+  if (toc) art.appendChild(toc);
+
+  art.appendChild(body);
+
+  if (!isPage && entry) {
+    const i = posts.indexOf(entry);
+    const prev = posts[i - 1], next = posts[i + 1];
+
+    if ((prev && prev.path) || (next && next.path)) {
+      const pager = el("nav", "pager");
+      pager.setAttribute("aria-label", "More from this publication");
+
+      const cell = (e, cls, dir) => {
+        const a = el("a", cls);
+        a.href = link(master, e.path);
+        a.append(el("span", "dir", dir), el("span", "t", e.title));
+        return a;
+      };
+
+      pager.appendChild(prev && prev.path
+        ? cell(prev, "prev", "←") : el("span"));
+      if (next && next.path) pager.appendChild(cell(next, "next", "→"));
+
+      art.appendChild(pager);
+    }
+  }
+
+  const origin = el("p", "origin");
+  const a = el("a", null, "telegra.ph");
+  a.href = page.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  origin.append("published with ", a);
+  art.appendChild(origin);
+
+  view.appendChild(art);
+  currentArticle = path;
+
+  const wanted = route().anchor;
+  if (wanted) scrollToAnchor(wanted); else scrollTo(0, 0);
+
+  syncBar();
+  checkAlign();
+}
+
+/* Sharing without a third party: the platform sheet where there is one,
+   the clipboard otherwise. Nothing is loaded, and nothing is counted. */
+async function copyText(text) {
+  if (navigator.clipboard && isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const box = el("textarea");
+  box.value = text;
+  box.setAttribute("readonly", "");
+  box.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+  document.body.appendChild(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  if (!ok) throw new Error("copy refused");
+}
+
+function flash(btn, msg) {
+  const was = btn.textContent;
+  btn.textContent = msg;
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = was; btn.disabled = false; }, 1800);
+}
+
+async function sharePage(title, btn) {
+  const url = location.href;
+  try {
+    if (navigator.share) { await navigator.share({ title, url }); return; }
+    await copyText(url);
+    flash(btn, "Link copied");
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    flash(btn, "Copy the address bar");
+  }
+}
+
+/* A GitHub article, fetched at read time. Everything around it — the bar,
+   the contents, the pager, the footer — is the same as a Telegraph one;
+   only where the words came from differs. */
+/* ---------- the dashboard's chrome ---------- */
+
+/* Code is a tree route rather than a section, because it already was one
+   and its URL is github's own /tree/HEAD form. The rest hang off "@". */
+const RAIL = [
+  { key: "overview", name: "Overview",    at: "" },
+  { key: "code",     name: "Code",        at: null },
+  { key: "issues",   name: "Development", at: "issues" },
+  { key: "releases", name: "Releases",    at: "releases" },
+  { key: "pulse",    name: "Activity",    at: "pulse" }
+];
+
+function sectionRail(repo, active, counts) {
+  const nav = el("nav", "rail");
+  nav.setAttribute("aria-label", "Sections of this repository");
+
+  for (const item of RAIL) {
+    const id = item.key === "code" ? "ght:" + repo
+             : item.at ? "gh:" + repo + "@" + item.at
+             : "gh:" + repo;
+
+    const a = el("a", null, item.name);
+    a.href = link(master, id);
+
+    // "issue" is a single issue, which is still inside Development.
+    if (item.key === active || (item.key === "issues" && active === "issue")) {
+      a.setAttribute("aria-current", "page");
+    }
+
+    const n = counts && counts[item.key];
+    if (n) a.appendChild(el("sup", null, String(n)));
+
+    nav.appendChild(a);
+  }
+
+  return nav;
+}
+
+/* Updated, licence, stars, what is open, what is newest. The open count is
+   a live state and so may have the lamp; nothing else on this line may. */
+function healthStrip(meta, open, latest) {
+  const strip = el("div", "strip");
+
+  const add = (label, value, live) => {
+    if (value == null || value === "") return;
+    const span = el("span", live ? "live" : null);
+    if (label) span.append(label + " ");
+    span.appendChild(el("b", null, String(value)));
+    strip.appendChild(span);
+  };
+
+  add("Updated", ago(meta.pushed_at));
+  if (meta.license && meta.license.spdx_id && meta.license.spdx_id !== "NOASSERTION") {
+    add("", meta.license.spdx_id);
+  }
+  if (meta.stargazers_count) add("★", meta.stargazers_count);
+  if (meta.forks_count) add("Forks", meta.forks_count);
+  if (open) add("●", open + " open", true);
+  add("", latest);
+
+  return strip;
+}
+
+/* "2h ago" without a library, and without Intl.RelativeTimeFormat, whose
+   output varies by locale in ways this line has no room for. The site
+   formats its dates by hand elsewhere for the same sort of reason. */
+function ago(iso) {
+  const then = Date.parse(iso || "");
+  if (!then) return "";
+
+  const mins = Math.max(0, Math.round((Date.now() - then) / 60000));
+  if (mins < 60) return mins + "m ago";
+  if (mins < 1440) return Math.round(mins / 60) + "h ago";
+  if (mins < 43200) return Math.round(mins / 1440) + "d ago";
+  return Math.round(mins / 43200) + "mo ago";
+}
+
+const rawBase = repo => "https://raw.githubusercontent.com/" + repo + "/HEAD/";
+
+/* Why one pane is empty, in that pane, leaving the rest of the dashboard
+   standing. Running out of budget is worth saying differently from GitHub
+   having nothing, because only the first has a remedy. */
+function paneError(err) {
+  if (!(err instanceof RateLimited)) {
+    return el("p", "empty", "GitHub did not answer for this section" +
+      (err && err.message ? " — " + err.message : "") + ".");
+  }
+
+  const wrap = document.createDocumentFragment();
+  wrap.appendChild(el("p", "empty",
+    "GitHub allows sixty requests an hour to a browser that has not " +
+    "identified itself, and this one has spent them. The readme still " +
+    "works — it never touches the API. A token raises the limit to five " +
+    "thousand."));
+  wrap.appendChild(tokenField());
+  return wrap;
+}
+
+/* The token is held for the life of the tab and sent to api.github.com and
+   nowhere else. It is still a credential in a browser, which is a real
+   exception to this site's one rule, so the box says what it is taking. */
+function tokenField() {
+  const wrap = el("div", "tokenbox");
+
+  const field = el("input", "find");
+  field.type = "password";
+  field.placeholder = "paste a GitHub token";
+  field.setAttribute("aria-label", "GitHub token");
+  field.autocomplete = "off";
+
+  const note = el("p", "active");
+  wrap.append(field, note);
+
+  field.addEventListener("input", () => {
+    const kind = ghTokenKind(field.value);
+
+    if (!kind) {
+      note.textContent = field.value ? "That is not the shape of a GitHub token." : "";
+      return;
+    }
+
+    try {
+      sessionStorage.setItem(KEEP + GH_TOKEN_KEY, field.value.trim());
+    } catch (err) {
+      note.textContent = "This browser will not keep it.";
+      return;
+    }
+
+    note.replaceChildren();
+
+    if (kind === "fine") {
+      note.append("Kept for this tab only.");
+    } else {
+      /* `gh auth token` hands out exactly this kind, and its default scopes
+         include write access to private repositories. Nothing here wants
+         that, and the paste is the last moment anyone can be told. */
+      note.appendChild(el("b", null, "This is a broad token."));
+      note.append(" It can write to your private repositories. A " +
+        "fine-grained one, public repositories, read-only, is the kind to " +
+        "use here.");
+    }
+
+    const again = el("button", "clear", "reload →");
+    again.type = "button";
+    again.addEventListener("click", () => location.reload());
+    note.appendChild(again);
+  });
+
+  return wrap;
+}
+
+/* A call that failed comes back as {error}, so every reader of the four
+   payloads goes through here and gets an empty list rather than a throw. */
+const okList = part => (part && !part.error && Array.isArray(part) ? part : []);
+const okMeta = part => (part && !part.error && !Array.isArray(part) ? part : {});
+
+/* The blocks answer "what is happening"; the rail beside them answers
+   "what is this". */
+function factsRail(meta, issues, pulls, releases, commits) {
+  const rail = el("aside", "facts");
+
+  const row = (label, value) => {
+    if (value == null || value === "") return;
+    const d = el("div");
+    d.append(el("span", null, label), el("b", null, String(value)));
+    rail.appendChild(d);
+  };
+
+  const latest = releases[0];
+  if (latest) {
+    row("Latest", latest.tag_name);
+    row("Released", fmtDate((latest.published_at || "").slice(0, 10)));
+  }
+
+  const open = issues.filter(i => i.state === "open");
+  const milestone = (open.find(i => i.milestone) || {}).milestone;
+  if (milestone) {
+    const done = milestone.closed_issues || 0;
+    const total = done + (milestone.open_issues || 0);
+    row("Milestone", milestone.title + (total ? " · " + done + "/" + total : ""));
+  }
+
+  const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString();
+  const recent = countSince(commits, monthAgo);
+  if (recent) row("Commits 30d", recent);
+
+  const who = deriveContributors(commits);
+  if (who.length) row("Recent hands", who.length);
+
+  row("Default", meta.default_branch);
+
+  const openPulls = pulls.filter(p => p.state === "open").length;
+  if (openPulls) row("Open PRs", openPulls);
+
+  if (meta.size) row("Size", Math.round(meta.size / 1024) + " MB");
+  if (meta.language) row("Language", meta.language);
+  if (meta.topics && meta.topics.length) row("Topics", meta.topics.slice(0, 4).join(" · "));
+
+  return rail;
+}
+
+function blockOf(title, href, rows) {
+  if (!rows.length) return null;
+
+  const wrap = document.createDocumentFragment();
+  const h = el("h3", null, title);
+  if (href) {
+    const more = el("a", null, "all →");
+    more.href = href;
+    h.appendChild(more);
+  }
+  wrap.appendChild(h);
+
+  const list = el("div", "rows");
+  for (const [id, text, tag] of rows.slice(0, 4)) {
+    const row = el("div", "row");
+    row.append(el("span", "n", id), el("span", "t", text));
+    if (tag) row.appendChild(el("span", "tag", tag));
+    list.appendChild(row);
+  }
+  wrap.appendChild(list);
+  return wrap;
+}
+
+/* Overview, appended into the article the ordinary repository page already
+   builds — so the back link, the title, the byline and the tags are the
+   ones every other page here has, rather than a second set. */
+function overview(art, repo, data) {
+  const meta = okMeta(data.meta);
+  const { issues, pulls } = splitIssues(okList(data.issues));
+  const releases = okList(data.releases);
+  const commits = okList(data.commits);
+
+  const open = issues.filter(i => i.state === "open");
+
+  art.appendChild(healthStrip(meta, open.length, (releases[0] || {}).tag_name));
+  art.appendChild(sectionRail(repo, "overview", {
+    issues: open.length,
+    releases: releases.length
+  }));
+
+  const dash = el("div", "dash");
+  const left = el("div");
+
+  const blocks = [
+    blockOf("In progress", link(master, "gh:" + repo + "@issues"),
+      open.map(i => ["#" + i.number, i.title, labelsOf(i)[0] || ""])),
+    blockOf("Recent", link(master, "gh:" + repo + "@pulse"),
+      mergeActivity({ commits }).map(e => [e.id, e.title, ""])),
+    blockOf("Releases", link(master, "gh:" + repo + "@releases"),
+      releases.map(r => [r.tag_name, r.name || r.tag_name, ""]))
+  ].filter(Boolean);
+
+  for (const b of blocks) left.appendChild(b);
+
+  // Nothing arrived at all: say which of the four failed rather than
+  // showing an empty frame that looks like an empty repository.
+  if (!blocks.length) {
+    const why = [data.meta, data.issues, data.releases, data.commits].find(p => p && p.error);
+    left.appendChild(why ? paneError(why.error)
+                         : el("p", "empty", "Nothing recorded here yet."));
+  }
+
+  dash.append(left, factsRail(meta, issues, pulls, releases, commits));
+  art.appendChild(dash);
+}
+
+/* ---------- Development ---------- */
+
+/* Who wrote it, and what they are to this repository. The association is
+   the quiet half: it says whether a maintainer or a stranger is speaking,
+   which is the same distinction that decides whether their images render. */
+function personLine(login, association) {
+  const frag = document.createDocumentFragment();
+  if (!login) return frag;
+
+  const who = el("a", "who", "@" + login);
+  who.href = "https://github.com/" + encodeURIComponent(login);
+  who.target = "_blank";
+  who.rel = "noopener noreferrer";
+  frag.appendChild(who);
+
+  // NONE is the common case and saying it of every stranger is noise.
+  const assoc = String(association || "").toLowerCase();
+  if (assoc && assoc !== "none") {
+    const badge = el("span", "assoc" + (assoc === "owner" || assoc === "member" ? " owner" : ""),
+                     assoc.replace(/_/g, " "));
+    frag.appendChild(badge);
+  }
+
+  return frag;
+}
+
+const STATE_CLASS = {
+  open: "open", merged: "merged", draft: "draft",
+  closed: "closed", "not planned": "closed"
+};
+
+/* Two lines: the title never competes with the participation for width.
+   Everything on the second line arrived with the issue and cost nothing. */
+function issueRow(repo, i) {
+  const row = el("div", "row2");
+
+  const top = el("div", "top");
+  const title = el("span", "t");
+  const a = el("a", null, i.title);
+  a.href = link(master, "gh:" + repo + "@issues/" + i.number);
+  title.appendChild(a);
+  top.append(el("span", "n", "#" + i.number), title,
+             el("span", "when", ago(i.updated_at)));
+  row.appendChild(top);
+
+  const meta = el("div", "meta");
+  meta.appendChild(personLine(authorOf(i), i.author_association));
+
+  // Only when it is not the plain thing the facet already says.
+  const state = issueState(i);
+  if (state !== "open" && state !== "closed") {
+    meta.appendChild(el("span", "state " + STATE_CLASS[state], state));
+  }
+
+  for (const l of labelsOf(i)) meta.appendChild(el("span", "lab", l));
+
+  if (i.milestone) meta.appendChild(el("span", "lab", i.milestone.title));
+
+  for (const who of (i.assignees || [])) {
+    meta.appendChild(el("span", "assoc", "→ @" + who.login));
+  }
+
+  const signals = [];
+  if (i.comments) signals.push("💬 " + i.comments);
+  for (const [glyph, n] of reactionsOf(i)) signals.push(glyph + " " + n);
+  if (signals.length) meta.appendChild(el("span", "sig", signals.join(" · ")));
+
+  row.appendChild(meta);
+  return row;
+}
+
+/* The facets and the field narrow the same set, so both read one filter
+   object and both are redrawn whenever either changes. Nothing here costs a
+   request: it is all slicing the payload already fetched. */
+function development(pane, repo, data) {
+  if (data.issues.error) {
+    pane.appendChild(paneError(data.issues.error));
+    return;
+  }
+
+  const { issues } = splitIssues(okList(data.issues));
+  const filter = { state: "open", labels: [], milestone: null, author: null, text: "" };
+
+  const dash = el("div", "dash");
+  const left = el("div");
+  const facets = el("aside", "facets");
+  dash.append(left, facets);
+
+  const field = el("input", "find");
+  field.type = "search";
+  field.placeholder = "filter";
+  field.setAttribute("aria-label", "Filter issues");
+
+  const said = el("p", "active");
+  const list = el("div", "rows");
+  left.append(field, said, list);
+
+  const draw = () => {
+    const shown = filterIssues(issues, filter);
+
+    list.replaceChildren();
+    for (const i of shown) list.appendChild(issueRow(repo, i));
+    if (!shown.length) list.appendChild(el("p", "empty", "Nothing matches that."));
+
+    /* One line saying what is showing. With two mechanisms narrowing one
+       list it is otherwise easy to lose track of why three things are left. */
+    const bits = [];
+    if (filter.state !== "all") bits.push(filter.state);
+    for (const l of filter.labels) bits.push("label:" + l);
+    if (filter.milestone) bits.push("milestone:" + filter.milestone);
+    if (filter.author) bits.push("@" + filter.author);
+    if (filter.text) bits.push('"' + filter.text + '"');
+
+    said.replaceChildren();
+    said.append("Showing " + shown.length + " of " + issues.length +
+                (bits.length ? " — " + bits.join(" · ") : ""));
+
+    if (bits.length) {
+      const clear = el("button", "clear", "clear ×");
+      clear.type = "button";
+      clear.addEventListener("click", () => {
+        filter.state = "all"; filter.labels = []; filter.milestone = null;
+        filter.author = null; filter.text = ""; field.value = ""; draw();
+      });
+      said.appendChild(clear);
+    }
+
+    drawFacets(facets, facetCounts(issues, filter), filter, draw);
+  };
+
+  field.addEventListener("input", () => { filter.text = field.value; draw(); });
+  draw();
+  pane.appendChild(dash);
+}
+
+/* A facet whose count falls to zero dims rather than disappearing, so the
+   rail keeps its shape and the reader can see what their typing excluded. */
+function drawFacets(host, counts, filter, redraw) {
+  host.replaceChildren();
+
+  const group = (title, entries, isOn, toggle) => {
+    if (!entries.length) return;
+    host.appendChild(el("h4", null, title));
+
+    for (const [name, n] of entries) {
+      const a = el("a", n === 0 ? "dim" : null);
+      a.href = "#";
+      a.append(el("span", null, name), el("span", null, String(n)));
+      if (isOn(name)) a.classList.add("on");
+      a.addEventListener("click", e => { e.preventDefault(); toggle(name); redraw(); });
+      host.appendChild(a);
+    }
+  };
+
+  group("State", Object.entries(counts.state),
+    name => filter.state === name,
+    name => { filter.state = name; });
+
+  group("Label", Object.entries(counts.labels),
+    name => filter.labels.includes(name),
+    name => {
+      const at = filter.labels.indexOf(name);
+      if (at < 0) filter.labels.push(name); else filter.labels.splice(at, 1);
+    });
+
+  group("Milestone", Object.entries(counts.milestones),
+    name => filter.milestone === name,
+    name => { filter.milestone = filter.milestone === name ? null : name; });
+
+  /* A repository can have a hundred authors where it has a dozen labels,
+     so the rail shows the busiest eight and the field takes "author:" for
+     anybody else. One already chosen always stays listed, or selecting a
+     quiet author would make their own facet vanish. */
+  const authors = Object.entries(counts.authors)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+  const shown = authors.slice(0, 8);
+  if (filter.author && !shown.some(([n]) => n === filter.author)) {
+    const mine = authors.find(([n]) => n === filter.author);
+    if (mine) shown.push(mine);
+  }
+
+  group("Author", shown,
+    name => filter.author === name,
+    name => { filter.author = filter.author === name ? null : name; });
+}
+
+/* ---------- Releases, Activity, one issue ---------- */
+
+function releases(pane, repo, data) {
+  if (data.releases.error) { pane.appendChild(paneError(data.releases.error)); return; }
+
+  const list = okList(data.releases);
+  if (!list.length) { pane.appendChild(el("p", "empty", "No releases.")); return; }
+
+  for (const r of list) {
+    const h = el("h3", null, r.tag_name + (r.name && r.name !== r.tag_name ? " — " + r.name : ""));
+    h.appendChild(el("span", null, fmtDate((r.published_at || "").slice(0, 10))));
+    pane.appendChild(h);
+
+    // Release notes are written by hands that already have push access —
+    // the same trust the readme gets — so their images render.
+    if (r.body) {
+      const prose = el("div", "body");
+      renderMarkdown(r.body, prose, rawBase(repo));
+      pane.appendChild(prose);
+    }
+
+    for (const asset of (r.assets || [])) {
+      const row = el("div", "row");
+      const cell = el("span", "t");
+      const a = el("a", null, asset.name);
+      a.href = asset.browser_download_url;
+      a.rel = "noopener";
+      cell.appendChild(a);
+      row.append(el("span", "n", "↓"), cell,
+                 el("span", "tag", Math.round(asset.size / 1024) + " kB"));
+      pane.appendChild(row);
+    }
+  }
+}
+
+/* Four lists become one stream, because "what has been happening" is one
+   question and GitHub only answers it in four places. */
+function activity(pane, repo, data) {
+  const feed = mergeActivity({
+    commits: okList(data.commits),
+    issues: okList(data.issues),
+    releases: okList(data.releases)
+  });
+
+  if (!feed.length) {
+    const why = [data.commits, data.issues, data.releases].find(p => p && p.error);
+    pane.appendChild(why ? paneError(why.error) : el("p", "empty", "Nothing to show."));
+    return;
+  }
+
+  let day = null;
+  for (const e of feed) {
+    const on = e.when.slice(0, 10);
+    if (on !== day) { day = on; pane.appendChild(el("h3", null, fmtDate(on))); }
+
+    const row = el("div", "row");
+    const cell = el("span", "t");
+
+    if (e.kind === "issue" || e.kind === "pull") {
+      const a = el("a", null, e.title);
+      a.href = link(master, "gh:" + repo + "@issues/" + e.id.slice(1));
+      cell.appendChild(a);
+    } else {
+      cell.append(e.title);
+    }
+
+    row.append(el("span", "n", e.id), cell, el("span", "tag", e.kind));
+    pane.appendChild(row);
+  }
+}
+
+function oneIssue(pane, repo, number, data) {
+  if (data.issues.error) { pane.appendChild(paneError(data.issues.error)); return; }
+
+  const found = okList(data.issues).find(i => String(i.number) === String(number));
+
+  /* The list is the most recent hundred. An older issue is simply not in
+     hand, and saying so beats a fifth request or a spinner. */
+  if (!found) {
+    pane.appendChild(el("p", "empty",
+      "Issue #" + number + " is not among the hundred most recent."));
+    return;
+  }
+
+  pane.appendChild(el("h1", null, found.title));
+
+  const meta = el("div", "strip");
+  meta.appendChild(el("b", null, "#" + found.number));
+  meta.appendChild(el("span", found.state === "open" ? "live" : null, found.state));
+  meta.appendChild(el("span", null, fmtDate((found.created_at || "").slice(0, 10))));
+  for (const l of labelsOf(found)) meta.appendChild(el("span", null, l));
+  pane.appendChild(meta);
+
+  /* An issue body is the one thing here written by somebody the publisher
+     did not choose — on a public repository anybody may open one. Rendering
+     its images would let a stranger point every reader's browser at a host
+     of their choosing, so images become links the reader may follow. */
+  if (found.body) {
+    const prose = el("div", "body");
+    renderMarkdown(found.body, prose, "", { images: false });
+    pane.appendChild(prose);
+  }
+}
+
+/* Overview is the bare repository route and keeps the ordinary article
+   furniture, so it stays in showGithub. Everything behind an "@" is its own
+   pane and renders here. */
+async function showSection(resource) {
+  syncMeta();
+  const part = ghSection(resource);
+  const view = $("view");
+
+  view.replaceChildren(el("p", "loading", "fetching " + part.repo + "…"));
+
+  const data = await ghRepoData(part.repo);
+  const name = part.repo.split("/")[1];
+
+  const heading = { issues: "Development", issue: "Development",
+                    releases: "Releases", pulse: "Activity" }[part.section];
+  document.title = name + " · " + heading + " · " + masterPage.title;
+
+  view.replaceChildren();
+  view.appendChild(backLink("gh:" + part.repo));
+
+  const art = el("article", "article");
+  art.appendChild(el("h1", null, name));
+
+  const { issues } = splitIssues(okList(data.issues));
+  art.appendChild(healthStrip(
+    okMeta(data.meta),
+    issues.filter(i => i.state === "open").length,
+    (okList(data.releases)[0] || {}).tag_name
+  ));
+  art.appendChild(sectionRail(part.repo, part.section, {
+    issues: issues.filter(i => i.state === "open").length,
+    releases: okList(data.releases).length
+  }));
+
+  const pane = el("div", "pane");
+  if (part.section === "issues") development(pane, part.repo, data);
+  if (part.section === "issue") oneIssue(pane, part.repo, part.arg, data);
+  if (part.section === "releases") releases(pane, part.repo, data);
+  if (part.section === "pulse") activity(pane, part.repo, data);
+
+  art.appendChild(pane);
+  view.appendChild(art);
+  currentArticle = resource;
+  checkAlign();
+}
+
+async function showGithub(resource) {
+  syncMeta();
+  const view = $("view");
+  view.replaceChildren(el("p", "loading", "fetching " + resource.slice(3) + "…"));
+
+  // Repositories were lifted out of posts to sit on the shelf, so all
+  // three lists have to be searched for the entry that named this one.
+  const entry = posts.find(e => e.path === resource) ||
+                repos.find(e => e.path === resource) ||
+                navItems.find(e => e.path === resource);
+
+  // "owner/repo" and nothing further is the repository itself, which leads
+  // with its file listing. A longer path is one file inside it.
+  const [owner, repo, ...rest] = resource.slice(3).split("/");
+  const isRepo = !rest.length;
+
+  let doc = null, failed = null;
+  try {
+    doc = cached(resource) || keep(resource, await ghFetch(resource));
+  } catch (err) {
+    // Now that the contents come first, a repository is still worth showing
+    // without a README. A file that will not load is a dead end.
+    if (!isRepo) {
+      view.replaceChildren();
+      view.appendChild(backLink(resource));
+      view.appendChild(el("p", "empty", "Could not read that repository — " + err.message));
+      return;
+    }
+    failed = err.message;
+  }
+
+  const isPage = navPaths.has(resource);
+  const title = (entry && entry.title) || repo;
+  document.title = title + " · " + masterPage.title;
+
+  view.replaceChildren();
+  if (!isPage) view.appendChild(backLink(resource));
+
+  const art = el("article", "article" + (isPage ? " bare" : ""));
+  art.appendChild(el("h1", null, title));
+
+  if (!isPage) {
+    const line = el("p", "byline");
+    const src = el("a", null, owner + "/" + repo);
+    src.href = "https://github.com/" + owner + "/" + repo;
+    src.target = "_blank"; src.rel = "noopener noreferrer";
+
+    const parts = [src, "live"];
+    if (entry && entry.date) parts.push(fmtDate(entry.date));
+
+    const share = el("button", "share", "Share");
+    share.type = "button";
+    share.addEventListener("click", () => sharePage(title, share));
+    parts.push(share);
+
+    parts.forEach((part, i) => {
+      if (i) line.append(" · ");
+      if (typeof part === "string") line.append(part);
+      else line.appendChild(part);
+    });
+    art.appendChild(line);
+  }
+
+  const tags = entry ? shown(entry) : [];
+  if (tags.length) {
+    const row = el("div", "tags");
+    for (const c of tags) {
+      const b = el("button", "tag", c);
+      b.type = "button";
+      b.addEventListener("click", () => { active = c.toLowerCase(); location.hash = link(master); });
+      row.appendChild(b);
+    }
+    art.appendChild(row);
+  }
+
+  if (isRepo) {
+    /* Overview: what GitHub knows about the repository, with the README
+       beneath it. The file listing that used to lead this page is the Code
+       section now, one click along the rail. */
+    const data = await ghRepoData(owner + "/" + repo);
+    overview(art, owner + "/" + repo, data);
+    art.appendChild(el("h2", "seclabel rule", failed ? "No readme" : "Readme"));
+  } else {
+    repoCrumb(owner, repo, doc.name.split("/").slice(0, -1).join("/"), art);
+  }
+
+  const body = el("div", "body");
+  const base = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/HEAD/";
+
+  if (failed) {
+    body.appendChild(el("p", null, "Nothing to read here — " + failed + "."));
+  } else if (doc.binary && doc.image) {
+    const img = document.createElement("img");
+    img.src = doc.src; img.alt = doc.name; img.loading = "lazy";
+    body.appendChild(img);
+  } else if (doc.binary || doc.tooBig) {
+    const p = el("p");
+    const a = el("a", null, "open it on github.com");
+    a.href = doc.src; a.target = "_blank"; a.rel = "noopener noreferrer";
+    p.append(doc.tooBig
+      ? "That file is too large to show here — "
+      : "That is not a text file — ", a);
+    body.appendChild(p);
+  } else if (doc.code) {
+    const pre = el("pre", "code");
+    await paintCode(doc.text, doc.name, pre);
+    body.appendChild(pre);
+  } else {
+    renderMarkdown(doc.text, body, base);
+  }
+
+  const toc = doc && !doc.code ? buildToc(body, resource) : null;
+  if (toc) art.appendChild(toc);
+  art.appendChild(body);
+
+  if (!failed) {
+    const origin = el("p", "origin");
+    const a = el("a", null, "github.com");
+    a.href = "https://github.com/" + owner + "/" + repo +
+             (doc.name ? "/blob/HEAD/" + doc.name : "");
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    origin.append("read live from ", a, " — this page shows whatever the repository says now.");
+    art.appendChild(origin);
+  }
+
+  view.appendChild(art);
+  currentArticle = resource;
+
+  const wanted = route().anchor;
+  if (wanted) scrollToAnchor(wanted); else scrollTo(0, 0);
+
+  syncBar();
+  checkAlign();
+}
+
+/* ---------- repository browsing ---------- */
+
+function repoCrumb(owner, repo, dir, art) {
+  const crumb = el("p", "crumb");
+  const at = [];
+
+  const step = (text, path) => {
+    const a = el("a", null, text);
+    a.href = link(master, "ght:" + owner + "/" + repo + (path ? "/" + path : ""));
+    return a;
+  };
+
+  crumb.appendChild(step(repo, ""));
+  for (const part of dir ? dir.split("/") : []) {
+    at.push(part);
+    crumb.append(" / ");
+    crumb.appendChild(step(part, at.join("/")));
+  }
+  crumb.append(" /");
+  art.appendChild(crumb);
+}
+
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+
+/* One directory, grouped out of the cached tree. Folders are discovered
+   from the paths below them, so a listing needs no request of its own:
+   the first one pays for the whole repository and every level after it is
+   free. Returns null when the tree could not be read, having already said
+   so on the page — a repository is still worth showing without it. */
+async function appendListing(art, owner, repo, dir) {
+  let tree;
+  try { tree = await ghTree(owner, repo); }
+  catch (err) {
+    art.appendChild(el("p", "origin", "Contents unavailable — " + err.message));
+    return null;
+  }
+
+  const prefix = dir ? dir + "/" : "";
+  const seen = new Set();
+  const dirs = [], files = [];
+
+  for (const item of tree.entries) {
+    if (!item.path.startsWith(prefix)) continue;
+    const tail = item.path.slice(prefix.length);
+    if (!tail) continue;
+
+    if (tail.includes("/")) {
+      // A directory of this level, discovered from a deeper path.
+      const name = tail.split("/")[0];
+      if (!seen.has(name)) { seen.add(name); dirs.push(name); }
+      continue;
+    }
+    if (item.type === "tree") { if (!seen.has(tail)) { seen.add(tail); dirs.push(tail); } }
+    else files.push(item);
+  }
+
+  dirs.sort((a, b) => a.localeCompare(b));
+  files.sort((a, b) => a.path.localeCompare(b.path));
+
+  const list = el("ul", "tree");
+
+  for (const name of dirs) {
+    const li = el("li");
+    const a = el("a", "dir", name + "/");
+    a.href = link(master, "ght:" + owner + "/" + repo + "/" + prefix + name);
+    li.appendChild(a);
+    list.appendChild(li);
+  }
+
+  for (const item of files) {
+    const li = el("li");
+    const a = el("a", null, item.path.slice(prefix.length));
+    a.href = link(master, "gh:" + owner + "/" + repo + "/" + item.path);
+    li.append(a, el("span", "size", fmtSize(item.size)));
+    list.appendChild(li);
+  }
+
+  if (!list.children.length) list.appendChild(el("li", "empty", "Nothing here."));
+  art.appendChild(list);
+
+  if (tree.truncated) {
+    art.appendChild(el("p", "origin",
+      "GitHub truncated this listing — the repository is too large to send at once."));
+  }
+
+  return { dirs, files };
+}
+
+function repoOrigin(owner, repo, dir, counts) {
+  const p = el("p", "origin");
+  const a = el("a", null, "github.com");
+  a.href = "https://github.com/" + owner + "/" + repo +
+    (dir ? "/tree/HEAD/" + dir : "");
+  a.target = "_blank"; a.rel = "noopener noreferrer";
+  p.append(plural(counts.files.length, "file") + ", " +
+           plural(counts.dirs.length, "folder") + " — read live from ", a);
+  return p;
+}
+
+async function showTree(resource) {
+  syncMeta();
+  const view = $("view");
+  const [owner, repo, ...rest] = resource.slice(4).split("/");
+  const dir = rest.join("/");
+
+  view.replaceChildren(el("p", "loading", "reading " + owner + "/" + repo + "…"));
+
+  document.title = repo + " · " + masterPage.title;
+  view.replaceChildren();
+  view.appendChild(backLink(resource));
+
+  const art = el("article", "article");
+  const repoName = owner + "/" + repo;
+  const data = await ghRepoData(repoName);
+  art.appendChild(el("h1", null, repo));
+  const line = el("p", "byline");
+  const source = el("a", null, repoName);
+  source.href = "https://github.com/" + repoName;
+  source.target = "_blank"; source.rel = "noopener noreferrer";
+  const share = el("button", "share", "Share");
+  share.type = "button";
+  share.addEventListener("click", () => sharePage(repo, share));
+  line.append(source, " · live · ", share);
+  art.appendChild(line);
+  const { issues } = splitIssues(okList(data.issues));
+  art.appendChild(healthStrip(okMeta(data.meta), issues.filter(i => i.state === "open").length, (okList(data.releases)[0] || {}).tag_name));
+  art.appendChild(sectionRail(repoName, "code", {issues: issues.filter(i => i.state === "open").length, releases: okList(data.releases).length}));
+  repoCrumb(owner, repo, dir, art);
+
+  const counts = await appendListing(art, owner, repo, dir);
+  if (counts) art.appendChild(repoOrigin(owner, repo, dir, counts));
+
+  view.appendChild(art);
+  currentArticle = resource;
+  scrollTo(0, 0);
+  syncBar();
+  checkAlign();
+}
+
+function fmtSize(bytes) {
+  if (bytes == null) return "";
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1048576) return Math.round(bytes / 1024) + " kB";
+  return (bytes / 1048576).toFixed(1) + " MB";
+}
+
+/* One screen up, not all the way out. Inside a repository that is the
+   directory the reader was just looking at; the crumb above the listing
+   already says where that is. Returns null at a repository's own page,
+   where up really is the index. */
+function backTarget(resource) {
+  const tree = isTree(resource);
+  if (!tree && !isGh(resource)) return null;
+
+  const [owner, repo, ...rest] = resource.slice(tree ? 4 : 3).split("/");
+  if (!rest.length) return null;
+
+  rest.pop();
+  return rest.length
+    ? "ght:" + owner + "/" + repo + "/" + rest.join("/")
+    : "gh:" + owner + "/" + repo;
+}
+
+function backLink(resource) {
+  const up = resource ? backTarget(resource) : null;
+  const a = el("a", "back", "\u2190\u00a0 back");
+  a.href = link(master, up);
+  return a;
+}
+
+/* ---------- bar ---------- */
+
+function setCategory(c) {
+  active = active === c ? null : c;
+  closeDrop();
+  if (route().article) location.hash = link(master); else paint();
+}
+
+function closeDrop() {
+  $("drop").classList.remove("open");
+  $("catbtn").setAttribute("aria-expanded", "false");
+  $("elsedrop").classList.remove("open");
+  $("globe").setAttribute("aria-expanded", "false");
+}
+
+function syncBar() {
+  $("catbtn").classList.toggle("on", !!active);
+  $("catbtn").textContent = active || "Categories";
+  for (const b of $("drop").querySelectorAll("button[data-cat]")) {
+    b.classList.toggle("on", b.dataset.cat === active);
+  }
+}
+
+function buildBar() {
+  $("brand").textContent = masterPage.title;
+  $("brand").href = link(master);
+
+  const pages = $("pages");
+  const drop = $("drop");
+
+  for (const e of navItems) {
+    const a = el("a", null, e.title);
+    if (e.path) a.href = link(master, e.path);
+    else { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    pages.appendChild(a);
+  }
+
+  const all = el("button", "", "All posts");
+  all.type = "button";
+  all.dataset.cat = "";
+  all.addEventListener("click", () => {
+    active = null; closeDrop();
+    if (route().article) location.hash = link(master); else paint();
+  });
+  drop.append(el("h2", null, "Categories"), all);
+
+  for (const [name, n] of cats) {
+    const b = el("button");
+    b.type = "button";
+    b.dataset.cat = name.toLowerCase();
+    b.append(el("span", null, name), el("span", "n", String(n)));
+    b.addEventListener("click", () => setCategory(name.toLowerCase()));
+    drop.appendChild(b);
+  }
+
+  if (navItems.length) {
+    const wrap = el("div", "inpanel");
+    wrap.appendChild(el("h2", null, "Pages"));
+    for (const e of navItems) {
+      const a = el("a", null, e.title);
+      a.href = e.path ? link(master, e.path) : e.url;
+      wrap.appendChild(a);
+    }
+    drop.appendChild(wrap);
+  }
+
+  buildElsewhere();
+
+  $("catbtn").addEventListener("click", ev => {
+    ev.stopPropagation();
+    $("elsedrop").classList.remove("open");
+    $("globe").setAttribute("aria-expanded", "false");
+    const open = drop.classList.toggle("open");
+    $("catbtn").setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", closeDrop);
+  drop.addEventListener("click", ev => ev.stopPropagation());
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeDrop(); });
+
+  $("bar").hidden = false;
+}
+
+/* Another Telepatch publication, rather than an outward link. Recognised
+   by origin: the hash after it is a master path, so it can be opened by
+   changing the route instead of leaving the site. */
+const SAME_SITE = new RegExp(
+  "^" + location.origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+  location.pathname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "#(.+)$"
+);
+
+function buildElsewhere() {
+  const box = $("elsedrop");
+  box.replaceChildren();
+
+  // Dimmed and inert rather than absent: the bar keeps its shape whether
+  // or not a publication points anywhere, and the icon is the indicator.
+  const live = elseItems.length > 0;
+
+  $("globe").classList.toggle("live", live);
+  $("sep").classList.toggle("live", live);
+  $("globe").disabled = !live;
+  $("globe").title = live ? "Elsewhere" : "Nothing linked from this site yet";
+
+  if (!live) return;
+
+  // Tagged "site" or recognised as this file by origin - either says it is
+  // another Telepatch publication rather than an outward link.
+  const here = [], away = [];
+
+  for (const e of elseItems) {
+    (isSite(e) || SAME_SITE.test(e.url) ? here : away).push(e);
+  }
+
+  let written = false;
+
+  const add = (label, group) => {
+    if (!group.length) return;
+    box.appendChild(el("h2", written ? "after" : null, label));
+    written = true;
+
+    for (const e of group) {
+      const a = el("a", null, e.title);
+      const inside = SAME_SITE.exec(e.url);
+
+      if (inside) {
+        // Same file, different publication: a route change, not a visit.
+        a.href = "#" + inside[1];
+      } else {
+        a.href = e.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      box.appendChild(a);
+    }
+  };
+
+  add("Sites", here);
+  add("Web", away);
+
+  $("globe").addEventListener("click", ev => {
+    ev.stopPropagation();
+    $("drop").classList.remove("open");
+    $("catbtn").setAttribute("aria-expanded", "false");
+    const open = box.classList.toggle("open");
+    $("globe").setAttribute("aria-expanded", String(open));
+  });
+
+  box.addEventListener("click", ev => ev.stopPropagation());
+}
+
+function buildFooter() {
+  const f = $("foot");
+
+  // The publisher's own note, above the line crediting the tools.
+  if (sitefoot.length) {
+    const theirs = el("div", "sitefoot");
+    renderNodes(sitefoot, theirs, master);
+    f.appendChild(theirs);
+  }
+
+  const p = el("p");
+
+  // "assembled" becomes a link once the Telepatch project site has a page
+  // explaining what assembling in the browser means. Set ASSEMBLED above.
+  const word = ASSEMBLED
+    ? el("a", null, "assembled")
+    : el("span", null, "assembled");
+  if (ASSEMBLED) { word.href = ASSEMBLED; word.rel = "noopener"; }
+
+  const link = (text, href) => {
+    const a = el("a", null, text);
+    a.href = href; a.rel = "noopener"; a.target = "_blank";
+    return a;
+  };
+
+  // Three inline-blocks rather than one run of text: each wraps as a whole
+  // unit, so a narrow screen breaks between sentences and never inside one.
+  const part = (...bits) => {
+    const s = el("span", "fpart");
+    s.append(...bits);
+    return s;
+  };
+
+  p.append(
+    part("Site ", word, " with ", link("Telepatch", SOURCE),
+         " using ", link("@telepatchbot", BOT), "."),
+    part("All content published via ", link("telegraph", TELEGRAPH_API), "."),
+    part(link("index page", masterPage.url))
+  );
+
+  f.appendChild(p);
+  f.hidden = false;
+}
+
+/* ---------- boot ---------- */
+
+async function start(r) {
+  master = r.master;
+  const t0 = performance.now();
+
+  resetBoot();
+  await say("telepatch");
+  await say("resolving " + master);
+
+  try {
+    masterPage = await getPage(master);
+  } catch (err) {
+    await say("could not load that page — " + err.message, "err");
+    await say("check the link, or ask the publisher for a current one.");
+    boot.classList.add("done");
+    return;
+  }
+
+  // Every line below is measured, not decorative. One host, one request.
+  await say("api.telegra.ph · " + masterPage._status + " · " +
+            Math.round(masterPage._bytes / 102.4) / 10 + " kB · 1 request");
+  await say(masterPage.title +
+            (masterPage.author_name ? " — " + masterPage.author_name : ""));
+
+  const parsed = parseMaster(masterPage.content);
+  masthead = parsed.masthead;
+  sitefoot = parsed.footer;
+  bylineMode = parsed.byline;
+  const entries = parsed.entries;
+  navItems = entries.filter(isNav);
+  navPaths = new Set(navItems.map(e => e.path).filter(Boolean));
+
+  elseItems = entries.filter(e => isElsewhere(e) && !isNav(e));
+
+  const listed = entries.filter(e => !isNav(e) && !isElsewhere(e));
+  repos = listed.filter(e => isRepoPath(e.path));
+  posts = listed.filter(e => !isRepoPath(e.path));
+
+  await say(entries.length + " links · " + posts.length + " posts · " +
+            navItems.length + " pages" +
+            (repos.length ? " · " + plural(repos.length, "repo") : ""));
+
+  const counts = new Map();
+  for (const e of posts) for (const c of shown(e)) counts.set(c, (counts.get(c) || 0) + 1);
+  cats = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+  const names = cats.map(c => c[0]);
+  await say(cats.length + " categories" +
+            (names.length ? ": " + names.slice(0, 6).join(", ") +
+             (names.length > 6 ? ", +" + (names.length - 6) : "") : ""));
+
+  await say("ready · " + Math.round(performance.now() - t0) + " ms");
+  boot.classList.add("done");
+  retireBoot();
+
+  buildBar();
+  buildFooter();
+  show(route());
+
+  addEventListener("hashchange", () => {
+    const next = route();
+    if (next.master !== master) { location.reload(); return; }
+    if (next.article && next.article === currentArticle) {
+      scrollToAnchor(next.anchor);
+      return;
+    }
+    show(next);
+  });
+}
+
+function show(r) {
+  /* A repository is the only thing here wider than the reading measure.
+     Set from the route, so leaving one puts the measure back. A tree is a
+     repository page too — it is the Code section. */
+  document.body.classList.toggle("wide",
+    !!ghSection(r.article) || isTree(r.article));
+
+  if (r.article) showArticle(r.article); else showIndex();
+}
+
+/* Shrink the introduction, within a narrow range, only when doing so
+   removes a line of text.
+
+   It never grows past the design size and never drops below the floor, so
+   the worst case is the type we would have set anyway. Some paragraphs
+   cannot be fixed at any size in range — the line stays, and that is the
+   honest outcome rather than shrinking the text until it does. */
+const LEDE_MAX = 1.12, LEDE_MIN = 0.98, LEDE_STEP = 0.02;
+
+function ledeLines(box) {
+  let total = 0;
+  for (const p of box.querySelectorAll("p")) {
+    const cs = getComputedStyle(p);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.6;
+    total += Math.round(p.getBoundingClientRect().height / lh);
+  }
+  return total;
+}
+
+function fitLede() {
+  const box = document.querySelector(".lede");
+  if (!box) return;
+
+  box.style.fontSize = LEDE_MAX + "rem";
+  const base = ledeLines(box);
+
+  for (let s = LEDE_MAX - LEDE_STEP; s >= LEDE_MIN - 1e-9; s -= LEDE_STEP) {
+    box.style.fontSize = s.toFixed(2) + "rem";
+    if (ledeLines(box) < base) return;
+  }
+
+  box.style.fontSize = LEDE_MAX + "rem";
+}
+
+let fitTimer;
+addEventListener("resize", () => {
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(fitLede, 150);
+});
+
+/* The site title and the content must share a left edge. This asserts it
+   rather than trusting it, and stays quiet unless something drifts. */
+function checkAlign() {
+  requestAnimationFrame(() => {
+    const brand = $("brand");
+    const first = $("view").firstElementChild;
+    if (!brand || !first || $("bar").hidden) return;
+    const a = brand.getBoundingClientRect().left;
+    const b = first.getBoundingClientRect().left;
+    if (Math.abs(a - b) > 0.5) {
+      console.warn(
+        "[telepatch] left edges differ by " + (b - a).toFixed(1) + "px — " +
+        "title at " + a.toFixed(1) + ", content at " + b.toFixed(1) +
+        " (" + first.className + " " + first.tagName.toLowerCase() + ")"
+      );
+    }
+  });
+}
+
+/* The narration has done its job after a few seconds. It collapses away and
+   leaves the publication's author in its place - on the index only, where
+   it names the publication rather than competing with an article title. */
+let authorReady = false;
+
+function syncMeta(animate) {
+  const meta = $("sitemeta");
+  const wanted = authorReady && !route().article && masterPage &&
+                 !!masterPage.author_name;
+  if (wanted) meta.textContent = masterPage.author_name;
+  meta.hidden = !wanted;
+  meta.classList.toggle("in", wanted && !animate);
+}
+
+function retireBoot() {
+  setTimeout(() => {
+    const mast = $("masthead");
+    const meta = $("sitemeta");
+
+    authorReady = true;
+
+    if (REDUCED) {
+      boot.remove();
+      syncMeta();
+      return;
+    }
+
+    // Measure both ends of the move: the masthead as it stands, and what it
+    // will be once the narration is gone. Animating between them keeps the
+    // page below from lurching.
+    const from = mast.offsetHeight;
+    syncMeta(true);
+    boot.style.display = "none";
+    const to = mast.offsetHeight;
+    boot.style.display = "";
+
+    mast.style.maxHeight = from + "px";
+
+    requestAnimationFrame(() => {
+      mast.style.maxHeight = to + "px";
+      boot.classList.add("fade");
+      meta.classList.toggle("in", !meta.hidden);
+    });
+
+    setTimeout(() => {
+      boot.remove();
+      mast.style.maxHeight = "";
+    }, 700);
+  }, 5000);
+}
+
+/* ---------- landing ---------- */
+
+function pageFromTelegraphLink(value) {
+  const raw = String(value == null ? "" : value).trim();
+  if (!raw) return "";
+
+  let path = raw;
+  try {
+    const url = new URL(raw);
+    path = url.hash ? url.hash.slice(1) : (url.pathname || "");
+  } catch (err) {}
+
+  path = path.replace(/^https?:\/\/(?:www\.)?telegra\.ph/i, "")
+    .split(/[?#]/)[0]
+    .replace(/^\/+|\/+$/g, "");
+
+  if (!path) return "";
+  const parts = path.split("/").filter(Boolean);
+  return parts[parts.length - 1] || "";
+}
+
+function routeFromTelegraphPage(page) {
+  const cleaned = String(page == null ? "" : page).trim();
+  if (!cleaned) return "";
+  return cleaned;
+}
+
+function landing() {
+  boot.remove();
+  const wrap = el("div", "intro");
+  const hero = el("div", "hero");
+  const heroMark = el("div", "hero-mark");
+  heroMark.innerHTML = '<svg viewBox="24.3 42.6 137.8 140.1" aria-hidden="true" fill="currentColor"><path d="m 42.65,79.85 -9.3,43.95 c -1.5,6.75 -1.5,7.2 -1.5,9.6 0,6 2.85,9.15 8.1,9.15 5.55,0 11.55,-2.7 19.95,-8.85 l 11.55,-8.55 -1.95,-3.9 -8.4,6 c -3.3,2.4 -5.25,3.15 -7.95,3.15 -2.85,0 -3.75,-1.05 -3.75,-4.2 0,-3.15 0.45,-6.45 1.35,-10.8 L 58.4,79.85 h 7.05 c 6.45,0 9.45,0.15 13.8,0.75 l 2.1,-8.4 -0.9,-0.75 -20.1,0.75 1.95,-8.4 c 1.05,-4.5 2.25,-8.7 4.65,-17.4 l -1.5,-1.8 -9.9,3.6 c -3,1.05 -5.25,1.65 -8.55,2.1 v 2.4 c 0,4.05 -0.45,7.5 -2.4,18.3 l -17.25,4.8 -1.05,4.05 z"/><path d="m 81.04989,180.65 c 1.95,-0.3 2.55,-0.45 4.8,-1.05 6.45,-1.35 9.3,-1.8 12,-2.1 0.6,-9.15 1.8,-14.7 7.2,-36 3.15,0.75 5.25,1.05 8.4,1.05 4.95,0 9.15,-0.9 12.9,-2.55 4.05,-1.95 12,-7.5 17.7,-12.3 9.75,-8.4 16.05,-25.35 16.05,-43.2 0,-9.9 -2.85,-14.85 -8.4,-14.85 -7.05,0 -14.1,3.15 -22.2,9.9 -6.45,5.55 -10.5,10.65 -17.55,22.5 l 1.35,-6.15 c 1.35,-5.85 2.1,-9 2.25,-9.75 1.2,-6.45 1.65,-9.15 1.65,-11.85 0,-3 -1.35,-4.65 -4.05,-4.65 -3.75,0 -8.55,2.25 -15.3,7.35 l -12.6,9.3 1.95,4.05 4.8,-3.3 c 2.4,-1.65 4.5,-2.55 6.15,-2.55 1.05,0 1.65,0.75 1.65,2.4 0,3.9 -1.8,15.75 -3.6,23.4 l -11.85,51 c -1.95,8.25 -3,12.3 -4.8,18.3 z m 27.9,-58.8 c 2.4,-10.5 4.2,-15.15 9.3,-22.95 7.05,-10.8 15,-17.55 20.55,-17.55 2.85,0 4.2,3 4.2,8.55 0,10.65 -4.35,27 -10.05,37.2 -2.85,5.1 -7.2,8.1 -12,8.1 -4.8,0 -9,-1.2 -14.1,-4.05 z"/></svg>';
+  hero.append(heroMark, el("h1", null, "Content that self-assembles."));
+  wrap.appendChild(hero);
+  wrap.appendChild(el("p", "lead",
+    "Telepatch turns a single index page into a simple website. Add page name to telepat.ch/# and the site builds, locally" +
+    "."));
+  wrap.appendChild(el("p", null,
+    "Nothing is stored here. Articles are fetched from Telegraph and laid " +
+    "out in your browser. No account, no tracking, no third-party requests."));
+
+  const p = el("p");
+  const a = el("a", null, "@telepatchbot");
+  const project = el("a", null, "the project");
+  const demoLink = el("a", null, "demo");
+  a.href = BOT; a.rel = "noopener";
+  project.href = "https://babbworks.github.io/telepatch/#Telepatch-07-27";
+  project.rel = "noopener";
+  demoLink.href = "https://babbworks.github.io/telepatch/#Life-of-Leibniz-07-27";
+  demoLink.rel = "noopener";
+  p.append("Chat with ", a, ", read about ", project, ", or view a ", demoLink, ".");
+  wrap.appendChild(p);
+
+  const demo = el("form", "demo-link");
+  const demoLabel = el("label", null, "Open a Telegraph page");
+  const demoInput = el("input");
+  const demoButton = el("button", null, "Open");
+  demoInput.type = "url";
+  demoInput.placeholder = "https://telegra.ph/telepatch-07-27";
+  demoInput.autocomplete = "url";
+  demoInput.spellcheck = false;
+  demoButton.type = "submit";
+  const handleLandingHashChange = () => {
+    const next = route();
+    if (!next.master) return;
+    window.removeEventListener("hashchange", handleLandingHashChange);
+    start(next);
+  };
+  window.addEventListener("hashchange", handleLandingHashChange);
+  demo.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const page = pageFromTelegraphLink(demoInput.value);
+    const route = routeFromTelegraphPage(page);
+    if (route) location.hash = "#" + encodeURIComponent(route);
+  });
+  demoLabel.htmlFor = "telegraph-demo";
+  demoInput.id = "telegraph-demo";
+  demo.append(demoLabel, demoInput, demoButton);
+  wrap.appendChild(demo);
+
+  const steps = el("ul", "steps");
+  for (const [cmd, why] of [
+    ["/new", "Create an identity in Telegram. The bot keeps no copy of it."],
+    ["/post", "Write. First line is the title, second line is your categories."],
+    ["/site", "Build your index. The bot hands you a link like the one below."],
+    ["/about", "Set the introduction for your site."],
+    ["/footer", "Set the footer for your site."],
+    ["/link", "Include Web pages as site content."],
+    ["/unfile", "Remove entry from a site index."],
+    ["/repo", "Add a GitHub repository as a custom dashboard."],
+    ["/newsite", "Create a new site using an existing identity."],
+    ["/manage", "View all controls for any site / collection."]
+  ]) {
+    const li = el("li");
+    li.append(el("code", null, cmd), el("span", null, why));
+    steps.appendChild(li);
+  }
+  wrap.appendChild(steps);
+
+  $("view").appendChild(wrap);
+
+  const f = $("foot");
+  const q = el("p");
+  const src = el("a", null, "Read the source");
+  src.href = SOURCE; src.rel = "noopener";
+  q.append(src, " · Telepatch is a bridge between Telegram, Telegraph and the open web.");
+  f.appendChild(q);
+  f.hidden = false;
+}
+
+const r = route();
+if (r.master) start(r); else landing();
+
+})();
+</script>
+<script>
+(() => { function resize() { if (window.frameElement) window.frameElement.style.height = Math.ceil(document.body.getBoundingClientRect().height + 24) + 'px'; } new ResizeObserver(resize).observe(document.body); addEventListener('load', resize); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+---
+layout: stream
+title: Stream · Notes
+catalog_id: stream
+catalog_section: notes
+---
+<div class="shell stream-notes" data-stream-notes data-index="{{ site.data.telegraph.index.stream | escape }}">
+  <div class="stream-loading" aria-live="polite" hidden><pre data-stream-loading></pre></div>
+  <div data-stream-index>
+  <section class="ptitle"><div><div class="kicker"><span class="k1">Standard</span><span>In development</span></div><h1>Notes</h1><input id="stream-notes-search" class="stream-search" type="search" aria-label="Search notes" placeholder="Search notes" autocomplete="off"><div data-search-results hidden><p data-search-count aria-live="polite"></p><ul class="stream-notes-grid"></ul></div></div></section>
+  {% assign notes = site.data.telegraph.posts | where: 'section', 'stream' | where: 'status', 'live' | sort: 'date' | reverse %}
+  <script type="application/json" id="stream-notes-fallback">{{ notes | jsonify | replace: "</", "<\/" }}</script>
+  <section class="stream-series" aria-labelledby="stream-series-title"><h2 id="stream-series-title">Series</h2><div class="stream-series-grid"><a class="stream-series-card" href="?series=creation"><span class="stream-series-type">Making</span><strong>How Stream Was Created</strong><span>The development story, from the starting inquiry onward.</span></a></div></section>
+  <section aria-labelledby="recent-notes"><h2 id="recent-notes">Recent notes</h2>
+    <ul class="stream-notes-grid">{% for note in notes limit: 6 %}{% include stream-note-card.html note=note %}{% else %}<li>No notes published yet.</li>{% endfor %}</ul>
+  </section>
+  {% assign categories = 'research,making,editorial' | split: ',' %}
+  {% for category in categories %}{% assign group = notes | where: 'category', category %}
+  <section class="stream-notes-category" id="{{ category }}"><h2><a class="stream-category-link" href="?category={{ category }}">{{ category | capitalize }} <span aria-hidden="true">→</span></a></h2>
+    <ul class="stream-notes-grid">{% for note in group limit: 6 %}{% include stream-note-card.html note=note %}{% else %}<li>No {{ category }} notes yet.</li>{% endfor %}</ul>
+  </section>{% endfor %}
+  </div><article data-stream-article class="stream-article" hidden></article>
+</div>
+<script src="{{ '/assets/js/stream-notes.js' | relative_url }}" defer></script>

@@ -1,0 +1,592 @@
+{
+  "path": "05--Do-the-named-concepts-change-how-records-are-made-11-28",
+  "url": "https://telegra.ph/05--Do-the-named-concepts-change-how-records-are-made-11-28",
+  "title": "05 · Do the named concepts change how records are made?",
+  "description": "2026-11-23.\nThe question\nWorkwarrior's views were named for inventors: Bundy, Dey, Frick, Hollerith, Pacioli. They are mostly lenses over records. Is any of these concepts critical enough to change the standard way records are created?\nThe test\nA concept is only a lens if the lens can always give a correct answer from records made without it. If the concept needs information that exists only at the moment of the act, and is lost unless captured then, it has to change how records are created.\nAll five pass that…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-question"
+      },
+      "children": [
+        "The question"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Workwarrior's views were named for inventors: Bundy, Dey, Frick, Hollerith, Pacioli. They are mostly lenses over records. Is any of these concepts critical enough to change the standard way records are created?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-test"
+      },
+      "children": [
+        "The test"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A concept is only a lens if the lens can always give a correct answer from records made without it. If the concept needs information that exists only at the moment of the act, and is lost unless captured then, it has to change how records are created."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "All five pass that test, each in one specific place, so ",
+        {
+          "tag": "strong",
+          "children": [
+            "each contributes one obligation."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Hollerith:-declare-the-card-before-punching-it"
+      },
+      "children": [
+        "Hollerith: declare the card before punching it"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What his system relied on."
+          ]
+        },
+        " The card layout and the category codes were fixed before any card was punched. That is why tabulating worked."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What breaks today."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Objects are free strings,"
+          ]
+        },
+        " and their attributes (",
+        {
+          "tag": "code",
+          "children": [
+            "name"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "proj"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "tags"
+          ]
+        },
+        ") are repeated in ",
+        {
+          "tag": "code",
+          "children": [
+            "ctx"
+          ]
+        },
+        " on every line, though they describe the object, not the act.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The Hollerith grid gets bad columns:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "lathe-01"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "Lathe01"
+          ]
+        },
+        " become two, and a renamed project splits its history."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Change."
+          ]
+        },
+        " An object is introduced once by a declaration (CREATE or BIND) with its kind and attributes. Acts carry only its ID. The type-defined positional payload is the other half of the card design."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Cost per record:"
+          ]
+        },
+        " negative; it saves bytes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Not adopted:"
+          ]
+        },
+        " \"sorted by column 1\" as a storage rule. It conflicts with append order being the address, so time order stays a view."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Bundy:-the-clock,-not-the-worker,-supplies-the-time"
+      },
+      "children": [
+        "Bundy: the clock, not the worker, supplies the time"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Interval identity."
+          ]
+        },
+        " An interval gets its identity when it begins, so overlapping intervals pair correctly. The begin/end phase comes from Bundy."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Trusted time."
+          ]
+        },
+        " The worker supplies the act and the clock supplies the timestamp. Records today don't say where their time came from: an offline phone, a server receipt and a person typing \"I left at 5\" all produce the same integer."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Change."
+          ]
+        },
+        "\n- Each session declares its clock source, precision, last sync offset and timezone. Cooper and Bundy need local time of day.\n- A time supplied by a person is marked as a claim."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Cost per record:"
+          ]
+        },
+        " zero, because it's stated per session."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Frick:-a-transition-names-the-state-it-leaves"
+      },
+      "children": [
+        "Frick: a transition names the state it leaves"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What breaks today."
+          ]
+        },
+        " A record that says only where an object went can't reveal a missed transition, or two agents both doing ",
+        {
+          "tag": "code",
+          "children": [
+            "start"
+          ]
+        },
+        " on the same task. Producer sequence gaps catch losses per recorder, but nothing catches them per object."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Change."
+          ]
+        },
+        " The vocabulary defines each object kind's state machine. A transition on a shared object carries the state it leaves. A mismatch is accepted and reported."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Superseded in ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "/06--The-remaining-names-and-the-cost-of-balances-11-28"
+              },
+              "children": [
+                "06"
+              ]
+            }
+          ]
+        },
+        " by a base version, which covers every kind of mutation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Pacioli:-every-quantity-moves-from-somewhere"
+      },
+      "children": [
+        "Pacioli: every quantity moves from somewhere"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What the lens does today."
+          ]
+        },
+        " It counts events and labels them credit or debit, so a start then a stop gives a \"balance\" of 2."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Pacioli's real contribution."
+          ]
+        },
+        " No quantity is a bare number. It is a signed movement between accounts, and it balances."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Already in the draft:"
+          ]
+        },
+        "\n- postings balance per unit;\n- ",
+        {
+          "tag": "code",
+          "children": [
+            "use"
+          ]
+        },
+        " vectors;\n- remainders are stated."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Refinements:"
+          ]
+        },
+        "\n- A ",
+        {
+          "tag": "code",
+          "children": [
+            "use"
+          ]
+        },
+        " vector draws from a ",
+        {
+          "tag": "strong",
+          "children": [
+            "pool"
+          ]
+        },
+        " declared in the run header, so consumption is double-entry at zero cost per record.\n- A ",
+        {
+          "tag": "strong",
+          "children": [
+            "period close"
+          ]
+        },
+        " is a record. (Its form was refined in ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/06--The-remaining-names-and-the-cost-of-balances-11-28"
+          },
+          "children": [
+            "06"
+          ]
+        },
+        ": it commits by hash.)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Retire"
+          ]
+        },
+        " the count-based lens. It becomes a balance view."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Dey:-say-how-a-value-is-known"
+      },
+      "children": [
+        "Dey: say how a value is known"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What breaks today."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "D samples aren't reproducible."
+          ]
+        },
+        " They are derived indices computed in the browser from 11 weighted signals with exponential smoothing, and the method isn't recorded.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The fallback isn't labelled."
+          ]
+        },
+        " With no samples, the lens builds lookalike values from event density without saying so."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Change."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "A sample phase:"
+          ]
+        },
+        " a declared series with a cadence, with gaps marked.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Derived values are estimates,"
+          ]
+        },
+        " with method, version and window.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Views label their approximations."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Signals about a person are restricted"
+          ]
+        },
+        " by verb or domain, as ZAKO's JOURNAL is."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Cost per record:"
+          ]
+        },
+        " zero."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-obligations-of-a-record"
+      },
+      "children": [
+        "The obligations of a record"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"A record must say…\", \"From\", \"Usually stated\"], [\"when, by whose clock\", \"Bundy\", \"session\"], [\"which act and its layout\", \"Hollerith, ZAKO\", \"codebook and vocabulary\"], [\"on what: a declared object\", \"Hollerith\", \"once per object\"], [\"from what state (later: based on which version)\", \"Frick\", \"per record, shared objects only\"], [\"how much, from where, balanced\", \"Pacioli\", \"values per record; pool per run\"], [\"how it is known\", \"Dey, Bundy\", \"type and run\"]]\nA record must say… | From | Usually stated\nwhen, by whose clock | Bundy | session\nwhich act and its layout | Hollerith, ZAKO | codebook and vocabulary\non what: a declared object | Hollerith | once per object\nfrom what state (later: based on which version) | Frick | per record, shared objects only\nhow much, from where, balanced | Pacioli | values per record; pool per run\nhow it is known | Dey, Bundy | type and run"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Five of the six cost nothing per record. ",
+        {
+          "tag": "strong",
+          "children": [
+            "The inventor concepts mostly add obligations at the upper layers, not bytes at the record layer."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Recorded-as"
+      },
+      "children": [
+        "Recorded as"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "STREAM Notation draft N12, and lineage entries HOL-",
+        {
+          "tag": "em",
+          "children": [
+            ", BUN-"
+          ]
+        },
+        ", FRI-",
+        {
+          "tag": "em",
+          "children": [
+            ", PAC-"
+          ]
+        },
+        " and DEY-*."
+      ]
+    }
+  ],
+  "views": 0
+}
