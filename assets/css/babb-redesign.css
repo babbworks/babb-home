@@ -101,7 +101,7 @@
 .bn-photo-footer { position: relative; isolation: isolate; min-height: 505px; overflow: hidden; background: var(--bn-bg); }
 .bn-photo-footer > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; filter: brightness(1.06) saturate(1.08); }
 .bn-photo-footer::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(to bottom, var(--bn-bg), rgba(244,243,236,.88) 22%, rgba(244,243,236,.4) 48%, rgba(244,243,236,.08) 77%, transparent); content: ""; }
-.bn-footer-wrap { width: min(1200px, calc(100% - 56px)); margin: auto; padding-top: 18px; }
+.bn-footer-wrap { width: min(1200px, calc(100% - 56px)); margin: auto; padding-top: 66px; }
 .bn-footer-main { display: grid; grid-template-columns: 1fr 1.6fr; gap: 50px; }
 .bn-footer-brand { max-width: 390px; }
 .bn-footer-brand p { color: var(--bn-copy); }
@@ -166,6 +166,7 @@ body.babb-redesign > .bn-photo-footer { flex: 0 0 auto; }
 /* Product and standards page bars. */
 .stream-product-bar { border-bottom:1px solid var(--bn-line); }
 .stream-product-brand { min-height:38px; max-width:1200px; margin:auto; display:flex; align-items:center; gap:8px; font:13px var(--bn-sans,sans-serif); }
+.stream-product-name { font-size:16px; line-height:1; }
 .stream-product-brand > a { display:flex; align-items:center; }.stream-product-brand .babb-logo { width:62px; }
 .stream-status-dots { display:inline-flex; gap:5px; margin-left:3px; }
 .stream-status-dots i { width:9px; height:9px; border-radius:50%; }.stream-status-dots .blue { background:#2c79c7; }.stream-status-dots .red { background:#d53a36; }
