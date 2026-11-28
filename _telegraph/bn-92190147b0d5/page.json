@@ -1,0 +1,433 @@
+{
+  "path": "Process-log-finite-seed-model-11-28",
+  "url": "https://telegra.ph/Process-log-finite-seed-model-11-28",
+  "title": "Process log: finite seed model",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "process,foundations,formalization,experiments"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/2026-11-27-finite-seed-model.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Status: exploratory finite algebra and coordinate enumeration. No production code, kernel descriptor, or candidate semantics changed."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-27-03:34-UTC-—-question-and-files"
+      },
+      "children": [
+        "2026-11-27 03:34 UTC — question and files"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Question carried forward: can the mark/boundary operations calculate the first relational distinctions and 128-position map, or do they organize distinctions whose meanings are supplied separately?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Created:"
+          ]
+        },
+        " ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/seed-workbook.md",
+            "target": "_blank"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "seed-workbook.md"
+              ]
+            }
+          ]
+        },
+        " as a working ledger, and ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/probes/finite_seed_enumerator.py",
+            "target": "_blank"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "probes/finite_seed_enumerator.py"
+              ]
+            }
+          ]
+        },
+        " as an executable finite model."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The model uses free syntax with constructors ",
+        {
+          "tag": "code",
+          "children": [
+            "M"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "X(x)"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "C(x)"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "P(x,y)"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "R(x)"
+          ]
+        },
+        ". Its only rewrite equations are ",
+        {
+          "tag": "code",
+          "children": [
+            "X(X(x)) = x"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "C(C(x)) = C(x)"
+          ]
+        },
+        ". ",
+        {
+          "tag": "code",
+          "children": [
+            "P"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "R"
+          ]
+        },
+        " remain opaque constructors because no equations were specified for them."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For the candidate 2×2 layer, the code uses term representatives ",
+        {
+          "tag": "code",
+          "children": [
+            "M"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "X(M)"
+          ]
+        },
+        " for the direction coordinate, and ",
+        {
+          "tag": "code",
+          "children": [
+            "M"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "C(M)"
+          ]
+        },
+        " for assertion. It forms products and crosses each product. It attaches the proposed English labels via a table rather than deriving those labels."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-27-03:36-UTC-—-run-and-observed-result"
+      },
+      "children": [
+        "2026-11-27 03:36 UTC — run and observed result"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Command:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "python3 docs/creation/process/probes/finite_seed_enumerator.py\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Output:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "rewrite checks: X(X(M))=M; C(C(M))=C(M)\ncombine and reenter remain opaque constructors under stated equations\noperation-order check: crossing whole product != crossing one operand\noperation-order check: C(X(M)) != X(C(M)); no equations settle either pair\nfinite-seed-enumerator: exploratory coordinate model\nformal terms generated from M; semantic labels remain conventions\nassertion representatives: M, C(M); direction representatives: M, X(M)\n2 × 2 product, then cross each relation -> 8 unique normal forms\nis       into positive -> in   / OPEN   term=P(M,M)\nis       into crossed  -> in   / COMMIT term=X(P(M,M))\nis       out  positive -> is   / CREATE term=P(M,X(M))\nis       out  crossed  -> is   / AMEND  term=X(P(M,X(M)))\nis not   into positive -> may  / GRANT  term=P(C(M),M)\nis not   into crossed  -> may  / REVOKE term=X(P(C(M),M))\nis not   out  positive -> to   / BIND   term=P(C(M),X(M))\nis not   out  crossed  -> to   / ACK    term=X(P(C(M),X(M)))\nseven stipulated binary axes -> 128 unique coordinates\nfour stipulated phases × 128 -> 512 unique coordinates\ncounts prove cardinality only; semantic derivation remains open\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-this-run-establishes"
+      },
+      "children": [
+        "What this run establishes"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The chosen free term syntax plus two equations can represent eight distinct normal forms for the chosen 2×2 product crossed by ",
+            {
+              "tag": "code",
+              "children": [
+                "X"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "It checks the two equations on concrete terms and counts products from axes explicitly given to the program."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The English names attached to ",
+            {
+              "tag": "code",
+              "children": [
+                "M"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "X(M)"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "C(M)"
+              ]
+            },
+            ", each product, and each crossed product are a naming/interpretation table. They are not consequences of the rewrite equations."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Operation-order results are unresolved because no distribution, commutation, or interaction equations were supplied. In this deliberately sparse algebra, both checked pairs remain distinct normal forms."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Seven independent binary coordinates have 128 encodings, and four phases multiply that count to 512. Those are cardinality facts after the coordinates and phase range are supplied."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-remains-unestablished"
+      },
+      "children": [
+        "What remains unestablished"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This is not a complete generative calculus and not a proof of the proposed semantics. The carrier is a free syntax selected for the experiment; sorts are not typed; ",
+        {
+          "tag": "code",
+          "children": [
+            "combine"
+          ]
+        },
+        " has no product laws; ",
+        {
+          "tag": "code",
+          "children": [
+            "reenter"
+          ]
+        },
+        " has no dynamics; and there is no interpretation function into states or events. The term ",
+        {
+          "tag": "code",
+          "children": [
+            "M"
+          ]
+        },
+        " is also being reused in two coordinate roles. That may be a deliberate shared origin, but the current equations do not explain why the roles differ by operand position."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Most importantly, ",
+        {
+          "tag": "code",
+          "children": [
+            "C(M)"
+          ]
+        },
+        " is a syntactically distinct term and an idempotent fixed point under the chosen equation. The equation does not say it means negation. Likewise ",
+        {
+          "tag": "code",
+          "children": [
+            "X(M)"
+          ]
+        },
+        " is a distinct term paired by an involution, but the equation does not give either member the meaning “into” or “out.”"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Concrete-next-step"
+      },
+      "children": [
+        "Concrete next step"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Write a typed signature and interpretation contract: distinguish boundary, assertion, direction, product, and temporal sorts; state which constructors are permitted at each sort; then define what a term evaluates to and which observations distinguish the four relation operators. Once those are explicit, enumerate normal forms under all approved equations and generate counterexamples where competing interpretations collapse. Keep the 128-table map unfrozen until its axes have constructive derivations or are honestly listed as postulates."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The next reader-level code task remains replay conformance: missing/late/duplicate genesis, malformed-but-parseable entries, a valid genesis-to-fact trace, and refusal preserving semantic state. It is a separate implementation obligation from this algebra experiment."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

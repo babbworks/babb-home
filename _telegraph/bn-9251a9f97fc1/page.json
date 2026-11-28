@@ -1,0 +1,131 @@
+{
+  "path": "The-Stream-kernel-inquiry-11-28",
+  "url": "https://telegra.ph/The-Stream-kernel-inquiry-11-28",
+  "title": "The Stream kernel inquiry",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "kernel,foundations,experiments,conformance"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: OpenAI Codex, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/OVERVIEW.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Stream's kernel-model documents trace an inquiry into how a small reader might build an understanding of a log from recorded definitions. They are a design inquiry; they do not establish that the proposed unfolding model is implemented by the current Rust kernel."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The inquiry moves from an existing descriptor and log rules toward a proposed seed, a recorded kernel and a model of facts organized around relations, roles and positions. The overview records several generations of this idea, so its earlier proposals should be read as stages in the work rather than as one settled specification."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The repository includes an experimental model and a corpus-based round-trip check. In the documented run, 74 of 75 entries round-tripped byte for byte; the remaining entry is an intentionally non-canonical conformance example. A separate experiment rebuilt the Books from flow facts and obtained the same balances as the existing rules on its example. These results concern those experiments and inputs; they are not general conformance for the proposed kernel."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The design still needs independent implementations, explicit contracts and further validation. The current design vision also distinguishes supplied reader capabilities from definitions that might later be activated in a log."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Sources"
+      },
+      "children": [
+        "Sources"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/OVERVIEW.md",
+                "target": "_blank"
+              },
+              "children": [
+                "Kernel model overview"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/README.md",
+                "target": "_blank"
+              },
+              "children": [
+                "Kernel model README and tests"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/current-design-vision.md",
+                "target": "_blank"
+              },
+              "children": [
+                "Current design vision"
+              ]
+            }
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

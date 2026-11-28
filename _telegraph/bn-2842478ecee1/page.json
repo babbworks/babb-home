@@ -1,0 +1,967 @@
+{
+  "path": "Process-log-the-seed-boundary-11-28",
+  "url": "https://telegra.ph/Process-log-the-seed-boundary-11-28",
+  "title": "Process log: the seed boundary",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "process,bootstrap,seed-language,kernel"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/2026-11-26-seed-boundary.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Status: in progress. Candidate analysis and an exploratory toy probe; no production code or kernel descriptor changed."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-18:58-UTC-—-resume-point"
+      },
+      "children": [
+        "2026-11-26 18:58 UTC — resume point"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Task state carried forward."
+          ]
+        },
+        " STREAM work resumes at the question: what must be present before a reader can turn the first distinction into an ordinary, meaningful record? The long-term goal remains a generated relational matrix, but the immediate test is the dependency boundary from empty log to first accepted event."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Working constraints."
+          ]
+        },
+        " Keep the mark/boundary ambition. Do not call an engineering convention a mathematical consequence. Do not equate an enumerated coordinate with an established semantic relation. Maintain raw chronological notes in this folder."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:00-UTC-—-read-repository-state"
+      },
+      "children": [
+        "2026-11-26 19:00 UTC — read repository state"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Commands:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "git status --short\ngit branch --show-current\ngit log -8 --oneline --decorate\nfind docs/creation -maxdepth 4 -type f\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Observed:"
+          ]
+        },
+        " current branch is ",
+        {
+          "tag": "code",
+          "children": [
+            "claude/stream-logging-handover-5juejo"
+          ]
+        },
+        "; HEAD is merge ",
+        {
+          "tag": "code",
+          "children": [
+            "e5bbd79"
+          ]
+        },
+        ". There are already untracked ",
+        {
+          "tag": "code",
+          "children": [
+            "docs/creation/review/"
+          ]
+        },
+        " notes and ",
+        {
+          "tag": "code",
+          "children": [
+            "docs/overview/current-design-vision.md"
+          ]
+        },
+        ". Leave those files untouched. The review sequence includes a bootstrap transcript, a seed reduction, and a 128-coordinate proposal; the process log is a new record of what is checked next, not a rewrite of those candidate documents."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Read:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "README.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "docs/creation/README.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "docs/creation/review/05-foundations-and-minimal-bootstrap.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "12-codeable-unfolding-kernel-plan.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "15-candidate-seed-language-and-activation.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "16-seed-dependencies-and-bootstrap-transcript.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "18-seed-reduction-against-the-transcript.md"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "19-generative-world-model-and-matrix.md"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "spec/kernel.descriptor"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Observation:"
+          ]
+        },
+        " the existing repository already has an operational Rust kernel and log, while the mark-to-seed system remains a design proposal. The current ",
+        {
+          "tag": "code",
+          "children": [
+            "kernel.descriptor"
+          ]
+        },
+        " begins with concrete line grammar, canonical JSON, an eight-bit verb/phase scheme and genesis rules. It does not contain a generative mark calculus or an in-log evaluator that grows those semantics."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:02-UTC-—-inspect-executable-genesis-path"
+      },
+      "children": [
+        "2026-11-26 19:02 UTC — inspect executable genesis path"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Files read:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-kernel/src/entry.rs"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-kernel/src/verb.rs"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-log/src/lib.rs"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "crates/stream-log/src/store.rs"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Observed in code:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "Entry::check"
+          ]
+        },
+        " enforces syntax and payload keys. For genesis it checks that the first root in the payload equals ",
+        {
+          "tag": "code",
+          "children": [
+            "rec"
+          ]
+        },
+        ". ",
+        {
+          "tag": "code",
+          "children": [
+            "Log::init_store"
+          ]
+        },
+        " writes the preamble plus one ",
+        {
+          "tag": "code",
+          "children": [
+            "OPEN kind=genesis"
+          ]
+        },
+        " entry, then reopens the store to derive state. ",
+        {
+          "tag": "code",
+          "children": [
+            "Log::open_store"
+          ]
+        },
+        " parses the preamble and folds entries. ",
+        {
+          "tag": "code",
+          "children": [
+            "Log::validate"
+          ]
+        },
+        " rejects caller-supplied OPEN and manages authority for later entries. The Rust API accepts a ",
+        {
+          "tag": "code",
+          "children": [
+            "Genesis"
+          ]
+        },
+        " object supplied by its caller."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Important boundary:"
+          ]
+        },
+        " equality between genesis ",
+        {
+          "tag": "code",
+          "children": [
+            "root"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "rec"
+          ]
+        },
+        " is an internal consistency rule. It does not, by itself, authenticate that root or prove legitimate authority. Trust in the initial root comes from the caller/host or a future integrity profile. The distinction is sharper than the phrase “genesis affirms its own root.”"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:03-UTC-—-provisional-minimum-decomposition"
+      },
+      "children": [
+        "2026-11-26 19:03 UTC — provisional minimum decomposition"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The candidate machine has at least two state layers:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "R = fixed reader contract (bytes/framing, grammar, identity, evaluator, trust profile)\nK_n = definitions and operations effective at accepted prefix n\nS_n = interpreted domain state at accepted prefix n\nH_n = immutable event/audit history through n\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The transition is not ",
+        {
+          "tag": "code",
+          "children": [
+            "S <- meaning(event)"
+          ]
+        },
+        " in isolation. A codeable form is:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "decode_R(bytes) -> event | malformed\nevaluate(R, K_n, S_n, event, trust_evidence) -> accepted(delta) | refused(reason)\nH_{n+1} = H_n ++ [event, outcome]\nK_{n+1}, S_{n+1} = apply accepted delta, or remain K_n, S_n on refusal\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The fixed reader must already possess a metalanguage to parse and evaluate any definition that later changes K. Therefore bootstrapping can add knowledge within that metalanguage; it cannot create the ability to interpret arbitrary new forms from literal unmarkedness. A new primitive evaluator behavior requires a new reader/seed version or a more expressive fixed evaluator."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:04-UTC-—-what-is-derived-versus-stipulated"
+      },
+      "children": [
+        "2026-11-26 19:04 UTC — what is derived versus stipulated"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Candidate result\", \"Standing at this point\"], [\"[] is the empty sequence; appending produces a successor prefix\", \"Definition once sequence semantics are chosen\"], [\"A serial address can identify a position in that sequence\", \"Requires an address representation and equality; not entailed by a boundary alone\"], [\"Replaying a deterministic step over a prefix gives a reproducible state\", \"Theorem from the specified fold and deterministic step\"], [\"A root's assertion that it is root authenticates itself\", \"False without an external trust/signature premise\"], [\"A proposed rule becomes effective at the next position\", \"A useful non-retroactivity convention; must be stipulated and tested\"], [\"A candidate rule parses/checks under a fixed rule language\", \"Depends on the reader's preloaded grammar/evaluator\"], [\"cross, call, combine, re-enter generate a meaningful matrix\", \"Not yet established; needs exact carrier, operation definitions, equations and interpretation map\"], [\"The 128 integer addresses have unique bit strings\", \"Combinatorial fact after selecting seven binary axes and an ordering\"], [\"Each address has a unique relational meaning\", \"Not established by enumeration; requires signatures, interpretation and discriminating witnesses\"]]\nCandidate result | Standing at this point\n[] is the empty sequence; appending produces a successor prefix | Definition once sequence semantics are chosen\nA serial address can identify a position in that sequence | Requires an address representation and equality; not entailed by a boundary alone\nReplaying a deterministic step over a prefix gives a reproducible state | Theorem from the specified fold and deterministic step\nA root's assertion that it is root authenticates itself | False without an external trust/signature premise\nA proposed rule becomes effective at the next position | A useful non-retroactivity convention; must be stipulated and tested\nA candidate rule parses/checks under a fixed rule language | Depends on the reader's preloaded grammar/evaluator\ncross, call, combine, re-enter generate a meaningful matrix | Not yet established; needs exact carrier, operation definitions, equations and interpretation map\nThe 128 integer addresses have unique bit strings | Combinatorial fact after selecting seven binary axes and an ordering\nEach address has a unique relational meaning | Not established by enumeration; requires signatures, interpretation and discriminating witnesses"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Reduction warning:"
+          ]
+        },
+        " minimum size is undefined until cost is named. A byte-minimal seed, a smallest trusted implementation, a smallest primitive set, and a smallest total trust/evaluator contract are different optimization problems. The probe below checks semantics of one candidate, not minimality."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:05-UTC-—-probe-started"
+      },
+      "children": [
+        "2026-11-26 19:05 UTC — probe started"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Question: can the same fixed reader admit new relation labels in a prefix-safe sequence while keeping a refused pre-activation use out of domain state? What did the reader have to know before the first event?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Candidate deliberately narrow: a fixed toy meta-language recognizes OPEN, PROPOSE, AFFIRM, ACTIVATE, FACT; the fixed evaluator already knows family ",
+        {
+          "tag": "code",
+          "children": [
+            "IN"
+          ]
+        },
+        ". A proposal may bind a new code to that family. This tests staged vocabulary, not derivation of ",
+        {
+          "tag": "code",
+          "children": [
+            "IN"
+          ]
+        },
+        " or arbitrary executable rules."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The root is passed to the toy reader out of band. This is deliberate: it tests the honest boundary around authority rather than letting genesis invent its own trust."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:06-UTC-—-probe-result"
+      },
+      "children": [
+        "2026-11-26 19:06 UTC — probe result"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Command:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "python3 docs/creation/process/probes/seed_transition_probe.py\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Expected observable sequence:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "seed-transition-probe: exploratory, not conformance\nfixed knowledge: framing, meta-operations, root trust, IN semantics\nlearned data: relation code r:inside -> fixed IN family\n1: OPEN -> ACCEPTED\n2: PROPOSE -> ACCEPTED\n3: AFFIRM -> ACCEPTED\n4: FACT -> definition is not effective at this address\n5: ACTIVATE -> ACCEPTED\n6: FACT -> ACCEPTED\nassertions: refused pre-activation fact changed no semantic facts\nassertions: activation at 5 is effective from address 6\nassertions: genesis cannot establish its own root in this trust profile\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The probe's assertions check these three properties. It is not a conformance test for STREAM; the code intentionally supplies all of the evaluator behaviors listed above."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:07-UTC-—-inference-and-next-action"
+      },
+      "children": [
+        "2026-11-26 19:07 UTC — inference and next action"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What the probe supports:"
+          ]
+        },
+        " the reader/knowledge dialogue is codeable as a fixed interpreter plus prefix-versioned knowledge. It supports controlled semantic expansion without reparsing the past under future rules. It does not show the interpreter emerges from the mark; it assumes canonical framing, meta-operations, an ",
+        {
+          "tag": "code",
+          "children": [
+            "IN"
+          ]
+        },
+        " evaluator, root trust, and refusal/audit behavior."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Smallest honest path to one ordinary fact under this candidate:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Instantiate an identified reader with a fixed grammar/evaluator and an explicit trust input."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Admit ",
+            {
+              "tag": "code",
+              "children": [
+                "OPEN(genesis)"
+              ]
+            },
+            " as the first durable event, or define an equivalent external log envelope."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "If semantics are to be learned in-log, record a definition proposal, a specified check/affirmation, and activation effective from the next address."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Submit a typed ordinary fact using that active definition."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Append the outcome; on refusal, do not mutate domain projections."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "If the goal is only to write the first ordinary event using the current hard-coded Rust meanings, steps 3 and 4 may collapse to one ",
+        {
+          "tag": "code",
+          "children": [
+            "NOTE"
+          ]
+        },
+        "/",
+        {
+          "tag": "code",
+          "children": [
+            "OBSERVE"
+          ]
+        },
+        " record after genesis. That is a smaller implementation path but gives up the claim that the first relations themselves are unfolded from the log."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Next executable slice:"
+          ]
+        },
+        " encode this toy trace in a tiny Rust/Python-independent conformance-vector format and compare the current ",
+        {
+          "tag": "code",
+          "children": [
+            "Log"
+          ]
+        },
+        " behavior with the staged-definition candidate. The first code change should not add a new production verb. It should answer whether the current kernel has any representation for “proposed but inactive” knowledge and activation effective at n+1; if not, record that gap before designing the mechanism."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Open question retained:"
+          ]
+        },
+        " can the mark/boundary algebra define a formal carrier and constructors that produce the reader's expression language, or does it only classify expressions after a reader is already fixed? Resolve this with a finite term algebra and explicit interpretation function in the next process entry."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2026-11-26-19:08-UTC-—-Rust-replay-probe"
+      },
+      "children": [
+        "2026-11-26 19:08 UTC — Rust replay probe"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Question: does the existing log reader enforce “genesis is the first event,” or does it only require that replay produced at least one entry?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Probe files:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "probes/Cargo.toml"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "probes/Cargo.lock"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "probes/src/main.rs"
+          ]
+        },
+        ". The Rust probe builds a ",
+        {
+          "tag": "code",
+          "children": [
+            "MemStore"
+          ]
+        },
+        " containing the correct preamble and one parseable ordinary ",
+        {
+          "tag": "code",
+          "children": [
+            "CREATE"
+          ]
+        },
+        " entry, but no genesis, then calls the public ",
+        {
+          "tag": "code",
+          "children": [
+            "Log::open_store"
+          ]
+        },
+        " API. It does not edit production code."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Command:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "cargo run --offline --manifest-path docs/creation/process/probes/Cargo.toml\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Raw result:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "open-without-genesis: ACCEPTED entries=1 log_id=\"\" roots=[]\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Source cross-check:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "Log::open_store"
+          ]
+        },
+        " parses each line and calls private ",
+        {
+          "tag": "code",
+          "children": [
+            "apply"
+          ]
+        },
+        "; after all segments it checks only ",
+        {
+          "tag": "code",
+          "children": [
+            "log.entries.is_empty()"
+          ]
+        },
+        ". The replay path does not call ",
+        {
+          "tag": "code",
+          "children": [
+            "Entry::check"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "apply"
+          ]
+        },
+        " treats genesis as a state-setting case without requiring it to be the first or only genesis. The probe therefore confirms at least the missing-first-genesis condition. It also exposes that the returned log has an empty ID and root set."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Interpretation:"
+          ]
+        },
+        " genesis ordering and presence are not consequences of the mathematical seed proposal; they are reader invariants that the current replay implementation intends to enforce only partially. This is a concrete codeability issue independent of whether the primitive derivation is accepted. It is not evidence for or against the generative matrix."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Next implementation slice, pending design approval of invariants:"
+          ]
+        },
+        " add replay conformance vectors for (a) no genesis, (b) ordinary event before genesis, (c) duplicate genesis, (d) malformed payload that parses canonically but fails ",
+        {
+          "tag": "code",
+          "children": [
+            "Entry::check"
+          ]
+        },
+        ", and (e) valid genesis followed by a valid ordinary event. Then make replay reject invalid prefixes and prove the existing valid corpus still opens. Specify which genesis fields are structural and which trust evidence is external before changing code."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Raw process note:"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "cargo run --offline"
+          ]
+        },
+        " compiled the two existing crates and the probe in 7.83 seconds. No production source or descriptor was edited. The generated Python bytecode and Rust ",
+        {
+          "tag": "code",
+          "children": [
+            "target/"
+          ]
+        },
+        " build products are removed before ending this pass; the small probe source and lockfile remain as evidence."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

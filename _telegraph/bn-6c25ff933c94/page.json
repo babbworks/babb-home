@@ -1,0 +1,512 @@
+{
+  "path": "18--Seed-reduction-against-the-bootstrap-transcript-11-28",
+  "url": "https://telegra.ph/18--Seed-reduction-against-the-bootstrap-transcript-11-28",
+  "title": "18 · Seed reduction against the bootstrap transcript",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "review,seed-language,bootstrap,relations"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Date: 2026-11-26. Candidate analysis, not a replacement of the accepted implementation or a ratified seed. Scope: preserve the distinctions and outcomes of the addressed semantic transcript in ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/16--The-first-Rust-build-11-28"
+          },
+          "children": [
+            "note 16"
+          ]
+        },
+        ", then identify where the resulting smaller mechanism would fall short of broader STREAM goals."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "1-Result"
+      },
+      "children": [
+        "1 Result"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The transcript can use fewer domain fields and avoid general recursive inference, but neither result establishes a universally minimal reader. Remove the one-use counter and separate grant identity in this example. Keep activation, authenticated admission, occurrence identity, atomic guarded updates, and historical interpretation explicit. Compare a finite relational reader with a more restrictive forest reader; do not silently exchange their meanings."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The central candidate transition equation is:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "B_next = (B_current minus C) union A\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "C is a finite set of exact live occurrence IDs consumed by the action. A is a finite set of fresh typed occurrences produced by it. Preconditions, write authority and post-state constraints must hold. H_next appends the accepted event; no historical record is deleted. Derived state is recomputed or maintained from the active base and prefix-effective definitions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This is a unification of effect representation. It does not by itself supply permission, containment laws, numeric conservation, or admission rules."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2-What-can-be-removed-and-what-that-means"
+      },
+      "children": [
+        "2 What can be removed and what that means"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Candidate removal\", \"Replacement\", \"Result for this transcript\", \"Cost or limit\"], [\"Numeric remaining_uses = 1\", \"A grant occurrence is live or consumed\", \"Preserves the one-use behavior\", \"Multi-use grants need further structure/arithmetic\"], [\"Separate fresh grant ID G\", \"Use the grant fact occurrence q14 as identity\", \"Preserves exact reference and consumption\", \"A grant that changes while retaining continuing identity may need a separate referent\"], [\"Independent entity ID allocator\", \"Use a tagged birth occurrence address\", \"Preserves occurrence identity\", \"Fresh/local reference reservation still exists\"], [\"Primitive principal concept\", \"Active binding rule produces principal classification\", \"Preserves delayed recognition\", \"Initial steward authentication remains supplied\"], [\"Materialized principal table\", \"Query the admitted rule when needed\", \"Preserves conclusions at each prefix\", \"Rule ID, evidence and activation timing remain necessary\"], [\"Materialized in/within tables\", \"Evaluate containment on demand\", \"Preserves queries\", \"Computation is moved, not eliminated\"], [\"General recursive rule engine\", \"Finite derived definitions plus bounded forest traversal\", \"Can preserve this forest transcript\", \"Restricts admissible rules and adds structural traversal semantics\"], [\"Arbitrary inference through absence\", \"Current versioned parent slot and complete path checks\", \"Can preserve the topology checks\", \"Stronger state representation; not a general solution to unknown facts\"], [\"Separate check command\", \"Admission computes checks and records receipt\", \"Preserves outcomes\", \"Independent review/check evidence can still be useful\"], [\"Distinct domain state mutation primitives\", \"One consume/produce delta\", \"Preserves effects\", \"Typed operation rules and reserved metadata boundary remain\"], [\"Sequential activate command\", \"Make proposal immediately usable\", \"Does not preserve transcript\", \"Erases dormant proposal and independent admission states\"], [\"Exact occurrence addressing\", \"Select any matching fact tuple\", \"Does not preserve transcript\", \"Ambiguous consumption and stale-reference behavior\"], [\"Atomic commit\", \"Emit/retire one at a time\", \"Does not preserve transcript\", \"Partial movement or capability consumption becomes possible\"], [\"Trusted starting admission\", \"Infer authority from cyclic declarations\", \"Does not preserve transcript\", \"No independent premise grounds authority\"]]\nCandidate removal | Replacement | Result for this transcript | Cost or limit\nNumeric remaining_uses = 1 | A grant occurrence is live or consumed | Preserves the one-use behavior | Multi-use grants need further structure/arithmetic\nSeparate fresh grant ID G | Use the grant fact occurrence q14 as identity | Preserves exact reference and consumption | A grant that changes while retaining continuing identity may need a separate referent\nIndependent entity ID allocator | Use a tagged birth occurrence address | Preserves occurrence identity | Fresh/local reference reservation still exists\nPrimitive principal concept | Active binding rule produces principal classification | Preserves delayed recognition | Initial steward authentication remains supplied\nMaterialized principal table | Query the admitted rule when needed | Preserves conclusions at each prefix | Rule ID, evidence and activation timing remain necessary\nMaterialized in/within tables | Evaluate containment on demand | Preserves queries | Computation is moved, not eliminated\nGeneral recursive rule engine | Finite derived definitions plus bounded forest traversal | Can preserve this forest transcript | Restricts admissible rules and adds structural traversal semantics\nArbitrary inference through absence | Current versioned parent slot and complete path checks | Can preserve the topology checks | Stronger state representation; not a general solution to unknown facts\nSeparate check command | Admission computes checks and records receipt | Preserves outcomes | Independent review/check evidence can still be useful\nDistinct domain state mutation primitives | One consume/produce delta | Preserves effects | Typed operation rules and reserved metadata boundary remain\nSequential activate command | Make proposal immediately usable | Does not preserve transcript | Erases dormant proposal and independent admission states\nExact occurrence addressing | Select any matching fact tuple | Does not preserve transcript | Ambiguous consumption and stale-reference behavior\nAtomic commit | Emit/retire one at a time | Does not preserve transcript | Partial movement or capability consumption becomes possible\nTrusted starting admission | Infer authority from cyclic declarations | Does not preserve transcript | No independent premise grounds authority"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "3-Simplified-one-use-capability"
+      },
+      "children": [
+        "3 Simplified one-use capability"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Use a base predicate:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "one_use_grant(holder, action_definition, scope)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An occurrence q14 contains (P, move_ref, B). Its occurrence identity is the capability token for this example. Liveness means unused; retirement means consumed or otherwise closed according to the named action. The causal event distinguishes use from revocation even though both remove the token from the live projection."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The issue action creates q14. No separate fresh G or integer 1 is necessary. The move request names q14 and the old parent occurrence q9. The reader checks their contents, current liveness, authenticated holder binding, action identity and scope before consuming either."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Two distinct grant occurrences with equal tuples are two independent one-use authorizations. This is a defined policy; if a domain prohibits duplicate authorizations, it needs an issuance constraint. No ordinary action may re-emit a retired occurrence ID. Creating another authorization requires a newly admitted issuance event and new occurrence ID."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Do not claim grants are physically conserved. The governance rule permits issuance; a use transition consumes this particular authorization. Net grant count can change through issuance and revocation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "4-Entity-birth-without-a-second-allocator"
+      },
+      "children": [
+        "4 Entity birth without a second allocator"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A creation action can emit a designated birth occurrence and use its tagged occurrence address as the entity reference. For example, local binder $0 names the first birth output in the proposed transaction; emit entity($0) and boundary($0) then refer to it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The reader reserves local output identities before evaluation and exposes them only after commit. Refusal leaves no live entity. Canonical output order and address tags remain part of the reader contract. This removes an independent identity allocation scheme, not the ability to allocate fresh occurrences."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Entity identity must not be conflated with a claim's current liveness: retiring a classification claim does not erase the referent's historical identity. A declared birth marker can be protected from ordinary retirement while its status and classifications change through other occurrences."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "5-Guarded-occurrence-rewriting"
+      },
+      "children": [
+        "5 Guarded occurrence rewriting"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For a request r at prefix n:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "C = exact occurrence IDs named for consumption\nA = fresh occurrence outputs determined by the active action\nrequire every member of C is live and writable by that action\nrequire pre-state guard and authenticated admission\nrequire types and constraints on the staged post-state\ncommit history event and active-state delta atomically\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Failure changes audit/idempotency state only. Matching facts that are merely read are not consumed. A read witness used by a precondition must still be valid at acceptance; choosing a stale witness cannot bypass re-evaluation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For L:15 after the grant simplification:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "inputs consumed: q9 = parent(A,B), q14 = one_use_grant(P,move_ref,B)\noutput produced: q15 = parent(A,C)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The old records persist in H. A stays inside B transitively, becomes directly inside C, and ceases to be directly parented by B. The grant is consumed. The request depends on the exact move definition effective at its address."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The event has multiple typed effects. In the membership projection it removes and adds a parent edge. In the capability projection it consumes authorization. There is no conservation equation summing these unlike meanings."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "6-Two-candidate-readers"
+      },
+      "children": [
+        "6 Two candidate readers"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Reader-A-with-finite-relational-closure"
+      },
+      "children": [
+        "Reader A with finite relational closure"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Retain the positive finite rule engine from note 15. It derives containment and other recursive relationships under one generic procedure. Keep exact occurrences for base facts, active-definition references, bounded guards and atomic deltas. Remove redundant fields identified above."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Advantages: arbitrary supported positive recursive relationships can be declared as data; containment is not a special native concept; the existing transcript maps directly. Costs: general fixed-point computation, dependency maintenance after retirement, arity/type rules, work bounds, and complete-scope absence semantics."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Reader-B-with-finite-derived-expressions-and-forest-traversal"
+      },
+      "children": [
+        "Reader B with finite derived expressions and forest traversal"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Permit acyclic derived definitions and a bounded fold over explicit finite lists, with a declared single-parent forest representation. Containment follows by walking current parents. The concrete principal rule is acyclic and needs no fixed-point engine."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Store one current parent slot for each structural node, initially root/unattached, and replace it using an exact expected version. For a move, inspect the complete current ancestor chain of the target. Refuse if it reaches the item being moved; require a verified root/unattached terminator. Source and destination scope membership use the same current chains."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This chain is complete only because each node has one authoritative current parent or explicit terminator. Every read is relative to the same accepted prefix. A caller can supply a path witness, but each edge/version must be verified and the chain must end correctly; a shortened path is not proof of no cycle. Check current uniqueness and endpoint types as representation invariants. A finite path length bound and list parsing limit are part of evaluation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The parent-slot map can be a derived index of emitted/retired edges. If treated as native state, it adds versioned-cell semantics. Either choice has cost. This construction does not remove general absence for every domain; it avoids selected absence queries by using a more constrained representation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Multiple-parent organizational membership, arbitrary graph reachability, recursive delegation policies and recursive domain inference need additional constructions. A finite fold can encode broad computations; its allowed operations and traversal inputs still require restriction. Describing it as a fold does not automatically make the reader small or safe."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Selection-criterion"
+      },
+      "children": [
+        "Selection criterion"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Reader B can reproduce this transcript's observations, but it cannot necessarily accept the same definitions: recursive in rules would be replaced by a traversal definition. This is a semantic translation for a restricted domain, not byte compatibility or unrestricted language equivalence. Keep A as the reference semantics until the wider STREAM operators establish that B's restrictions suffice."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Compare trusted implementation size, admitted language size, maximum evaluation cost, canonical transcript complexity, incremental repair cost, and ability to express actual domain rules. No measurements or comparative implementation are claimed here."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "7-Activation-is-not-ordinary-permission"
+      },
+      "children": [
+        "7 Activation is not ordinary permission"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Activation could eventually be represented as a protected action over a reserved definition registry. This unifies the outer event representation, but does not remove its rules: prefix-effective admission, static checks, dependency resolution, post-activation constraints, and effectiveness from the next position."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Keep activation explicit in the reference language for now. Do not give an arbitrary ordinary action the ability to emit an active-definition tuple. Its write set would otherwise bypass the admission checks. Similarly, an administrative policy change must pass the already active governance rule; proposed authority cannot approve itself."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The transcript deliberately separates proposal at L:11, binding evidence at L:12, and activation at L:13. Merging them would change the demonstrated history even if the final principal set matched."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "8-Extension-pressure-from-TO"
+      },
+      "children": [
+        "8 Extension pressure from TO"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The occurrence rewrite model also represents a paired transfer without a new general state mutation primitive. Let current balance occurrences be b_i = balance(i,u,x) and b_j = balance(j,u,y), with one live balance per account and unit."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For distinct accounts i and j, q > 0, compatible exact unit/scale, available authority and sufficient funds where the domain forbids overdraft:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "consume b_i and b_j\nproduce balance(i,u,x-q) and balance(j,u,y+q)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Conservation follows:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "(x-q) + (y+q) = x+y\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Other balances are unchanged, so this preserves the unit total under the stated representation. Checked exact arithmetic and range limits are required; overflow refuses the transaction. Self-transfer is handled by an explicit policy rather than attempting to consume the same occurrence twice. If balance occurrences are projections instead of authoritative base facts, use canonical transfer events and derive balances; do not introduce a second source of truth accidentally."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This example shows why removing arithmetic solely because the bootstrap grant needs no counter would be premature. Arithmetic is unnecessary for the one-use grant, but quantity semantics need it or an explicit encoding with equivalent computational cost. General aggregation over large histories can still be deferred if local paired updates and unique balance invariants provide the necessary transition law; authoritative accounting representation remains a later decision."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Reservations, conversions, partial settlement, losses and external flows require typed conventions beyond this example. A declared conservation equation concerns a specified unit/model and boundary, not every possible property of work."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "9-Decision-proposal"
+      },
+      "children": [
+        "9 Decision proposal"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Adopt for continued analysis: occurrence identity for one-use grants; no one-use numeric counter; birth references from the same occurrence-addressing mechanism; consume/produce as a shared delta representation; derived principal and containment views; explicit activation and prefix-effective governance."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Retain in the reference semantics: finite positive closure, typed guards, complete-scope absence checks, registered constraints, exact identity and authentication, atomic commitment, deterministic receipts, and retry behavior. These are candidates for refinement, not approved implementation changes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Defer the choice of recursive closure versus bounded structural traversal until TO, authority delegation, multiple memberships and the matrix's row-crossing operations have been expressed in both candidates where feasible. A smaller transcript-specific machine is useful evidence but insufficient justification for narrowing STREAM's universal scope."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Next deliverable: express IN, IS, MAY and TO as typed guarded rewrites; mark which parts share machinery and which require distinct laws. That is the strongest next test of whether the proposed common foundation simplifies the actual system."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

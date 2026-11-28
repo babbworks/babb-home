@@ -1,0 +1,1276 @@
+{
+  "path": "08--Relations-as-operators--first-formal-attempt-11-28",
+  "url": "https://telegra.ph/08--Relations-as-operators--first-formal-attempt-11-28",
+  "title": "08 · Relations as operators — first formal attempt",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "review,relations,operators,formalization"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/08-relations-as-operators-first-formal-attempt.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Status:"
+          ]
+        },
+        " exploratory model, 2026-11-25. This is an attempt to take the relations ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        ", and ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " as mathematical actions with laws and state effects, not as an approved STREAM specification. It responds to the owner's objection that the tree should encode relations themselves rather than merely offer an index of labels."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Aim"
+      },
+      "children": [
+        "Aim"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The goal is for each relation family to have a mathematical definition that:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "is composed from a small formal base;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "acts on the evolving state of a log;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "obeys invariants that implementations can check;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "admits efficient incremental updates and derived views."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The proposal is to treat a relation as an ",
+        {
+          "tag": "strong",
+          "children": [
+            "operator on a shared algebra of forms, entities, transitions and quantities"
+          ]
+        },
+        ". The bit pattern identifies the operator family; the arguments specify which operands it acts on. Semantics lives in the operator laws and state transition, not just in the label."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Base:-a-distinction-and-its-Boolean-forms"
+      },
+      "children": [
+        "Base: a distinction and its Boolean forms"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Let ",
+        {
+          "tag": "code",
+          "children": [
+            "Ω"
+          ]
+        },
+        " be a domain of addressable positions or entities, and let a form be a subset ",
+        {
+          "tag": "code",
+          "children": [
+            "A ⊆ Ω"
+          ]
+        },
+        ". Its characteristic function is:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "χ_A : Ω → 𝟚 = {0,1}\nχ_A(x) = 1 iff x ∈ A\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A distinction ",
+        {
+          "tag": "code",
+          "children": [
+            "δ_A"
+          ]
+        },
+        " separates ",
+        {
+          "tag": "code",
+          "children": [
+            "A"
+          ]
+        },
+        " from its complement ",
+        {
+          "tag": "code",
+          "children": [
+            "Ω \\ A"
+          ]
+        },
+        ". On each point, the mark answers a binary question. Boolean operations combine forms pointwise. Spencer-Brown's calling and crossing laws can be represented by idempotent and involutive reductions in the chosen calculus; the exact term syntax still has to be fixed."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The algebraic space of forms supplies reusable operations:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "A ∧ B = intersection\nA ∨ B = union\n¬A    = complement\n0     = empty form\n1     = whole domain Ω\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This alone is a Boolean algebra: it supplies ways to compare and combine forms. It does not yet contain people, units, permissions, or commercial meaning. ",
+        {
+          "tag": "code",
+          "children": [
+            "Ω"
+          ]
+        },
+        ", address identity, and the interpretation of its points remain explicit choices."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "in:-containment-is-the-order-induced-by-the-form-algebra"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        ": containment is the order induced by the form algebra"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Define:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "In(A,B)  ⇔  A ∧ B = A\n         ⇔  A ⊆ B\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This is more than a tag. It is the partial order of forms induced by the distinction algebra. It obeys:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "In(A,A)                                      reflexivity\nIn(A,B) ∧ In(B,C) ⇒ In(A,C)                  transitivity\nIn(A,B) ∧ In(B,A) ⇒ A = B                    antisymmetry\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "In STREAM terms, ",
+        {
+          "tag": "code",
+          "children": [
+            "A"
+          ]
+        },
+        " can be a part, activity, account or object and ",
+        {
+          "tag": "code",
+          "children": [
+            "B"
+          ]
+        },
+        " its containing boundary. Nested forms yield ancestry and roll-up paths. A log can update a containment edge and derive ancestors/descendants, subject to time validity and acyclicity if the chosen domain requires it. The Boolean equation provides a direct conformance law for any implementation of ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "is:-a-distinction-evaluated-at-an-entity"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        ": a distinction evaluated at an entity"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Treat each property kind ",
+        {
+          "tag": "code",
+          "children": [
+            "k"
+          ]
+        },
+        " and value ",
+        {
+          "tag": "code",
+          "children": [
+            "v"
+          ]
+        },
+        " as a distinction over entities:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "χ_{k,v,t,frame} : Entities → 𝟚\nIs(x,k,v,t,frame) ⇔ χ_{k,v,t,frame}(x) = 1\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For a single-valued property, the value forms for kind ",
+        {
+          "tag": "code",
+          "children": [
+            "k"
+          ]
+        },
+        " partition the relevant entities at a given time/frame:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "∀x: exactly one v satisfies Is(x,k,v,t,frame)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An append-only log does not overwrite the old valuation. It appends a new assertion or supersession, and the Register is the derived valuation at an address/time. Identity can be given by extensional equality (",
+        {
+          "tag": "code",
+          "children": [
+            "A = B"
+          ]
+        },
+        " iff ",
+        {
+          "tag": "code",
+          "children": [
+            "χ_A = χ_B"
+          ]
+        },
+        ") while entity identity itself remains the stable log address."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This makes ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        " a predicate/evaluation operator over a form, not just a field label. A factual ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        " bit says “this entry asserts this valuation”; it does ",
+        {
+          "tag": "strong",
+          "children": [
+            "not"
+          ]
+        },
+        " establish that the assertion is true. Recorder, evidence, method and dispute state must remain available to assess it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "may:-permission-is-a-constrained-transition-algebra"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        ": permission is a constrained transition algebra"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Permission is not generated by Boolean distinction alone. Add a state space ",
+        {
+          "tag": "code",
+          "children": [
+            "S"
+          ]
+        },
+        ", a family of actions/transitions ",
+        {
+          "tag": "code",
+          "children": [
+            "τ : S → S"
+          ]
+        },
+        ", and for each principal ",
+        {
+          "tag": "code",
+          "children": [
+            "a"
+          ]
+        },
+        " a state-dependent set of authorized transitions ",
+        {
+          "tag": "code",
+          "children": [
+            "Cap(a,S)"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "May(a,τ,S) ⇔ τ ∈ Cap(a,S)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The modal “may” operator over a proposition ",
+        {
+          "tag": "code",
+          "children": [
+            "φ"
+          ]
+        },
+        " can then be defined as:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "◇_a φ(S) ⇔ ∃τ ∈ Cap(a,S) : φ(τ(S))\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "GRANT, DELEGATE and REVOKE are state-changing operators on ",
+        {
+          "tag": "code",
+          "children": [
+            "Cap"
+          ]
+        },
+        ". A grant can carry a delegable flag, scope ",
+        {
+          "tag": "code",
+          "children": [
+            "σ"
+          ]
+        },
+        ", and expiry ",
+        {
+          "tag": "code",
+          "children": [
+            "tₑ"
+          ]
+        },
+        ". Delegation then creates a capability for the delegate only within the grant's bounds:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "Delegate(a,b,g,τ,S) is admissible only if\n    g ∈ Cap(a,S) ∧ delegable(g)\n    ∧ scope(τ) ⊆ scope(g) ∧ now < expiry(g)\nthen Cap'(b,S) = Cap(b,S) ∪ {τ}\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "There is no general “permission is transitive” law: the admissibility rule must be evaluated, and revocation must define whether descendants are revoked too. This captures the paper's intuition that authority is a relation, while making the additional deontic/capability rules explicit. Modal logic likewise interprets possibility through a declared accessibility relation; the relation's properties depend on the intended semantics. (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://plato.stanford.edu/archives/spr2023/entries/logic-modal/",
+            "target": "_blank"
+          },
+          "children": [
+            "Stanford Encyclopedia of Philosophy on modal logic"
+          ]
+        },
+        ")"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "to:-transfer-is-a-weighted-boundary-crossing-operator"
+      },
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        ": transfer is a weighted boundary-crossing operator"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For one conserved kind ",
+        {
+          "tag": "code",
+          "children": [
+            "u"
+          ]
+        },
+        ", represent the holdings across objects/accounts as a vector ",
+        {
+          "tag": "code",
+          "children": [
+            "h ∈ Q^N"
+          ]
+        },
+        ", indexed by entities. A transfer of amount ",
+        {
+          "tag": "code",
+          "children": [
+            "q"
+          ]
+        },
+        " from ",
+        {
+          "tag": "code",
+          "children": [
+            "i"
+          ]
+        },
+        " to ",
+        {
+          "tag": "code",
+          "children": [
+            "j"
+          ]
+        },
+        " is the sparse update:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "T_{i→j,u,q}(h) = h + q(e_j - e_i)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "e_i"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "e_j"
+          ]
+        },
+        " are basis vectors for the endpoints. The transfer changes both ends in one operation, and:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "1ᵀ T(h) = 1ᵀ h\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "So the sum of the conserved quantity is unchanged inside the closed boundary. Across many transfers, build an oriented node-edge incidence matrix ",
+        {
+          "tag": "code",
+          "children": [
+            "B"
+          ]
+        },
+        " and an edge-quantity vector ",
+        {
+          "tag": "code",
+          "children": [
+            "q"
+          ]
+        },
+        ":"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "Δh = Bq\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each edge column has ",
+        {
+          "tag": "code",
+          "children": [
+            "−1"
+          ]
+        },
+        " at its source, ",
+        {
+          "tag": "code",
+          "children": [
+            "+1"
+          ]
+        },
+        " at its destination and zero elsewhere. A closed internal transfer has a zero-sum column. External generation, loss or boundary crossing must be represented by explicit source/sink accounts or nonzero boundary supply. Network-flow formulations use exactly this incidence structure for balance equations. (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://networkx.org/documentation/stable/reference/generated/networkx.linalg.graphmatrix.incidence_matrix.html",
+            "target": "_blank"
+          },
+          "children": [
+            "NetworkX incidence-matrix definition"
+          ]
+        },
+        ")"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This is an actual algebraic state change and invariant, not a ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " label. Per-entry endpoint updates can be sparse; aggregate views are folds over the same edge deltas. Units are separate dimensions: conservation is enforced per compatible unit, with conversion handled by an explicit transformation rule."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-first-object-and-its-first-relations"
+      },
+      "children": [
+        "A first object and its first relations"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Suppose the first boundary distinguishes a log domain ",
+        {
+          "tag": "code",
+          "children": [
+            "L"
+          ]
+        },
+        " from its complement. The first in-log address ",
+        {
+          "tag": "code",
+          "children": [
+            "x"
+          ]
+        },
+        " can then be introduced by an append operation. One possible representation is:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "x := address(log_id, entry_position, fact_position)\nIn({x}, L)                         x is in this log\nIs(x, declared-kind, k)            x has declared kind k\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Here ",
+        {
+          "tag": "code",
+          "children": [
+            "{x}"
+          ]
+        },
+        " is the singleton form for that address. The first equation relates a form to its containing form; the second evaluates a kind distinction at the address. A later grant can place an authorized transition in ",
+        {
+          "tag": "code",
+          "children": [
+            "Cap(root,S)"
+          ]
+        },
+        ". A later ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " fact applies a signed quantity delta between two addresses."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This constructs an ",
+        {
+          "tag": "strong",
+          "children": [
+            "in-system referent"
+          ]
+        },
+        " and a connected set of relations. It does not prove that a physical object exists or that an assertion is correct. Those are evidence and trust questions; the log records who asserted what, under which frame, and with what support."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Encoding-the-operators-in-a-fact-type"
+      },
+      "children": [
+        "Encoding the operators in a fact type"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Under the paper's proposed representation, a type selects an operator and its mode:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "Type = (relation-family, relation-specific-direction, modality, phase)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The first type glyph carries the relation family and its direction/polarity. Direction is interpreted by the selected operator:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Family\", \"Direction/polarity example\"], [\"in\", \"enter / leave\"], [\"is\", \"assert / supersede\"], [\"may\", \"allow / withhold\"], [\"to\", \"into / out of a boundary\"]]\nFamily | Direction/polarity example\nin | enter / leave\nis | assert / supersede\nmay | allow / withhold\nto | into / out of a boundary"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The second glyph carries factual/possible modality and phase (instant/begin/end/sample). The roles then supply operands:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "time · subject · object · kind · measure\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Thus an ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        " entry dispatches to valuation/supersession semantics; ",
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        " dispatches to capability-state semantics; ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " dispatches to a weighted vector update; and ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        " dispatches to order/containment semantics. The type is executable because it chooses a state transition with defined laws."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The numeric assignment of type-bit patterns to operator families is still a codebook decision. The algebra makes the operations meaningful once defined; it does not force, for example, that ",
+        {
+          "tag": "code",
+          "children": [
+            "00"
+          ]
+        },
+        " mean ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        ". The human labels are not arbitrary, though: each names an operator with a signature, laws and observable state effect."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Unified-state-update-and-telemetry"
+      },
+      "children": [
+        "Unified state update and telemetry"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Let ",
+        {
+          "tag": "code",
+          "children": [
+            "S"
+          ]
+        },
+        " contain the form lattice, property valuations/history, capability state and per-kind holdings. Each fact induces one relation operator ",
+        {
+          "tag": "code",
+          "children": [
+            "T_f"
+          ]
+        },
+        ":"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "S_{n+1} = T_{f_n}(S_n)\nS_N     = T_{f_{N-1}} ∘ ... ∘ T_{f_1} ∘ T_{f_0}(S₀)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The log is the ordered composition of relation operations. The operators can share one address space and common frame/provenance, while maintaining specialized indexes for ancestry, current property values, authorization checks and balances. This is a plausible route to fast telemetry: each new fact applies a local delta and preserves invariants, instead of reparsing every historical row for each view. It is not a performance guarantee by itself; data structures, event rates, workload shape and concurrency still determine runtime."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The deeper hypothesis is that the four relations describe four mathematically different ways a distinction participates in state:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "in"
+              ]
+            },
+            " orders forms by inclusion;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "is"
+              ]
+            },
+            " evaluates distinctions over forms/entities;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "may"
+              ]
+            },
+            " restricts which state transitions are admissible;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "to"
+              ]
+            },
+            " moves a conserved measure across a boundary."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "That is a stronger proposal than “four labels for four slots.” It should be accepted only if the same algebra can handle real domains without hidden fifth relations or ambiguous operator laws."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-remains-to-prove-or-decide"
+      },
+      "children": [
+        "What remains to prove or decide"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Does STREAM's “first mark” construct a useful carrier of addressable forms, or must the seed separately posit a set of identifiers?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Is ",
+            {
+              "tag": "code",
+              "children": [
+                "is"
+              ]
+            },
+            " one relation for identity and properties, or should equality be a meta-operation while ",
+            {
+              "tag": "code",
+              "children": [
+                "is"
+              ]
+            },
+            " is only valuation?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Which properties are single-valued partitions, multi-valued predicates, or temporal functions?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Is ",
+            {
+              "tag": "code",
+              "children": [
+                "in"
+              ]
+            },
+            " always a partial order? Which domains require interval membership, overlapping containment or explicit cycles?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "What are the precise authority transition constructors, delegation closure and revocation effects?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Does every ",
+            {
+              "tag": "code",
+              "children": [
+                "to"
+              ]
+            },
+            " relation represent a conserved movement? How are measurement, generation, loss, conversion, uncertainty and corrections modeled?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "How do fact/possible modality, evidence status, estimates and actor attribution compose with these operators?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Can each operator update its projections incrementally while independent readers produce identical states from the same canonical log?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Can conformance vectors prove the algebraic laws, invalid-transition refusals and edge cases across implementations?"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Summary"
+      },
+      "children": [
+        "Summary"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This attempt treats the four relations as ",
+        {
+          "tag": "strong",
+          "children": [
+            "operators in a common state algebra"
+          ]
+        },
+        ". A distinction provides a Boolean space of forms; ",
+        {
+          "tag": "code",
+          "children": [
+            "in"
+          ]
+        },
+        " becomes its inclusion order, ",
+        {
+          "tag": "code",
+          "children": [
+            "is"
+          ]
+        },
+        " evaluates property distinctions, ",
+        {
+          "tag": "code",
+          "children": [
+            "may"
+          ]
+        },
+        " restricts allowed transitions, and ",
+        {
+          "tag": "code",
+          "children": [
+            "to"
+          ]
+        },
+        " applies a conserved weighted delta. The last two require additional structures and axioms beyond the primary distinction calculus. The design wager is that these additions are not unrelated fields: they are the minimal four operators needed to organize, characterize, authorize and move forms through a changing system."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The test for the wager is operational: define the signatures and laws precisely; encode each operation; show that logs update the same state deterministically; and measure whether the specialized deltas make telemetry faster while retaining complete evidence and correction semantics."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}
