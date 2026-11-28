@@ -1,0 +1,279 @@
+{
+  "path": "15--Which-language-to-build-it-in-11-28",
+  "url": "https://telegra.ph/15--Which-language-to-build-it-in-11-28",
+  "title": "15 · Which language to build it in",
+  "description": "2026-11-23. The questions in order: how to code this as one repository, and in what language? Then alternatives to Rust, assembly, bash, Pascal, and finally: is Rust best, and how?\nThe requirements\nbabb-table/1\n[[\"Requirement\", \"Implication\"], [\"A small, exact, trustworthy kernel reader\", \"Memory-safe, compiled, no hidden runtime\"], [\"Runs on servers, browsers and ZAKO devices\", \"Compiles natively, to WebAssembly, and to bare-metal targets\"], [\"Views must be provably pure\", \"A sandbox that enforces purity\"]…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23. The questions in order: how to code this as one repository, and in what language? Then alternatives to Rust, assembly, bash, Pascal, and finally: is Rust best, and how?"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-requirements"
+      },
+      "children": [
+        "The requirements"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Requirement\", \"Implication\"], [\"A small, exact, trustworthy kernel reader\", \"Memory-safe, compiled, no hidden runtime\"], [\"Runs on servers, browsers and ZAKO devices\", \"Compiles natively, to WebAssembly, and to bare-metal targets\"], [\"Views must be provably pure\", \"A sandbox that enforces purity\"], [\"View methods pinned by hash\", \"A portable compiled artifact\"], [\"A web shell\", \"A web front end\"]]\nRequirement | Implication\nA small, exact, trustworthy kernel reader | Memory-safe, compiled, no hidden runtime\nRuns on servers, browsers and ZAKO devices | Compiles natively, to WebAssembly, and to bare-metal targets\nViews must be provably pure | A sandbox that enforces purity\nView methods pinned by hash | A portable compiled artifact\nA web shell | A web front end"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Recommendation:-Rust-for-the-core,-WebAssembly-for-views"
+      },
+      "children": [
+        "Recommendation: Rust for the core, WebAssembly for views"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "One kernel crate everywhere."
+              ]
+            },
+            " A ",
+            {
+              "tag": "code",
+              "children": [
+                "no_std"
+              ]
+            },
+            " crate compiles natively, to WebAssembly and to microcontrollers. The browser validates with the same code as the server."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The type system enforces the design."
+              ]
+            },
+            " Exhaustive matching over the 64 verbs and the phases; distinct types for addresses and IDs; decimals, never floats; ",
+            {
+              "tag": "code",
+              "children": [
+                "Result"
+              ]
+            },
+            " for validation."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Append-only is part of the API."
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "Log"
+              ]
+            },
+            " has ",
+            {
+              "tag": "code",
+              "children": [
+                "append"
+              ]
+            },
+            " and ",
+            {
+              "tag": "code",
+              "children": [
+                "read"
+              ]
+            },
+            ", and no update or delete methods."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Views run in wasmtime with no imports."
+              ]
+            },
+            " No clock, randomness or network can be reached, so purity is enforced by construction. The module hash is the view's ",
+            {
+              "tag": "code",
+              "children": [
+                "method"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Exact bytes and exact arithmetic,"
+              ]
+            },
+            " fast folds with no GC pauses, and safe parallelism."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Tooling:"
+              ]
+            },
+            " cargo-fuzz for the parser, property tests for round trips and balance, Miri, benchmarks, generated C headers and JS bindings."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The costs:"
+          ]
+        },
+        " a learning curve, slower compiles than Go, and a smaller hiring pool."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The rest of the stack:"
+          ]
+        },
+        "\n- TypeScript for the web shell;\n- C through a thin interface for devices;\n- the Python trial kept as a second, independent implementation, checked against the same conformance logs."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Alternatives-weighed"
+      },
+      "children": [
+        "Alternatives weighed"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Option\", \"Verdict\"], [\"Go\", \"Fastest practical alternative. Simple, with wazero (WebAssembly in pure Go). But garbage-collected, binaries of several MB, and weak on small devices.\"], [\"Zig\", \"Small, explicit, excellent C interop, which suits ZAKO. But pre-1.0 and a small ecosystem.\"], [\"C\", \"Matches ZAKO and has the smallest footprint, but isn't memory-safe for parsing untrusted input. Suitable only for a tiny device reader.\"], [\"TypeScript\", \"One language end to end, but slow, not for devices, and needs WebAssembly for purity anyway\"], [\"Python\", \"Fastest to prototype, and the trial exists; slow at scale. A good second implementation.\"], [\"OCaml or Haskell\", \"Natural for folds and views; a small community\"], [\"C++\", \"Complexity without much gain here\"], [\"Assembly\", \"No. Not portable, unchecked, slow to write, and rarely faster than a compiler. At most a few measured hot loops on tiny devices, inside C or Zig. The real energy savings come from writing fewer bytes, not hand-tuned instructions. (WebAssembly is different: it's the format views run in.)\"], [\"Bash\", \"The interface, not the engine. Good for CLI glue, adapters, setup and quick awk/grep views on the readable form, which the canonical line is designed to allow. Unsuited to canonical bytes, exact decimals, binary forms, safe concurrent appends, sandboxing and scale. Two of the three v1 bugs were shell conveniences that broke guarantees: the in-place sort -o and the awk dedup key.\"], [\"Pascal (Free Pascal)\", \"Readable, strongly typed, range-checked, and compiles to many targets, with a fitting lineage (Blaise Pascal's calculator). A good choice for a clear kernel reader. Weak for hosting views (no WebAssembly runtime of its own), and a small community.\"]]\nOption | Verdict\nGo | Fastest practical alternative. Simple, with wazero (WebAssembly in pure Go). But garbage-collected, binaries of several MB, and weak on small devices.\nZig | Small, explicit, excellent C interop, which suits ZAKO. But pre-1.0 and a small ecosystem.\nC | Matches ZAKO and has the smallest footprint, but isn't memory-safe for parsing untrusted input. Suitable only for a tiny device reader.\nTypeScript | One language end to end, but slow, not for devices, and needs WebAssembly for purity anyway\nPython | Fastest to prototype, and the trial exists; slow at scale. A good second implementation.\nOCaml or Haskell | Natural for folds and views; a small community\nC++ | Complexity without much gain here\nAssembly | No. Not portable, unchecked, slow to write, and rarely faster than a compiler. At most a few measured hot loops on tiny devices, inside C or Zig. The real energy savings come from writing fewer bytes, not hand-tuned instructions. (WebAssembly is different: it's the format views run in.)\nBash | The interface, not the engine. Good for CLI glue, adapters, setup and quick awk/grep views on the readable form, which the canonical line is designed to allow. Unsuited to canonical bytes, exact decimals, binary forms, safe concurrent appends, sandboxing and scale. Two of the three v1 bugs were shell conveniences that broke guarantees: the in-place sort -o and the awk dedup key.\nPascal (Free Pascal) | Readable, strongly typed, range-checked, and compiles to many targets, with a fitting lineage (Blaise Pascal's calculator). A good choice for a clear kernel reader. Weak for hosting views (no WebAssembly runtime of its own), and a small community."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Priority\", \"Best\"], [\"Kernel correctness and safety\", \"Rust, then Zig\"], [\"Speed to version 1\", \"Python, then Go\"], [\"One codebase across device, server and browser\", \"Rust, then Zig\"], [\"Fit with ZAKO's C\", \"Zig, then C\"], [\"Hiring\", \"Go, TypeScript, Python\"]]\nPriority | Best\nKernel correctness and safety | Rust, then Zig\nSpeed to version 1 | Python, then Go\nOne codebase across device, server and browser | Rust, then Zig\nFit with ZAKO's C | Zig, then C\nHiring | Go, TypeScript, Python"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-repository-shape-proposed"
+      },
+      "children": [
+        "The repository shape proposed"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "spec/       kernel.md, kernel.descriptor, conformance/\ncrates/     stream-kernel (no_std), stream-log, stream-codec, stream-pack,\n            stream-views, stream-books, stream-cli, stream-ffi\npacks/  views/  shell/  adapters/  reference/python/  tools/lineage/\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Rules that keep it honest:"
+          ]
+        },
+        "\n- the kernel depends only on a hash function;\n- every implementation runs the conformance logs in CI;\n- built-in views use the same WebAssembly host as anyone else's."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The owner chose Rust, and the build followed (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.babb.tel/standards/stream/notes/?series=creation",
+            "target": "_blank"
+          },
+          "children": [
+            "16"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "views": 0
+}

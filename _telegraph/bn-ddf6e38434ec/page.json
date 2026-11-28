@@ -1,0 +1,493 @@
+{
+  "path": "04--ZAKOs-verbs-as-the-records-type-11-28",
+  "url": "https://telegra.ph/04--ZAKOs-verbs-as-the-records-type-11-28",
+  "title": "04 · ZAKO’s verbs as the record’s type",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "zako, verbs, phases, record-types"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-22."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-question"
+      },
+      "children": [
+        "The question"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The owner asked to keep the conceptual focus on the ZAKO codebook. ZAKO's op codes form a universal model of action, and putting them inside the Stream log should ",
+        {
+          "tag": "strong",
+          "children": [
+            "reduce the context each record has to carry"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-governing-principle"
+      },
+      "children": [
+        "The governing principle"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "State each piece of meaning at the widest scope where it holds. Per-record context is only what nothing upstream already says."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "ZAKO's codebooks are the widest scope available: agreed once, for every system, and free per record. The more of a record's meaning its type carries, the less each record has to carry."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-meaning-stack"
+      },
+      "children": [
+        "The meaning stack"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Layer\", \"Stated\", \"Carries\", \"Cost per record\"], [\"Standard (codebooks)\", \"once, for every system\", \"verbs, domains, quantity types, account pairs\", \"0\"], [\"Vocabulary version\", \"per segment\", \"what each type requires, payload order, validation\", \"0\"], [\"Session or stream\", \"per segment\", \"recorder, domain, recording depth, clock\", \"0\"], [\"Run\", \"per header\", \"actor, object, unit, cadence\", \"0\"], [\"Record\", \"every line\", \"when, which act, on what, how much\", \"the irreducible part\"], [\"Context (ctx)\", \"when needed\", \"anything not yet foreseen\", \"the exception\"]]\nLayer | Stated | Carries | Cost per record\nStandard (codebooks) | once, for every system | verbs, domains, quantity types, account pairs | 0\nVocabulary version | per segment | what each type requires, payload order, validation | 0\nSession or stream | per segment | recorder, domain, recording depth, clock | 0\nRun | per header | actor, object, unit, cadence | 0\nRecord | every line | when, which act, on what, how much | the irreducible part\nContext (ctx) | when needed | anything not yet foreseen | the exception"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-type:-verb-+-phase"
+      },
+      "children": [
+        "The type: verb + phase"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Workwarrior's op letters mixed two things: which subsystem wrote the record, and what kind of act it was. ZAKO separates them. The type becomes:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "verb:"
+              ]
+            },
+            " ZAKO's 6-bit task code, 8 blocks of 8, saying ",
+            {
+              "tag": "em",
+              "children": [
+                "what kind of act"
+              ]
+            },
+            ", universally;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "phase:"
+              ]
+            },
+            " 2 bits, the dimension ZAKO lacks. It takes the values instant, begin, end and sample."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "domain:"
+              ]
+            },
+            " declared per run."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Verb plus phase is ",
+        {
+          "tag": "strong",
+          "children": [
+            "one byte"
+          ]
+        },
+        ". The phase is what resolved the punch-out problem from ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/01--The-starting-inquiry-11-28"
+          },
+          "children": [
+            "01"
+          ]
+        },
+        ":"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Act\", \"Type\"], [\"Operator presence at a machine\", \"ATTEND (0x36), begin and end. Neither half claims FINISH.\"], [\"Model call\", \"QUERY (0x38), begin and end\"], [\"Tool call\", \"ACT (0x3A), begin and end\"], [\"Meter reading\", \"MEASURE (0x2C), instant or sample\"], [\"Completing a work item\", \"FINISH (0x23), a separate claim\"]]\nAct | Type\nOperator presence at a machine | ATTEND (0x36), begin and end. Neither half claims FINISH.\nModel call | QUERY (0x38), begin and end\nTool call | ACT (0x3A), begin and end\nMeter reading | MEASURE (0x2C), instant or sample\nCompleting a work item | FINISH (0x23), a separate claim"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A printable form that is exact was proposed: a block letter plus an octal digit, with ",
+        {
+          "tag": "code",
+          "children": [
+            "("
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            ")"
+          ]
+        },
+        " for the phase, so ",
+        {
+          "tag": "code",
+          "children": [
+            "W1"
+          ]
+        },
+        " is START and ",
+        {
+          "tag": "code",
+          "children": [
+            "C6("
+          ]
+        },
+        " is ATTEND-begin. Whether to use it was left open. It was later argued against, because it would give letters a second meaning (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/08--What-the-single-letters-are-for-now-11-28"
+          },
+          "children": [
+            "08"
+          ]
+        },
+        ")."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-the-type-implies,-so-ctx-doesn&#39;t-have-to"
+      },
+      "children": [
+        "What the type implies, so ",
+        {
+          "tag": "code",
+          "children": [
+            "ctx"
+          ]
+        },
+        " doesn't have to"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The claim and how it is validated:"
+              ]
+            },
+            " from the verb."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The payload's shape and order:"
+              ]
+            },
+            " from the vocabulary."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The unit:"
+              ]
+            },
+            " from the quantity type."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Measured or estimated:"
+              ]
+            },
+            " MEASURE versus ESTIMATE."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The direction of a transfer:"
+              ]
+            },
+            " from the account pair."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Privacy:"
+              ]
+            },
+            " from the verb. ZAKO's JOURNAL already requires RESTRICT_FORWARD. This is the model for the whole idea."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Which views use the record."
+              ]
+            }
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The journal's own acts are verbs too: OPEN, COMMIT, AMEND, ACK. ",
+        {
+          "tag": "strong",
+          "children": [
+            "The log describes itself in its own vocabulary."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-run-under-this-design"
+      },
+      "children": [
+        "A run under this design"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "@1752300000 dom=engineering rec=host:build-01 actor=agent:claude-07\n+0    W1   k42                     work item started\n+0.1  L0(  k42.m1                  model request begins\n+4.3  L0)  k42.m1  12000ti 900to   response; tokens used\n+0.5  L2(  k42.t1                  tool call begins\n+35.5 L2)  k42.t1  33.1xs ~480J 412#\n+20   W3   k42     41.0xs 610J     finished, with totals\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-universal-verbs-matter-for-allotment"
+      },
+      "children": [
+        "Why universal verbs matter for allotment"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Because every act carries the same verb axis, one view can add up energy, CPU, tokens and wall time ",
+        {
+          "tag": "strong",
+          "children": [
+            "by verb"
+          ]
+        },
+        ", across people, machines and agents. For example:\n- energy spent on QUERY against ACT;\n- time spent on ATTEND against PROGRESS."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The codebook becomes an efficiency instrument, not only a compression aid."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "ctx-as-a-staging-area"
+      },
+      "children": [
+        "ctx as a staging area"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "ctx"
+          ]
+        },
+        " holds meaning until it is understood well enough to codify. Track context bytes per record, and promote recurring keys into the codebook, a type's payload, or a run declaration."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Recorded-as"
+      },
+      "children": [
+        "Recorded as"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "STREAM Notation draft N11, and lineage entries ZAK-1 to ZAK-4. \"Phase as its own dimension\" and \"letters as profiles\" were decided later (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.babb.tel/standards/stream/notes/?series=creation",
+            "target": "_blank"
+          },
+          "children": [
+            "10"
+          ]
+        },
+        ", ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/08--What-the-single-letters-are-for-now-11-28"
+          },
+          "children": [
+            "08"
+          ]
+        },
+        "). The Rust kernel implements the type byte as ",
+        {
+          "tag": "code",
+          "children": [
+            "phase << 6 | code"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

@@ -1,0 +1,240 @@
+{
+  "path": "06--The-remaining-names-and-the-cost-of-balances-11-28",
+  "url": "https://telegra.ph/06--The-remaining-names-and-the-cost-of-balances-11-28",
+  "title": "06 · The remaining names, and the cost of balances",
+  "description": "2026-11-23.\nThe question\nApply the same reasoning as 05 to the rest of the inventor lineage: Burroughs, Baldwin, Grant, Felt and Cooper (from Workwarrior's original ten), and Babbage and Lovelace (from the Babbage–Lovelace framework note). Then answer the open decision questions, keeping in mind that restating balances costs bytes.\nEach concept against the test\nbabb-table/1\n[[\"Concept\", \"What it is\", \"Effect on record creation\"], [\"Burroughs: accumulation\", \"The adding machine printed every entry as it added…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-question"
+      },
+      "children": [
+        "The question"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Apply the same reasoning as ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/05--Do-the-named-concepts-change-how-records-are-made-11-28"
+          },
+          "children": [
+            "05"
+          ]
+        },
+        " to the rest of the inventor lineage: Burroughs, Baldwin, Grant, Felt and Cooper (from Workwarrior's original ten), and Babbage and Lovelace (from the Babbage–Lovelace framework note). Then answer the open decision questions, keeping in mind that ",
+        {
+          "tag": "strong",
+          "children": [
+            "restating balances costs bytes"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Each-concept-against-the-test"
+      },
+      "children": [
+        "Each concept against the test"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Concept\", \"What it is\", \"Effect on record creation\"], [\"Burroughs: accumulation\", \"The adding machine printed every entry as it added, so the total came with its proof. Its governor made the result the same however hard the handle was pulled.\", \"None new. The tape is provenance; the governor is retry identity. Both are already obligations.\"], [\"Baldwin: deltas and reversibility\", \"A modification carries new values. Checking or undoing it needs to know what it was applied to.\", \"A mutation of a shared object carries the version it was based on. This replaces Frick's \\\"from\\\" state, since state can be derived from the version, and it exposes concurrent writers. Costs 1–2 bytes.\"], [\"Grant: derived metrics\", \"Aggregates and second differences\", \"None. A published metric enters the log only as an attributed act.\"], [\"Felt: density\", \"Event counts depend on recording depth\", \"None. Redefine density as rates of conserved quantities: power, utilisation, tokens per second. Event counts are secondary, labelled with depth.\"], [\"Cooper: radial field\", \"Time of day as angle, intensity as radius\", \"None beyond the session timezone. The angle must use local time.\"], [\"Babbage: the Engine\", \"Store, mill and cards: lens architecture\", \"None\"], [\"Babbage: the Difference Engine\", \"A smooth series is cheapest as a start value plus differences\", \"An encoding choice only\"], [\"Babbage: On the Economy of Machinery and Manufactures (1832)\", \"Divide work by the skill each part needs, and pay for each part only at that level. This is the allotment question itself: did this step need the large model?\", \"New obligation: by what class of resource. It is declared per actor, and recorded per act only when the class that served the act differed from the declared one.\"], [\"Lovelace: \\\"no pretensions whatever to originate anything\\\"\", \"A view never writes facts\", \"A view's result enters the log only as an attributed act (an estimate or commit), with method, version and basis.\"], [\"Lovelace: symbols with defined relations\", \"Universal verbs need universal replay rules\", \"Every verb declares its replay behaviour from a closed set.\"], [\"Lovelace: successive approximation\", \"Estimates get refined\", \"Supersession applies to every claim, not only postings.\"]]\nConcept | What it is | Effect on record creation\nBurroughs: accumulation | The adding machine printed every entry as it added, so the total came with its proof. Its governor made the result the same however hard the handle was pulled. | None new. The tape is provenance; the governor is retry identity. Both are already obligations.\nBaldwin: deltas and reversibility | A modification carries new values. Checking or undoing it needs to know what it was applied to. | A mutation of a shared object carries the version it was based on. This replaces Frick's \"from\" state, since state can be derived from the version, and it exposes concurrent writers. Costs 1–2 bytes.\nGrant: derived metrics | Aggregates and second differences | None. A published metric enters the log only as an attributed act.\nFelt: density | Event counts depend on recording depth | None. Redefine density as rates of conserved quantities: power, utilisation, tokens per second. Event counts are secondary, labelled with depth.\nCooper: radial field | Time of day as angle, intensity as radius | None beyond the session timezone. The angle must use local time.\nBabbage: the Engine | Store, mill and cards: lens architecture | None\nBabbage: the Difference Engine | A smooth series is cheapest as a start value plus differences | An encoding choice only\nBabbage: On the Economy of Machinery and Manufactures (1832) | Divide work by the skill each part needs, and pay for each part only at that level. This is the allotment question itself: did this step need the large model? | New obligation: by what class of resource. It is declared per actor, and recorded per act only when the class that served the act differed from the declared one.\nLovelace: \"no pretensions whatever to originate anything\" | A view never writes facts | A view's result enters the log only as an attributed act (an estimate or commit), with method, version and basis.\nLovelace: symbols with defined relations | Universal verbs need universal replay rules | Every verb declares its replay behaviour from a closed set.\nLovelace: successive approximation | Estimates get refined | Supersession applies to every claim, not only postings."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-balance-question"
+      },
+      "children": [
+        "The balance question"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The owner noted that balances can be byte-costly, because they get restated over and over. The rules adopted:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Records carry movements, never balances."
+              ]
+            },
+            " Running balances, remainders and rates are computed."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A Close commits to balances without restating them."
+              ]
+            },
+            " It carries a hash of the full balance table, plus period and count, so it has a fixed size whatever the number of accounts. Readers replay and check. A hash tree is optional, to prove one account's balance alone."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Snapshots are caches, not records."
+              ]
+            },
+            " They're keyed to a log address, checked against the Close hash, and disposable."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A total is written only when it is independent evidence,"
+              ]
+            },
+            " such as a host meter. Otherwise the view adds up the children."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Exception: cumulative counters."
+              ]
+            },
+            " The canonical record keeps the counter reading, so a lost sample loses nothing. The compact form stores only the change."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "So the log holds ",
+        {
+          "tag": "strong",
+          "children": [
+            "one balance-related record per period, of fixed size."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Decisions-answered"
+      },
+      "children": [
+        "Decisions answered"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Decision\", \"Answer\"], [\"Declare objects once\", \"Yes. Canonical lines keep the full ID; short references appear only in compact forms. Renaming is one modification. Undeclared objects are accepted and flagged.\"], [\"\\\"From\\\" state on transitions\", \"Superseded by the base version\"], [\"Clock provenance and timezone\", \"Required per session. It says the source (synced device, free-running device, GPS, server receipt or person), precision, sync offset, and an IANA zone. \\\"Unknown\\\" is allowed and flagged.\"], [\"Retire the count-based Pacioli lens\", \"Yes. Pacioli becomes the balance view.\"], [\"Base version\", \"Yes, for shared objects. Concurrent changes on one base are reported, not rejected.\"], [\"Class of resource\", \"Yes, by exception\"], [\"Replay behaviour per verb\", \"Required, from a closed set: instant observation, interval boundary, state transition, quantity movement, supersession, period close, declaration, annotation. That is 3 bits in the vocabulary.\"], [\"Supersession for every claim\", \"Yes, within the same behaviour. Only the latest version can be corrected. A superseded measurement keeps its original reading.\"], [\"Felt as rates\", \"Yes, primary. Event counts are secondary.\"]]\nDecision | Answer\nDeclare objects once | Yes. Canonical lines keep the full ID; short references appear only in compact forms. Renaming is one modification. Undeclared objects are accepted and flagged.\n\"From\" state on transitions | Superseded by the base version\nClock provenance and timezone | Required per session. It says the source (synced device, free-running device, GPS, server receipt or person), precision, sync offset, and an IANA zone. \"Unknown\" is allowed and flagged.\nRetire the count-based Pacioli lens | Yes. Pacioli becomes the balance view.\nBase version | Yes, for shared objects. Concurrent changes on one base are reported, not rejected.\nClass of resource | Yes, by exception\nReplay behaviour per verb | Required, from a closed set: instant observation, interval boundary, state transition, quantity movement, supersession, period close, declaration, annotation. That is 3 bits in the vocabulary.\nSupersession for every claim | Yes, within the same behaviour. Only the latest version can be corrected. A superseded measurement keeps its original reading.\nFelt as rates | Yes, primary. Event counts are secondary."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-obligations,-updated"
+      },
+      "children": [
+        "The obligations, updated"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"A record must say…\", \"From\"], [\"when, by whose clock\", \"Bundy\"], [\"which act, its layout and its replay behaviour\", \"Hollerith, ZAKO, Lovelace\"], [\"on what: a declared object\", \"Hollerith\"], [\"based on which version\", \"Frick, Baldwin\"], [\"how much, from where, balanced\", \"Pacioli\"], [\"how it is known\", \"Dey, Bundy\"], [\"by what class of resource\", \"Babbage\"], [\"if derived: who, how, from what\", \"Lovelace\"]]\nA record must say… | From\nwhen, by whose clock | Bundy\nwhich act, its layout and its replay behaviour | Hollerith, ZAKO, Lovelace\non what: a declared object | Hollerith\nbased on which version | Frick, Baldwin\nhow much, from where, balanced | Pacioli\nhow it is known | Dey, Bundy\nby what class of resource | Babbage\nif derived: who, how, from what | Lovelace"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Recorded-as"
+      },
+      "children": [
+        "Recorded as"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "STREAM Notation draft N13 and N14, and lineage entries BUR-",
+        {
+          "tag": "em",
+          "children": [
+            ", BAL-"
+          ]
+        },
+        ", GRA-1, FEL-1, COO-1, BAB-",
+        {
+          "tag": "em",
+          "children": [
+            " and LOV-"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "views": 0
+}

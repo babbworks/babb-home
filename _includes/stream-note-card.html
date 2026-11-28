@@ -1,0 +1,1 @@
+<li data-telegraph-path="{{ include.note.telegraph_path | escape }}"><a href="{{ '/standards/stream/notes/' | append: include.note.id | append: '/' | relative_url }}"><span>{{ include.note.date | date: '%B %-d, %Y' }} · {{ include.note.category | capitalize }}</span><strong>{{ include.note.title | escape }}</strong><span>{{ include.note.excerpt | escape }}</span></a></li>

@@ -1,0 +1,737 @@
+{
+  "path": "03--The-smallest-act-and-where-the-bytes-go-11-28",
+  "url": "https://telegra.ph/03--The-smallest-act-and-where-the-bytes-go-11-28",
+  "title": "03 · The smallest act, and where the bytes go",
+  "description": "2026-11-22.\nThe question\nThe owner set out the real aim of the work:\nThe smallest meaningful act. Find the \"nano level\" of action recorded about a computer system, a machine or a corporate process, and above all an AI agent. One instruction from an agent fans out into dozens or thousands of actions. A single tool call hides more actions beneath it, and so on down to registers and bits.\nNot a record of everything. Recording all of it is impossible. The purpose is to understand how resources are allotted, and…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-22."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-question"
+      },
+      "children": [
+        "The question"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The owner set out the real aim of the work:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The smallest meaningful act."
+              ]
+            },
+            " Find the \"nano level\" of action recorded about a computer system, a machine or a corporate process, and above all an AI agent. One instruction from an agent fans out into dozens or thousands of actions. A single tool call hides more actions beneath it, and so on down to registers and bits."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Not a record of everything."
+              ]
+            },
+            " Recording all of it is impossible. The purpose is to understand how resources are allotted, and what they cost in energy and compute, within the envelope of time, the scarcest resource."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The two sides of a system of work:"
+              ]
+            }
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "the visible outputs owed to people (\"a person bought this and requires that\");"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "the efficiency its managers pursue, to free resources or expand output."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Smaller logs through the alphabet."
+              ]
+            },
+            " Single-letter op codes were chosen to use the fewest bits. Could upper- and lowercase letters and the rest of core ASCII, many with telegraph-era meanings, form a symbolic language that keeps logs small? Meanwhile ",
+            {
+              "tag": "code",
+              "children": [
+                "ctx"
+              ]
+            },
+            " JSON, while flexible, risks bloat."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "First,-measure"
+      },
+      "children": [
+        "First, measure"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The 35 canonical lines of the trial's example journal were broken down by field:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Part of the line\", \"Share\"], [\"JSON key names and syntax\", \"26.2%\"], [\"Recorder and actor IDs, repeated on every line\", \"13.4%\"], [\"Digests, legs, reasons and other values\", \"37.6%\"], [\"Timestamp\", \"8.3%\"], [\"Object\", \"6.6%\"], [\"Action word\", \"4.9%\"], [\"Op letter\", \"1.5%\"]]\nPart of the line | Share\nJSON key names and syntax | 26.2%\nRecorder and actor IDs, repeated on every line | 13.4%\nDigests, legs, reasons and other values | 37.6%\nTimestamp | 8.3%\nObject | 6.6%\nAction word | 4.9%\nOp letter | 1.5%"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Conclusion:"
+          ]
+        },
+        " the op letter is already as small as it can be. A richer alphabet for it alone can't deliver the aim. The savings are elsewhere:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "context stated once,"
+          ]
+        },
+        " in a run header;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "positions fixed by the record type,"
+          ]
+        },
+        " so key names disappear;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "time as a delta"
+          ]
+        },
+        " from the previous row."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-run-form,-built-and-measured"
+      },
+      "children": [
+        "The run form, built and measured"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Every form decoded byte for byte to the canonical lines."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Data\", \"Canonical\", \"+ gzip\", \"Run form\", \"Run + gzip\", \"Packed binary\"], [\"Mixed journal (35 records)\", \"4,618 B\", \"1,393 B\", \"2,537 B\", \"1,192 B\", \"—\"], [\"Agent task (15 records)\", \"2,147 B\", \"457 B\", \"694 B\", \"309 B\", \"—\"], [\"Meter, 1,000 readings\", \"110,728 B\", \"7,514 B\", \"3,923 B\", \"1,342 B\", \"888 B\"]]\nData | Canonical | + gzip | Run form | Run + gzip | Packed binary\nMixed journal (35 records) | 4,618 B | 1,393 B | 2,537 B | 1,192 B | —\nAgent task (15 records) | 2,147 B | 457 B | 694 B | 309 B | —\nMeter, 1,000 readings | 110,728 B | 7,514 B | 3,923 B | 1,342 B | 888 B"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The findings:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Stating context once does most of the work."
+          ]
+        },
+        " On periodic data, the run form is smaller than gzipped canonical lines and stays readable.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "gzip is the honest storage baseline."
+          ]
+        },
+        " The run form earns its place by staying readable to people, shell tools and models without decompressing.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Binary wins only for dense numeric streams."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Parse speed was not measured fairly."
+          ]
+        },
+        " The Python decoder was 2–3× slower than C-backed ",
+        {
+          "tag": "code",
+          "children": [
+            "json.loads"
+          ]
+        },
+        ", so a fair comparison needs native code.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Tokens are not bytes."
+          ]
+        },
+        " A tokenizer merges common words, so ",
+        {
+          "tag": "code",
+          "children": [
+            "start"
+          ]
+        },
+        " may cost one token where ",
+        {
+          "tag": "code",
+          "children": [
+            "B("
+          ]
+        },
+        " costs two. Token savings probably follow the dropped keys and IDs, not the glyphs. This was left to be measured with the provider's token-counting endpoint. No credentials were available in the session."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-act"
+      },
+      "children": [
+        "The act"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The smallest unit worth recording is an ",
+        {
+          "tag": "strong",
+          "children": [
+            "act"
+          ]
+        },
+        ": an interval, with an actor, a kind, an object and a resource vector."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "act = (start, end, actor, kind, object, use{quantity: amount}, evidence)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A point event"
+              ]
+            },
+            " is an act of zero length."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "An open/close pair"
+              ]
+            },
+            " is one act written in two halves. That keeps work in progress visible and makes a missing close evidence of a crash. The close carries the act's ",
+            {
+              "tag": "code",
+              "children": [
+                "use"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Time is the envelope, not a consumable."
+              ]
+            },
+            " Wall time doesn't add up under concurrency: two tool calls side by side for 10 s took 10 s. Energy, CPU time, tokens, material and money do add up, and they balance. ",
+            {
+              "tag": "strong",
+              "children": [
+                "Utilisation"
+              ]
+            },
+            " is CPU time over wall time; ",
+            {
+              "tag": "strong",
+              "children": [
+                "parallelism"
+              ]
+            },
+            " is the summed child wall time over the parent's."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-cascade:-record-to-a-declared-depth"
+      },
+      "children": [
+        "The cascade: record to a declared depth"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "\"Run the tests\" is one tool call. Beneath it are a process, thousands of system calls, and millions of instructions. A stream declares the deepest level it records individually:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "project"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "task"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "session"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "step"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "model"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "tool"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "process"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "syscall"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Below that level:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Totals roll up."
+          ]
+        },
+        " Conserved quantities are rolled into the parent's ",
+        {
+          "tag": "code",
+          "children": [
+            "use"
+          ]
+        },
+        ", so nothing is lost from the totals.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Unrecorded acts are counted."
+          ]
+        },
+        " For example, ",
+        {
+          "tag": "code",
+          "children": [
+            "412#"
+          ]
+        },
+        " means 412 sub-acts.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "The remainder is stated."
+          ]
+        },
+        " It's the parent's use minus its recorded children's, per quantity. A negative remainder is reported as over-attribution, never clamped."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "In the trial agent task, every token was accounted for. 2.5 CPU-seconds and about 55 J fell between the recorded steps. That was the agent's own overhead, made visible as a number."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Measured or estimated?"
+          ]
+        },
+        " A ",
+        {
+          "tag": "code",
+          "children": [
+            "~"
+          ]
+        },
+        " prefix marks an estimate, and anything mixed with an estimate becomes one. Where the figures come from:\n- host energy: power-cap (RAPL) counters, or a meter;\n- CPU: cgroup ",
+        {
+          "tag": "code",
+          "children": [
+            "cpu.stat"
+          ]
+        },
+        ";\n- tokens: the API's usage report;\n- remote model energy: an estimate, unless the provider gives evidence."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-alphabet,-first-pass"
+      },
+      "children": [
+        "The alphabet, first pass"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "One printable character carries at most about 6.55 bits"
+              ]
+            },
+            " (95 symbols in 8 bits). Case changes capacity, not size."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Proposed roles by character class:"
+              ]
+            },
+            " uppercase letter = record family; punctuation = what the act does; lowercase = keys and unit codes; digits = values."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Glyphs:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "("
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                ")"
+              ]
+            },
+            " open and close, ",
+            {
+              "tag": "code",
+              "children": [
+                "+ - * ."
+              ]
+            },
+            " for create, remove, modify and complete, ",
+            {
+              "tag": "code",
+              "children": [
+                "="
+              ]
+            },
+            " and ",
+            {
+              "tag": "code",
+              "children": [
+                "~"
+              ]
+            },
+            " for observed and estimated, ",
+            {
+              "tag": "code",
+              "children": [
+                ">"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "<"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "/"
+              ]
+            },
+            " for post, reverse and amend."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Telegraph meanings were noted but not adopted."
+              ]
+            },
+            " In Morse, ",
+            {
+              "tag": "code",
+              "children": [
+                "+"
+              ]
+            },
+            " is written for AR (end of message) and ",
+            {
+              "tag": "code",
+              "children": [
+                "="
+              ]
+            },
+            " for BT (break). Readers and models today read them as add and equals. The telegraph vocabulary is strongest in the C0 control characters, taken up later in ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.babb.tel/standards/stream/notes/?series=creation",
+                "target": "_blank"
+              },
+              "children": [
+                "09"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Quantities as value plus SI-style code,"
+              ]
+            },
+            " for example ",
+            {
+              "tag": "code",
+              "children": [
+                "38J"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "-100kg"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "~470J"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What later steps changed."
+          ]
+        },
+        " The OP-letter + glyph type was superseded by ZAKO verbs plus a phase (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/04--ZAKOs-verbs-as-the-records-type-11-28"
+          },
+          "children": [
+            "04"
+          ]
+        },
+        "). Glyphs survive as phase marks and display aliases. The separate quantity codebook was superseded by extending Workwarrior's existing unit registry (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "/07--Tracing-every-change-to-its-source-11-28"
+          },
+          "children": [
+            "07"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "views": 0
+}

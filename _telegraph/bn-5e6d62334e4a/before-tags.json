@@ -1,0 +1,280 @@
+{
+  "path": "13--A-general-theory-of-data-relativity-11-28",
+  "url": "https://telegra.ph/13--A-general-theory-of-data-relativity-11-28",
+  "title": "13 · A general theory of data relativity?",
+  "description": "2026-11-23.\nThe owner's claim\nI believe we have overall here something equivalent to a general theory of data relativity so to speak. We are reducing file sizes, file types and creating the conditions for countless types of applications to exist by our formats and rules.\nWhere the analogy is exact\nRelativity rests on two ideas:- the laws are the same for every observer;- what differs between observers is related by fixed transformations that preserve the invariants.\nThe system has the same structure:\nbabb-table/1…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-owner&#39;s-claim"
+      },
+      "children": [
+        "The owner's claim"
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "I believe we have overall here something equivalent to a general theory of data relativity so to speak. We are reducing file sizes, file types and creating the conditions for countless types of applications to exist by our formats and rules."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-the-analogy-is-exact"
+      },
+      "children": [
+        "Where the analogy is exact"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Relativity rests on two ideas:\n- the laws are the same for every observer;\n- what differs between observers is related by fixed transformations that preserve the invariants."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The system has the same structure:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Relativity\", \"The system\"], [\"The invariant interval\", \"The log: the same facts for every reader\"], [\"Frames of reference\", \"Contexts: the Codebook, Register, session and run\"], [\"Transformations between frames\", \"The three spellings, each decoding exactly to the others\"], [\"No absolute simultaneity\", \"No global \\\"now\\\"; ordering is a view, and only log position is absolute\"], [\"Each observer's clock\", \"Clock provenance per session\"], [\"Conserved quantities\", \"The Books\"], [\"Frame-dependent measurements\", \"Prices and views\"]]\nRelativity | The system\nThe invariant interval | The log: the same facts for every reader\nFrames of reference | Contexts: the Codebook, Register, session and run\nTransformations between frames | The three spellings, each decoding exactly to the others\nNo absolute simultaneity | No global \"now\"; ordering is a view, and only log position is absolute\nEach observer's clock | Clock provenance per session\nConserved quantities | The Books\nFrame-dependent measurements | Prices and views"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-postulates"
+      },
+      "children": [
+        "The postulates"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The record is invariant."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Encodings are equivalent."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Meaning is relative to the frame: ",
+            {
+              "tag": "code",
+              "children": [
+                "size(e) = H(e | frame)"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Order is relative."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Conserved quantities are frame-independent; value is not."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "A sixth,"
+          ]
+        },
+        " added when the owner asked whether registers and price tables could be logs too (",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.babb.tel/standards/stream/notes/?series=creation",
+            "target": "_blank"
+          },
+          "children": [
+            "14"
+          ]
+        },
+        "):"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The frame is recorded."
+              ]
+            },
+            " Declarations, prices and rules are entries, so the frame at any past moment can be rebuilt exactly."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-it-enables-countless-applications"
+      },
+      "children": [
+        "Why it enables countless applications"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "If every application is a view (a fold over the same log), building one means writing a function, not designing a new file format, database or integration. One record format replaces the task tracker's store, the timesheet, the meter export, the agent trace and much of the ledger file. ",
+        {
+          "tag": "strong",
+          "children": [
+            "Reducing file ",
+            {
+              "tag": "em",
+              "children": [
+                "types"
+              ]
+            },
+            " matters more than reducing file sizes."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-caution-given"
+      },
+      "children": [
+        "The caution given"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Credit what is inherited."
+          ]
+        },
+        " The synthesis is the contribution, not the parts:\n- double-entry bookkeeping;\n- event sourcing;\n- Shannon's information theory;\n- Lamport's logical clocks;\n- log-centred data systems."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "A theory earns the name by saying what would prove it wrong:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"If this happened, the theory fails\", \"Status at the time\"], [\"An application can't be expressed as a fold over the log\", \"Partly shown: balances, intervals, tasks, runs and gaps all rebuilt\"], [\"Acts can't be expressed with the shared verbs without profiles multiplying out of control\", \"Unproven\"], [\"A spelling fails to decode exactly\", \"Shown: every round trip was exact\"], [\"Moving context upward doesn't reduce tokens or processing for real readers\", \"Unproven: bytes fall; tokens are not yet measured\"]]\nIf this happened, the theory fails | Status at the time\nAn application can't be expressed as a fold over the log | Partly shown: balances, intervals, tasks, runs and gaps all rebuilt\nActs can't be expressed with the shared verbs without profiles multiplying out of control | Unproven\nA spelling fails to decode exactly | Shown: every round trip was exact\nMoving context upward doesn't reduce tokens or processing for real readers | Unproven: bytes fall; tokens are not yet measured"
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "\"Relativity of data\" is a good name for the idea, and the postulates make it precise. Present it as invariants with stated tests, not a sweeping claim; the tests are what make it credible."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The one-page document is in ",
+        {
+          "tag": "code",
+          "children": [
+            "../../overview/the-relativity-of-data.md"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "views": 0
+}

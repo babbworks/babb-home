@@ -1,0 +1,269 @@
+{
+  "path": "02--A-first-journal-draft-and-a-trial-11-28",
+  "url": "https://telegra.ph/02--A-first-journal-draft-and-a-trial-11-28",
+  "title": "02 · A first journal draft, and a trial",
+  "description": "2026-11-22. The request: help continue the inquiry. The response was to turn the direction into a draft standard, a working trial of it, and the failure scenario from 01 as tests.\nWhat was produced\nSTREAM Journal v0.1: a draft extending Stream v1, keeping its five fields, so every journal line stayed a valid v1 line.\nA Python trial of its guarantees.\nA conformance scenario covering all five failure conditions.\nA proposal issue on ww-standard (#1).\nDecisions the draft took\nbabb-table/1\n[[\"Question\", \"Answer\"…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-22. The request: help continue the inquiry. The response was to turn the direction into a draft standard, a working trial of it, and the failure scenario from ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "/01--The-starting-inquiry-11-28"
+              },
+              "children": [
+                "01"
+              ]
+            },
+            " as tests."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-was-produced"
+      },
+      "children": [
+        "What was produced"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "STREAM Journal v0.1:"
+              ]
+            },
+            " a draft extending Stream v1, keeping its five fields, so every journal line stayed a valid v1 line."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A Python trial"
+              ]
+            },
+            " of its guarantees."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A conformance scenario"
+              ]
+            },
+            " covering all five failure conditions."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A proposal issue"
+              ]
+            },
+            " on ",
+            {
+              "tag": "code",
+              "children": [
+                "ww-standard"
+              ]
+            },
+            " (#1)."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Decisions-the-draft-took"
+      },
+      "children": [
+        "Decisions the draft took"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Question\", \"Answer\", \"Status now\"], [\"How are record types keyed?\", \"OP.action, looked up in a vocabulary version declared once per segment\", \"Superseded by verb + phase (04)\"], [\"Should D become general measurement?\", \"No. D stays Dey; new op codes M (measure), L (ledger), R (run)\", \"M, L and R superseded by verbs (04)\"], [\"Actor versus recorder\", \"rec is set by the journal from authentication; recording for another actor needs a grant\", \"Kept; in the code\"], [\"A valid record that arrives late\", \"Accepted. Validation checks what a record claims on its own; views report historical contradictions. Postings and corrections are the exception.\", \"Kept\"], [\"Retry versus a second real occurrence\", \"Retry identity is (recorder, producer sequence)\", \"Kept; in the code\"], [\"Addressing\", \"segment:seq, implied by position and never stored on the line\", \"Kept\"], [\"Ingest sort and reset\", \"Removed. Append only, and a reset becomes an epoch\", \"Kept\"], [\"Compound groups\", \"One record per atomic multi-leg claim; a batch is only transport\", \"Kept\"], [\"Balance\", \"Each posting balances on its own, per (book, unit)\", \"Kept\"], [\"A punch-out in ZAKO\", \"No faithful verb; carry it in a Workwarrior distribution domain\", \"Superseded: ATTEND with a phase (05)\"]]\nQuestion | Answer | Status now\nHow are record types keyed? | OP.action, looked up in a vocabulary version declared once per segment | Superseded by verb + phase (04)\nShould D become general measurement? | No. D stays Dey; new op codes M (measure), L (ledger), R (run) | M, L and R superseded by verbs (04)\nActor versus recorder | rec is set by the journal from authentication; recording for another actor needs a grant | Kept; in the code\nA valid record that arrives late | Accepted. Validation checks what a record claims on its own; views report historical contradictions. Postings and corrections are the exception. | Kept\nRetry versus a second real occurrence | Retry identity is (recorder, producer sequence) | Kept; in the code\nAddressing | segment:seq, implied by position and never stored on the line | Kept\nIngest sort and reset | Removed. Append only, and a reset becomes an epoch | Kept\nCompound groups | One record per atomic multi-leg claim; a batch is only transport | Kept\nBalance | Each posting balances on its own, per (book, unit) | Kept\nA punch-out in ZAKO | No faithful verb; carry it in a Workwarrior distribution domain | Superseded: ATTEND with a phase (05)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-the-trial-showed"
+      },
+      "children": [
+        "What the trial showed"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The test suite was run against the shipped Workwarrior code as well as the trial:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Overlapping shifts merge in v1."
+              ]
+            },
+            " Operator 3 worked 20 minutes and operator 7 worked 40, overlapping on one machine. The shipped Bundy lens reported ",
+            {
+              "tag": "strong",
+              "children": [
+                "one 10-minute interval"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "v1 ingest drops actors."
+              ]
+            },
+            " A third operator's punch at the same second as another, on the same machine, was ",
+            {
+              "tag": "strong",
+              "children": [
+                "silently dropped"
+              ]
+            },
+            " by ingest dedup."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "The journal keeps all three."
+              ]
+            },
+            " Both completed intervals were correct, and the third operator's unclosed punch was reported as open, not closed on their behalf."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-design-gap-found-by-testing"
+      },
+      "children": [
+        "A design gap found by testing"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "On the first run, rejected submissions used up producer sequence numbers without leaving any trace. The gap view therefore couldn't tell \"rejected\" from \"never arrived\"."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The fix: ",
+        {
+          "tag": "strong",
+          "children": [
+            "a rejection is written to the journal."
+          ]
+        },
+        " A retry of the same submission then gets the same answer, and the gap view counts it as received. This rule survived into the Rust kernel, where a rejection is an ACK entry carrying ",
+        {
+          "tag": "code",
+          "children": [
+            "refused"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-compact-form,-first-pass"
+      },
+      "children": [
+        "The compact form, first pass"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The trial's packed binary block (PB1) reproduced the inquiry's example. Three readings took 3 bytes of payload, and a thousand readings with 6-bit values took 750 bytes. It also set the rule every later encoding followed:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "A compact form is valid only if it decodes to the canonical lines byte for byte, and size is counted over the whole batch."
+          ]
+        }
+      ]
+    }
+  ],
+  "views": 0
+}

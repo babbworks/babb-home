@@ -1,0 +1,533 @@
+{
+  "path": "14--Only-a-log-views-and-caches-11-28",
+  "url": "https://telegra.ph/14--Only-a-log-views-and-caches-11-28",
+  "title": "14 · Only a log, views and caches",
+  "description": "2026-11-23. Six questions in sequence, which together produced the architecture.\n1. Can registers and price tables be logs too? Can we avoid having other files?\nYes. Almost everything can be an entry, and that strengthens the system, because each declaration, price and permission then has a time, an author and a history.\nbabb-table/1\n[[\"Today a separate file\", \"As entries\", \"What you gain\"], [\"Register\", \"CREATE, BIND, AMEND\", \"What a thing was called, and what it belonged to, at the time of any act\"], [\"Price…",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "2026-11-23. Six questions in sequence, which together produced the architecture."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "1.-Can-registers-and-price-tables-be-logs-too?-Can-we-avoid-having-other-files?"
+      },
+      "children": [
+        "1. Can registers and price tables be logs too? Can we avoid having other files?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Yes. Almost everything can be an entry,"
+          ]
+        },
+        " and that strengthens the system, because each declaration, price and permission then has a time, an author and a history."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Today a separate file\", \"As entries\", \"What you gain\"], [\"Register\", \"CREATE, BIND, AMEND\", \"What a thing was called, and what it belonged to, at the time of any act\"], [\"Price tables and tariffs\", \"Price declarations with an effective-from time\", \"\\\"What price applied at T?\\\"; repricing without overwriting\"], [\"Grants\", \"GRANT, REVOKE, DELEGATE\", \"Authority becomes replayable\"], [\"Clocks and sessions\", \"Session-open entries\", \"Clock provenance inside the record it qualifies\"], [\"Budgets and commitments\", \"Allotment postings; schedule and agreement entries\", \"Plan against actual from one history\"], [\"Codebook extensions\", \"Declarations, versioned\", \"Every entry is read by the rules of its time\"], [\"View rules\", \"A declaration naming the method version and code hash\", \"Exact reproducibility\"]]\nToday a separate file | As entries | What you gain\nRegister | CREATE, BIND, AMEND | What a thing was called, and what it belonged to, at the time of any act\nPrice tables and tariffs | Price declarations with an effective-from time | \"What price applied at T?\"; repricing without overwriting\nGrants | GRANT, REVOKE, DELEGATE | Authority becomes replayable\nClocks and sessions | Session-open entries | Clock provenance inside the record it qualifies\nBudgets and commitments | Allotment postings; schedule and agreement entries | Plan against actual from one history\nCodebook extensions | Declarations, versioned | Every entry is read by the rules of its time\nView rules | A declaration naming the method version and code hash | Exact reproducibility"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What can't move into the log:"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "a tiny fixed kernel,"
+          ]
+        },
+        " because something must say how to read the first entry;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "large evidence,"
+          ]
+        },
+        " stored by hash and referenced from entries;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "caches and indexes;"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "software itself,"
+          ]
+        },
+        " though its version and hash are logged."
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "Everything is an entry, except the kernel, content stored by hash, and disposable caches. Nothing outside the log is both changeable and authoritative."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2.-So-we-are-down-to-log,-views-and-caches"
+      },
+      "children": [
+        "2. So we are down to log, views and caches"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Part\", \"Role\", \"If it's lost\"], [\"Log\", \"What is true\", \"Everything is lost. Protect and replicate it.\"], [\"Views\", \"How to read it\", \"Rewrite them; the log records which version produced each result\"], [\"Caches\", \"How to read it fast\", \"Rebuild them\"]]\nPart | Role | If it's lost\nLog | What is true | Everything is lost. Protect and replicate it.\nViews | How to read it | Rewrite them; the log records which version produced each result\nCaches | How to read it fast | Rebuild them"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The kernel sits ",
+        {
+          "tag": "em",
+          "children": [
+            "under"
+          ]
+        },
+        " the log as its alphabet. Content stored by hash is part of the log by reference."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "3.-Kernel-design"
+      },
+      "children": [
+        "3. Kernel design"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The smallest fixed set of rules that lets anyone read a log from its first entry:"
+          ]
+        },
+        "\n- the entry grammar and primitive types;\n- the canonical byte form, so hashes are stable;\n- the hash and seal rule;\n- two core rules: append-only, and validity traced to genesis authority;\n- the interpretation rule: ",
+        {
+          "tag": "strong",
+          "children": [
+            "an entry is read under the declarations in force at its position"
+          ]
+        },
+        ";\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "eight bootstrap verbs:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Verb\", \"Code\", \"Meaning\"], [\"CREATE\", \"0x0C\", \"declare a thing\"], [\"BIND\", \"0x0D\", \"attach one thing to another (a pack to the log)\"], [\"GRANT\", \"0x08\", \"give authority\"], [\"REVOKE\", \"0x09\", \"withdraw it\"], [\"AMEND\", \"0x16\", \"supersede an entry, which stays\"], [\"OPEN\", \"0x10\", \"begin a segment or session\"], [\"COMMIT\", \"0x15\", \"seal a segment, or close a period\"], [\"ACK\", \"0x1A\", \"receipt; a rejection is an ACK carrying a refusal\"]]\nVerb | Code | Meaning\nCREATE | 0x0C | declare a thing\nBIND | 0x0D | attach one thing to another (a pack to the log)\nGRANT | 0x08 | give authority\nREVOKE | 0x09 | withdraw it\nAMEND | 0x16 | supersede an entry, which stays\nOPEN | 0x10 | begin a segment or session\nCOMMIT | 0x15 | seal a segment, or close a period\nACK | 0x1A | receipt; a rejection is an ACK carrying a refusal"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The other 56 verbs are themselves declared by CREATE entries."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The size test:"
+          ]
+        },
+        " it should fit on one page, and a competent programmer should be able to write a validating reader from it in an afternoon."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "4.-How-is-the-kernel-turned-into-something?-A-first-log-entry?"
+      },
+      "children": [
+        "4. How is the kernel turned into something? A first log entry?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "It isn't an entry: you need it to read entries."
+          ]
+        },
+        " It becomes three things:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A descriptor."
+              ]
+            },
+            " A few-kilobyte file whose hash ",
+            {
+              "tag": "em",
+              "children": [
+                "is"
+              ]
+            },
+            " the kernel's identity. It travels with the log."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "A preamble."
+              ]
+            },
+            " The log's first line, ",
+            {
+              "tag": "code",
+              "children": [
+                "STREAM/1 kernel=sha256:…"
+              ]
+            },
+            ", the only thing in the system that never changes form."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Genesis."
+              ]
+            },
+            " The first true entry, written under that kernel. It fixes the log's identity, its root authority and its first clock."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Also around it:"
+          ]
+        },
+        " reference readers (software), and ",
+        {
+          "tag": "strong",
+          "children": [
+            "conformance logs"
+          ]
+        },
+        " that every implementation must judge the same way."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Kernel changes"
+          ]
+        },
+        " happen by AMEND from root authority, taking effect at the next segment. Old segments stay under their own kernel."
+      ]
+    },
+    "\n",
+    {
+      "tag": "blockquote",
+      "children": [
+        "\n",
+        {
+          "tag": "p",
+          "children": [
+            "The kernel is named by the first line and put to use in the first entry."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "5.-How-is-the-system-set-up-with-a-large-opening-set-of-definitions?"
+      },
+      "children": [
+        "5. How is the system set up with a large opening set of definitions?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Packs."
+          ]
+        },
+        " A pack is a bundle of declarations (units, accounts, pools, profiles, prices, views), stored by hash and adopted with ",
+        {
+          "tag": "strong",
+          "children": [
+            "one"
+          ]
+        },
+        " entry:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "BIND  pack:<hash>  to log   name=farm-basics@1  author=<actor>  sig=<signature>\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "What one entry gives:\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "atomic:"
+          ]
+        },
+        " the whole setup is adopted, or none of it;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "compact:"
+          ]
+        },
+        " one line for hundreds of declarations;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "shareable:"
+          ]
+        },
+        " the same hash means the same thing in every log;\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "traceable:"
+          ]
+        },
+        " who adopted what, and when."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "How packs relate:"
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "They stack:"
+          ]
+        },
+        " standard verbs → domain packs → the organisation's own.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Overrides are explicit AMENDs."
+          ]
+        },
+        "\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Conflicting definitions are refused"
+          ]
+        },
+        " at adoption.\n- ",
+        {
+          "tag": "strong",
+          "children": [
+            "Upgrades"
+          ]
+        },
+        " adopt ",
+        {
+          "tag": "code",
+          "children": [
+            "@2"
+          ]
+        },
+        "; history stays readable under ",
+        {
+          "tag": "code",
+          "children": [
+            "@1"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Software composed from the log."
+          ]
+        },
+        " When packs declare views, the application is declared data:\n- entry forms come from verb payload layouts;\n- menus come from the Register;\n- screens come from views;\n- what each person sees comes from grants."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A view declares its inputs. If they aren't declared in the log, it shows as unavailable and never shows a wrong number."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "6.-How-would-recording-a-view-to-the-log-work?"
+      },
+      "children": [
+        "6. How would recording a view to the log work?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"What\", \"How\", \"When\"], [\"A view's definition\", \"CREATE (new version: AMEND) with inputs, parameters, method and runtime hashes, output shape, presentation\", \"when introduced, often in a pack\"], [\"A view's result\", \"Not recorded; computed or cached\", \"every read\"], [\"A published result\", \"ESTIMATE (or COMMIT for a period figure), naming view, θ and upto address, with a result hash\", \"when someone relies on it\"], [\"A decision that used it\", \"An ordinary entry with basis pointing at the published result\", \"when the decision is made\"]]\nWhat | How | When\nA view's definition | CREATE (new version: AMEND) with inputs, parameters, method and runtime hashes, output shape, presentation | when introduced, often in a pack\nA view's result | Not recorded; computed or cached | every read\nA published result | ESTIMATE (or COMMIT for a period figure), naming view, θ and upto address, with a result hash | when someone relies on it\nA decision that used it | An ordinary entry with basis pointing at the published result | when the decision is made"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Purity is the condition:"
+          ]
+        },
+        " no clock, no randomness, no network. A result then has an exact identity, ",
+        {
+          "tag": "code",
+          "children": [
+            "view(hash) with θ over the log up to address A"
+          ]
+        },
+        ", which is also its cache key. A small declarative view language was recommended for the common cases, with code as the exception."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Recording decisions with their basis closes the loop the system exists for. ",
+        {
+          "tag": "strong",
+          "children": [
+            "The log holds what happened, what was known when it was decided, how that was computed, and who acted."
+          ]
+        }
+      ]
+    }
+  ],
+  "views": 0
+}

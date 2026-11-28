@@ -152,4 +152,6 @@ items:
     kind: Standard
     status: In development · unreleased
     path: /standards/stream/
+    notes_path: /standards/stream/notes/
+    code_path: /standards/stream/code/
     summary: A Babb standard in development.

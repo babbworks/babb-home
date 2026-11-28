@@ -1,0 +1,21 @@
+# Shared vocabulary for Babb Telegraph notes.
+version: 1
+status: active
+axes:
+  section: Product or standard the post belongs to; use the catalogue id.
+  category: The primary purpose of the post; choose one category.
+  tags: Optional specific topics; use short lowercase terms.
+categories:
+  - id: research
+    name: Research
+    description: Questions, evidence, investigations, and findings.
+  - id: making
+    name: Making
+    description: Work in progress, methods, decisions, and development processes.
+  - id: editorial
+    name: Editorial
+    description: Essays and arguments about a standard or its context.
+sections:
+  stream:
+    name: Stream
+    categories: [research, making, editorial]
