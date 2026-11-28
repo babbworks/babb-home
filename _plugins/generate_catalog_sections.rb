@@ -9,14 +9,16 @@ module Jekyll
       entries = site.data.dig("catalog", "items") || []
       entries.each do |entry|
         next if entry["section_pages"] == false
-        base = entry.fetch("path").sub(%r{/+$}, "")
-        sections = if entry["id"] == "stream"
+        base = entry.fetch("path").gsub(%r{\A/+|/+\z}, "")
+        universal = entry["section_layout"] == "catalog-section"
+        sections = if universal
           %w[design handbook notes code docs specification]
         elsif entry["family"] == "product"
           %w[design handbook notes code]
         else
           %w[design specification implementations notes code]
         end
+        sections += %w[labs]
         sections.each do |section|
           next if entry["#{section}_path"]
           dir = "#{base}/#{section}"
@@ -24,12 +26,12 @@ module Jekyll
 
           page = PageWithoutAFile.new(site, site.source, dir, "index.html")
           page.data.merge!(
-            "layout" => (entry["id"] == "stream" ? "stream" : "babb-narrative"),
+            "layout" => (universal ? "catalog-section" : "babb-narrative"),
             "title" => "#{entry['name']} · #{section.capitalize} | Babb",
             "description" => "#{section.capitalize} materials for #{entry['name']}.",
             "catalog_id" => entry["id"],
             "catalog_section" => section,
-            "stream_heading" => (section == "specification" ? "Spec" : section.capitalize)
+            "section_heading" => (section == "specification" ? "Spec" : section.capitalize)
           )
           page.content = section_content(entry, section)
           site.pages << page
@@ -40,8 +42,8 @@ module Jekyll
     private
 
     def section_content(entry, section)
-      if entry["id"] == "stream"
-        %({% include stream-page-content.html %})
+      if entry["section_layout"] == "catalog-section" || section == "labs"
+        %({% include section-placeholder.html %})
       elsif section == "notes"
         %(<div class="bn-wrap catalog-section-page"><header class="ww-page-head"><p class="bn-eyebrow">#{entry['name']} · Notes</p><h1>Notes about #{entry['name']}.</h1><p class="bn-deck">Published notes associated with this #{entry['kind'].downcase}.</p></header>{% include catalog-notes.html catalog_id=page.catalog_id %}</div>)
       elsif section == "code"

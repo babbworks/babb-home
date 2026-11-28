@@ -33,15 +33,22 @@ module Jekyll
     def generate(site)
       posts = site.data.dig('telegraph', 'posts') || []
       posts.each do |post|
-        next unless post['status'] == 'live' && post['section'] == 'stream' && post['id'].to_s.match?(/\Abn-[0-9a-f]{12}\z/)
+        section = post['section']
+        entry = (site.data.dig('catalog', 'items') || []).find { |item| item['id'] == section }
+        next unless post['status'] == 'live' && entry && %w[product standard].include?(entry['family']) && post['id'].to_s.match?(/\Abn-[0-9a-f]{12}\z/)
         file = File.join(site.source, '_telegraph', post['id'], 'page.json')
         next unless File.file?(file)
         snapshot = JSON.parse(File.read(file))
-        page = PageWithoutAFile.new(site, site.source, "standards/stream/notes/#{post['id']}", 'index.html')
-        page.data.merge!('layout' => 'stream', 'title' => post['title'], 'catalog_id' => 'stream', 'catalog_section' => 'notes')
+        root_path = entry['path'].to_s.match?(%r{\A/(products|standards)/}) ? entry['path'] : "/#{entry['family'] == 'standard' ? 'standards' : 'products'}/#{entry['id']}/"
+        base_path = root_path.sub(%r{\A/}, '').sub(%r{/\z}, '')
+        page = PageWithoutAFile.new(site, site.source, "#{base_path}/notes/#{post['id']}", 'index.html')
+        page.data.merge!('layout' => 'catalog-section', 'title' => post['title'], 'catalog_id' => section, 'catalog_section' => 'notes', 'note_annotation' => true, 'note_post' => { 'id' => post['id'], 'path' => post['telegraph_path'], 'title' => post['title'], 'section' => section, 'tags' => post['tags'] || [], 'date' => post['date'] })
         article = Array(snapshot['content']).map { |node| render_node(node) }.join
-        series_label = post['series'] == 'creation' ? %(<div class="kicker stream-series-kicker"><span class="k1">Series</span><span>How Stream Was Created</span></div>) : ''
-        page.content = %(<article class="shell stream-article">#{series_label}<h1>#{CGI.escapeHTML(post['title'].to_s)}</h1><div class="stream-article-body">#{article}</div><p><a href="#{CGI.escapeHTML(post['telegraph_url'].to_s)}">Read on Telegraph</a></p></article>)
+        series_label = section == 'stream' && post['series'] == 'creation' ? %(<div class="kicker stream-series-kicker"><span class="k1">Series</span><span>How Stream Was Created</span></div>) : ''
+        category = post['category'].to_s
+        category_label = { 'research' => 'Research', 'making' => 'Making', 'editorial' => 'Story' }.fetch(category, category.capitalize)
+        category_marker = %(<p class="note-category-kicker">#{CGI.escapeHTML(category_label)}</p>)
+        page.content = %(<article class="shell stream-article"><div class="stream-article-reading">#{category_marker}#{series_label}<h1>#{CGI.escapeHTML(post['title'].to_s)}</h1><div class="stream-article-body">#{article}</div><p><a href="#{CGI.escapeHTML(post['telegraph_url'].to_s)}">Read on Telegraph</a></p></div></article>)
         site.pages << page
       end
     end

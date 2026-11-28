@@ -13,9 +13,12 @@ categories:
     name: Making
     description: Work in progress, methods, decisions, and development processes.
   - id: editorial
-    name: Editorial
+    name: Stories
     description: Essays and arguments about a standard or its context.
 sections:
   stream:
     name: Stream
+    categories: [research, making, editorial]
+  outstack:
+    name: Outstack
     categories: [research, making, editorial]

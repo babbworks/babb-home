@@ -3,7 +3,36 @@
   const closeMenus = () => dismissibleMenus.forEach(menu => { menu.open = false; });
   document.addEventListener('click', event => dismissibleMenus.forEach(menu => { if (!menu.contains(event.target)) menu.open = false; }));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenus(); });
-  window.addEventListener('scroll', closeMenus, { passive: true });
+  // A focused search box keeps its menu open: phone keyboards scroll the page.
+  window.addEventListener('scroll', () => { if (!document.activeElement?.matches('.stream-nav-search')) closeMenus(); }, { passive: true });
+
+  // Same search-and-filter panel as the Reader's category picker. Several scripts fill this menu.
+  document.querySelectorAll('[data-categories]').forEach(menu => {
+    const panel = menu.querySelector('[data-category-menu]');
+    if (!panel) return;
+    const search = document.createElement('input');
+    search.type = 'search'; search.className = 'stream-nav-search'; search.placeholder = 'Search categories';
+    search.autocomplete = 'off'; search.setAttribute('aria-label', 'Search categories');
+    const none = document.createElement('span'); none.textContent = 'No matching categories'; none.hidden = true;
+    const filter = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      const links = [...panel.querySelectorAll('a')];
+      links.forEach(link => { link.hidden = !link.textContent.replace(/ \(\d+\)$/, '').toLocaleLowerCase().includes(query); });
+      none.hidden = !links.length || links.some(link => !link.hidden);
+    };
+    const attach = () => {
+      if (!panel.querySelector('a') || panel.contains(search)) return;
+      panel.prepend(search); panel.append(none); filter();
+    };
+    search.addEventListener('input', filter);
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) return;
+      search.value = ''; attach(); filter(); panel.scrollTop = 0; search.focus();
+    });
+    menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+    new MutationObserver(attach).observe(panel, { childList: true });
+    attach();
+  });
 
   document.querySelectorAll('[data-categories][data-category-posts]').forEach(menu => {
     const panel = menu.querySelector('[data-category-menu]');

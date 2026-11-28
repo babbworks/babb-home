@@ -15,9 +15,9 @@ items:
     family: product
     kind: Product development system
     status: In use · release preparation
-    path: /products/assemble/
+    path: /standards/assemble/
     summary: A system Babb uses to carry work from intention and research through execution, review, and durable outputs.
-    docs_url: /products/assemble/technical.html
+    docs_url: /standards/assemble/technical.html
   - id: workwarrior
     name: Workwarrior
     family: product
@@ -62,17 +62,18 @@ items:
     family: product
     kind: System · research
     status: Research
-    path: /products/telux/
+    path: /standards/telux/
     summary: A proposed system for group exchange, identity, and transactional security.
-    docs_url: /products/telux/
+    docs_url: /standards/telux/
   - id: outstack
+    section_layout: catalog-section
     name: Outstack
     family: product
     kind: System · research
     status: Research
-    path: /products/outstack/
+    path: /standards/outstack/
     summary: A system concept for security, power management, and constrained operating environments.
-    docs_url: /products/outstack/
+    docs_url: /standards/outstack/
   - id: bitpads
     name: BitPads
     family: protocol
@@ -99,6 +100,7 @@ items:
     path: /products/tel/
     summary: A proposed connective layer for identity, routing, and communication channels.
     docs_url: /products/tel/spec/
+    specification_path: /products/tel/spec/
   - id: basics
     name: BASICS
     family: standard
@@ -109,6 +111,7 @@ items:
     code_url: https://github.com/babbworks/BASICS-standard
     docs_url: https://basics.babb.tel/
   - id: works
+    section_layout: catalog-section
     name: Works
     family: standard
     kind: Standard · reference implementation
@@ -147,6 +150,7 @@ items:
     section_pages: false
 
   - id: stream
+    section_layout: catalog-section
     name: Stream
     family: standard
     kind: Standard

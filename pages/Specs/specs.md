@@ -19,13 +19,13 @@ permalink: /specs
 <h3>Babb</h3>
 <ul>
     <li>
-      <a href="https://github.com/babbworks/workwarrior/blob/master/readme.md">Workwarrior</a></li>
+      <a href="https://github.com/babbworks/workwarrior/blob/HEAD/README.md">Workwarrior</a></li>
     <li>
-      <a href="https://github.com/babbworks/workpads/blob/master/readme.md">Workpads</a></li>
+      <a href="https://github.com/babbworks/workpads/blob/HEAD/README.md">Workpads</a></li>
     <li>
-      <a href="https://github.com/babbworks/babbs/blob/master/readme.md">BABB-SYSTEM</a></li>
+      <a href="https://github.com/babbworks/babbs/blob/HEAD/README.md">BABB-SYSTEM</a></li>
     <li>
-      <a href="https://github.com/babbworks/warrior/blob/master/readme.md">Warrior</a></li>
+      <a href="https://github.com/babbworks/warrior/blob/HEAD/README.md">Warrior</a></li>
 <li>
       <a href="https://github.com/babbworks/times/blob/master/readme.md">Times</a></li>
 </ul>

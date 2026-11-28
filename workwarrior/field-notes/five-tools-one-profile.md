@@ -5,7 +5,7 @@ date: 2026-04-20
 permalink: /workwarrior/field-notes/five-tools-one-profile.html
 catalog_id: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-20</p><h1>Five Tools, One Profile, Zero Leakage</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/main/_posts/2026-04-20-five-tools-one-profile-zero-leakage.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-20</p><h1>Five Tools, One Profile, Zero Leakage</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-20-five-tools-one-profile-zero-leakage.md">original source</a>.</p>
 
 The design decision that made everything else possible was profile isolation. It sounds simple and it is — one directory per work context, environment variables to activate it, every tool reads those variables automatically. But getting that right was the thing that unlocked the rest of the system.
 

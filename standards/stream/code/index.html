@@ -1,10 +1,10 @@
 ---
-layout: stream
+layout: catalog-section
 title: Stream · Code
 catalog_id: stream
 catalog_section: code
 ---
-<div class="shell stream-code-page"><section class="ptitle stream-code-title"><div><div class="kicker"><span class="k1">Standard</span><span>In development</span></div><h1>Code</h1><p class="deck">Explore the Stream repository.</p></div></section>
+<div class="shell stream-code-page"><section class="ptitle stream-code-title"><div><div class="kicker">{% include catalog-kicker.html catalog_id="stream" %}</div><h1>Code</h1><p class="deck">Explore the Stream repository.</p></div></section>
 <div class="stream-code-viewer-frame"><iframe id="stream-code-viewer" class="stream-telepatch-viewer" title="Stream repository viewer" src="{{ '/assets/telepatch/index.html' | relative_url }}#{{ site.data.telegraph.index.stream }}/github.com/babbworks/stream" loading="lazy" scrolling="no"></iframe><button class="stream-code-expand" type="button" data-stream-code-expand aria-controls="stream-code-viewer" aria-label="Expand repository viewer" title="Expand repository viewer" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
 <p><a href="https://github.com/babbworks/stream">Open Stream on GitHub</a></p></div>
 <script src="{{ '/assets/js/stream-code-viewer.js' | relative_url }}" defer></script>

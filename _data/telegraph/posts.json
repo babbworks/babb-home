@@ -1098,5 +1098,47 @@
     "source_sha256": "1e624df6488f9a430e5c4b5c2d6e7e88e86fda3c7aff6f634083e9b72ac9603c",
     "content_hash": "f8675be24d81f5c2d8dbd102ea38a2c1d988e15953be1aa03acca87b6f4307f8",
     "snapshot_at": "2026-11-28T21:13:58.384745+00:00"
+  },
+  {
+    "id": "bn-d395c5929d71",
+    "title": "Outstack — What It Is, How It Works, Why It Exists",
+    "excerpt": "Outstack is an Alpine Linux derivative focused on security and power management as expressions of resource control.",
+    "section": "outstack",
+    "category": "editorial",
+    "tags": [
+      "outstack",
+      "security",
+      "power-management",
+      "alpine-linux",
+      "system-architecture"
+    ],
+    "date": "2026-06-12",
+    "telegraph_path": "Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28",
+    "telegraph_url": "https://telegra.ph/Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28",
+    "status": "live",
+    "word_count": 823,
+    "content_hash": "5922ab2d8db4f5827b68379d7be59d94302fad933f1d0912a0a2b58b19461eb7",
+    "snapshot_at": "2026-11-28T20:31:15.040195+00:00"
+  },
+  {
+    "id": "bn-d1addc275141",
+    "title": "Telux — What It Is, How It Works, Why It Exists",
+    "excerpt": "Telux is a proposed operating system layer unifying group identity, power management, and transactional security.",
+    "section": "outstack",
+    "category": "editorial",
+    "tags": [
+      "telux",
+      "group-identity",
+      "transactional-security",
+      "power-management",
+      "operating-systems"
+    ],
+    "date": "2026-06-12",
+    "telegraph_path": "Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28",
+    "telegraph_url": "https://telegra.ph/Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28",
+    "status": "live",
+    "word_count": 796,
+    "content_hash": "4426ef081a733a0b4113588be75b95f9a0cfd2b7d5e031e13b9057fa9474cc91",
+    "snapshot_at": "2026-11-28T20:31:52.281403+00:00"
   }
 ]

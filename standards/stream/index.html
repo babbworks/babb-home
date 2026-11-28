@@ -1,8 +1,145 @@
 ---
-layout: stream
+layout: catalog-section
 title: Stream
 nav_active: standards
 catalog_id: stream
 catalog_section: start
 ---
-{% include stream-page-content.html %}
+<!--
+  Start page. Schema: _data/start_schema.json. Guidance: scripts/babb-home guide
+  Sources (babbworks/stream, default branch): README.md, spec/, docs/overview/README.md
+-->
+<div class="shell section-start">
+
+  <!-- BLOCK: hero -->
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="stream" %}</div>
+      <h1>Stream<span class="punct">.</span></h1>
+      <p class="deck"><b>One append-only log of acts by people, machines and AI agents, with what each act consumed.</b> Balances, boards, traces and the applications themselves are functions of that log.</p>
+      <div class="bn-meta">
+        {% assign stream_entry = site.data.catalog.items | where: "id", "stream" | first %}{% assign stream_status_label = stream_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ stream_status_label }}</span>
+        <span class="bn-chip bn-chip-test">6 crates · 21 tests</span>
+        <span class="bn-chip">kernel sha256:fed5b36e…</span>
+      </div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="https://github.com/babbworks/stream/blob/HEAD/spec/kernel.descriptor">Read the kernel</a>
+        <a class="bn-button" href="https://github.com/babbworks/stream">Open on GitHub</a>
+      </div>
+    </div>
+    <figure class="specimen" aria-label="Three entries from the Stream quick start">
+      <span class="ent"><span class="ts">1752300002</span> <span class="verb">GRANT</span> host:build-01 {"for":"agent:*","may":"record","to":"host:build-01"}</span>
+      <span class="ent"><span class="ts">1752300000</span> <span class="verb">R:ACT</span><span class="mark-begin">(</span> task-42 {"actor":"agent:claude-07","ps":1,"run":"k42"}</span>
+      <span class="ent"><span class="ts">1752300060</span> <span class="verb">R:ACT</span><span class="mark-end">)</span> task-42 {"actor":"agent:claude-07","pool":"host:build-01","ps":2,"run":"k42","use":{"J":"610","xs":"41.0"}}</span>
+      <figcaption>As submitted in the README quick start: a grant, then the start and end of one agent task. The journal sets <code>rec</code> from the authenticated submitter.</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOCK: differentiation -->
+  <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
+    <header>
+      <h2 id="differentiation-h">An entry is one line.</h2>
+      <p class="lede">The kernel fixes the grammar. An entry is valid only if re-serialising it reproduces its bytes exactly.</p>
+    </header>
+    <figure class="anatomy">
+      <div class="line"><span>&lt;time&gt;</span><span>[P:]VERB[phase]</span><span>&lt;object&gt;</span><span>&lt;canonical JSON&gt;</span></div>
+      <div class="legend">
+        <div><b>time</b>Unix seconds, with up to six fraction digits and no trailing zero.</div>
+        <div><b>[P:]VERB</b>An optional profile (one uppercase letter) and one of 64 verb names, in eight blocks of eight.</div>
+        <div><b>phase</b><span class="mark-begin">(</span> begin, <span class="mark-end">)</span> end, <span class="mark-sample">*</span> sample. Absent means instant.</div>
+        <div><b>object and payload</b>The object has no spaces or controls. The payload has sorted keys, no whitespace and integer numbers only; quantities are strings.</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- BLOCK: overview -->
+  <section class="ssec" id="block-overview" aria-labelledby="overview-h">
+    <header>
+      <h2 id="overview-h">Six crates make up the first implementation.</h2>
+      <p class="lede">Each name opens that crate's source.</p>
+    </header>
+    <div class="spec spec-single">
+      <div class="col">
+        <h4>Crates</h4>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-kernel">stream-kernel</a></span><span class="v">Entry grammar, canonical JSON, exact decimals, the 64 verbs and the phase (one type byte), addresses, hashing, seals. <code>no_std</code>: builds for servers, <code>wasm32-unknown-unknown</code> and <code>thumbv7em-none-eabihf</code>. Depends only on <code>sha2</code>.</span></div>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-log">stream-log</a></span><span class="v">Append-only segments in any <code>Store</code> (a directory, or memory), receipts, retries by <code>(rec, ps)</code>, journaled rejections, authority from genesis roots and grants, the Register, pack adoption, seals, verification, capture gaps.</span></div>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-books">stream-books</a></span><span class="v">Built-in views as pure folds: balances from explicit legs and implied <code>use</code>, Close by hash, span pairing, attribution with remainders, utilisation and parallelism.</span></div>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-codec">stream-codec</a></span><span class="v">Run form: shared context once, then deltas. Decodes byte for byte to canonical lines.</span></div>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-cli">stream-cli</a></span><span class="v">The <code>stream</code> command.</span></div>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-wasm">stream-wasm</a></span><span class="v">The log's rules for the browser: the same <code>Log</code> over memory, behind one JSON entry point. Used by <a href="https://github.com/babbworks/stream/tree/HEAD/web"><code>web/</code></a>.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: framing -->
+  <section class="ssec" id="block-framing" aria-labelledby="framing-h">
+    <header>
+      <h2 id="framing-h">The kernel is about one page, and its hash is its identity.</h2>
+      <p class="lede">Every log names that hash on its first line and is read under exactly that kernel. Three core rules apply.</p>
+    </header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">append</span><h3>Append only</h3><p>Nothing written is ever changed or removed.</p></article>
+      <article class="card"><span class="code">authority</span><h3>Valid entries</h3><p>An entry is valid if it is well formed, canonical, and its recorder's authority traces to a root named in genesis.</p></article>
+      <article class="card"><span class="code">position</span><h3>Read in place</h3><p>An entry is read under the declarations in force at its position.</p></article>
+    </div>
+  </section>
+
+  <!-- BLOCK: builtness -->
+  <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
+    <header>
+      <h2 id="builtness-h">The kernel, log and command line are built and tested.</h2>
+      <p class="lede">Status as the repository README states it.</p>
+    </header>
+    <div class="spec">
+      <div class="col">
+        <h4>Built</h4>
+        <div class="row"><span class="k">built</span><span class="v">Kernel, log, Register, packs, Books, run form, CLI, and the browser engine.</span></div>
+        <div class="row"><span class="k">tests</span><span class="v">There are 21 tests, including the conformance cases. Clippy is clean.</span></div>
+        <div class="row"><span class="k">browser</span><span class="v"><a href="https://github.com/babbworks/stream/tree/HEAD/web"><code>web/</code></a> has the Now and Act screens working locally, with the simulated agent.</span></div>
+        <div class="row"><span class="k">limit</span><span class="v">One writer per log directory.</span></div>
+        <div class="row"><span class="k">limit</span><span class="v">The full Register and index are held in memory.</span></div>
+        <div class="row"><span class="k">limit</span><span class="v">Closes are verified by recomputing from the start of the log, not from a checkpoint.</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/stream#status">Status and limits in the README</a></div>
+      </div>
+      <div class="col">
+        <h4>Next</h4>
+        <div class="row"><span class="k">views</span><span class="v">A WebAssembly view host (wasmtime, no imports), with <code>stream-books</code> moving onto it.</span></div>
+        <div class="row"><span class="k">run form</span><span class="v">Positional payloads and template rows in the run form. The trial reaches about 28 times smaller than canonical on meter data; this version reaches about 3.2 times.</span></div>
+        <div class="row"><span class="k">framing</span><span class="v">Packed binary and control-character framing.</span></div>
+        <div class="row"><span class="k">language</span><span class="v">A declarative view language.</span></div>
+        <div class="row"><span class="k">shell</span><span class="v">The web shell.</span></div>
+        <div class="row"><span class="k">importers</span><span class="v">Importers for Workwarrior <code>stream.log</code> v1, Taskwarrior, Timewarrior and hledger.</span></div>
+        <div class="row"><span class="k">devices</span><span class="v">A C interface for ZAKO devices.</span></div>
+        <div class="row"><span class="k">trial</span><span class="v">The Python trial as a second implementation, run against the conformance logs.</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/stream#status">Development list in the README</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: reading -->
+  <section class="ssec" id="block-reading" aria-labelledby="reading-h">
+    <header>
+      <h2 id="reading-h">Where to read next.</h2>
+      <p class="lede">The overview states the design as it stood when written. Where the code differs, the code and <code>spec/</code> are current.</p>
+    </header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="spec" href="https://github.com/babbworks/stream/blob/HEAD/spec/kernel.descriptor">
+        <span class="kind">Spec</span><h4>The kernel descriptor</h4>
+        <p>Entry grammar, canonical JSON, verbs, seals and core rules. Its SHA-256 is the kernel's identity.</p>
+        <span class="meta"><span>spec/kernel.descriptor</span></span>
+      </a>
+      <a class="pcard" data-post-type="design-vision" href="https://github.com/babbworks/stream/blob/HEAD/docs/overview/stream-overview.md">
+        <span class="kind">Design</span><h4>The full overview</h4>
+        <p>About 8 pages for engineers: postulates, kernel, entries, packs, views, the Books, AI agents, open decisions and status.</p>
+        <span class="meta"><span>docs/overview/stream-overview.md</span></span>
+      </a>
+      <a class="pcard" data-post-type="implementation" href="https://github.com/babbworks/stream">
+        <span class="kind">Implementation</span><h4>The README</h4>
+        <p>Crates, a quick start, decisions made in code, and current status.</p>
+        <span class="meta"><span>README.md</span></span>
+      </a>
+    </div>
+    <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>
+  </section>
+
+</div>

@@ -5,7 +5,7 @@ date: 2026-04-22
 permalink: /workwarrior/field-notes/browser-ui.html
 catalog_id: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-22</p><h1>The Browser UI: No npm Required</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/main/_posts/2026-04-22-the-browser-ui-no-npm-required.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-22</p><h1>The Browser UI: No npm Required</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-22-the-browser-ui-no-npm-required.md">original source</a>.</p>
 
 The browser UI is Python 3 stdlib only. No npm. No node_modules. No build step. No webpack, no bundler, no transpiler. If you can run Python 3, you can run `ww browser`.
 

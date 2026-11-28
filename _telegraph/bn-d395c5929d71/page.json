@@ -1,0 +1,479 @@
+{
+  "path": "Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28",
+  "url": "https://telegra.ph/Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28",
+  "title": "Outstack — What It Is, How It Works, Why It Exists",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "outstack, security, power-management, alpine-linux, system-architecture"
+      ]
+    },
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-it-does"
+      },
+      "children": [
+        "What it does"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Outstack is an Alpine Linux derivative focused on two unified concerns: security and power management. It treats both as expressions of resource control — a component that cannot be power-gated is a component that cannot be isolated during a security incident."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The name comes from the northernmost exposed rock of the United Kingdom: permanently uninhabited, geologically stable, essential to the maritime definition of where Britain ends. It is the bedrock beneath everything. It has no residents. It is not optional."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Outstack is exactly that for the systems it runs on: the uninhabited, always-running bedrock that enforces the rules."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Four core tenets:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Default deny"
+              ]
+            },
+            " — nothing runs, nothing has power, nothing has access unless explicitly granted."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Hierarchical isolation"
+              ]
+            },
+            " — CPU, memory, network, and power form independent containment boundaries."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Verifiable state"
+              ]
+            },
+            " — at any moment, the system can attest exactly what is running and what is consuming power."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Graceful degradation"
+              ]
+            },
+            " — security incidents and power exhaustion trigger controlled shutdowns, not crashes."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "How-it-works"
+      },
+      "children": [
+        "How it works"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Kernel:"
+          ]
+        },
+        " Outstack tracks Alpine's kernel source and layers a hardened configuration on top. No patching, no forking. KSPP essentials: stack protector, FORTIFY_SOURCE, hardened usercopy, SLAB freelist hardening, init-on-alloc/free, devmem/devkmem/kexec disabled. Per-board defconfigs (RPi4, iMX8, generic x86)."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Security layers"
+          ]
+        },
+        " (boot to runtime):"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Layer\", \"Mechanism\"], [\"1. Secure boot\", \"TPM/eFuse root of trust, verified bootloader, dm-verity kernel\"], [\"2. Runtime integrity\", \"dm-verity read-only root, IMA/EVM, immutable /usr, encrypted mutable /var\"], [\"3. MAC\", \"AppArmor for process confinement + Landlock for self-sandboxing\"], [\"4. Network\", \"nftables default-deny egress, WireGuard for all external comms, no listeners\"]]\nLayer | Mechanism\n1. Secure boot | TPM/eFuse root of trust, verified bootloader, dm-verity kernel\n2. Runtime integrity | dm-verity read-only root, IMA/EVM, immutable /usr, encrypted mutable /var\n3. MAC | AppArmor for process confinement + Landlock for self-sandboxing\n4. Network | nftables default-deny egress, WireGuard for all external comms, no listeners"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Power management"
+          ]
+        },
+        " (",
+        {
+          "tag": "code",
+          "children": [
+            "outstack-powerd"
+          ]
+        },
+        "):"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A userspace daemon that reads power budgets from ",
+        {
+          "tag": "code",
+          "children": [
+            "/etc/outstack/power.conf"
+          ]
+        },
+        ", monitors via powercap/RAPL, INA sensors, and SoC PMICs, and enforces budgets with configurable violation actions (throttle, power-gate, deny). Power domains receive individual budgets, governors, and idle timeout policies."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The critical innovation: ",
+        {
+          "tag": "strong",
+          "children": [
+            "power anomalies trigger security alerts"
+          ]
+        },
+        ". Unexpected power draw from a subsystem may indicate compromise. A compromised peripheral can be physically power-killed — not just software-disabled. Power state is included in attestation reports. This creates a security guarantee based on physics, not policy."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Five system operating modes:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Mode\", \"Trigger\", \"Behavior\"], [\"FULL\", \"External power / >80% battery\", \"Unrestricted\"], [\"NORMAL\", \"60-80%\", \"Normal operation\"], [\"CONSERVE\", \"20-60%\", \"Background limited\"], [\"CRITICAL\", \"5-20%\", \"Critical tasks only\"], [\"EMERGENCY\", \"<5%\", \"Survival mode\"]]\nMode | Trigger | Behavior\nFULL | External power / >80% battery | Unrestricted\nNORMAL | 60-80% | Normal operation\nCONSERVE | 20-60% | Background limited\nCRITICAL | 5-20% | Critical tasks only\nEMERGENCY | <5% | Survival mode"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Execution gating:"
+          ]
+        },
+        " At ",
+        {
+          "tag": "code",
+          "children": [
+            "exec()"
+          ]
+        },
+        " time, Outstack checks whether the current power mode permits the new process to start. In EMERGENCY mode, only CRITICAL-class processes execute. This is a scheduling primitive, not a firewall rule."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Image system:"
+          ]
+        },
+        " A/B rootfs partitions (dm-verity protected), recovery partition, encrypted data partition. Signed OTA updates with automatic rollback on failure. Profile-based builds: minimal, iot-sensor, gateway."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Package tiers:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Tier\", \"Source\", \"Policy\"], [\"Passthrough\", \"Alpine direct\", \"Trust Alpine, auto-update\"], [\"Rebuilt\", \"Alpine APKBUILD, hardened flags\", \"-fstack-clash-protection -fcf-protection -fPIE, audit\"], [\"Custom\", \"Our APKBUILDs\", \"Full control (outstack-init, outstack-powerd)\"]]\nTier | Source | Policy\nPassthrough | Alpine direct | Trust Alpine, auto-update\nRebuilt | Alpine APKBUILD, hardened flags | -fstack-clash-protection -fcf-protection -fPIE, audit\nCustom | Our APKBUILDs | Full control (outstack-init, outstack-powerd)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-it-exists"
+      },
+      "children": [
+        "Why it exists"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Every existing approach to OS-level security focuses on software boundaries: access control lists, mandatory access controls, capability tokens, encrypted memory. These are essential. But they share a common vulnerability: a sufficiently privileged software actor can, in principle, bypass them."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Outstack adds a layer beneath software: physical power control. A hardware peripheral that is power-gated is not merely denied access — it does not exist as a computing entity. No software privilege escalation, no kernel exploit, no hypervisor escape changes this fact."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This creates a new class of security guarantee: ",
+        {
+          "tag": "strong",
+          "children": [
+            "resources isolated by Outstack are secure by physics, not by policy"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Outstack also exists because power management and security are, at the hardware level, the same problem. Both are about controlling which resources are available to which processes. Treating them as separate concerns — the way every other OS does — creates gaps. A device that can be software-disabled but not power-gated can still be exploited. A device that is power-gated cannot."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The aerospace heritage is deliberate. Outstack's power model was inspired by RTG-powered spacecraft, where every milliwatt must be accounted across the mission lifetime. The same discipline applies to battery-powered industrial tools, remote field devices, and eventually to actual spacecraft running Telux nodes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Current-status"
+      },
+      "children": [
+        "Current status"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Phase:"
+              ]
+            },
+            " Initial design, documented architecture"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Base:"
+              ]
+            },
+            " Alpine Linux derivative (hardened config, no fork)"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Target hardware:"
+              ]
+            },
+            " x86_64, aarch64, armv7, RISC-V (as ecosystem matures)"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Design documents:"
+              ]
+            },
+            " Core design doc, five-mode power model, kernel hardening spec, security layer architecture, image build pipeline, package tier system"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Companion:"
+              ]
+            },
+            " Telux (Outstack is the bedrock layer for the Telux OS)"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Open design work:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "outstack-powerd"
+              ]
+            },
+            " internals, ",
+            {
+              "tag": "code",
+              "children": [
+                "outstack-init"
+              ]
+            },
+            " specification, board-specific device tree overlays, CI/CD pipeline, attestation protocol"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-to-find-it"
+      },
+      "children": [
+        "Where to find it"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Research corpus: ZAKO research folder (Outstack)"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Related: ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.babb.tel/standards/telux/",
+                "target": "_blank"
+              },
+              "children": [
+                "Telux"
+              ]
+            },
+            " (the OS that Outstack serves)"
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

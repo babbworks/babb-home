@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Edit Babb Home product and standard sections and their Elsewhere links."""
 import argparse
+import html
 import json
 import os
 import re
@@ -12,10 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "_data" / "catalog.yml"
 ELSEWHERE = ROOT / "_data" / "elsewhere.json"
+SCHEMA = ROOT / "_data" / "start_schema.json"
+BANNER = "→ agent guidance: run `scripts/babb-home guide` for block schema, claim hierarchy, and anti-patterns before authoring"
 SECTION_NAMES = {
     "start": "Start", "design": "Design", "handbook": "Handbook", "notes": "Notes",
     "code": "Code", "docs": "Docs", "specification": "Specification", "spec": "Specification",
-    "implementations": "Implementations", "implementation": "Implementations",
+    "implementations": "Implementations", "implementation": "Implementations", "labs": "Labs",
 }
 ELSEWHERE_SCOPES = ["common", *SECTION_NAMES]
 
@@ -41,12 +44,53 @@ def catalog_entries():
     return {entry["id"]: entry for entry in entries}
 
 
+def status_dots(entry):
+    route = entry.get("path", "")
+    family = "standard" if route.startswith("/standards/") else entry.get("family", "product")
+    dots = ["blue" if family in {"standard", "protocol"} else "green"]
+    status = entry.get("status", "").lower()
+    if any(term in status for term in ("unreleased", "research", "draft")):
+        dots.append("red")
+    elif any(term in status for term in ("development", "in progress", "working")):
+        dots.append("yellow")
+    return dots
+
+
+def status_label(entry):
+    return entry.get("status", "").split("·", 1)[0].strip()
+
+
+def command_status(args, entries):
+    entry = entries.get(args.catalog_id)
+    if not entry:
+        raise SystemExit(f"Unknown catalogue id: {args.catalog_id}")
+    if args.status_action == "set":
+        lines = CATALOG.read_text(encoding="utf-8").splitlines()
+        start = lines.index(f"  - id: {args.catalog_id}")
+        end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("  - id: ")), len(lines))
+        status_line = next((i for i in range(start + 1, end) if lines[i].startswith("    status:")), None)
+        value = json.dumps(args.value, ensure_ascii=False)
+        if status_line is None:
+            lines.insert(start + 1, f"    status: {value}")
+        else:
+            lines[status_line] = f"    status: {value}"
+        CATALOG.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        entry["status"] = args.value
+    print(f"{entry['id']} · {entry.get('name', entry['id'])}")
+    print(f"  Section label: {status_label(entry)}")
+    print(f"  Navigation dots: {' → '.join(status_dots(entry))}")
+    print(f"  Catalogue status: {entry.get('status', '(not set)')}")
+
+
 def sections_for(entry):
-    if entry.get("id") == "stream":
-        return ["start", "design", "handbook", "notes", "code", "docs", "specification"]
-    if entry.get("family") == "product":
-        return ["start", "design", "handbook", "notes", "code", "docs"]
-    return ["start", "design", "specification", "implementations", "notes", "code", "docs"]
+    # Mirrors _includes/catalog-section-nav.html and _plugins/generate_catalog_sections.rb.
+    if entry.get("section_pages", "true").lower() == "false":
+        return ["start"]
+    sections = ["start", "design", "handbook", "notes", "code", "docs", "specification"]
+    if entry.get("implementations_path"):
+        sections.append("implementations")
+    sections.append("labs")
+    return sections
 
 
 def load_links():
@@ -70,44 +114,154 @@ def valid_url(value, label):
     return value.rstrip("/")
 
 
+def canonical_section(name):
+    return {"spec": "specification", "implementation": "implementations"}.get(name, name)
+
+
 def route_for(entry, section):
-    section = "specification" if section == "spec" else "implementations" if section == "implementation" else section
+    section = canonical_section(section)
     if section not in sections_for(entry):
         raise SystemExit(f"Unknown section '{section}' for {entry['id']}. Sections: {', '.join(sections_for(entry))}")
-    if entry.get("section_pages", "true").lower() == "false":
-        raise SystemExit(f"{entry['name']} has section pages disabled in the catalogue")
     if section == "start":
         route = entry["path"]
-    elif section == "docs":
-        route = entry.get("docs_path") or entry.get("docs_url") or entry.get("path", "").rstrip("/") + "/docs/"
     else:
-        route = entry.get(f"{section}_path", "")
-        if not route:
-            route = entry.get("path", "").rstrip("/") + f"/{section}/"
-    if not route or route.startswith("https://") or route.startswith("http://"):
+        route = entry.get(f"{section}_path") or entry["path"].rstrip("/") + f"/{section}/"
+    if route.startswith(("https://", "http://")):
         raise SystemExit(f"{entry['name']} {section} uses an external link; there is no local page to edit")
-    path = (ROOT / route.strip("/"))
+    path = ROOT / route.strip("/")
     if path.suffix != ".html":
         path = path / "index.html"
     return path
 
 
-def scaffold(entry, section, path):
-    name = SECTION_NAMES[section]
-    layout = "stream" if entry["id"] == "stream" else "babb-narrative"
-    description = f"{name} materials for {entry['name']}."
-    frontmatter = ["---", f"layout: {layout}", f"title: {entry['name']} · {name} | Babb", f"description: {description}", f"catalog_id: {entry['id']}", f"catalog_section: {section}"]
-    if entry["id"] == "stream":
-        frontmatter.append(f"stream_heading: {name if section != 'start' else entry['name']}")
-        body = f"""---
-<div class=\"shell stream-section-content\"><section class=\"ptitle\"><div><div class=\"kicker\"><span class=\"k1\">Standard</span><span>{entry.get('status', 'In development')}</span></div><h1>{name if section != 'start' else entry['name']}</h1><p class=\"deck\">{description}</p></div></section></div>
-"""
-    else:
-        body = f"""---
-<div class=\"bn-wrap catalog-section-page\"><header class=\"ww-page-head\"><p class=\"bn-eyebrow\">{entry['name']} · {name}</p><h1>{entry['name']} {name}.</h1><p class=\"bn-deck\">{description}</p></header></div>
-"""
+def use_section_layout(catalog_id):
+    lines = CATALOG.read_text(encoding="utf-8").split("\n")
+    start = lines.index(f"  - id: {catalog_id}")
+    for line in lines[start + 1:]:
+        if line.startswith("  - id: "):
+            break
+        if line.startswith("    section_layout:"):
+            return False
+    lines.insert(start + 1, "    section_layout: catalog-section")
+    CATALOG.write_text("\n".join(lines), encoding="utf-8")
+    return True
+
+
+def start_blocks(entry):
+    name = html.escape(entry["name"])
+    family = entry.get("family", "product")
+    summary = html.escape(entry.get("summary", "TODO: one sentence"))
+    repo = html.escape(entry.get("code_url", "TODO: repository URL"))
+    parent = "products" if family == "product" else "standards"
+    parent_label = "Products" if family == "product" else "Standards and Protocols"
+
+    def section(block, heading, body):
+        return f'''  <section class="ssec" id="block-{block}" aria-labelledby="{block}-h">
+    <header>
+      <h2 id="{block}-h">{heading}</h2>
+      <p class="lede">TODO: one or two sentences from the source.</p>
+    </header>
+{body}
+  </section>'''
+
+    row = '        <div class="row"><span class="k">TODO</span><span class="v">TODO</span></div>'
+    card = '      <article class="card"><span class="code">TODO</span><h3>TODO</h3><p>TODO</p></article>'
+    column = lambda title, link: f'''      <div class="col">
+        <h4>{title}</h4>
+{row}
+        <div class="col-footer"><a href="{repo}">{link}</a></div>
+      </div>'''
+    return {
+        "hero": f'''  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{{% include catalog-kicker.html catalog_id="{entry['id']}" %}}</div>
+      <h1>{name}<span class="punct">.</span></h1>
+      <p class="deck"><b>{summary}</b></p>
+      <div class="bn-meta"><span class="bn-chip">TODO: concrete fact</span></div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="TODO">TODO: main artefact</a>
+        <a class="bn-button" href="{repo}">Open on GitHub</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <span class="ent">TODO: a real code citation, or replace with an img</span>
+      <figcaption>TODO: where the specimen comes from.</figcaption>
+    </figure>
+  </section>''',
+        "differentiation": section("differentiation", "TODO: the claim that sets it apart.", '''    <figure class="anatomy">
+      <div class="line"><span>TODO</span><span>TODO</span></div>
+      <div class="legend">
+        <div><b>TODO</b>TODO</div>
+        <div><b>TODO</b>TODO</div>
+      </div>
+    </figure>'''),
+        "overview": section("overview", "TODO: what it is made of.", f'''    <div class="spec spec-single">
+      <div class="col">
+        <h4>TODO: table title</h4>
+{row}
+      </div>
+    </div>'''),
+        "framing": section("framing", "TODO: the frame to understand it by.", f'''    <div class="typed-cards">
+{card}
+{card}
+    </div>'''),
+        "builtness": section("builtness", "TODO: where it stands.", f'''    <div class="spec">
+{column("Built", "TODO: built index")}
+{column("Developing", "TODO: developing index")}
+    </div>'''),
+        "reading": section("reading", "Where to read next.", f'''    <div class="proof-grid">
+      <a class="pcard" data-post-type="TODO" href="TODO">
+        <span class="kind">TODO: post type</span><h4>TODO</h4><p>TODO</p>
+        <span class="meta"><span>TODO: file path</span></span>
+      </a>
+    </div>
+    <p class="back"><a href="{{{{ '/{parent}/' | relative_url }}}}">Back to {parent_label}</a></p>'''),
+    }
+
+
+def scaffold_start(entry, path):
+    templates = start_blocks(entry)
+    blocks = []
+    for block in sorted(load_schema()["blocks"], key=lambda b: b["order"]):
+        tag = "required" if block["required"] else "optional: delete if it does not fit"
+        blocks.append(f"  <!-- BLOCK: {block['id']} ({tag}). scripts/babb-home guide --block {block['id']} -->\n{templates[block['id']]}")
+    family = entry.get("family", "product")
+    nav = "products" if family == "product" else "standards"
+    text = "\n".join(["---", "layout: catalog-section", f"title: {entry['name']}", f"nav_active: {nav}",
+                      f"catalog_id: {entry['id']}", "catalog_section: start", "---",
+                      "<!-- Start page. Schema: _data/start_schema.json. Replace every TODO before publishing. -->",
+                      '<div class="shell section-start">', "", "\n\n".join(blocks), "", "</div>", ""])
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(frontmatter) + "\n" + body, encoding="utf-8")
+    path.write_text(text, encoding="utf-8")
+
+
+def scaffold(entry, section, path):
+    if section == "start":
+        scaffold_start(entry, path)
+        if use_section_layout(entry["id"]):
+            print(f"Set section_layout: catalog-section for {entry['id']} in _data/catalog.yml")
+        return
+    name = "Spec" if section == "specification" else SECTION_NAMES[section]
+    universal = entry.get("section_layout") == "catalog-section" or section == "labs"
+    frontmatter = ["---", f"layout: {'catalog-section' if universal else 'babb-narrative'}",
+                   f"title: {entry['name']} · {name} | Babb", f"description: {name} materials for {entry['name']}.",
+                   f"catalog_id: {entry['id']}", f"catalog_section: {section}", f"section_heading: {name}", "---"]
+    body = "{% include section-placeholder.html %}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(frontmatter) + "\n" + body + "\n", encoding="utf-8")
+
+
+def command_start_scaffold(args, entries):
+    entry = entries.get(args.catalog_id)
+    if not entry:
+        raise SystemExit(f"Unknown catalogue id: {args.catalog_id}")
+    if entry.get("section_pages", "true").lower() == "false":
+        raise SystemExit(f"{entry['name']} has section pages disabled in the catalogue")
+    path = route_for(entry, "start")
+    if path.exists() and not args.replace:
+        raise SystemExit(f"{path.relative_to(ROOT)} exists. Commit it, then rerun with --replace to overwrite.")
+    scaffold(entry, "start", path)
+    print(f"Wrote Start skeleton: {path.relative_to(ROOT)}")
 
 
 def command_sections(args, entries):
@@ -132,7 +286,7 @@ def command_section_open(args, entries):
     entry = entries.get(args.catalog_id)
     if not entry:
         raise SystemExit(f"Unknown catalogue id: {args.catalog_id}")
-    section = "specification" if args.section == "spec" else "implementations" if args.section == "implementation" else args.section
+    section = canonical_section(args.section)
     path = route_for(entry, section)
     if not path.exists():
         scaffold(entry, section, path)
@@ -200,6 +354,70 @@ def command_elsewhere_remove(args, entries):
     print(f"Removed {args.key} from {args.catalog_id}/{section}")
 
 
+def load_schema():
+    if not SCHEMA.exists():
+        raise SystemExit(f"Start-page schema not found at {SCHEMA.relative_to(ROOT)}")
+    return json.loads(SCHEMA.read_text(encoding="utf-8"))
+
+
+def command_guide(args):
+    schema = load_schema()
+    wanted = args.block
+    if wanted:
+        block = next((b for b in schema["blocks"] if b["id"] == wanted), None)
+        if not block:
+            raise SystemExit(f"Unknown block '{wanted}'. Blocks: {', '.join(b['id'] for b in schema['blocks'])}")
+        print(f"BLOCK · {block['id']} · {block['display_name']} (order {block['order']}, {'required' if block['required'] else 'optional'})")
+        print(f"\n  {block['purpose']}" if block.get("purpose") else "")
+        if block.get("claims"):
+            ch = schema["claim_hierarchy"]
+            print("\n  Claims required:")
+            print(f"    big   — {ch['big']}")
+            print(f"    major — {ch['major']}")
+            print(f"    minor — {ch['minor']}")
+        if block.get("contract"):
+            print("\n  Contract:")
+            for item in block["contract"]:
+                print(f"    {item}")
+        if block.get("footer_links"):
+            print("\n  Footer links required:")
+            for k, v in block["footer_links"].items():
+                print(f"    {k:11} {v}")
+        if block.get("links_to"):
+            print(f"\n  Links to: {block['links_to']}")
+        return
+
+    print("BABB-HOME · Start-page content pattern")
+    print(f"Schema version {schema['version']} · source: _data/start_schema.json\n")
+    print("Blocks, in order:")
+    for b in schema["blocks"]:
+        tag = "required" if b["required"] else "optional"
+        claims = " · carries claims" if b.get("claims") else ""
+        print(f"  {b['order']}. {b['id']:16} ({tag}{claims})  {b['display_name']}")
+        if b.get("purpose"):
+            print(f"       {b['purpose']}")
+    print("\nClaim hierarchy (every claims-bearing block):")
+    for level in ("big", "major", "minor"):
+        print(f"  {level:6} — {schema['claim_hierarchy'][level]}")
+    print("\nAnti-patterns (do not do these on a Start page):")
+    for item in schema["anti_patterns"]:
+        print(f"  · {item}")
+    print(f"\nSourcing rule:\n  {schema['sourcing_rule']}")
+    print(f"\nLink rule:\n  {schema['link_rule']}")
+    print("\nReading-section post types, lowest weight reads first:")
+    for pt in sorted(schema["post_types"], key=lambda p: p["weight"]):
+        hints = ", ".join(pt["repo_hints"])
+        print(f"  {pt['id']:16} w{pt['weight']}  {pt['description']}")
+        print(f"       repo hints: {hints}")
+    print("\nAuthoring surface:\n  HTML at the catalogue entry's path. Create it with: scripts/babb-home start scaffold <id>")
+    print("  Mark each block with `<!-- BLOCK: <id> -->` and give its wrapper `id=\"block-<id>\"`.")
+    print("  Wrapper .section-start. Shared classes: .ptitle .specimen .anatomy .spec .typed-cards")
+    print("  .proof-grid .pcard .aside .back .bn-chip .bn-button. Reuse them")
+    print("  before inventing a new one. New CSS belongs at the bottom of")
+    print("  assets/css/babb-redesign.css inside a fenced /* ... */ block.")
+    print(f"\n  For a single block's contract: scripts/babb-home guide --block <id>")
+
+
 def command_elsewhere_show(args, entries):
     if args.catalog_id not in entries:
         raise SystemExit(f"Unknown catalogue id: {args.catalog_id}")
@@ -218,20 +436,40 @@ def command_elsewhere_show(args, entries):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--quiet", "-q", action="store_true", help="suppress the agent-guidance banner")
     commands = parser.add_subparsers(dest="command", required=True)
+    guide = commands.add_parser("guide", help="Print the Start-page content pattern and claim hierarchy")
+    guide.add_argument("--block", help="Show detail for one block only, by id (e.g. hero, differentiation, overview, framing, builtness, reading)")
+    start = commands.add_parser("start", help="Create a Start page from the block schema")
+    start_commands = start.add_subparsers(dest="start_command", required=True)
+    start_scaffold = start_commands.add_parser("scaffold"); start_scaffold.add_argument("catalog_id"); start_scaffold.add_argument("--replace", action="store_true", help="overwrite an existing Start page")
     section = commands.add_parser("section", help="List or edit a product/standard section")
     section_commands = section.add_subparsers(dest="section_command", required=True)
     section_list = section_commands.add_parser("list"); section_list.add_argument("catalog_id", nargs="?")
     section_open = section_commands.add_parser("open"); section_open.add_argument("catalog_id"); section_open.add_argument("section", choices=SECTION_NAMES)
+    status = commands.add_parser("status", help="Show or update section status and its navigation dots")
+    status_commands = status.add_subparsers(dest="status_action", required=True)
+    status_show = status_commands.add_parser("show"); status_show.add_argument("catalog_id")
+    status_set = status_commands.add_parser("set"); status_set.add_argument("catalog_id"); status_set.add_argument("--value", required=True, help="Status text; the first phrase appears above section titles")
     elsewhere = commands.add_parser("elsewhere", help="Configure shared and section-specific links")
     elsewhere_commands = elsewhere.add_subparsers(dest="elsewhere_command", required=True)
     set_links = elsewhere_commands.add_parser("set"); set_links.add_argument("catalog_id"); set_links.add_argument("--repo"); set_links.add_argument("--website"); set_links.add_argument("--x"); set_links.add_argument("--instagram")
     add_link = elsewhere_commands.add_parser("add"); add_link.add_argument("catalog_id"); add_link.add_argument("section", choices=ELSEWHERE_SCOPES); add_link.add_argument("--label", default="Link"); add_link.add_argument("--url", required=True); add_link.add_argument("--kind", default="link", choices=["demo", "interactive", "video", "media", "link"]); add_link.add_argument("--key")
     remove_link = elsewhere_commands.add_parser("remove"); remove_link.add_argument("catalog_id"); remove_link.add_argument("section", choices=ELSEWHERE_SCOPES); remove_link.add_argument("key")
     show_links = elsewhere_commands.add_parser("show"); show_links.add_argument("catalog_id")
-    args = parser.parse_args(); entries = catalog_entries()
-    if args.command == "section":
+    args = parser.parse_args()
+    if not args.quiet and args.command != "guide":
+        print(BANNER, file=sys.stderr)
+    if args.command == "guide":
+        command_guide(args)
+        return
+    entries = catalog_entries()
+    if args.command == "start":
+        command_start_scaffold(args, entries)
+    elif args.command == "section":
         (command_sections if args.section_command == "list" else command_section_open)(args, entries)
+    elif args.command == "status":
+        command_status(args, entries)
     elif args.elsewhere_command == "set":
         command_elsewhere_set(args, entries)
     elif args.elsewhere_command == "add":

@@ -2,6 +2,8 @@
   const seriesNames = {creation: 'How Stream Was Created', review: 'Foundational Review Notes'};
   const root = document.querySelector('[data-stream-notes]');
   if (!root) return;
+  const section = root.dataset.section || 'stream';
+  const sectionName = root.dataset.sectionName || 'Stream';
   const indexView = root.querySelector('[data-stream-index]');
   const article = root.querySelector('[data-stream-article]');
   const loader = root.querySelector('[data-stream-loading]');
@@ -15,6 +17,7 @@
     const data = await response.json(); if (!data.ok) throw new Error('Telegraph unavailable'); return data.result;
   };
   const nodeText = node => typeof node === 'string' ? node : (node?.children || []).map(nodeText).join('');
+  const categoryLabel = (category, plural = false) => category === 'editorial' ? (plural ? 'Stories' : 'Story') : category ? category[0].toUpperCase() + category.slice(1) : '';
   function savedHighlightUrl(item) { const url=new URL('/standards/stream/notes/',location.origin);url.searchParams.set('reader','highlights');url.searchParams.set('highlight',item.id);url.hash=item.post.path;return url.href; }
   function readHighlights() {
     return new Promise((resolve,reject)=>{
@@ -48,7 +51,7 @@
   async function recordArticleVisit(post,path,title) {
     try {
       const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
-      let resumeAt=0;await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(path);request.onsuccess=()=>{const old=request.result;resumeAt=old?.scrollTop||0;store.put({...old,path,title:title||post?.title||'',section:'stream',date:post?.date||'',tags:post?.tags||[],series:post?.series||'',order:post?.series_order||0,excerpt:post?.excerpt||'',visitedAt:new Date().toISOString(),visitCount:(old?.visitCount||0)+1});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return resumeAt;
+      let resumeAt=0;await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(path);request.onsuccess=()=>{const old=request.result;resumeAt=old?.scrollTop||0;store.put({...old,path,title:title||post?.title||'',section,date:post?.date||'',tags:post?.tags||[],series:post?.series||'',order:post?.series_order||0,excerpt:post?.excerpt||'',visitedAt:new Date().toISOString(),visitCount:(old?.visitCount||0)+1});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return resumeAt;
     } catch { return 0; }
   }
   function parseIndex(page) {
@@ -68,7 +71,7 @@
       const category = cats.find(c => ['research','making','editorial'].includes(c)) || '';
       const series = cats.find(c => c.startsWith('series-'))?.slice(7);
       const part = cats.find(c => /^part-\d+$/.test(c));
-      return {title:nodeText(anchor),reserved:cats.some(c => ['site','web','nav'].includes(c.toLowerCase())),link_kind:cats.find(c => ['site','web'].includes(c.toLowerCase())),telegraph_path:path,telegraph_url:url.href,section:'stream',date:match?.[1] || '',category,tags:cats.filter(c => c !== category && !c.startsWith('series-') && !c.startsWith('part-')),series,series_order:part ? Number(part.slice(5)) : 0,excerpt:br < 0 ? '' : children.slice(br + 1).map(nodeText).join('').trim()};
+      return {title:nodeText(anchor),reserved:cats.some(c => ['site','web','nav'].includes(c.toLowerCase())),link_kind:cats.find(c => ['site','web'].includes(c.toLowerCase())),telegraph_path:path,telegraph_url:url.href,section,date:match?.[1] || '',category,tags:cats.filter(c => c !== category && !c.startsWith('series-') && !c.startsWith('part-')),series,series_order:part ? Number(part.slice(5)) : 0,excerpt:br < 0 ? '' : children.slice(br + 1).map(nodeText).join('').trim()};
     }).filter(Boolean);
   }
   const tags = new Set(['p','h3','h4','strong','em','b','i','u','s','blockquote','pre','code','ul','ol','li','br','hr','a']);
@@ -86,7 +89,9 @@
   }
   function card(post) {
     const li = document.createElement('li'), a = document.createElement('a'), meta = document.createElement('span'), title = document.createElement('strong'), excerpt = document.createElement('span');
-    a.href = post.telegraph_path ? `#${encodeURIComponent(post.telegraph_path)}` : '#'; meta.textContent = `${post.date || ''} · ${post.category || ''}`; title.textContent = post.title || ''; excerpt.textContent = post.excerpt || ''; a.append(meta, title, excerpt); if (post.tags?.length) { const tags = document.createElement('div'); tags.className = 'tp-tags'; post.tags.forEach(tag => { const label = document.createElement('span'); label.className = 'tp-tag'; label.textContent = tag; tags.append(label); }); a.append(tags); } li.append(a); return li;
+    if (post.telegraph_path) li.dataset.telegraphPath = post.telegraph_path;
+    if (post.id) li.dataset.localUrl = `${location.pathname}${encodeURIComponent(post.id)}/`;
+    a.href = post.telegraph_path ? `#${encodeURIComponent(post.telegraph_path)}` : '#'; meta.textContent = `${post.date || ''} · ${categoryLabel(post.category, true)}`; title.textContent = post.title || ''; excerpt.textContent = post.excerpt || ''; a.append(meta, title, excerpt); if (post.tags?.length) { const tags = document.createElement('div'); tags.className = 'tp-tags'; post.tags.forEach(tag => { const label = document.createElement('span'); label.className = 'tp-tag'; label.textContent = tag; tags.append(label); }); a.append(tags); } li.append(a); return li;
   }
   const articlePreviewCache = new Map();
   async function firstParagraph(path) {
@@ -110,7 +115,7 @@
   function searchResult(post) {
     const li = document.createElement('li'), meta = document.createElement('span'), title = document.createElement('a'), preview = document.createElement('div');
     li.className = 'stream-search-result';
-    meta.className = 'stream-search-result-meta'; meta.textContent = [post.date, post.category].filter(Boolean).join(' · ');
+    meta.className = 'stream-search-result-meta'; meta.textContent = [post.date, categoryLabel(post.category, true)].filter(Boolean).join(' · ');
     title.className = 'stream-search-result-title'; title.href = post.telegraph_path ? `#${encodeURIComponent(post.telegraph_path)}` : (post.telegraph_url || '#'); title.textContent = post.title || '';
     preview.className = 'stream-search-preview'; preview.textContent = post.excerpt || 'Loading article preview…';
     li.append(meta, title, preview);
@@ -180,36 +185,37 @@
   let activeArticlePath='',positionSaveTimer;
   addEventListener('scroll',()=>{clearTimeout(positionSaveTimer);if(!activeArticlePath||article.hidden)return;positionSaveTimer=setTimeout(async()=>{try{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(activeArticlePath);request.onsuccess=()=>{if(request.result)store.put({...request.result,scrollTop:Math.max(0,Math.round(window.scrollY))});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch{}},250);},{passive:true});
   async function load() {
-    activeArticlePath='';loading.hidden = false; loader.replaceChildren(); say('stream   connecting to Telegraph');
+    activeArticlePath='';loading.hidden = false; loader.replaceChildren(); say(`${section}   connecting to Telegraph`);
     try {
       if (location.hash) {
         const path = decodeURIComponent(location.hash.slice(1)); say('post     loading article');
         const page = await getPage(path); article.replaceChildren();
         let seriesName = '', currentPost = null;
-        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series) seriesName = seriesNames[currentPost.series] || currentPost.series; } catch {}
+        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === section && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series) seriesName = seriesNames[currentPost.series] || currentPost.series; } catch {}
+        if(currentPost?.category){const marker=document.createElement('p');marker.className='note-category-kicker';marker.textContent=categoryLabel(currentPost.category);article.append(marker);}
         if (seriesName) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesName; kicker.append(label, name); article.append(kicker); }
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
         const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); await decorateSavedHighlights(body,path); article.append(body);const resumeAt=new URLSearchParams(location.search).get('reader')==='highlights'?0:await recordArticleVisit(currentPost,path,page.title);activeArticlePath=path;
-        const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; article.append(back); indexView.hidden = true; article.hidden = false; window.scrollTo({ top: resumeAt, behavior: 'instant' }); say('ready    article assembled');
+        const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; article.append(back); indexView.hidden = true; article.hidden = false; window.scrollTo({ top: resumeAt, behavior: 'instant' }); say('ready    article assembled');
       } else {
         activeArticlePath='';article.hidden = true; indexView.hidden = false; say('index    loading latest notes');
         let page;
         try { page = await getPage(root.dataset.index); } catch { const fallback = JSON.parse(document.getElementById('stream-notes-fallback')?.textContent || '[]'); page = {content:[{tag:'pre', children:['babb-notes-index/1\n' + JSON.stringify(fallback)]}]}; say('offline  using saved local index'); }
         const entries = parseIndex(page);
-        const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path));
+        const posts = entries.filter(p => !p.reserved && p.section === section && pathOk(p.telegraph_path));
         populateTools(posts);
-        if (new URLSearchParams(location.search).get('series') && !new URLSearchParams(location.search).has('tag')) { const seriesId = new URLSearchParams(location.search).get('series'); const series = posts.filter(p => p.series === seriesId).sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = seriesNames[seriesId] || seriesId; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
+        if (new URLSearchParams(location.search).get('series') && !new URLSearchParams(location.search).has('tag')) { const seriesId = new URLSearchParams(location.search).get('series'); const series = posts.filter(p => p.series === seriesId).sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = seriesNames[seriesId] || seriesId; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const tag = new URLSearchParams(location.search).get('tag');
-        if (tag) { const query = new URLSearchParams(location.search); const group = posts.filter(p => (!query.get('series') || p.series === query.get('series')) && (!query.get('category') || p.category === query.get('category')) && p.tags?.some(t => t.toLowerCase() === tag.toLowerCase())); indexView.replaceChildren(); const h = document.createElement('h1'); h.textContent = tag; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...group.map(card)); const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(h, list, back); addViewSearch(indexView, group, list); say(`ready    ${group.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
+        if (tag) { const query = new URLSearchParams(location.search); const group = posts.filter(p => (!query.get('series') || p.series === query.get('series')) && (!query.get('category') || p.category === query.get('category')) && p.tags?.some(t => t.toLowerCase() === tag.toLowerCase())); indexView.replaceChildren(); const h = document.createElement('h1'); h.textContent = tag; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...group.map(card)); const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; indexView.append(h, list, back); addViewSearch(indexView, group, list); say(`ready    ${group.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const category = new URLSearchParams(location.search).get('category');
         if (['research', 'making', 'editorial'].includes(category)) {
           const group = posts.filter(p => p.category === category);
           indexView.replaceChildren();
-          const h = document.createElement('h1'); h.textContent = category[0].toUpperCase() + category.slice(1);
+          const h = document.createElement('h1'); h.textContent = categoryLabel(category, true);
           const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...group.map(card));
-          if (!group.length) { const empty = document.createElement('li'); empty.textContent = `No ${category} notes yet.`; list.append(empty); }
-          const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes';
+          if (!group.length) { const empty = document.createElement('li'); empty.textContent = `No ${categoryLabel(category, true).toLowerCase()} notes yet.`; list.append(empty); }
+          const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`;
           indexView.append(h, list, back); addViewSearch(indexView, group, list); say(`ready    ${group.length} notes`);
           setTimeout(() => { loading.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2200); return;
         }
@@ -221,7 +227,7 @@
         [posts.slice(0,6), ...['research','making','editorial'].map(c => posts.filter(p => p.category === c).slice(0,6))].forEach((items, i) => { const list = lists[i]; list.replaceChildren(...items.map(card)); if (!items.length) { const li = document.createElement('li'); li.textContent = 'No notes published yet.'; list.append(li); } });
         say(`ready    ${posts.length} notes`);
       }
-    } catch { say('offline  showing local copies where available'); if (location.hash) { article.hidden = false; indexView.hidden = true; window.scrollTo({ top: 0, behavior: 'instant' }); article.replaceChildren(); const saved = [...indexView.querySelectorAll('[data-telegraph-path]')].find(el => el.dataset.telegraphPath === decodeURIComponent(location.hash.slice(1))); if (saved) { const link = document.createElement('a'); link.href = saved.querySelector('a').href; link.textContent = 'Open saved local copy'; article.append(link); } else { article.textContent = 'This article is unavailable and has no saved local copy.'; } } }
+    } catch { say('offline  showing local copies where available'); if (location.hash) { article.hidden = false; indexView.hidden = true; window.scrollTo({ top: 0, behavior: 'instant' }); article.replaceChildren(); const saved = [...indexView.querySelectorAll('[data-telegraph-path]')].find(el => el.dataset.telegraphPath === decodeURIComponent(location.hash.slice(1))); if (saved) { const link = document.createElement('a'); link.href = saved.dataset.localUrl || saved.querySelector('a').href; link.textContent = saved.dataset.localUrl ? 'Open saved local copy' : 'Retry article on Telegraph'; article.append(link); } else { article.textContent = 'This article is unavailable and has no saved local copy.'; } } }
     setTimeout(() => { loading.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2200);
   }
   addEventListener('hashchange', load); load();

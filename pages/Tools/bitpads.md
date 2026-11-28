@@ -305,7 +305,7 @@ BitPads wraps that universal core — giving any transmission context, identity,
   <h3>Project</h3>
   <ul>
     <li><a href="https://github.com/babbworks/bitpads">GitHub</a></li>
-    <li><a href="https://github.com/babbworks/bitpads/blob/master/readme.md">Readme</a></li>
+    <li><a href="https://github.com/babbworks/bitpads/blob/HEAD/readme.md">Readme</a></li>
     <li><a href="https://github.com/babbworks/bitledger">BitLedger Repo</a></li>
   </ul>
 </div>

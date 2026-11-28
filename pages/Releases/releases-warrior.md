@@ -21,9 +21,9 @@ categories: releases warrior
 <h3>KaiOS</h3>
 <ul>
     <li>
-      <a href="https://github.com/babbworks/workwarrior/blob/master/readme.md">Warrior for KaiOS v0.1.0</a></li>
+      <a href="https://github.com/babbworks/workwarrior/blob/HEAD/README.md">Warrior for KaiOS v0.1.0</a></li>
     <li>
-      <a href="https://github.com/babbworks/workwarrior/blob/master/readme.md">Note for Release v0.1.0</a></li>
+      <a href="https://github.com/babbworks/workwarrior/blob/HEAD/README.md">Note for Release v0.1.0</a></li>
 </ul>
 <h3>Apple / iOS</h3>
 <ul>

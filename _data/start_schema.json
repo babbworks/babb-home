@@ -1,0 +1,152 @@
+{
+  "version": 2,
+  "description": "Start-page block schema for products and standards. `scripts/babb-home start scaffold <id>` writes the skeleton; each block carries a `<!-- BLOCK: <id> -->` marker and `id=\"block-<id>\"`. Read by the CLI for scaffolding and `scripts/babb-home guide`.",
+  "claim_hierarchy": {
+    "big": "Exactly one per claims-bearing block: the block's <h2>, a single assertion a reader can remember.",
+    "major": "Up to five structural assertions: anatomy legend items, framing cards, table column headings, or lede sentences. A block that is a plain table may have none beyond its headings.",
+    "minor": "Table rows: procedural or developmental facts (parts, status, limits). No fixed count. Most likely to drift, so copy them closely."
+  },
+  "anti_patterns": [
+    "Tracked-out all-caps eyebrow labels above every heading. The .ptitle .kicker already carries a two-part structural label; do not add a second eyebrow.",
+    "Numbered 01 / 02 / 03 markers on anything that is not actually a sequence. Framing cards are typed, not stepped.",
+    "'→' appended to link or button text. Buttons say what they do.",
+    "Accenting a single word inside a headline. The brand period (the rust-colored '.' in Stream. / Babb. / HeavyMap.) is a site-wide mark and does not count.",
+    "Inventing copy instead of sourcing from the paired repo. If a sentence cannot be traced to README, spec, or design-vision text, it is marketing."
+  ],
+  "sourcing_rule": "Use only the subject repository's default branch. Every sentence must trace to a file there. Do not present a proposal or design document as describing the implementation; say which it is. Prefer the source's own wording for status, limits and rules.",
+  "post_types": [
+    {
+      "id": "spec",
+      "weight": 10,
+      "description": "The normative document(s) for a standard, or the kernel for a protocol.",
+      "repo_hints": [
+        "spec/",
+        "SPEC.md"
+      ]
+    },
+    {
+      "id": "design-vision",
+      "weight": 20,
+      "description": "Direction documents describing what the current design is reaching toward.",
+      "repo_hints": [
+        "docs/overview/",
+        "docs/vision/",
+        "DESIGN.md"
+      ]
+    },
+    {
+      "id": "implementation",
+      "weight": 30,
+      "description": "README, quickstart, and status-in-code.",
+      "repo_hints": [
+        "README.md",
+        "docs/implementation/"
+      ]
+    },
+    {
+      "id": "handbook",
+      "weight": 40,
+      "description": "Operator-facing guidance for using the thing.",
+      "repo_hints": [
+        "docs/handbook/",
+        "HANDBOOK.md"
+      ]
+    },
+    {
+      "id": "note",
+      "weight": 50,
+      "description": "Field notes, observations, dispatches.",
+      "repo_hints": [
+        "docs/notes/",
+        "notes/"
+      ]
+    },
+    {
+      "id": "review",
+      "weight": 60,
+      "description": "Recorded reviews, inquiries, synthesis documents.",
+      "repo_hints": [
+        "docs/creation/review/",
+        "docs/review/"
+      ]
+    },
+    {
+      "id": "demo",
+      "weight": 70,
+      "description": "An interactive or recorded demonstration of the thing.",
+      "repo_hints": [
+        "web/",
+        "demo/",
+        "examples/"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "hero",
+      "order": 1,
+      "required": true,
+      "claims": false,
+      "display_name": "Hero",
+      "purpose": "The first and only thing a hurried reader sees. Carries the subject's name, its one-sentence deck, concrete status chips, two or three action links, and a specimen of the subject on the right.",
+      "contract": [
+        "title           · one, the thing's name, serif H1 with brand period",
+        "deck            · one sentence, the big claim about the thing",
+        "status_chips    · one to four, concrete facts (version, counts, hash prefix)",
+        "actions         · two or three link-style buttons, primary first, external repo second",
+        "specimen        · one real sample of the subject in .specimen: code citation | screenshot | diagram, with a caption naming its source"
+      ]
+    },
+    {
+      "id": "differentiation",
+      "order": 2,
+      "required": true,
+      "claims": true,
+      "display_name": "Differentiation",
+      "purpose": "What makes this thing distinct from adjacent systems. The block's H2 is the differentiating claim; the body is one typographic figure or a tight pair that makes the claim visible."
+    },
+    {
+      "id": "overview",
+      "order": 3,
+      "required": true,
+      "claims": true,
+      "display_name": "Overview",
+      "purpose": "A structured table of the thing's primary surface — its named parts, its vocabulary, its main interfaces. Rows should link into the /docs/<id>/ subsite entries where those exist.",
+      "links_to": "/docs/<catalog_id>/"
+    },
+    {
+      "id": "framing",
+      "order": 4,
+      "required": false,
+      "claims": true,
+      "display_name": "Framing",
+      "purpose": "Typed cards for the thing's primitives: relation families, buildings, layers, phases, verbs, roles. Not numbered — the cards are a typed set, not a sequence."
+    },
+    {
+      "id": "builtness",
+      "order": 5,
+      "required": true,
+      "claims": true,
+      "display_name": "Built / Developing",
+      "purpose": "Two columns: what exists and what is open or being developed, from the repository's own status statements. If the repository has no status section, use its closest explicit statements and say so in the lede. Limits belong in the first column. Each column ends with a footer link.",
+      "footer_links": {
+        "built": "The repository's status section, CHANGELOG or section describing what exists.",
+        "developing": "The roadmap, development list or plan document."
+      }
+    },
+    {
+      "id": "reading",
+      "order": 6,
+      "required": true,
+      "claims": false,
+      "display_name": "Reading",
+      "purpose": "A curated set of entry points into the subject's documentation, chosen from the post_types taxonomy. Two to five items, lowest weight first; agent confirms availability via a repo scan.",
+      "contract": [
+        "items     · two to five, each tagged with a post_types id; ordered by post_types weight",
+        "extra     · optional .aside, e.g. a full document list or lineage note",
+        "back_link · one, back to the parent catalogue section"
+      ]
+    }
+  ],
+  "link_rule": "GitHub links go to the repository root or to /blob/HEAD/<path> (/tree/HEAD/<path> for folders), which follow the default branch. Pin another branch or a commit only when the owner asks. Open each link before publishing."
+}

@@ -1,0 +1,6 @@
+{% assign kicker_id = include.catalog_id | default: page.catalog_id | default: page.product_id %}
+{% assign kicker_entry = site.data.catalog.items | where: "id", kicker_id | first %}
+{% assign kicker_family = kicker_entry.family | capitalize %}
+{% if page.url contains "/standards/" or kicker_entry.path contains "/standards/" %}{% assign kicker_family = "Standard" %}{% endif %}
+{% assign kicker_status = kicker_entry.status | split: "·" | first | strip %}
+<span class="k1">{{ kicker_family }}</span><span>{{ kicker_status }}</span>

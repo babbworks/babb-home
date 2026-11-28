@@ -6,7 +6,12 @@
 <body class="babb-redesign stream-page catalog-section-page">
   {%- include sysbar.html section_name=section_catalog.name catalog_id=section_catalog_id -%}
   {%- include catalog-section-nav.html catalog_id=section_catalog_id -%}
-  <main id="main">{{ content }}</main>
+  <main id="main">
+    {{ content }}
+    {% if page.note_annotation %}<aside class="note-annotation-rail" data-note-annotations aria-label="Article highlights and comments"><h2>Highlights &amp; comments</h2><p class="note-annotation-hint">Select text to save a highlight or add a comment beside it.</p><div data-note-annotation-list></div></aside><button type="button" class="reader-article-comment note-comment-fab" data-note-comment aria-label="Comment on article" title="Comment on article"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg></button><script type="application/json" data-note-post>{{ page.note_post | jsonify }}</script><script src="{{ '/assets/js/note-annotations.js' | relative_url }}" defer></script>{% endif %}
+    {% if page.published_with == "telepat" %}{% include telepat-credit.html %}{% endif %}
+  </main>
   {%- include babb-photo-footer.html -%}
+  <script src="{{ '/assets/js/specimen-zoom.js' | relative_url }}" defer></script>
 </body>
 </html>

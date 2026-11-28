@@ -1,7 +1,7 @@
 ---
 layout: catalog-section
 title: Outstack
-nav_active: products
+nav_active: standards
 catalog_id: outstack
 catalog_section: start
 product_id: outstack
@@ -13,7 +13,7 @@ status_label: Research · Architecture
 
   <section class="ptitle">
     <div>
-      <div class="kicker"><span class="k1">Product</span><span>Research</span></div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="outstack" %}</div>
       <h1>Outstack<span class="punct">.</span></h1>
       <p class="deck">
         <b>Security by physics, not by policy.</b>
@@ -22,15 +22,15 @@ status_label: Research · Architecture
         be isolated during a security incident.
       </p>
     </div>
-    <div class="status" aria-label="Product status">
-      <div class="row head"><span>Outstack &middot; status</span><span class="warn">RESEARCH</span></div>
+    <div class="status" aria-label="Standard status">
+      {% assign outstack_entry = site.data.catalog.items | where: "id", "outstack" | first %}{% assign outstack_status_label = outstack_entry.status | split: "·" | first | strip %}<div class="row head"><span>Outstack &middot; status</span><span class="warn">{{ outstack_status_label | upcase }}</span></div>
       <div class="row"><span class="k">Base</span><span class="v">Alpine Linux derivative &middot; no fork</span></div>
       <div class="row"><span class="k">Targets</span><span class="v">x86_64 &middot; aarch64 &middot; armv7 &middot; RISC-V</span></div>
       <div class="row"><span class="k">Power</span><span class="v"><code>outstack-powerd</code> &middot; five operating modes</span></div>
-      <div class="row"><span class="k">Companion</span><span class="v"><a href="/products/telux/">Telux &rarr;</a></span></div>
+      <div class="row"><span class="k">Companion</span><span class="v"><a href="/standards/telux/">Telux &rarr;</a></span></div>
       <div class="cta">
-        <a href="/2026/06/12/what-is-outstack.html" class="dark">Overview article &rarr;</a>
-        <a href="/products/telux/">Telux</a>
+        <a href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28" class="dark">Overview article &rarr;</a>
+        <a href="/standards/telux/">Telux</a>
       </div>
     </div>
   </section>
@@ -104,9 +104,9 @@ status_label: Research · Architecture
       <h3>Outstack is in the design phase.</h3>
       <p>Alpine Linux derivative. Documented architecture. The companion project is Telux.</p>
       <p class="alt">
-        <a href="/2026/06/12/what-is-outstack.html">Overview article &rarr;</a> &middot;
-        <a href="/products/telux/">Telux &rarr;</a> &middot;
-        <a href="/2026/06/12/what-is-telux.html">Telux article &rarr;</a>
+        <a href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28">Outstack article &rarr;</a> &middot;
+        <a href="/standards/telux/">Telux &rarr;</a> &middot;
+        <a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Telux article &rarr;</a>
       </p>
     </div>
   </section>

@@ -1,7 +1,12 @@
 <div class="sysbar" id="sysbar">
-  {% assign sysbar_catalog = site.data.catalog.items | where: "id", include.catalog_id | first %}
+  {% assign sysbar_id = include.catalog_id | default: page.catalog_id | default: page.product_id %}
+  {% assign sysbar_catalog = site.data.catalog.items | where: "id", sysbar_id | first %}
+  {% assign sysbar_family = sysbar_catalog.family %}
+  {% if page.url contains "/standards/" %}{% assign sysbar_family = "standard" %}{% endif %}
+  {% assign sysbar_section_name = include.section_name | default: sysbar_catalog.name %}
+  {% assign sysbar_status = sysbar_catalog.status | downcase %}
   <div class="shell row">
-    {% if include.section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name">{{ include.section_name }}</span><span class="stream-status-dots" aria-label="{{ sysbar_catalog.family | default: 'Standard' }} status">{% if sysbar_catalog.family == "product" %}<i class="green"></i>{% else %}<i class="blue"></i>{% endif %}{% if include.catalog_id == "stream" or sysbar_catalog.status contains "Research" or sysbar_catalog.status contains "development" or sysbar_catalog.status contains "Draft" or sysbar_catalog.status contains "unreleased" %}<i class="red"></i>{% endif %}</span></div>{% else %}<div class="sysbar-brand sysbar-home-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-tagline"><span class="sysbar-tagline-full">Tools for the frontier.</span><span class="sysbar-tagline-short">Tools.</span></span><span class="stream-status-dots" aria-label="Product and standard status"><i class="green"></i><i class="blue"></i></span></div>{% endif %}
+    {% if sysbar_section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name">{{ sysbar_section_name }}</span><span class="stream-status-dots" aria-label="{{ sysbar_family | default: 'Standard' }} status">{% if sysbar_family == "product" %}<i class="green"></i>{% else %}<i class="blue"></i>{% endif %}{% if sysbar_status contains "unreleased" or sysbar_status contains "research" or sysbar_status contains "draft" %}<i class="red"></i>{% elsif sysbar_status contains "development" or sysbar_status contains "in progress" or sysbar_status contains "working" %}<i class="yellow"></i>{% endif %}</span></div>{% else %}<div class="sysbar-brand sysbar-home-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-tagline"><span class="sysbar-tagline-full">Tools for the frontier.</span><span class="sysbar-tagline-short">Tools.</span></span><span class="stream-status-dots" aria-label="Product and standard status"><i class="green"></i><i class="blue"></i></span></div>{% endif %}
     <div class="sysbar-menu">
       <button type="button" class="sysbar-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sysbar-navigation"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
       <nav class="sysbar-nav" id="sysbar-navigation" aria-label="Babb navigation">
@@ -30,7 +35,7 @@
       <span class="ascii sysbar-rss-separator">·</span>
       <a href="/feed.xml">RSS</a>
     </div>
-    {% if include.section_name == 'Stream' or include.reader %}<button type="button" class="stream-reader-open" aria-label="Open Reader" title="Reader" data-reader-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5c-2.4-2-5.5-2-9-1v13c3.5-1 6.6-1 9 1m0-13c2.4-2 5.5-2 9-1v13c-3.5-1-6.6-1-9 1m0-13v13"/></svg></button>{% endif %}
+    <button type="button" class="stream-reader-open" aria-label="Open Reader" title="Reader" data-reader-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5c-2.4-2-5.5-2-9-1v13c3.5-1 6.6-1 9 1m0-13c2.4-2 5.5-2 9-1v13c-3.5-1-6.6-1-9 1m0-13v13"/></svg></button>
   </div>
 </div>
 <script>
@@ -50,7 +55,7 @@
   nav.addEventListener("click", event => { if (event.target.closest("a")) close(); });
 })();
 </script>
-{% if include.section_name == 'Stream' or include.reader %}{% include stream-reader.html %}{% endif %}
+{% include stream-reader.html %}
 
 <img id="mascot"       src="/assets/img/mascot.png"       alt="mascot" style="cursor:pointer;">
 <img id="mascot-front" src="/assets/img/mascot-front.svg" alt="mascot" style="cursor:pointer;">

@@ -1,0 +1,18 @@
+{% assign entry_id = page.catalog_id | default: page.product_id %}
+{% assign entry = site.data.catalog.items | where: "id", entry_id | first %}
+<div class="shell section-start section-placeholder">
+  <section class="ptitle">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id=entry_id %}</div>
+      <h1>{{ page.section_heading }}</h1>
+      {% case page.catalog_section %}
+        {% when "notes" %}<p class="deck">Published notes about {{ entry.name }}.</p>
+        {% when "code" %}<p class="deck">{% if entry.code_url %}Source repository for {{ entry.name }}.{% else %}No source repository is linked for {{ entry.name }} yet.{% endif %}</p>
+        {% else %}<p class="deck">{{ page.section_heading }} material for {{ entry.name }} has not been published here yet.</p>
+      {% endcase %}
+      {% if page.catalog_section == "code" and entry.code_url %}<p class="bn-actions"><a class="bn-button bn-button-primary" href="{{ entry.code_url }}">Open on GitHub</a></p>{% endif %}
+      {% if page.catalog_section == "docs" and entry.docs_url and entry.docs_url != entry.path %}<p class="bn-actions"><a class="bn-button bn-button-primary" href="{{ entry.docs_url }}">Open current documentation</a></p>{% endif %}
+    </div>
+  </section>
+  {% if page.catalog_section == "notes" %}{% include catalog-notes.html catalog_id=entry_id %}{% endif %}
+</div>

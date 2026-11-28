@@ -71,4 +71,4 @@ ZAKO also exists because writing was invented for ledgers, not literature. Cunei
 ## Where to find it
 
 - Product page: [ZAKO](/products/zako/)
-- Related: [BitPads](/products/bitpads/), [BitLedger](/products/bitledger/), [Telux](/products/telux/), [Outstack](/products/outstack/)
+- Related: [BitPads](/products/bitpads/), [BitLedger](/products/bitledger/), [Telux](/standards/telux/), [Outstack](/standards/outstack/)
