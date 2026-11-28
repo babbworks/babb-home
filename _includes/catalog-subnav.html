@@ -13,7 +13,8 @@
       {% assign notes_path = catalog_entry.notes_path | default: "" %}
       <a href="{% if notes_path != "" %}{{ notes_path | relative_url }}{% else %}{{ catalog_entry.path | append: "notes/" | relative_url }}{% endif %}"{% if page.catalog_section == "notes" %} aria-current="page"{% endif %}>Notes</a>
       <a href="{{ catalog_entry.path | append: "code/" | relative_url }}"{% if page.catalog_section == "code" %} aria-current="page"{% endif %}>Code</a>
-      <a href="{{ catalog_entry.docs_url }}">Docs</a>
+      {% assign docs_path = catalog_entry.docs_path | default: "" %}
+      <a href="{% if docs_path != "" %}{{ docs_path | relative_url }}{% elsif catalog_entry.docs_url != nil and catalog_entry.docs_url != "" %}{{ catalog_entry.docs_url }}{% else %}{{ catalog_entry.path | append: "docs/" | relative_url }}{% endif %}">Docs</a>
     {% else %}
       <a href="{{ catalog_entry.path | append: "design/" | relative_url }}"{% if page.catalog_section == "design" %} aria-current="page"{% endif %}>Design</a>
       <a href="{{ catalog_entry.path | append: "specification/" | relative_url }}"{% if page.catalog_section == "specification" %} aria-current="page"{% endif %}>Specification</a>
@@ -21,8 +22,10 @@
       <a href="{% if implementations_path != "" %}{{ implementations_path | relative_url }}{% else %}{{ catalog_entry.path | append: "implementations/" | relative_url }}{% endif %}"{% if page.catalog_section == "implementations" %} aria-current="page"{% endif %}>Implementations</a>
       <a href="{{ catalog_entry.path | append: "notes/" | relative_url }}"{% if page.catalog_section == "notes" %} aria-current="page"{% endif %}>Notes</a>
       <a href="{{ catalog_entry.path | append: "code/" | relative_url }}"{% if page.catalog_section == "code" %} aria-current="page"{% endif %}>Code</a>
-      <a href="{{ catalog_entry.docs_url }}">Docs</a>
+      {% assign docs_path = catalog_entry.docs_path | default: "" %}
+      <a href="{% if docs_path != "" %}{{ docs_path | relative_url }}{% elsif catalog_entry.docs_url != nil and catalog_entry.docs_url != "" %}{{ catalog_entry.docs_url }}{% else %}{{ catalog_entry.path | append: "docs/" | relative_url }}{% endif %}">Docs</a>
     {% endif %}
   </div>
+  <span class="stream-nav-tools"><span class="stream-nav-separator" aria-hidden="true">|</span>{% include elsewhere-menu.html catalog_id=nav_catalog_id %}</span>
 </nav>
 {% endif %}

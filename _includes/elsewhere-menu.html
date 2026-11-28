@@ -1,0 +1,18 @@
+{% assign elsewhere_id = include.catalog_id | default: page.catalog_id | default: page.product_id %}
+{% assign elsewhere_item = site.data.elsewhere[elsewhere_id] %}
+{% assign elsewhere_catalog_item = site.data.catalog.items | where: "id", elsewhere_id | first %}
+{% assign elsewhere_repo = elsewhere_item.repo | default: elsewhere_catalog_item.code_url %}
+{% assign elsewhere_website = elsewhere_item.website | default: elsewhere_catalog_item.website_url %}
+{% assign elsewhere_section = page.catalog_section | default: "start" %}
+{% if elsewhere_website == nil or elsewhere_website == "" %}
+  {% assign docs_url = elsewhere_catalog_item.docs_url | default: "" %}
+  {% assign docs_start = docs_url | slice: 0, 8 %}
+  {% unless docs_start == "https://" or docs_url contains "github.com" %}{% assign docs_url = "" %}{% endunless %}
+  {% assign elsewhere_website = docs_url %}
+{% endif %}
+{% assign elsewhere_common_extras = elsewhere_item.sections.common %}
+{% assign elsewhere_extras = elsewhere_item.sections[elsewhere_section] %}
+<details class="stream-nav-dropdown" data-elsewhere data-elsewhere-id="{{ elsewhere_id | escape }}" data-repo="{{ elsewhere_repo | escape }}" data-website="{{ elsewhere_website | escape }}" data-x="{{ elsewhere_item.x | escape }}" data-instagram="{{ elsewhere_item.instagram | escape }}" data-common-extras='{{ elsewhere_common_extras | jsonify | escape }}' data-extras='{{ elsewhere_extras | jsonify | escape }}'>
+  <summary aria-label="Elsewhere" title="Elsewhere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><ellipse cx="12" cy="12" rx="9" ry="4"/><circle cx="16.6" cy="7.9" r="1.7"/><circle cx="7.2" cy="11.9" r="1.7"/><circle cx="13" cy="17.4" r="1.7"/></svg></summary>
+  <div class="stream-nav-panel" data-elsewhere-menu><span>Loading links…</span></div>
+</details>

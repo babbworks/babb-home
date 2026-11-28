@@ -87,24 +87,84 @@
     const li = document.createElement('li'), a = document.createElement('a'), meta = document.createElement('span'), title = document.createElement('strong'), excerpt = document.createElement('span');
     a.href = post.telegraph_path ? `#${encodeURIComponent(post.telegraph_path)}` : '#'; meta.textContent = `${post.date || ''} · ${post.category || ''}`; title.textContent = post.title || ''; excerpt.textContent = post.excerpt || ''; a.append(meta, title, excerpt); if (post.tags?.length) { const tags = document.createElement('div'); tags.className = 'tp-tags'; post.tags.forEach(tag => { const label = document.createElement('span'); label.className = 'tp-tag'; label.textContent = tag; tags.append(label); }); a.append(tags); } li.append(a); return li;
   }
+  const articlePreviewCache = new Map();
+  async function firstParagraph(path) {
+    if (articlePreviewCache.has(path)) return articlePreviewCache.get(path);
+    const page = await getPage(path);
+    let heading = null, paragraph = null;
+    const find = nodes => {
+      for (const node of nodes || []) {
+        if (!node || typeof node === 'string') continue;
+        if (node.tag === 'h3' || node.tag === 'h4') heading = node;
+        if (node.tag === 'p') { paragraph = node; return true; }
+        if (find(node.children)) return true;
+      }
+      return false;
+    };
+    find(page.content);
+    const preview = [heading, paragraph].filter(Boolean);
+    articlePreviewCache.set(path, preview);
+    return preview;
+  }
+  function searchResult(post) {
+    const li = document.createElement('li'), meta = document.createElement('span'), title = document.createElement('a'), preview = document.createElement('div');
+    li.className = 'stream-search-result';
+    meta.className = 'stream-search-result-meta'; meta.textContent = [post.date, post.category].filter(Boolean).join(' · ');
+    title.className = 'stream-search-result-title'; title.href = post.telegraph_path ? `#${encodeURIComponent(post.telegraph_path)}` : (post.telegraph_url || '#'); title.textContent = post.title || '';
+    preview.className = 'stream-search-preview'; preview.textContent = post.excerpt || 'Loading article preview…';
+    li.append(meta, title, preview);
+    return { li, preview, post };
+  }
   function attachSearch(input, results, posts, onActive = () => {}) {
     const list = results.querySelector('ul');
     const count = results.querySelector('[data-search-count]');
-    input.placeholder = 'Search titles and categories'; input.addEventListener('input', () => {
+    input.placeholder = 'Search notes';
+    let searchId = 0, observer;
+    const loadPreview = async (entry, id) => {
+      const path = entry.post.telegraph_path;
+      if (!pathOk(path)) return;
+      try {
+        const nodes = await firstParagraph(path);
+        if (id !== searchId || !entry.li.isConnected) return;
+        entry.preview.replaceChildren();
+        if (nodes.length) render(nodes, entry.preview);
+        else entry.preview.textContent = entry.post.excerpt || 'No preview available.';
+      } catch {
+        if (id === searchId && entry.li.isConnected) entry.preview.textContent = entry.post.excerpt || 'Preview unavailable.';
+      }
+    };
+    const observePreview = (entry, id) => {
+      if (observer) observer.observe(entry.li);
+      else loadPreview(entry, id);
+      entry.li.dataset.searchId = String(id);
+    };
+    if ('IntersectionObserver' in window) observer = new IntersectionObserver(entries => {
+      entries.filter(item => item.isIntersecting).forEach(item => {
+        observer.unobserve(item.target);
+        const id = Number(item.target.dataset.searchId);
+        const entry = item.target._streamSearchEntry;
+        if (entry) loadPreview(entry, id);
+      });
+    }, { rootMargin: '300px 0px' });
+    input.addEventListener('input', () => {
       const query = input.value.trim().toLocaleLowerCase();
       results.hidden = !query; onActive(Boolean(query));
-      if (!query) return;
+      const id = ++searchId;
+      observer?.disconnect();
+      if (!query) { list.replaceChildren(); count.textContent = ''; return; }
       const matches = posts.filter(post => [post.title, post.excerpt, post.category, post.date, ...(Array.isArray(post.tags) ? post.tags : [])].join(' ').toLocaleLowerCase().includes(query));
-      list.replaceChildren(...matches.map(card));
+      const rows = matches.map(searchResult);
+      rows.forEach(entry => { entry.li._streamSearchEntry = entry; observePreview(entry, id); });
+      list.replaceChildren(...rows.map(entry => entry.li));
       count.textContent = `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`;
     });
   }
   function addViewSearch(container, posts, list) {
     const input = document.createElement('input'); input.className = 'stream-search'; input.type = 'search'; input.placeholder = 'Search notes'; input.setAttribute('aria-label', 'Search notes');
-    const results = document.createElement('div'); results.hidden = true; const count = document.createElement('p'); count.dataset.searchCount = ''; count.setAttribute('aria-live', 'polite'); const grid = document.createElement('ul'); grid.className = 'stream-notes-grid'; results.append(count, grid);
+    const results = document.createElement('div'); results.className = 'stream-search-results'; results.hidden = true; const count = document.createElement('p'); count.dataset.searchCount = ''; count.setAttribute('aria-live', 'polite'); const grid = document.createElement('ul'); grid.className = 'stream-search-results-list'; results.append(count, grid);
     list.before(input, results); attachSearch(input, results, posts, active => { list.hidden = active; });
   }
-  function populateTools(entries, posts) {
+  function populateTools(posts) {
     const params = new URLSearchParams(location.search);
     let scoped = posts;
     if (params.get('series') === 'creation') scoped = posts.filter(p => p.series === 'creation');
@@ -114,13 +174,6 @@
     if (menu) {
       menu.replaceChildren(); const all = document.createElement('a'); const reset = new URLSearchParams(location.search); reset.delete('tag'); all.href = location.pathname + (reset.toString() ? '?' + reset : ''); all.textContent = 'All posts'; menu.append(all);
       [...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).forEach(([tag,count]) => { const link = document.createElement('a'); const query = new URLSearchParams(location.search); query.set('tag',tag); link.href = location.pathname + '?' + query; link.textContent = `${tag} (${count})`; menu.append(link); });
-    }
-    const elsewhere = document.querySelector('[data-elsewhere-menu]'), control = document.querySelector('[data-elsewhere]');
-    const links = entries.filter(e => ['site','web'].includes(e.link_kind));
-    if (elsewhere && control) {
-      elsewhere.replaceChildren(); control.classList.toggle('is-empty', !links.length);
-      if (!links.length) { const empty = document.createElement('span'); empty.textContent = 'Nothing linked from this site yet.'; elsewhere.append(empty); }
-      for (const kind of ['site','web']) { const group = links.filter(e => e.link_kind === kind); if (!group.length) continue; const heading = document.createElement('strong'); heading.textContent = kind === 'site' ? 'Sites' : 'Web'; elsewhere.append(heading); group.forEach(item => { const a = document.createElement('a'); a.href = item.telegraph_url; a.textContent = item.title; a.target = '_blank'; a.rel = 'noopener noreferrer'; elsewhere.append(a); }); }
     }
   }
   let activeArticlePath='',positionSaveTimer;
@@ -132,7 +185,7 @@
         const path = decodeURIComponent(location.hash.slice(1)); say('post     loading article');
         const page = await getPage(path); article.replaceChildren();
         let seriesName = '', currentPost = null;
-        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path)); populateTools(entries, posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series === 'creation') seriesName = 'How Stream Was Created'; } catch {}
+        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series === 'creation') seriesName = 'How Stream Was Created'; } catch {}
         if (seriesName) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesName; kicker.append(label, name); article.append(kicker); }
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
@@ -144,7 +197,7 @@
         try { page = await getPage(root.dataset.index); } catch { const fallback = JSON.parse(document.getElementById('stream-notes-fallback')?.textContent || '[]'); page = {content:[{tag:'pre', children:['babb-notes-index/1\n' + JSON.stringify(fallback)]}]}; say('offline  using saved local index'); }
         const entries = parseIndex(page);
         const posts = entries.filter(p => !p.reserved && p.section === 'stream' && pathOk(p.telegraph_path));
-        populateTools(entries, posts);
+        populateTools(posts);
         if (new URLSearchParams(location.search).get('series') === 'creation' && !new URLSearchParams(location.search).has('tag')) { const series = posts.filter(p => p.series === 'creation').sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = 'How Stream Was Created'; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const tag = new URLSearchParams(location.search).get('tag');
         if (tag) { const query = new URLSearchParams(location.search); const group = posts.filter(p => (!query.get('series') || p.series === query.get('series')) && (!query.get('category') || p.category === query.get('category')) && p.tags?.some(t => t.toLowerCase() === tag.toLowerCase())); indexView.replaceChildren(); const h = document.createElement('h1'); h.textContent = tag; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...group.map(card)); const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; indexView.append(h, list, back); addViewSearch(indexView, group, list); say(`ready    ${group.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
