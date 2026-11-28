@@ -1,0 +1,435 @@
+{
+  "repo": "https://github.com/babbworks/stream",
+  "current": "v1",
+  "versions": [
+    {
+      "id": "v1",
+      "label": "Version 1",
+      "documents": [
+        {
+          "path": "spec/kernel.descriptor",
+          "role": "critical"
+        },
+        {
+          "path": "spec/conformance/",
+          "role": "critical"
+        },
+        {
+          "path": "spec/loom/LOOM-PACK-FORMAT.md",
+          "role": "critical"
+        },
+        {
+          "path": "spec/loom/LOOM-RUN-FORM.md",
+          "role": "critical"
+        },
+        {
+          "path": "packs/",
+          "role": "critical"
+        },
+        {
+          "path": "README.md",
+          "role": "supporting"
+        },
+        {
+          "path": "docs/overview/",
+          "role": "supporting"
+        },
+        {
+          "path": "docs/creation/analysis/",
+          "role": "supporting"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "starting-inquiry",
+      "title": "The starting inquiry: logs, acts and cost",
+      "part": "genesis",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "owner": true
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/creation/analysis/01-origin.md",
+        "docs/creation/analysis/02-journal-draft-and-trial.md",
+        "docs/creation/analysis/03-the-act-and-the-byte-budget.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "one-log",
+      "title": "One log: acts, views as folds, caches",
+      "part": "fundamentals",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "README.md",
+        "quote": "**Built and tested:** kernel, log, Register, packs, Books"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/overview/stream-overview.md",
+        "docs/creation/analysis/14-everything-is-an-entry.md",
+        "README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "relativity-of-data",
+      "title": "The relativity of data",
+      "part": "fundamentals",
+      "version": null,
+      "state": "proposed",
+      "basis": {
+        "owner": true
+      },
+      "published": true,
+      "reviewed": "2026-11-28",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/overview/the-relativity-of-data.md",
+        "docs/overview/stream-overview.md",
+        "docs/creation/analysis/11-formulas.md",
+        "docs/creation/analysis/13-relativity-of-data.md",
+        "README.md",
+        "crates/stream-books/src/lib.rs",
+        "crates/stream-books/tests/books.rs",
+        "crates/stream-log/src/lib.rs"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Added how later entries revise earlier ones, replacing an open question about past states."
+        }
+      ]
+    },
+    {
+      "id": "kernel-identity",
+      "title": "The kernel and its identity",
+      "part": "elements",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "spec/kernel.descriptor",
+        "quote": "STREAM kernel descriptor, version 1."
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "spec/kernel.descriptor"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "entry-grammar",
+      "title": "The entry and its grammar",
+      "part": "elements",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "spec/kernel.descriptor",
+        "quote": "STREAM kernel descriptor, version 1."
+      },
+      "published": true,
+      "reviewed": "2026-11-28",
+      "commit": "3fd0deb",
+      "sources": [
+        "spec/kernel.descriptor",
+        "crates/stream-kernel/src/entry.rs",
+        "crates/stream-kernel/src/json.rs",
+        "crates/stream-kernel/src/verb.rs",
+        "docs/overview/stream-overview.md",
+        "README.md",
+        "spec/conformance/README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "Presented differences between the descriptor and version 1 as findings."
+        }
+      ]
+    },
+    {
+      "id": "verbs-and-phases",
+      "title": "Verbs and phases",
+      "part": "elements",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "README.md",
+        "quote": "the 64 verbs and the phase (one type byte)"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/creation/analysis/04-verbs-as-the-type.md",
+        "docs/creation/analysis/08-single-letters-and-profiles.md",
+        "docs/creation/analysis/10-verbs-and-phases.md",
+        "README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "authority-and-packs",
+      "title": "Authority, the Register and packs",
+      "part": "elements",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "README.md",
+        "quote": "authority from genesis roots and grants"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/overview/stream-overview.md",
+        "spec/loom/LOOM-PACK-FORMAT.md",
+        "README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "the-books",
+      "title": "The Books: conservation, capacity, attribution",
+      "part": "elements",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "README.md",
+        "quote": "Built-in views as pure folds"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/creation/analysis/12-the-books.md",
+        "docs/overview/the-log-and-the-books.md",
+        "README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "integrity-and-replay",
+      "title": "Integrity, replay and verification",
+      "part": "critical",
+      "version": "v1",
+      "state": null,
+      "basis": {
+        "source": "spec/conformance/README.md",
+        "quote": "Every implementation of the kernel runs these."
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "spec/kernel.descriptor",
+        "spec/conformance/README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "text-wire-header",
+      "title": "Text, wire and the compact header",
+      "part": "critical",
+      "version": "adopted",
+      "draft": "compact header draft v0.1",
+      "state": "open",
+      "basis": {
+        "source": "docs/compact-header/bitpack-header-draft-v0.1.md",
+        "quote": "Status: working draft, adopted 27 November 2026 — not frozen."
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/compact-header/",
+        "spec/loom/LOOM-RUN-FORM.md",
+        "docs/creation/analysis/09-ascii-and-control-characters.md",
+        "docs/labs/",
+        "docs/compact-header/bitpack-header-draft-v0.1.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "people-and-agents",
+      "title": "People and agents recording work",
+      "part": "critical",
+      "version": null,
+      "state": "proposed",
+      "basis": {
+        "source": "docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
+        "quote": "discussion notes and proposed improvements, not approved changes"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
+        "docs/creation/analysis/17-interface-design.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "unfolding-kernel",
+      "title": "The unfolding kernel: a seed that acquires vocabulary",
+      "part": "open",
+      "version": null,
+      "state": "open",
+      "basis": {
+        "source": "docs/overview/current-design-vision.md",
+        "quote": "not a declaration that the existing Rust kernel implements the unfolding model"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/overview/current-design-vision.md",
+        "docs/creation/review/15-candidate-seed-language-and-activation.md",
+        "docs/creation/review/16-foundational-design-synthesis.md",
+        "docs/creation/review/18-seed-reduction-against-the-transcript.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "relations-and-matrix",
+      "title": "Relations, the 128 positions and the matrix",
+      "part": "open",
+      "version": null,
+      "state": "open",
+      "basis": {
+        "source": "docs/kernel-model/README.md",
+        "quote": "It is a design inquiry, not yet part of the"
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/kernel-model/DIGEST.md",
+        "docs/creation/review/19-generative-world-model-and-matrix.md",
+        "docs/kernel-model/README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "loom",
+      "title": "Building applications: Loom",
+      "part": "open",
+      "version": null,
+      "state": "proposed",
+      "basis": {
+        "source": "docs/loom/README.md",
+        "quote": "Nothing here is built yet."
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/loom/LOOM-DESIGN-v0.1.md",
+        "docs/loom/README.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    },
+    {
+      "id": "persistent-questions",
+      "title": "Persistent questions",
+      "part": "open",
+      "version": null,
+      "state": "open",
+      "basis": {
+        "owner": true
+      },
+      "published": true,
+      "reviewed": "",
+      "commit": "3fd0deb",
+      "sources": [
+        "docs/overview/stream-overview.md",
+        "docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+        "docs/labs/v0.2-exploration.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-11-28",
+          "note": "First version."
+        }
+      ]
+    }
+  ]
+}

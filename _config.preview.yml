@@ -1,0 +1,3 @@
+# Local preview that also shows unreviewed Design sections. Never used by the deploy workflow.
+design_preview: true
+destination: _preview

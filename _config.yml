@@ -23,6 +23,9 @@ collections:
   people:
     output: true
     permalink: /people/:name/
+  # section prose for standards Design pages; assembled by _includes/design-page.html
+  design:
+    output: false
 
 paginate: 20
 paginate_path: "/page:num/"

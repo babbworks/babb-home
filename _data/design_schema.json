@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "description": "Section anatomy, standing values, voice and review rules for standards Design pages. Read by scripts/babb-home.",
+  "files": {
+    "index": "_data/design/<id>.json",
+    "sections": "_design/<id>/<section-id>.md",
+    "page": "standards/<id>/design/index.html"
+  },
+  "parts": {
+    "genesis": "Genesis",
+    "fundamentals": "Fundamentals",
+    "elements": "Major elements",
+    "critical": "Critical aspects",
+    "open": "Open directions"
+  },
+  "anatomy": [
+    "Number, title and labels come from the index.",
+    "In plain terms: two to four sentences, no unexplained terms: what this is and why it matters. First paragraph of the file, followed by the line {: .plain}",
+    "The argument: ### subheadings with definitions, equations, assumptions, examples and trade-offs. About 600 to 1,500 words; depth decides.",
+    "### Open questions: each with the problem, candidate routes and trade-offs. Omit only when there are none.",
+    "Sources, basis and the review line come from the index."
+  ],
+  "authoring": [
+    "A section file starts with two lines of ---, then prose. No headings above ###.",
+    "Heading anchors become <section-id>-<heading-id>; link across sections with that form.",
+    "Maths: write $$...$$ for both inline and display TeX. Do not use \\( or \\[ in Markdown.",
+    "A subsection with its own version or state: add {: data-version=\"v1\"} or {: data-state=\"open\"} on the line after its heading.",
+    "Replaced ideas stay: add {: data-state=\"none\" .superseded} to the heading and link to the replacement.",
+    "Set published to true in the index only after the owner accepts the section. Preview drafts with: bundle exec jekyll build --config _config.yml,_config.preview.yml"
+  ],
+  "voice": [
+    "Write for someone who will test the claims: state assumptions, derive results, show the mathematics, name costs and failure cases.",
+    "Say which statements are definitions, which are derived, which are tested and which are hypotheses.",
+    "Cite the v1 implementation as evidence of one attempt; it does not set the limits of the architecture.",
+    "Differences between the descriptive text, an implementation and design generations are findings. Show them and explore what they open; do not reconcile or hide them.",
+    "The record is append-only and later entries revise readings through folds. Describe a past reading by the position it folds to.",
+    "Keep the source's terms and define each at first use.",
+    "No promotional language and no invented examples presented as real.",
+    "Copy equations and grammar exactly and check them against the source. Use only the subject repository's default branch."
+  ],
+  "review": [
+    "Pick a section. Read its index entry and prose.",
+    "Compare each source between the recorded commit and the current default branch: git diff <commit> origin/HEAD -- <source>",
+    "Look for new files that bear on the section.",
+    "Report to the owner: what changed, what in the prose is now wrong or missing, and any suggested change of standing.",
+    "After the owner decides, edit the section; update reviewed, commit, sources and basis; add a dated change note. Only the owner changes a version or a state."
+  ],
+  "versions": {
+    "v1": [
+      "In v1",
+      "Part of version 1. Shown as v1 ⟶ once a later version is current and this still holds."
+    ],
+    "adopted": [
+      "Adopted draft",
+      "A named working draft, adopted and not frozen."
+    ],
+    "none": [
+      "(no label)",
+      "Not part of a version; must then be open or proposed."
+    ]
+  },
+  "states": {
+    "open": [
+      "Open",
+      "Under study and research."
+    ],
+    "proposed": [
+      "Proposed",
+      "Work has temporarily completed or paused while commenting happens."
+    ],
+    "none": [
+      "(no label)",
+      "Not currently being worked on or commented on."
+    ]
+  },
+  "elements": {
+    "kinds": [
+      "math",
+      "logic",
+      "grammar",
+      "definition",
+      "question"
+    ],
+    "rules": [
+      "Mark an element with one line directly under its block: {: #id data-kind=\"math\" data-name=\"Short name\" data-from=\"other-id\"}",
+      "data-from lists what the element builds on; leave it out for a primitive. Same section: the id. Another section: <section-id>-<id>. Only published sections may be named.",
+      "Every #### heading under ### Open questions is a question element. Give it {: data-state=\"open\"}.",
+      "Optional: data-version, data-state, data-issue (GitHub issue number), data-notes (note ids, comma separated). An element otherwise inherits its section.",
+      "A definition is a marked paragraph; a grammar element is a marked code block; logic is a marked statement of a rule or derivation."
+    ]
+  },
+  "basis": "Each section records why it carries its labels: {source, quote} copied from the repository, or {owner: true}."
+}

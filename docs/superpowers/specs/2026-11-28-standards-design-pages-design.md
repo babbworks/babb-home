@@ -1,6 +1,6 @@
 # Standards Design pages: design
 
-Date: 2026-11-28. Status: awaiting owner approval. Scope: the template for a standard's Design page, and its first use for Stream.
+Date: 2026-11-28. Status: approved by the owner. Scope: the template for a standard's Design page, and its first use for Stream.
 
 Items marked **(owner)** were stated or chosen by the owner. Items marked **(proposed)** were proposed and accepted in discussion. Items marked **(builder call)** were filled in while writing this document; check these.
 
@@ -67,7 +67,7 @@ The page has failed, even if it builds, if:
 
 | File | Holds |
 |---|---|
-| `_data/design/<id>.yml` | The index: order, titles, standing, review record, sources, changes |
+| `_data/design/<id>.json` (JSON so the CLI can read it; changed during planning) | The index: order, titles, standing, review record, sources, changes |
 | `_design/<id>/<section-id>.md` | One section's prose |
 | `standards/<id>/design/index.html` | Front matter plus the shared design include |
 | `_layouts/design.html` (or the `catalog-section` layout with an include) | Contents rail, "what changed", section assembly **(builder call)** |

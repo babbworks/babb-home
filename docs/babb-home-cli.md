@@ -74,3 +74,35 @@ A catalogue entry with `section_layout: catalog-section` gets the section header
 Section status copy is rendered from `_data/catalog.yml` by `_includes/catalog-kicker.html`; generated section placeholders and CLI-scaffolded Start pages use the same include. The sysbar derives its secondary dot from that same `status` value.
 
 Reference pages: `standards/stream/index.html` and `standards/works/index.html`.
+
+## Standards Design pages
+
+A Design page is one continuous page assembled from `_data/design/<id>.json` and one Markdown file per section in `_design/<id>/`. The index records order, version (`v1`, `adopted`, none), state (`open`, `proposed`, none), the basis for those labels, sources, the review record and the version's document bundle.
+
+```sh
+scripts/babb-home guide design            # anatomy, voice, states, element marks and review rules
+scripts/babb-home guide design stream     # the same, plus Stream's index and elements, to point an agent at
+scripts/babb-home design scaffold stream  # create missing section files and the page; never overwrites
+```
+
+Review is manual: the owner works through a section with an agent, using the index. A section reaches the live site only when its entry has `published: true`.
+
+### Previewing unreviewed sections
+
+```sh
+bundle exec jekyll build --config _config.yml,_config.preview.yml
+python3 -m http.server 8743 --bind 127.0.0.1 --directory _preview
+```
+
+### Elements and the ∑ viewer
+
+Marked pieces of a section (maths, logic, grammar, definitions, open questions) are collected by `_plugins/design_pages.rb` into `/standards/<id>/logic.json` and shown by the ∑ control in the subnav, ordered by `data-from`. A published element may only build on published ones, so publish a section together with what it builds on; the build names the missing reference.
+
+### Checks
+
+```sh
+bundle exec ruby scripts/tests/test_logic_elements.rb
+python3 -m unittest scripts/tests/test_design.py   # after building both variants
+```
+
+Maths uses KaTeX, vendored in `assets/katex/` (version and package hash in `assets/katex/VERSION`) and loaded only by the Design page and the viewer.

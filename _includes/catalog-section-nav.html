@@ -17,6 +17,8 @@
       <a href="{{ section_path | relative_url }}"{% if page.catalog_section == section %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
     {% endfor %}
   {% endunless %}
+  {% assign logic = site.data.design_pages[nav_catalog_id] %}
+  {% if logic.logic_url %}<button type="button" class="logic-open" data-logic="{{ logic.logic_url | relative_url }}" data-katex="{{ '/assets/katex/' | relative_url }}" aria-label="Logic and mathematics" title="Logic and mathematics" aria-haspopup="dialog">&sum;</button>{% endif %}
   <span class="stream-nav-tools">
     <details class="stream-nav-dropdown" data-categories data-category-posts='{{ catalog_posts | jsonify | escape }}' data-notes-url="{{ notes_path | relative_url }}">
       <summary>Categories</summary>

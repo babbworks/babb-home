@@ -354,6 +354,102 @@ def command_elsewhere_remove(args, entries):
     print(f"Removed {args.key} from {args.catalog_id}/{section}")
 
 
+def load_design(catalog_id=None):
+    schema = json.loads((ROOT / "_data" / "design_schema.json").read_text(encoding="utf-8"))
+    if not catalog_id:
+        return schema, None
+    path = ROOT / "_data" / "design" / f"{catalog_id}.json"
+    if not re.fullmatch(r"[a-z0-9-]+", catalog_id) or not path.exists():
+        raise SystemExit(f"No Design index at _data/design/{catalog_id}.json")
+    return schema, json.loads(path.read_text(encoding="utf-8"))
+
+
+def command_design_guide(catalog_id):
+    schema, index = load_design(catalog_id)
+    print("BABB-HOME · Standards Design page")
+    print("Files:")
+    for name, path in schema["files"].items():
+        print(f"  {name:9} {path}")
+    for title, key in (("Section anatomy", "anatomy"), ("Authoring", "authoring"), ("Voice", "voice")):
+        print(f"\n{title}:")
+        for line in schema[key]:
+            print(f"  · {line}")
+    for title, key in (("Versions", "versions"), ("States", "states")):
+        print(f"\n{title} (only the owner changes one):")
+        for value, (label, meaning) in schema[key].items():
+            print(f"  {value:9} {label:14} {meaning}")
+    print(f"\nBasis:\n  {schema['basis']}")
+    print(f"\nElements ({', '.join(schema['elements']['kinds'])}):")
+    for line in schema["elements"]["rules"]:
+        print(f"  · {line}")
+    print("\nReview procedure (manual, owner with an agent):")
+    for number, line in enumerate(schema["review"], 1):
+        print(f"  {number}. {line}")
+    if not index:
+        print("\n  For a standard's index: scripts/babb-home guide design <id>")
+        return
+    print(f"\nINDEX · {catalog_id} · {index['repo']} · current version {index['current']}")
+    for version in index["versions"]:
+        print(f"\n  {version['label']} bundle")
+        for document in version["documents"]:
+            print(f"    {document['role']:10} {document['path']}")
+    for s in index["sections"]:
+        published = "published" if s["published"] else "unpublished"
+        review = f"reviewed {s['reviewed']} against {s['commit']}" if s["reviewed"] else "not yet reviewed"
+        labels = f"version {s['version'] or 'none'}, state {s['state'] or 'none'}"
+        basis = "owner's call" if s["basis"].get("owner") else f"{s['basis']['source']}: \"{s['basis']['quote']}\""
+        print(f"\n  {s['id']}  [{labels}]  {published} · {review}")
+        print(f"    {s['title']}")
+        path = ROOT / "_design" / catalog_id / f"{s['id']}.md"
+        print(f"    file: {path.relative_to(ROOT)}")
+        print(f"    basis: {basis}")
+        for source in s["sources"]:
+            print(f"    source: {source}")
+        for element in section_elements(path):
+            print(f"    element: {element}")
+
+
+def section_elements(path):
+    if not path.exists():
+        return []
+    found, in_questions, lines = [], False, path.read_text(encoding="utf-8").split("\n")
+    for number, line in enumerate(lines):
+        if line.startswith("### "):
+            in_questions = line[4:].strip().lower() == "open questions"
+        following = lines[number + 1] if number + 1 < len(lines) else ""
+        if in_questions and line.startswith("#### "):
+            found.append(f"question · {line[5:].strip()}" + "".join(f" · {k} {v}" for k, v in re.findall(r'data-(state|issue|notes|from)="([^"]*)"', following)))
+        elif line.startswith("{:") and "data-kind=" in line:
+            values = dict(re.findall(r'data-([a-z]+)="([^"]*)"', line))
+            anchor = re.search(r"#([\w-]+)", line)
+            extra = "".join(f" · {k} {values[k]}" for k in ("from", "version", "state", "issue", "notes") if k in values)
+            found.append(f"{values['kind']} · {anchor.group(1) if anchor else '?'} · {values.get('name', '?')}{extra}")
+    return found
+
+
+def command_design_scaffold(catalog_id, entries):
+    entry = entries.get(catalog_id)
+    if not entry:
+        raise SystemExit(f"Unknown catalogue id: {catalog_id}")
+    _, index = load_design(catalog_id)
+    folder = ROOT / "_design" / catalog_id
+    folder.mkdir(parents=True, exist_ok=True)
+    for s in index["sections"]:
+        path = folder / f"{s['id']}.md"
+        if path.exists():
+            continue
+        path.write_text("---\n---\nTODO: in plain terms.\n{: .plain}\n\n### TODO: the argument\n\nTODO\n\n### Open questions\n\nTODO\n", encoding="utf-8")
+        print(f"Created {path.relative_to(ROOT)}")
+    page = route_for(entry, "design")
+    if not page.exists():
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text("\n".join(["---", "layout: catalog-section", f"title: {entry['name']} · Design | Babb",
+            f"catalog_id: {catalog_id}", "catalog_section: design", "---", "{% include design-page.html %}", ""]), encoding="utf-8")
+        print(f"Created {page.relative_to(ROOT)}")
+    if use_section_layout(catalog_id):
+        print(f"Set section_layout: catalog-section for {catalog_id} in _data/catalog.yml")
+
+
 def load_schema():
     if not SCHEMA.exists():
         raise SystemExit(f"Start-page schema not found at {SCHEMA.relative_to(ROOT)}")
@@ -361,6 +457,9 @@ def load_schema():
 
 
 def command_guide(args):
+    if args.page == "design":
+        command_design_guide(args.catalog_id)
+        return
     schema = load_schema()
     wanted = args.block
     if wanted:
@@ -438,7 +537,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quiet", "-q", action="store_true", help="suppress the agent-guidance banner")
     commands = parser.add_subparsers(dest="command", required=True)
-    guide = commands.add_parser("guide", help="Print the Start-page content pattern and claim hierarchy")
+    guide = commands.add_parser("guide", help="Print authoring guidance: Start pages (default) or Design pages")
+    guide.add_argument("page", nargs="?", choices=["start", "design"], default="start")
+    guide.add_argument("catalog_id", nargs="?", help="with `design`: also print that standard's index")
+    design = commands.add_parser("design", help="Create Design page files from a standard's index")
+    design_commands = design.add_subparsers(dest="design_command", required=True)
+    design_scaffold = design_commands.add_parser("scaffold"); design_scaffold.add_argument("catalog_id")
     guide.add_argument("--block", help="Show detail for one block only, by id (e.g. hero, differentiation, overview, framing, builtness, reading)")
     start = commands.add_parser("start", help="Create a Start page from the block schema")
     start_commands = start.add_subparsers(dest="start_command", required=True)
@@ -464,7 +568,9 @@ def main():
         command_guide(args)
         return
     entries = catalog_entries()
-    if args.command == "start":
+    if args.command == "design":
+        command_design_scaffold(args.catalog_id, entries)
+    elif args.command == "start":
         command_start_scaffold(args, entries)
     elif args.command == "section":
         (command_sections if args.section_command == "list" else command_section_open)(args, entries)

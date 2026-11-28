@@ -1,0 +1,63 @@
+<!-- design:start -->
+{% assign design_id = page.catalog_id %}
+{% assign entry = site.data.catalog.items | where: "id", design_id | first %}
+{% assign design = site.data.design[design_id] %}
+{% assign schema = site.data.design_schema %}
+{% assign prepared = site.data.design_pages[design_id] %}
+{% assign visible = prepared.sections %}
+{% assign changes = prepared.changes %}
+<link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
+<div class="shell design-page">
+  <header class="design-title">
+    <div class="kicker">{% include catalog-kicker.html catalog_id=design_id %}</div>
+    <h1>{{ entry.name }} design<span class="punct">.</span></h1>
+    <p>Architecture, the mathematics involved and the questions still open. Each section states its version, its current state and the sources it was written from.</p>
+    {% if changes.size > 0 %}
+    <details class="design-changes">
+      <summary>What changed</summary>
+      <ul>{% for c in changes %}<li><time datetime="{{ c.date }}">{{ c.date | date: "%-d %b %Y" }}</time> <a href="#{{ c.id }}">{{ c.title }}</a>: {{ c.note }}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+  </header>
+  {% if visible.size == 0 %}
+  <p>No Design sections have been published yet.</p>
+  {% else %}
+  <div class="design-columns">
+    <nav class="design-contents" aria-label="Contents">
+      <details open data-design-contents>
+        <summary>Contents</summary>
+        {% assign number = 0 %}
+        {% for part in schema.parts %}
+          {% assign in_part = visible | where: "part", part[0] %}
+          {% if in_part.size > 0 %}
+          <p>{{ part[1] }}</p>
+          <ol>{% for s in in_part %}{% assign number = number | plus: 1 %}<li><span>{{ number }}</span><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}</ol>
+          {% endif %}
+        {% endfor %}
+      </details>
+    </nav>
+    <div class="design-sections">
+      {% for s in visible %}
+        {% assign path = "_design/" | append: design_id | append: "/" | append: s.id | append: ".md" %}
+        {% assign doc = site.design | where: "relative_path", path | first %}
+        <section class="design-section" id="{{ s.id }}" aria-labelledby="{{ s.id }}--title">
+          <header>
+            <h2 id="{{ s.id }}--title"><span>{{ s.number }}</span> {{ s.title }}</h2>
+            <p class="design-labels">{% unless s.published %}<span class="standing standing-draft">Draft, not yet reviewed</span> {% endunless %}{% for label in s.labels %}<span class="standing standing-{{ label.class }}" tabindex="0" data-basis="{{ label.basis | escape }}" aria-label="{{ label.text | escape }}. Basis: {{ label.basis | escape }}">{{ label.text }}</span> {% endfor %}</p>
+          </header>
+          {{ s.discussion }}
+          <div class="design-body">{{ doc.content | design_marks: s }}</div>
+          <footer>
+            <p>{% if s.reviewed != "" %}Reviewed {{ s.reviewed | date: "%-d %b %Y" }} against commit <code>{{ s.commit }}</code>. {% else %}Written against commit <code>{{ s.commit }}</code>. {% endif %}Sources:</p>
+            <ul>{% for source in s.sources %}{% assign last = source | slice: -1, 1 %}{% assign kind = "blob" %}{% if last == "/" %}{% assign kind = "tree" %}{% endif %}<li><a href="{{ design.repo }}/{{ kind }}/HEAD/{{ source }}">{{ source }}</a></li>{% endfor %}</ul>
+          </footer>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+<script src="{{ '/assets/katex/katex.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/katex/auto-render.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/design-page.js' | relative_url }}" defer></script>
+<!-- design:end -->
