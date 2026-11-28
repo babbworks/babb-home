@@ -33,10 +33,12 @@
     actions.append(save,comment);document.body.append(actions);
   }
   function scheduleSelectionActions(){clearTimeout(selectionTimer);selectionTimer=setTimeout(showSelectionActions,60)}
-  body.addEventListener('mouseup',scheduleSelectionActions);
-  body.addEventListener('pointerup',scheduleSelectionActions);
-  body.addEventListener('keyup',scheduleSelectionActions);
-  document.addEventListener('selectionchange',()=>{clearTimeout(selectionTimer);selectionTimer=setTimeout(()=>{if(getSelection()?.toString().trim())showSelectionActions();else if(!document.querySelector('[data-note-selection]:hover'))removePrompt()},60)});
+  document.addEventListener('mouseup',scheduleSelectionActions,true);
+  document.addEventListener('pointerup',scheduleSelectionActions,true);
+  document.addEventListener('touchend',scheduleSelectionActions,true);
+  document.addEventListener('keyup',scheduleSelectionActions,true);
+  document.addEventListener('selectionchange',()=>{clearTimeout(selectionTimer);if(getSelection()?.toString().trim())selectionTimer=setTimeout(showSelectionActions,60)});
+  document.addEventListener('pointerdown',event=>{if(!(event.target instanceof Element)||!event.target.closest('[data-note-selection]'))removePrompt()},true);
   document.querySelector('[data-note-comment]')?.addEventListener('click',()=>showComposer(''));
-  addEventListener('scroll',drawLines,{passive:true});addEventListener('resize',drawLines);refresh().catch(()=>{rail.querySelector('.note-annotation-hint').textContent='Highlights and comments are unavailable in this browser.'});
+  addEventListener('scroll',()=>{removePrompt();drawLines()},{passive:true});addEventListener('resize',drawLines);refresh().catch(()=>{rail.querySelector('.note-annotation-hint').textContent='Highlights and comments are unavailable in this browser.'});
 })();
