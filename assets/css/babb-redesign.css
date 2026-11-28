@@ -163,26 +163,23 @@ body.babb-redesign > main { flex: 1 0 auto; }
 body.babb-redesign > .bn-photo-footer { flex: 0 0 auto; }
 .bn-footer-logo .babb-logo { width: 110px; height: auto; }
 
-/* Stream's section-level navigation, scoped to Stream pages. */
-.stream-nav { min-height: 38px; padding: 0 max(18px, calc((100% - 1200px)/2)); display:flex; align-items:center; gap:24px; border-bottom:1px solid var(--bn-line); font:13px var(--bn-sans,sans-serif); }
-.stream-nav a { color:var(--bn-ink); text-decoration:none; }
-.stream-nav-title { margin-right:auto; font-weight:700; }
-.stream-status-dots { display:inline-flex; gap:4px; margin-right:8px; vertical-align:middle; }
-.stream-status-dots i { width:8px; height:8px; border-radius:50%; background:#2878c8; }
-.stream-status-dots i:first-child { background:#d53a36; }
-.stream-nav-menu { position:relative; }
-.stream-nav-menu summary { cursor:pointer; list-style:none; }
-.stream-nav-menu summary::-webkit-details-marker { display:none; }
-.stream-nav-dropdown { position:absolute; z-index:5; top:calc(100% + 10px); right:0; width:min(280px,85vw); max-height:70vh; overflow:auto; display:grid; padding:8px; background:#fff; border:1px solid var(--bn-line); box-shadow:0 8px 24px #0002; }
-.stream-nav-dropdown a { padding:8px 10px; }
-.stream-nav-dropdown a:hover { background:var(--bn-bg); }
-.stream-page main { flex:1 0 auto; }
-.stream-page { min-height:100vh; display:flex; flex-direction:column; }
-.stream-page > .bn-photo-footer { flex:0 0 auto; }
-.stream-page .ptitle { margin-top:0; }
+/* Product and standards page bars. */
+.stream-product-bar { border-bottom:1px solid var(--bn-line); }
+.stream-product-brand { min-height:38px; max-width:1200px; margin:auto; display:flex; align-items:center; gap:8px; font:13px var(--bn-sans,sans-serif); }
+.stream-product-brand > a { display:flex; align-items:center; }.stream-product-brand .babb-logo { width:62px; }
+.stream-status-dots { display:inline-flex; gap:5px; margin-left:3px; }
+.stream-status-dots i { width:9px; height:9px; border-radius:50%; }.stream-status-dots .blue { background:#2c79c7; }.stream-status-dots .red { background:#d53a36; }
+.stream-product-links { min-height:38px; display:flex; align-items:center; gap:22px; max-width:1200px; margin:auto; font:13px var(--bn-sans,sans-serif); }
+.stream-product-links a { color:var(--bn-ink); text-decoration:none; }
+.stream-page main { flex:1 0 auto; }.stream-page { min-height:100vh; display:flex; flex-direction:column; }.stream-page > .bn-photo-footer { flex:0 0 auto; }
+@media(max-width:650px){.stream-product-brand,.stream-product-links{padding:0 18px}.stream-product-links{gap:14px;overflow-x:auto;white-space:nowrap}}
 /* Status marks and expandable gallery affordance on the homepage. */
 .bn-icon-card { position:relative; }
-.bn-icon-card[href*="heavymap"]::before { content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:#36a66a; box-shadow:0 -10px 0 #d9a529, 0 -20px 0 #2c79c7; }
+.bn-icon-card[href*="heavymap"]::before { content:""; position:absolute; top:10px; left:calc(50% - 19px); width:10px; height:10px; border-radius:50%; background:#36a66a; box-shadow:13px 0 #d9a529, -13px 0 #2c79c7; }
+.bn-card-filters { display:flex; justify-content:center; gap:12px; margin:4px 0 12px; }
+.bn-card-filters button { width:32px; height:32px; display:grid; place-items:center; padding:0; border:1px solid var(--bn-line); border-radius:50%; background:transparent; cursor:pointer; }
+.bn-card-filters i { width:13px; height:13px; display:block; border-radius:50%; }
+.bn-card-filters .green { background:#36a66a; }.bn-card-filters .blue { background:#2c79c7; }.bn-card-filters .yellow { background:#d9a529; }.bn-card-filters .red { background:#d53a36; }
 .bn-icon-gallery { position:relative; border-bottom:0; padding-bottom:32px; }
 .bn-icon-gallery::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:#999b96; box-shadow:0 -2px 3px #0002; }
 .bn-icon-gallery::before { content:""; position:absolute; z-index:2; bottom:-8px; left:50%; transform:translateX(-50%); border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #666; }
