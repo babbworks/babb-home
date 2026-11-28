@@ -45,6 +45,14 @@ class LogicElementsTest < Check
     refute_includes element["after"], "Unrelated"
   end
 
+  def test_context_reaches_back_past_tables_and_equations_within_a_subsection
+    body = "### One\n\nExplains both.\n\n| a |\n| - |\n| b |\n\n" + "$$\np = 1\n$$\n{: #p data-kind=\"math\" data-name=\"P\"}\n\n$$\nq = 2\n$$\n{: #q data-kind=\"math\" data-name=\"Q\"}\n\n### Two\n\n$$\nr = 3\n$$\n{: #r data-kind=\"math\" data-name=\"R\"}\n"
+    found = collect(section("a", body))
+    assert_includes found[0]["before"], "Explains both"
+    assert_includes found[1]["before"], "Explains both"
+    assert_equal "", found[2]["before"]
+  end
+
   def test_unmarked_display_maths_is_listed_last_as_unplaced
     elements = collect(section("a", "Text.\n\n$$\nz = 2\n$$\n\n" + math("marked")))
     assert_equal [true, false], elements.map { |e| e["placed"] }
@@ -69,6 +77,12 @@ class LogicElementsTest < Check
   def test_elements_inherit_section_version_and_state
     element = collect(section("a", math("m"), version: nil, state: "proposed")).first
     assert_equal [nil, "proposed"], element.values_at("version", "state")
+  end
+
+  def test_elements_take_the_labels_of_a_marked_subsection
+    body = "### Built\n{: data-version=\"v1\"}\n\n" + math("built") + "\n### Studied\n{: data-state=\"open\"}\n\n" + math("studied") + "\n### Plain\n\n" + math("plain")
+    found = collect(section("a", body, version: nil, state: "proposed"))
+    assert_equal [["v1", nil], [nil, "open"], [nil, "proposed"]], found.map { |e| e.values_at("version", "state") }
   end
 
   def test_duplicate_id_fails

@@ -32,7 +32,7 @@ Mapping fields between these systems was easy. Mapping what they assert was not.
 The architecture was given a failure scenario to survive: an agent or machine run with an offline recorder, a duplicate upload, a late observation, overlapping activities and one corrected posting.
 
 Discard every projection and replay. The same history and balances must return, the overlap must be preserved, gaps accounted for, and the correction traced to its evidence. A compact form must pass the same test after decoding.
-{: #replay-test data-kind="logic" data-name="The replay test"}
+{: #replay-test data-kind="logic" data-name="The replay test" data-from="relativity-of-data-fold"}
 
 Run against the shipped Workwarrior code, the scenario showed two overlapping shifts of 20 and 40 minutes reported as one 10-minute interval, and a third operator's punch silently dropped. The trial journal kept all three, and reported the unclosed punch as open without closing it on anyone's behalf.
 
@@ -80,16 +80,16 @@ The first draft keyed record types as `OP.action` and added new op letters for m
 ### Open questions
 
 #### Do shorter spellings cost fewer tokens?
-{: data-state="open"}
+{: data-state="open" data-from="compact-validity"}
 
 A tokenizer merges common words, so `start` may cost one token where `B(` costs two. Savings probably follow the dropped keys and identifiers more than the glyphs. Measuring this needs a provider's token-counting interface, and was not done.
 
 #### What does native parsing cost?
-{: data-state="open"}
+{: data-state="open" data-from="compact-validity"}
 
 The Python run-form decoder was two to three times slower than a C-backed JSON parser. A fair comparison needs native code on both sides.
 
 #### Which source definition wins where specifications disagree?
-{: data-state="open"}
+{: data-state="open" data-from="act"}
 
 The inherited specifications disagree on some verb numbers and on the meaning of the direction bit. Choosing one keeps compatibility with part of the earlier work; defining afresh frees the design and breaks that link.

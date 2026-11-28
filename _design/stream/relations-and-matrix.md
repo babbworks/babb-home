@@ -37,6 +37,8 @@ The inquiry derives distinctions from a boundary, succession and equality, with 
 
 ### The coordinate
 
+The model gives each position a number $$c$$ calculated from six digits, F, S, M, O, R and D, which the table below defines:
+
 $$
 c = 64F + 32S + 16M + 8O + 2R + D
 $$
@@ -101,21 +103,21 @@ A 128-position map is a semantic coordinate. ASCII includes control codes and DE
 ### Open questions
 
 #### Can all 128 be inhabited?
-{: data-state="open"}
+{: data-state="open" data-from="count"}
 
 Establishing a position needs a typed signature, a contextual interpretation, an admissibility rule, an evidence requirement and an example. An empty cell may be a meaningful restriction, but a claim of 128 usable types requires an inhabitant for each.
 
 #### Can the stored bits recover the context?
-{: data-state="open"}
+{: data-state="open" data-from="meaning"}
 
 Deriving frame, sign and self or other from six stored bits needs a stated function over a defined domain, with counterexamples and an ambiguity policy. Success on a corpus is evidence and not a proof.
 
 #### What happens across row boundaries?
-{: data-state="open"}
+{: data-state="open" data-from="coordinate"}
 
 Sensing, actuating, anticipating, realising, recording and enacting connect positions. Anticipation builds a forecast from evidence and assumptions; realisation links an earlier possibility to an observed result. Flipping a bit supplies none of the evidence or authority these need.
 
 #### How do Pairs' account relations map?
-{: data-state="open"}
+{: data-state="open" data-from="may-to"}
 
 Fourteen financial pairs plus two controls and sixteen later flow archetypes are related models whose equal code widths do not give equal meanings. Exact mappings, units and versions are needed.

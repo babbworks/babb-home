@@ -72,16 +72,16 @@ Today a pack holds declarations of units, profiles and views. The Loom draft wou
 ### Open questions
 
 #### Should acting as root need more than one root?
-{: data-state="open"}
+{: data-state="open" data-from="traced-authority"}
 
 The recommended default is to allow several roots with a threshold to act as root, so shared undertakings need shared authority from the first entry. Version 1 lets any single listed root act. A threshold protects against one compromised key and needs a way to collect several approvals for one entry.
 
 #### How is a recorder authenticated?
-{: data-state="open"}
+{: data-state="open" data-from="actor"}
 
 The log takes its submitter as authenticated and sets `rec` from it. The design vision keeps initial trust, authentication and integrity profiles as explicit contracts still to be written.
 
 #### Should pack conflicts always refuse?
-{: data-state="open"}
+{: data-state="open" data-from="declaration-conflict"}
 
 Refusal is recommended, because silent precedence would make meaning depend on installation order. It also means two useful packs cannot be adopted together until one explicitly supersedes the other.

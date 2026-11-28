@@ -105,6 +105,18 @@ class PreviewTests(unittest.TestCase):
             self.assertTrue(set(element["from"]) <= seen, element["id"])
             seen.add(element["id"])
 
+    def test_the_chain_starts_from_the_postulates(self):
+        elements = self.elements()
+        self.assertEqual(elements[0]["id"], "relativity-of-data-postulates")
+        self.assertEqual(sorted(e["id"] for e in elements if not e["from"]),
+                         ["kernel-identity-identity", "relativity-of-data-postulates"])
+
+    def test_every_question_says_what_it_is_about(self):
+        self.assertEqual([e["id"] for e in self.elements() if e["kind"] == "question" and not e["from"]], [])
+
+    def test_every_equation_has_context(self):
+        self.assertEqual([e["id"] for e in self.elements() if e["kind"] == "math" and not e["before"]], [])
+
     def test_element_links_reach_anchors_on_the_page(self):
         page = (PREVIEW / "design" / "index.html").read_text(encoding="utf-8")
         for element in self.elements():

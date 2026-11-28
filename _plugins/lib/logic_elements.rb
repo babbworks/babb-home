@@ -28,20 +28,30 @@ module LogicElements
     blocks = document.root.children.reject { |child| child.type == :blank }
     questions = false
     unmarked = 0
+    scope = section
     blocks.each_with_index.filter_map do |block, index|
       if block.type == :header && block.options[:level] == 3
         questions = block.options[:raw_text].strip.casecmp?("Open questions")
+        scope = subsection(section, block)
       end
       question = questions && block.type == :header && block.options[:level] == 4
       kind = block.attr["data-kind"] || ("question" if question)
       if kind
-        element(section, document, blocks, index, block, kind)
+        element(scope, document, blocks, index, block, kind)
       elsif block.type == :math && block.options[:category] == :block
         unmarked += 1
         block.attr["id"] ||= "eq-unplaced-#{unmarked}"
-        element(section, document, blocks, index, block, "math", placed: false)
+        element(scope, document, blocks, index, block, "math", placed: false)
       end
     end
+  end
+
+  # A subsection's own version replaces both labels; its own state replaces the state.
+  def subsection(section, heading)
+    version, state = heading.attr.values_at("data-version", "data-state")
+    return section.merge("version" => inherit(version, nil), "state" => inherit(state, nil)) if version
+
+    state ? section.merge("state" => inherit(state, nil)) : section
   end
 
   def element(section, document, blocks, index, block, kind, placed: true)
@@ -82,10 +92,11 @@ module LogicElements
       body = blocks.drop(index + 1).take_while { |other| other.type != :header }
       return { "html" => render(document, body), "before" => "", "after" => "" }
     end
-    before = index.positive? ? blocks[index - 1] : nil
+    # The nearest paragraph above, within the same subsection.
+    before = blocks.take(index).reverse.take_while { |other| other.type != :header }.find { |other| other.type == :p }
     after = blocks[index + 1]
     prose = %w[math logic grammar].include?(block.attr["data-kind"] || "math")
-    before = nil unless prose && before&.type == :p
+    before = nil unless prose
     after = nil unless prose && after&.type == :p && text_of(after).lstrip.start_with?("where")
     { "html" => render(document, [block]), "before" => render(document, [before].compact), "after" => render(document, [after].compact) }
   end

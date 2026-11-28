@@ -74,16 +74,16 @@ A pack today holds declarations of units, profiles and views. Rules, acts and sc
 ### Open questions
 
 #### Where do rules run?
-{: data-state="open"}
+{: data-state="open" data-from="one-effect"}
 
 The recommendation is in the log at submission, using the same check as the dry run, because a rule enforced only by a screen can be bypassed by any other writer. It makes pack rules part of what every implementation must execute identically.
 
 #### How much general programming?
-{: data-state="open"}
+{: data-state="open" data-from="constructs"}
 
 The recommendation is none at first: expressions, filters, sums, counts and pairing, with a WebAssembly view as the escape. A small language can be checked completely before adoption and written safely by agents, and will meet cases it cannot say.
 
 #### Who may adopt an application?
-{: data-state="open"}
+{: data-state="open" data-from="one-effect"}
 
 Anyone with an admin grant, with a preview showing every rule, automation and new act. Adopting software changes what the log accepts, so it should be seen first; how a reviewer judges the effect of a rule is the harder part.

@@ -180,16 +180,16 @@ The evidence column refers to the reference trial that preceded the Rust version
 ### Open questions
 
 #### Do the shared verbs reach other domains?
-{: data-state="open"}
+{: data-state="open" data-from="postulates"}
 
 The next step named in the sources is to map two outside domains, a farm and an invoice cycle, onto the verbs. Adding verbs keeps meaning comparable across systems but changes a shared vocabulary. Adding profiles keeps that vocabulary stable and risks the multiplication the third test describes.
 
 #### Does a larger frame pay off for readers?
-{: data-state="open"}
+{: data-state="open" data-from="entry-cost"}
 
 Fewer bytes are shown. Token counts per spelling and native parse cost are not measured. A run or binary spelling that saves bytes may cost tooling and legibility.
 
 #### Which applications are not folds?
-{: data-state="open"}
+{: data-state="open" data-from="fold"}
 
 The second test is only partly shown. The sources propose building one application purely as a view. Statistics that do not merge are the known pressure point.

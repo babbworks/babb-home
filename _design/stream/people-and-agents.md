@@ -71,16 +71,16 @@ People and agents share one sentence, naming who, the verb and phase, the object
 ### Open questions
 
 #### How is an approval tied to exactly what it approved?
-{: data-state="open"}
+{: data-state="open" data-from="approval"}
 
 Citing an address names a proposal precisely. Binding also its resource limits and the state it assumed needs a richer reference, and a rule for what happens when that state has moved.
 
 #### How do independent organisations reconcile?
-{: data-state="open"}
+{: data-state="open" data-from="distinctions"}
 
 Separate logs need causal references, partial views, receipts, reservations and a way to hold conflicting claims. The single-log fold is a foundation within one scope.
 
 #### How can people contest a record about them?
-{: data-state="open"}
+{: data-state="open" data-from="distinctions"}
 
 Disagreement, correction, consent and access boundaries are named as part of usefulness. Corrections append and refer back, which preserves the disputed claim as well as the answer to it. How sensitive evidence is protected while remaining contestable is not settled.

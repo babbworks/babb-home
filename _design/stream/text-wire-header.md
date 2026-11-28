@@ -74,6 +74,8 @@ $$
 $$
 {: #short-header data-kind="math" data-name="Short header, 30 bits" data-from="text-capacity"}
 
+When the short header's last bit is set, five more characters follow, carrying the kind of absence for each of four roles, a dictionary index and check bits:
+
 $$
 \underbrace{4 \times 3}_{\text{absence kinds}} + \underbrace{12}_{\text{dictionary index}} + \underbrace{6}_{\text{check}} = 30
 $$
@@ -105,16 +107,16 @@ Either must remain canonical, filterable without decoding the payload, typed in 
 ### Open questions
 
 #### What happens when the time difference overflows?
-{: data-state="open"}
+{: data-state="open" data-from="short-header"}
 
 Twelve bits cover about 68 minutes at one second per unit. Rejecting, saturating, wrapping, extending the header, writing an absolute time in the payload or opening a new segment each trade width against simplicity.
 
 #### How does a header announce its version?
-{: data-state="open"}
+{: data-state="open" data-from="short-header"}
 
 There is no version field. Reserving bits costs capacity in every header; relying on log-level declaration saves the bits and makes a header meaningless out of context.
 
 #### Which control-character grid is right?
-{: data-state="open"}
+{: data-state="open" data-from="control-rule"}
 
 Three existing definitions disagree about positions, slot counts and the room left for a control's identity. They must be reconciled, with ASCII meanings restored, before wire framing is built.

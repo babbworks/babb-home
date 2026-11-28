@@ -38,7 +38,7 @@
     item.append(body);
     const foot = make('p', 'logic-links');
     if (element.from.length) {
-      foot.append('Builds on ');
+      foot.append(element.kind === 'question' ? 'About ' : 'Builds on ');
       element.from.forEach(id => {
         const link = make('button', 'logic-from', byId.get(id).name); link.type = 'button';
         link.addEventListener('click', () => {

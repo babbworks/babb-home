@@ -144,7 +144,7 @@ That example comes from the reference trial and uses its earlier letter-and-acti
 ### Open questions
 
 #### Where do implementation limits belong?
-{: data-state="open"}
+{: data-state="open" data-from="canonical,primitives"}
 
 Building version 1 raised limits the page does not mention, such as integer size and nesting depth. A second reader built from the page alone would have to choose its own, which makes this a question about what a kernel should say.
 
@@ -153,16 +153,16 @@ Building version 1 raised limits the page does not mention, such as integer size
 - **Declare them implementation-defined.** Keeps the page short and gives up agreement at the edges.
 
 #### Which characters are spaces?
-{: data-state="open"}
+{: data-state="open" data-from="line"}
 
 Version 1 rejects any Unicode whitespace or control character in an object. The set of such characters is defined by Unicode, not by the descriptor. Listing the excluded code points fixes behaviour across Unicode versions at the cost of length. Restricting objects to ASCII is simplest and excludes names in most writing systems.
 
 #### How will other spellings be framed on the wire?
-{: data-state="open"}
+{: data-state="open" data-from="line"}
 
 Existing device specifications define the control-character grid in three different ways, and these must be reconciled before wire framing is chosen.
 
 #### What replaces SHA-256?
-{: data-state="open"}
+{: data-state="open" data-from="primitives"}
 
 The recommended default is SHA-256 with a rule in the kernel allowing a later hash to be introduced by AMEND. The descriptor writes hashes as `sha256`, so the mechanics of that transition remain to be specified.

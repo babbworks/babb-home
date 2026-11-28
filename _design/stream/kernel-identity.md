@@ -74,11 +74,11 @@ Two implementations that pass the same cases agree on what a valid log is. The c
 ### Open questions
 
 #### How does a running log move to a new kernel?
-{: data-state="open"}
+{: data-state="open" data-from="identity"}
 
 The overview proposes that the kernel changes by an AMEND from root authority taking effect at the next segment, with old segments always read under the kernel they name. The descriptor says that a different byte is a different kernel, and the conformance logs refuse an unknown one. How a reader holding several kernels recognises an authorised succession is not written down in the descriptor.
 
 #### Is the page sufficient on its own?
-{: data-state="open"}
+{: data-state="open" data-from="core-rules"}
 
 The size test asks for a reader written from the page alone. A second implementation run against the conformance logs is listed as future work for version 1. Writing one is the way to find what the page assumes, as the parser differences in [the grammar section](#entry-grammar-where-the-page-and-version-1-differ) suggest.

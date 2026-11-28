@@ -84,8 +84,8 @@
     "rules": [
       "Mark an element with one line directly under its block: {: #id data-kind=\"math\" data-name=\"Short name\" data-from=\"other-id\"}",
       "data-from lists what the element builds on; leave it out for a primitive. Same section: the id. Another section: <section-id>-<id>. Only published sections may be named.",
-      "Every #### heading under ### Open questions is a question element. Give it {: data-state=\"open\"}.",
-      "Optional: data-version, data-state, data-issue (GitHub issue number), data-notes (note ids, comma separated). An element otherwise inherits its section.",
+      "Every #### heading under ### Open questions is a question element. Give it {: data-state=\"open\" data-from=\"id\"}, naming what it is about.",
+      "Optional: data-version, data-state, data-issue (GitHub issue number), data-notes (note ids, comma separated). An element otherwise inherits its subsection's marks, then its section's. A subsection with its own data-version replaces both labels.",
       "A definition is a marked paragraph; a grammar element is a marked code block; logic is a marked statement of a rule or derivation."
     ]
   },

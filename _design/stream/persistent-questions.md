@@ -62,21 +62,21 @@ A test would need to show that a claim holds, not only that an example works. Ex
 ### Open questions
 
 #### What stays fixed?
-{: data-state="open"}
+{: data-state="open" data-from="kernel-identity-core-rules"}
 
 Every guarantee depends on something a reader must already have. A small fixed kernel is easy to audit and slow to change. A reader that learns its vocabulary changes easily and moves trust into activation and governance.
 
 #### Does one vocabulary cover real work?
-{: data-state="open"}
+{: data-state="open" data-from="verbs-and-phases-type-space"}
 
 The central bet is that people, machines and agents can be recorded in one grammar. The proposed tests are to map outside domains and to build an application purely as a view. Failure would show as domain dialects multiplying until no shared view can compare them.
 
 #### Is the economy real for readers?
-{: data-state="open"}
+{: data-state="open" data-from="relativity-of-data-entry-cost"}
 
 Byte savings are shown in trial. Tokens, parse cost, human review and recovery from error are the costs that matter to people and agents, and cost per accepted outcome is the proposed measure.
 
 #### What does a record establish about the world?
-{: data-state="open"}
+{: data-state="open" data-from="people-and-agents-distinctions"}
 
 Acceptance shows that an entry met the rules, not that it is true. Which claims need witnesses, signatures or confirmation by another party, and how disagreement is kept visible, bear on everything built above the log.
