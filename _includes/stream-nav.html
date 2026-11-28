@@ -1,0 +1,5 @@
+<nav class="stream-nav" aria-label="Stream navigation">
+  <a class="stream-nav-title" href="{{ '/standards/stream/' | relative_url }}"><span class="stream-status-dots" aria-label="Unreleased standard in development"><i></i><i></i></span>Stream</a>
+  <a href="{{ '/about/' | relative_url }}">About</a>
+  <details class="stream-nav-menu"><summary>Products &amp; standards</summary><div class="stream-nav-dropdown"><a href="{{ '/products/' | relative_url }}">All products</a><a href="{{ '/standards/' | relative_url }}">All standards</a>{% for item in site.data.catalog.items %}<a href="{{ item.path | relative_url }}">{{ item.name }}</a>{% endfor %}</div></details>
+</nav>

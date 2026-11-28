@@ -145,3 +145,11 @@ items:
     code_url: https://github.com/babbworks/workpads-standard
     docs_url: /workpads/standard.html
     section_pages: false
+
+  - id: stream
+    name: Stream
+    family: standard
+    kind: Standard
+    status: In development · unreleased
+    path: /standards/stream/
+    summary: A Babb standard in development.
