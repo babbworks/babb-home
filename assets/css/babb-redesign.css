@@ -254,7 +254,7 @@ body.babb-redesign:not(.stream-page) > .sysbar #clock { color:#111; }
 .stream-nav-dropdown summary, .stream-nav-separator { color:#000; }
 .stream-nav-dropdown.is-empty summary { opacity:1; }
 [data-elsewhere] > summary svg { transition:filter .18s ease; }
-[data-elsewhere] > summary:hover svg,[data-elsewhere] > summary:focus-visible svg { filter:drop-shadow(0 0 3px #0007); }
+[data-elsewhere]:not([open]) > summary svg,[data-elsewhere] > summary:hover svg,[data-elsewhere] > summary:focus-visible svg { filter:drop-shadow(0 0 3px #f2cf58aa); }
 [data-elsewhere] > summary:hover,[data-elsewhere] > summary:focus-visible { transform:scale(1.12); }
 [data-elsewhere] > summary { transition:transform .18s ease; }
 .stream-nav-dropdown:not([open]) summary svg { animation:elsewhere-spin 12s linear infinite; }
