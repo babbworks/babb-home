@@ -183,6 +183,36 @@
     }
   }
   let activeArticlePath='',positionSaveTimer;
+  function appendProvenance(article, path) {
+    let posts, relations;
+    try {
+      posts = JSON.parse(document.getElementById('stream-notes-fallback')?.textContent || '[]');
+      relations = JSON.parse(document.getElementById('stream-notes-relations')?.textContent || '[]') || [];
+    } catch { return; }
+    const current = posts.find(post => post.telegraph_path === path);
+    if (!current) return;
+    const credits = current.contribution_evidence || [];
+    const edges = relations.filter(edge => edge.from === current.id || edge.to === current.id);
+    if (!credits.length && !edges.length) return;
+    const section = document.createElement('section'), heading = document.createElement('h2');
+    heading.textContent = 'Provenance and related notes'; section.append(heading);
+    credits.forEach(credit => {
+      const p = document.createElement('p'), a = document.createElement('a');
+      p.textContent = `${credit.name}: ${credit.role}. `;
+      try { const url = new URL(credit.url); if (url.protocol === 'https:') { a.href = url.href; a.textContent = 'Evidence'; p.append(a); } } catch {}
+      section.append(p);
+    });
+    edges.forEach(edge => {
+      const other = posts.find(post => post.id === (edge.from === current.id ? edge.to : edge.from));
+      if (!other || !pathOk(other.telegraph_path)) return;
+      const p = document.createElement('p'), a = document.createElement('a'), evidence = document.createElement('a');
+      p.textContent = edge.from === current.id ? `${edge.type.replaceAll('-', ' ')}: ` : `Referenced by (${edge.type.replaceAll('-', ' ')}): `;
+      a.href = '#' + encodeURIComponent(other.telegraph_path); a.textContent = other.title; p.append(a);
+      try { const url = new URL(edge.evidence.url); if (url.protocol === 'https:') { evidence.href = url.href; evidence.textContent = 'Evidence'; p.append(' · ', evidence, ' — ', edge.evidence.note); } } catch {}
+      section.append(p);
+    });
+    article.append(section);
+  }
   addEventListener('scroll',()=>{clearTimeout(positionSaveTimer);if(!activeArticlePath||article.hidden)return;positionSaveTimer=setTimeout(async()=>{try{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(activeArticlePath);request.onsuccess=()=>{if(request.result)store.put({...request.result,scrollTop:Math.max(0,Math.round(window.scrollY))});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch{}},250);},{passive:true});
   async function load() {
     activeArticlePath='';loading.hidden = false; loader.replaceChildren(); say(`${section}   connecting to Telegraph`);
@@ -197,7 +227,7 @@
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
         const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); await decorateSavedHighlights(body,path); article.append(body);const resumeAt=new URLSearchParams(location.search).get('reader')==='highlights'?0:await recordArticleVisit(currentPost,path,page.title);activeArticlePath=path;
-        const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; article.append(back); indexView.hidden = true; article.hidden = false; window.scrollTo({ top: resumeAt, behavior: 'instant' }); say('ready    article assembled');
+        appendProvenance(article, path); const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; article.append(back); indexView.hidden = true; article.hidden = false; window.scrollTo({ top: resumeAt, behavior: 'instant' }); say('ready    article assembled');
       } else {
         activeArticlePath='';article.hidden = true; indexView.hidden = false; say('index    loading latest notes');
         let page;

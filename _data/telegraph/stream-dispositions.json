@@ -1,0 +1,186 @@
+{
+  "docs/creation/HANDOVER.md": {
+    "action": "hold",
+    "reason": "Contains historical operational instructions or links described as private; use an appropriately sourced adaptation if needed."
+  },
+  "docs/creation/LINEAGE.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/creation/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/creation/analysis/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/creation/lineage/lineage.json": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/lineage/lineage.py": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/process/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/creation/process/probes/Cargo.lock": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/process/probes/Cargo.toml": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/process/probes/finite_seed_enumerator.py": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/process/probes/seed_transition_probe.py": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/process/probes/src/main.rs": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/creation/review/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/kernel-model/DIAGRAMS.md": {
+    "action": "link-only",
+    "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+  },
+  "docs/kernel-model/DIGEST.md": {
+    "action": "hold",
+    "reason": "Contains historical operational instructions or links described as private; use an appropriately sourced adaptation if needed."
+  },
+  "docs/kernel-model/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/kernel-model/test/corpus.json": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/kernel-model/test/demo.json": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/kernel-model/test/gen.mjs": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/kernel-model/test/model.py": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/kernel-model/test/test_books.py": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/kernel-model/test/test_roundtrip.py": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "docs/loom/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/overview/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/overview/current-design-vision.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "docs/overview/interface/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "docs/overview/interface/now-agent-operator.dc.html": {
+    "action": "link-only",
+    "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+  },
+  "docs/overview/interface/the-64-acts.dc.html": {
+    "action": "link-only",
+    "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+  },
+  "docs/overview/one-log.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "docs/overview/stream-overview.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "docs/overview/the-log-and-the-books.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "docs/overview/the-relativity-of-data.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "spec/conformance/01-minimal/seg-000001.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/02-sealed/seg-000001.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/02-sealed/seg-000002.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/03-tampered/seg-000001.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/03-tampered/seg-000002.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/04-not-canonical/seg-000001.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/05-unknown-kernel/seg-000001.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/06-broken-chain/seg-000001.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/06-broken-chain/seg-000002.log": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/EXPECTED": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/conformance/README.md": {
+    "action": "link-only",
+    "reason": "Repository navigation or maintained register; link from relevant notes."
+  },
+  "spec/kernel.descriptor": {
+    "action": "source-data",
+    "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
+  },
+  "spec/loom/LOOM-PACK-FORMAT.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "spec/loom/LOOM-RUN-FORM.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing dated design or format document; preserve its original status."
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "path": "One-Log-kernel-packs-logs-and-caches-November-2026-11-28",
+  "url": "https://telegra.ph/One-Log-kernel-packs-logs-and-caches-November-2026-11-28",
+  "title": "One Log: kernel, packs, logs and caches (November 2026)",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "log,kernel,packs,overview"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/one-log.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "Exported from the shareable document of the same name, 2026-11-24. Written 2026-11-23 as a one-page summary for a technical investor."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "One append-only log records every act by people, machines and AI agents, including what each act consumed. Every application is a function of that log. Four parts, one fixed and three built on it, replace the separate databases, file formats and integrations that work tracking, metering and accounting run on today."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Architecture"
+      },
+      "children": [
+        "Architecture"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "flowchart LR\n  P[Packs<br/>setup and apps] -- adopted --> L[Log<br/>the only truth]\n  L -- read by --> V[Views<br/>pure functions]\n  V -- saved to --> C[Caches<br/>disposable]\n  V -. published results, signed .-> L\n  K[Kernel<br/>fixed, one page] -- defines how every entry is read --> L\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Packs set the log up. Views read it, caches speed them up, and only published results flow back in as signed entries."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-parts"
+      },
+      "children": [
+        "The parts"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Kernel."
+              ]
+            },
+            " One page of fixed rules: the entry grammar, a canonical byte form, a hash chain for seals, and eight bootstrap verbs (create, bind, grant, revoke, amend, open, commit, acknowledge). It is named by its hash in the log's first entry. Anyone can write a reader that checks a log's structure and seals from the kernel alone."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Log."
+              ]
+            },
+            " The only authoritative store. It is append-only, sealed and addressed by position. Each entry is one act: time, a one-byte type (a 6-bit universal verb plus a 2-bit phase), an object, and amounts. Declarations, prices, permissions and the vocabulary itself are entries too, so the frame every fact was recorded in can be rebuilt exactly."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Packs."
+              ]
+            },
+            " Hashed bundles of declarations, adopted with a single entry: units, accounts, resource pools, local profiles, prices and views. Packs stack (standard, domain, organisation) and can be shared across many logs. A pack is how a log is set up and how an application is installed."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Views."
+              ]
+            },
+            " Pure functions of the log, declared with their inputs, code hash and presentation. Entry forms come from the vocabulary, menus from declared objects, and screens from views, so the application is composed from the log. A result is identified by (view, parameters, log position). It enters the record only when someone publishes it as an attributed estimate."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Caches."
+              ]
+            },
+            " Saved view results and indexes kept for speed. They are disposable, checked against seals, and rebuilt on demand."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-it-matters"
+      },
+      "children": [
+        "Why it matters"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Allotment is the scarce decision."
+              ]
+            },
+            " Time, energy and compute are limited for factories, farms and AI agents alike. This log records what each act consumed, balanced by unit like a ledger, so the overhead between recorded steps shows up as a stated remainder."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "One format instead of many."
+              ]
+            },
+            " A task board, a timesheet, a meter export, an agent trace and a ledger become views over one history. A new application is a new function, not a new store to integrate."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Small by construction."
+              ]
+            },
+            " Context is stated once, at the widest scope where it holds, so an entry carries only what is new. A meter reading drops from 110 bytes to 4, and a mixed workload shrinks by about half, while staying readable."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Verifiable."
+              ]
+            },
+            " Seals chain every segment, and published figures name the view, parameters and log position they came from. Any number can be recomputed and checked."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Evidence-and-next"
+      },
+      "children": [
+        "Evidence and next"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Demonstrated in a reference trial (34 tests passing):"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "safe retries and receipts;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "gap detection and late entries;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "overlapping intervals;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "per-transaction balance;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "corrections that never erase;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "rebuilding all state from the log alone;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "tamper detection;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "lossless round trips between the readable and compact forms."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The incumbent tooling, tested on the same data, merged two overlapping shifts into one and silently dropped a third."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Unproven:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "token and native processing cost for AI readers;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "whether 64 verbs cover domains beyond those tried;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "the pack and view runtime."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Next:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Write the one-page kernel."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Build a pack runtime with pure, declared views."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Measure tokens for each form."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Run one full domain (a farm or an agent fleet) end to end as packs and views only."
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

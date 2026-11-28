@@ -19,7 +19,28 @@
     "series_order": 1,
     "content_hash": "0bbedc5935649ba3010814f886a38ebaba147ec56ad5ea0ec0087db676ff0475",
     "snapshot_at": "2026-11-28T07:17:41.719774+00:00",
-    "word_count": 786
+    "word_count": 786,
+    "source_path": "docs/creation/analysis/01-origin.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/01-origin.md",
+    "source_sha256": "07019d026669389449c5e7aaed010073033e16ce8f2762ad8ae8f6e571af76e8",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/01-origin.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/01-origin.md",
+        "sha256": "07019d026669389449c5e7aaed010073033e16ce8f2762ad8ae8f6e571af76e8"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-4b45fd99b163",
@@ -41,7 +62,28 @@
     "series_order": 2,
     "content_hash": "b4a3f4f489a1763a69dafb1ffa35ee3203d7e06128effa5fafd77568201021ea",
     "snapshot_at": "2026-11-28T07:17:43.570026+00:00",
-    "word_count": 575
+    "word_count": 575,
+    "source_path": "docs/creation/analysis/02-journal-draft-and-trial.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/02-journal-draft-and-trial.md",
+    "source_sha256": "c83a59466607aa981749e0a44b7f1779971c21ca8208747c63cddc5c36576217",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/02-journal-draft-and-trial.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/02-journal-draft-and-trial.md",
+        "sha256": "c83a59466607aa981749e0a44b7f1779971c21ca8208747c63cddc5c36576217"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-637a84d3f3f3",
@@ -63,7 +105,28 @@
     "series_order": 3,
     "content_hash": "b58a3f58caa08e5194f0507fb15f46d5ce585706c814c49487b9337d798a7eb2",
     "snapshot_at": "2026-11-28T07:17:45.678637+00:00",
-    "word_count": 1080
+    "word_count": 1080,
+    "source_path": "docs/creation/analysis/03-the-act-and-the-byte-budget.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/03-the-act-and-the-byte-budget.md",
+    "source_sha256": "2bf3714bb38d979d19af8284dd67712af8377e8809485277fc9566347354c875",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/03-the-act-and-the-byte-budget.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/03-the-act-and-the-byte-budget.md",
+        "sha256": "2bf3714bb38d979d19af8284dd67712af8377e8809485277fc9566347354c875"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-ddf6e38434ec",
@@ -85,7 +148,28 @@
     "series_order": 4,
     "content_hash": "120f1cf1bc6e7c9d84446dfe7e394e8865876280420847347e87185cc6954679",
     "snapshot_at": "2026-11-28T07:17:47.766257+00:00",
-    "word_count": 717
+    "word_count": 717,
+    "source_path": "docs/creation/analysis/04-verbs-as-the-type.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/04-verbs-as-the-type.md",
+    "source_sha256": "1f8617c276da3be3560e79fd6ef0baa6f4847d249341e58eec6703c1b89a204f",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/04-verbs-as-the-type.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/04-verbs-as-the-type.md",
+        "sha256": "1f8617c276da3be3560e79fd6ef0baa6f4847d249341e58eec6703c1b89a204f"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-541025d88f8f",
@@ -107,7 +191,28 @@
     "series_order": 5,
     "content_hash": "35a66b22f918a97c8dd603854667c3b249187581dfedf669030dc274fc2f1791",
     "snapshot_at": "2026-11-28T07:17:49.920036+00:00",
-    "word_count": 829
+    "word_count": 829,
+    "source_path": "docs/creation/analysis/05-lineage-concepts-bundy-to-pacioli.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/05-lineage-concepts-bundy-to-pacioli.md",
+    "source_sha256": "66ce55c6fa82f849c9fd3e38f3b3e5fe3bc5b697c72fdf376ff37d4ae86bedb6",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/05-lineage-concepts-bundy-to-pacioli.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/05-lineage-concepts-bundy-to-pacioli.md",
+        "sha256": "66ce55c6fa82f849c9fd3e38f3b3e5fe3bc5b697c72fdf376ff37d4ae86bedb6"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-ed212698decf",
@@ -129,7 +234,28 @@
     "series_order": 6,
     "content_hash": "360fb96da98d67431f419067d6f5936c73129c3ca76caed11cdec7cef2c68d7d",
     "snapshot_at": "2026-11-28T07:17:52.057065+00:00",
-    "word_count": 940
+    "word_count": 940,
+    "source_path": "docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+    "source_sha256": "06cebe88155067dcc82b4bc4110d7d76190278493d51da78ced0488fdaa13400",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+        "sha256": "06cebe88155067dcc82b4bc4110d7d76190278493d51da78ced0488fdaa13400"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-e5c6dbf6da1e",
@@ -151,7 +277,28 @@
     "series_order": 7,
     "content_hash": "d44531e6f5afe029fe5e97dd8ba8ab7e6da7ce9ec56859464096e15e2ffb104c",
     "snapshot_at": "2026-11-28T07:17:58.926708+00:00",
-    "word_count": 449
+    "word_count": 449,
+    "source_path": "docs/creation/analysis/07-traceability.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/07-traceability.md",
+    "source_sha256": "b3c592675df4781c96b15b2609d13b933e2a10fa1d2377e8e2bf1be6c06bfe4d",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/07-traceability.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/07-traceability.md",
+        "sha256": "b3c592675df4781c96b15b2609d13b933e2a10fa1d2377e8e2bf1be6c06bfe4d"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-556892304ba1",
@@ -173,7 +320,28 @@
     "series_order": 8,
     "content_hash": "b17ff6ce600123068f46f9c1b1252306bc1766e445c09b32c580a56256dc0786",
     "snapshot_at": "2026-11-28T07:18:01.013920+00:00",
-    "word_count": 686
+    "word_count": 686,
+    "source_path": "docs/creation/analysis/08-single-letters-and-profiles.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/08-single-letters-and-profiles.md",
+    "source_sha256": "6c3a5f86cdca7ae2d4c792cbcf9271ff34a7f07fbcf4e8bcf75cbe9734f18c6b",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/08-single-letters-and-profiles.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/08-single-letters-and-profiles.md",
+        "sha256": "6c3a5f86cdca7ae2d4c792cbcf9271ff34a7f07fbcf4e8bcf75cbe9734f18c6b"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-3e6dc3df3cad",
@@ -195,7 +363,28 @@
     "series_order": 9,
     "content_hash": "60f0492035aa1a20c0eced0e8e835b8690bee856db029fa5224076e68175dc29",
     "snapshot_at": "2026-11-28T07:18:03.112549+00:00",
-    "word_count": 941
+    "word_count": 941,
+    "source_path": "docs/creation/analysis/09-ascii-and-control-characters.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/09-ascii-and-control-characters.md",
+    "source_sha256": "95200c669ff2b10a740727c5e1365a7bd05b843a6be63f640019267da918cc6e",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/09-ascii-and-control-characters.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/09-ascii-and-control-characters.md",
+        "sha256": "95200c669ff2b10a740727c5e1365a7bd05b843a6be63f640019267da918cc6e"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-6b9279e669e2",
@@ -217,7 +406,28 @@
     "series_order": 10,
     "content_hash": "c357471eb97f701db6f4e71a526b7f6e887f3532b575477e42fb4c2bd0e8fa40",
     "snapshot_at": "2026-11-28T07:18:04.997114+00:00",
-    "word_count": 462
+    "word_count": 462,
+    "source_path": "docs/creation/analysis/10-verbs-and-phases.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/10-verbs-and-phases.md",
+    "source_sha256": "6723306b12679d1acb69cbef8b2aba2be2fc2c2884107adcaff9404d826085bb",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/10-verbs-and-phases.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/10-verbs-and-phases.md",
+        "sha256": "6723306b12679d1acb69cbef8b2aba2be2fc2c2884107adcaff9404d826085bb"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-f2bc16e4ee04",
@@ -239,7 +449,28 @@
     "series_order": 11,
     "content_hash": "b53443ea780a00dafa5f09e06a6a710a43722c6c7e91e04e05d2213ab19db942",
     "snapshot_at": "2026-11-28T07:18:06.973742+00:00",
-    "word_count": 784
+    "word_count": 784,
+    "source_path": "docs/creation/analysis/11-formulas.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/11-formulas.md",
+    "source_sha256": "2e97fdc1bd22173bd5b6198ac43768015603e6b0c5bb1d21c3db16826c9dbd22",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/11-formulas.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/11-formulas.md",
+        "sha256": "2e97fdc1bd22173bd5b6198ac43768015603e6b0c5bb1d21c3db16826c9dbd22"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-587c819c1056",
@@ -261,7 +492,28 @@
     "series_order": 12,
     "content_hash": "8800d1e84f7272f97490a8b47eb7aca46e18d37dfc2cd5998d7ba55504af36ff",
     "snapshot_at": "2026-11-28T07:18:08.924177+00:00",
-    "word_count": 662
+    "word_count": 662,
+    "source_path": "docs/creation/analysis/12-the-books.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/12-the-books.md",
+    "source_sha256": "57641a5b7721a617b0545ad6a051c5bb7e98746d88a0f9a9c2632ca5168e5beb",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/12-the-books.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/12-the-books.md",
+        "sha256": "57641a5b7721a617b0545ad6a051c5bb7e98746d88a0f9a9c2632ca5168e5beb"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-5e6d62334e4a",
@@ -283,7 +535,28 @@
     "series_order": 13,
     "content_hash": "0e2c003ce1d1c6eb3feb44e0a5a0cdc8d7d89024b6b5367a24601de72062150d",
     "snapshot_at": "2026-11-28T07:18:41.126021+00:00",
-    "word_count": 516
+    "word_count": 516,
+    "source_path": "docs/creation/analysis/13-relativity-of-data.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/13-relativity-of-data.md",
+    "source_sha256": "45d9e5ebd75b28f54a4b943d5b950a8ab968c25997f53aebb0f00abbae883591",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/13-relativity-of-data.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/13-relativity-of-data.md",
+        "sha256": "45d9e5ebd75b28f54a4b943d5b950a8ab968c25997f53aebb0f00abbae883591"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-666df50d77a5",
@@ -305,7 +578,28 @@
     "series_order": 14,
     "content_hash": "431512667ae50fe561fd98dff9d1ca8c1b7850adae73443bedb6c84b40d6caa7",
     "snapshot_at": "2026-11-28T07:18:43.194061+00:00",
-    "word_count": 1111
+    "word_count": 1111,
+    "source_path": "docs/creation/analysis/14-everything-is-an-entry.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/14-everything-is-an-entry.md",
+    "source_sha256": "980d8f676872221cca549ac324f452f609532f0b317d95384cdfceaaf7de0117",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/14-everything-is-an-entry.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/14-everything-is-an-entry.md",
+        "sha256": "980d8f676872221cca549ac324f452f609532f0b317d95384cdfceaaf7de0117"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-ef2e79cccb00",
@@ -327,7 +621,28 @@
     "series_order": 15,
     "content_hash": "409b5122571c4910b0ea9b4366dea4947c44444bbf248f9b755b25109722c2b4",
     "snapshot_at": "2026-11-28T07:18:45.219788+00:00",
-    "word_count": 747
+    "word_count": 747,
+    "source_path": "docs/creation/analysis/15-language-choice.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/15-language-choice.md",
+    "source_sha256": "22578da575bd237f516a958f133578988d6bfc3246a357a1dc2c0a06a530f1bb",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/15-language-choice.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/15-language-choice.md",
+        "sha256": "22578da575bd237f516a958f133578988d6bfc3246a357a1dc2c0a06a530f1bb"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-763628c1f593",
@@ -349,7 +664,28 @@
     "series_order": 16,
     "content_hash": "5daafd5d0dcb41b0c9239dbdb77474ad724ed935db8441b4109f301ec83b4bdf",
     "snapshot_at": "2026-11-28T07:18:47.362959+00:00",
-    "word_count": 521
+    "word_count": 521,
+    "source_path": "docs/creation/analysis/16-first-implementation.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/16-first-implementation.md",
+    "source_sha256": "d89348dd20d1856655b573e1ad4ccd4327710a5b51514d3ca03e214bd1631858",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/16-first-implementation.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/16-first-implementation.md",
+        "sha256": "d89348dd20d1856655b573e1ad4ccd4327710a5b51514d3ca03e214bd1631858"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-5adeb677f33d",
@@ -371,7 +707,28 @@
     "series_order": 17,
     "content_hash": "d797345d64a00d8d1b50aba5807058c8ed42c99eede3071f15530b42bb6729c2",
     "snapshot_at": "2026-11-28T07:18:49.367410+00:00",
-    "word_count": 658
+    "word_count": 658,
+    "source_path": "docs/creation/analysis/17-interface-design.md",
+    "source_revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+    "source_url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/17-interface-design.md",
+    "source_sha256": "a0888fa7645f560d5ded6e7073e2d2ac167b4da7b84a7a3629e80c9974524366",
+    "publication_kind": "verbatim",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/analysis/17-interface-design.md",
+        "revision": "47091f25fc1f2b7168800b773883e66b0c46ab40",
+        "url": "https://github.com/babbworks/stream/blob/47091f25fc1f2b7168800b773883e66b0c46ab40/docs/creation/analysis/17-interface-design.md",
+        "sha256": "a0888fa7645f560d5ded6e7073e2d2ac167b4da7b84a7a3629e80c9974524366"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
   },
   {
     "id": "bn-10620ee37532",
@@ -394,10 +751,26 @@
     "source_path": "docs/creation/review/01-structured-reading.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/01-structured-reading.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "d4b0bba6ea6c576cac3f1028ac6252b8cfaf84788a67feef16c2932bc8c146e0",
-    "content_hash": "ceca80e0616211fce56ab70b8c9c33cd89b0f0588a315174e13085123a6e3aa9",
-    "snapshot_at": "2026-11-28T20:59:46.697757+00:00"
+    "content_hash": "5e532e4144c3836658c5983ac76fe3ec84cf8d62dffa322a892070b6bf13b3b9",
+    "snapshot_at": "2026-11-28T22:44:38.723545+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/01-structured-reading.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/01-structured-reading.md",
+        "sha256": "d4b0bba6ea6c576cac3f1028ac6252b8cfaf84788a67feef16c2932bc8c146e0"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "d4b0bba6ea6c576cac3f1028ac6252b8cfaf84788a67feef16c2932bc8c146e0",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-1bcf13da9c6b",
@@ -421,10 +794,26 @@
     "source_path": "docs/creation/review/02-model-map-and-repository.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/02-model-map-and-repository.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "0347cc5f1fc204072322efb5064d895de8e41c1d06fd8924436bd01d171c5f02",
-    "content_hash": "9a2121d0af8acaad11d4fdff997709dc93a30d554c7db248c00495e7db645777",
-    "snapshot_at": "2026-11-28T21:00:45.681185+00:00"
+    "content_hash": "e6c8bad8d0b166fc5b7fd8fcafae427a50652528c6fbb508fb9af6123e6a2753",
+    "snapshot_at": "2026-11-28T22:44:39.967021+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/02-model-map-and-repository.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/02-model-map-and-repository.md",
+        "sha256": "0347cc5f1fc204072322efb5064d895de8e41c1d06fd8924436bd01d171c5f02"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "0347cc5f1fc204072322efb5064d895de8e41c1d06fd8924436bd01d171c5f02",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-8ed116060c2c",
@@ -448,10 +837,26 @@
     "source_path": "docs/creation/review/03-claims-evidence-questions.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/03-claims-evidence-questions.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "b4058c0a5e48b8e7e2374a048f6ec1c9097f3b22db16efb2f1f96b8c892cad65",
-    "content_hash": "4dae402cce5d48807a2aad1c0a14a7343d755d4398290bb2f2739499dab1b16b",
-    "snapshot_at": "2026-11-28T21:00:47.910860+00:00"
+    "content_hash": "74f8b9a6211dbf8cc12c8c6cc5bde007955275ecccd1bbd106c3ae27e3d74907",
+    "snapshot_at": "2026-11-28T22:44:41.260455+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/03-claims-evidence-questions.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/03-claims-evidence-questions.md",
+        "sha256": "b4058c0a5e48b8e7e2374a048f6ec1c9097f3b22db16efb2f1f96b8c892cad65"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "b4058c0a5e48b8e7e2374a048f6ec1c9097f3b22db16efb2f1f96b8c892cad65",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-5776387cc251",
@@ -475,10 +880,26 @@
     "source_path": "docs/creation/review/04-originality-criticality-and-equation.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/04-originality-criticality-and-equation.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "a3e71530cda7b52cee828a112ac2e3460de29f8b588263adaa676550719c69b2",
-    "content_hash": "35c8688e3b4375ab5fa044b692aab711f27d23dbf436b6dfe2c5a5dc3409f804",
-    "snapshot_at": "2026-11-28T21:00:50.086781+00:00"
+    "content_hash": "c649cdb3c8fa3f12ba5bc971eba928591d248599d221331c654bf7a8a01591c5",
+    "snapshot_at": "2026-11-28T22:44:42.686537+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/04-originality-criticality-and-equation.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/04-originality-criticality-and-equation.md",
+        "sha256": "a3e71530cda7b52cee828a112ac2e3460de29f8b588263adaa676550719c69b2"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "a3e71530cda7b52cee828a112ac2e3460de29f8b588263adaa676550719c69b2",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-08f95d35aa34",
@@ -502,10 +923,26 @@
     "source_path": "docs/creation/review/05-foundations-and-minimal-bootstrap.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/05-foundations-and-minimal-bootstrap.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "aa87da9a92bcef036b33619b6c52d96a845c934b09a15b174dee6cbb4247f94a",
-    "content_hash": "78e2b32c570c1d3f01df4d379637ed3b0973a2dc23ec5407d314b62c6b494d12",
-    "snapshot_at": "2026-11-28T21:00:52.267215+00:00"
+    "content_hash": "1593afaa9454e77ee748af7cfaf46a51bbe8d927e821ccf5362bc3a37fb2c692",
+    "snapshot_at": "2026-11-28T22:44:44.091436+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/05-foundations-and-minimal-bootstrap.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/05-foundations-and-minimal-bootstrap.md",
+        "sha256": "aa87da9a92bcef036b33619b6c52d96a845c934b09a15b174dee6cbb4247f94a"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "aa87da9a92bcef036b33619b6c52d96a845c934b09a15b174dee6cbb4247f94a",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-7fdcfb859f66",
@@ -529,10 +966,26 @@
     "source_path": "docs/creation/review/06-spencer-browns-paradox-and-stream.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/06-spencer-browns-paradox-and-stream.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "8d15caf29c87609f842cc44f56bd9badf5384ad4ad19c429276f2f537e4dd264",
-    "content_hash": "4ad78c65872d8ee6775ca721778e8a76746ee192f087a92c4a26946138e8ffbb",
-    "snapshot_at": "2026-11-28T21:00:54.416882+00:00"
+    "content_hash": "b4396b2e2c161ce59e0ec8f04f718b9d45f3aba6bb7fb8009b94e59cb91761c8",
+    "snapshot_at": "2026-11-28T22:44:45.511599+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/06-spencer-browns-paradox-and-stream.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/06-spencer-browns-paradox-and-stream.md",
+        "sha256": "8d15caf29c87609f842cc44f56bd9badf5384ad4ad19c429276f2f537e4dd264"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "8d15caf29c87609f842cc44f56bd9badf5384ad4ad19c429276f2f537e4dd264",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-c503e859ef33",
@@ -556,10 +1009,26 @@
     "source_path": "docs/creation/review/07-conceptual-notes-for-assemble.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/07-conceptual-notes-for-assemble.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "ea13c5efb7ec6bbee160a6451195fbf295dd5004e65aeb21d22e47dc8264ee08",
-    "content_hash": "af077c181cd865a0a368fcf769706746580680471d4701e0b9d6168cc37ce190",
-    "snapshot_at": "2026-11-28T21:00:56.564349+00:00"
+    "content_hash": "c436c2ea3d3f92ca6abec3ffc91ad599e742fdebc31895d5549ae4838fefbc81",
+    "snapshot_at": "2026-11-28T22:44:47.010039+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/07-conceptual-notes-for-assemble.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/07-conceptual-notes-for-assemble.md",
+        "sha256": "ea13c5efb7ec6bbee160a6451195fbf295dd5004e65aeb21d22e47dc8264ee08"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "ea13c5efb7ec6bbee160a6451195fbf295dd5004e65aeb21d22e47dc8264ee08",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-36372878d06a",
@@ -583,10 +1052,26 @@
     "source_path": "docs/creation/review/08-relations-as-operators-first-formal-attempt.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/08-relations-as-operators-first-formal-attempt.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "d2b4979d156652b3ae8f58dfb085b649088cb82412c8ff6a1e91180519877ff2",
-    "content_hash": "033197c1883caedcc5ceebfdd7c93d96c4314b5b490d599e9d744c4b02e08dfd",
-    "snapshot_at": "2026-11-28T21:00:58.786353+00:00"
+    "content_hash": "d3a96a4df438c8bb2215234294dba90a9ddc18939abec98e8bbca3fc995d498f",
+    "snapshot_at": "2026-11-28T22:44:48.483476+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/08-relations-as-operators-first-formal-attempt.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/08-relations-as-operators-first-formal-attempt.md",
+        "sha256": "d2b4979d156652b3ae8f58dfb085b649088cb82412c8ff6a1e91180519877ff2"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "d2b4979d156652b3ae8f58dfb085b649088cb82412c8ff6a1e91180519877ff2",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-bd0c8209d8c5",
@@ -610,10 +1095,26 @@
     "source_path": "docs/creation/review/09-mov-register-machine-as-relational-seed.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/09-mov-register-machine-as-relational-seed.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "206944292f777e772c5022c56c6906aa06dbf85b2e197f687aa67e81f3202ee8",
-    "content_hash": "edbbbfd9bc23adeb114f489637f7ded859a5421bb19320f38b73d6d12bb8481d",
-    "snapshot_at": "2026-11-28T21:01:00.877876+00:00"
+    "content_hash": "6756d5849b521501caa906cb6d952c8bed9359b5f28483186665c6a85bfd9f26",
+    "snapshot_at": "2026-11-28T22:44:49.822008+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/09-mov-register-machine-as-relational-seed.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/09-mov-register-machine-as-relational-seed.md",
+        "sha256": "206944292f777e772c5022c56c6906aa06dbf85b2e197f687aa67e81f3202ee8"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "206944292f777e772c5022c56c6906aa06dbf85b2e197f687aa67e81f3202ee8",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-b8a5ba1cf3a6",
@@ -637,10 +1138,26 @@
     "source_path": "docs/creation/review/10-response-to-grok-review.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/10-response-to-grok-review.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "0fc319943e3020039fab1cdf1e3303edd469380a7cd9f468de5601287ad22f0e",
-    "content_hash": "56c655ac0c73cc982b9222c6786fbd1fc14816213c4b51a20add466ad1238239",
-    "snapshot_at": "2026-11-28T21:01:02.973391+00:00"
+    "content_hash": "7e08735844d92d11400c624dd1d35c6763cdb11fe7777ba204aed8aa94fba61d",
+    "snapshot_at": "2026-11-28T22:44:51.109263+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/10-response-to-grok-review.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/10-response-to-grok-review.md",
+        "sha256": "0fc319943e3020039fab1cdf1e3303edd469380a7cd9f468de5601287ad22f0e"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "0fc319943e3020039fab1cdf1e3303edd469380a7cd9f468de5601287ad22f0e",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-991bd9b748ff",
@@ -664,10 +1181,26 @@
     "source_path": "docs/creation/review/11-audit-of-integrated-achievement-assessment.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/11-audit-of-integrated-achievement-assessment.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "c53f063422ffca667a531a69de4c05843e540924f2eb7de57c3785d3e9b32d17",
-    "content_hash": "54d5e57e76aff1a0b597086c91b61ec22d05584adaae0a6c59cb83a61b750184",
-    "snapshot_at": "2026-11-28T21:01:05.251521+00:00"
+    "content_hash": "4ac3f944f564b110815698b40901e577a6182c389a9be35334e6c377a420f2f4",
+    "snapshot_at": "2026-11-28T22:44:52.519629+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/11-audit-of-integrated-achievement-assessment.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/11-audit-of-integrated-achievement-assessment.md",
+        "sha256": "c53f063422ffca667a531a69de4c05843e540924f2eb7de57c3785d3e9b32d17"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "c53f063422ffca667a531a69de4c05843e540924f2eb7de57c3785d3e9b32d17",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-7ec0a8e43efa",
@@ -691,10 +1224,26 @@
     "source_path": "docs/creation/review/12-codeable-unfolding-kernel-plan.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/12-codeable-unfolding-kernel-plan.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "3078132088c71f353b550efa7905c620f6cbb4a73a16bbbc9b9bd4767198b4a3",
-    "content_hash": "2264d85116cc1c30f4a90f3021abb39cf6a8f5abf30c7758d3216f660ae9c514",
-    "snapshot_at": "2026-11-28T21:01:07.944268+00:00"
+    "content_hash": "2f52c55ca99108396a3c452596932ba5e6b91ffd60f62b288c2d8673063ceb3a",
+    "snapshot_at": "2026-11-28T22:44:54.023440+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/12-codeable-unfolding-kernel-plan.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/12-codeable-unfolding-kernel-plan.md",
+        "sha256": "3078132088c71f353b550efa7905c620f6cbb4a73a16bbbc9b9bd4767198b4a3"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "3078132088c71f353b550efa7905c620f6cbb4a73a16bbbc9b9bd4767198b4a3",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-73d9c236e846",
@@ -718,10 +1267,26 @@
     "source_path": "docs/creation/review/13-web-interface-design-guidance-input.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/13-web-interface-design-guidance-input.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "ddfaf385ff0a23f189b7abc51ddc206caf36c75cc0ccaa237e3ae5b5268b1367",
-    "content_hash": "c3f30e8281d1fb8119cc4ac0d1f1e26dbcdb2423f06814f2dc99e59fd424dfcb",
-    "snapshot_at": "2026-11-28T21:01:10.882943+00:00"
+    "content_hash": "52b30fe4f9f51b8b11c0676f9bd2b01b953eac366621703cc90d9050e7802c1b",
+    "snapshot_at": "2026-11-28T22:44:55.337640+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/13-web-interface-design-guidance-input.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/13-web-interface-design-guidance-input.md",
+        "sha256": "ddfaf385ff0a23f189b7abc51ddc206caf36c75cc0ccaa237e3ae5b5268b1367"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "ddfaf385ff0a23f189b7abc51ddc206caf36c75cc0ccaa237e3ae5b5268b1367",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-894935e6692f",
@@ -745,10 +1310,26 @@
     "source_path": "docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "a5e3195c54adaf690c2e65e4dc5ab96570a85c60fc96887d9f9177398d38e097",
-    "content_hash": "2fbcfc00cce9c6ad3b0694ef4c00a2cefee0f47f8390208d3656325a0f101d2d",
-    "snapshot_at": "2026-11-28T21:01:13.211578+00:00"
+    "content_hash": "d53280398f8b2979e3c8ed3d913f7c6ffcda6ff839bdb8266154d336de215f6c",
+    "snapshot_at": "2026-11-28T22:44:56.646522+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
+        "sha256": "a5e3195c54adaf690c2e65e4dc5ab96570a85c60fc96887d9f9177398d38e097"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "a5e3195c54adaf690c2e65e4dc5ab96570a85c60fc96887d9f9177398d38e097",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-0f3d95eacaac",
@@ -772,10 +1353,26 @@
     "source_path": "docs/creation/review/15-candidate-seed-language-and-activation.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/15-candidate-seed-language-and-activation.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "977183181d372de8a890c4fea5272fa21eef0c976d96484fb3577667ead6bcd5",
-    "content_hash": "e5cec4256655575b0c40fef631fabacde8566d492ae31035be930e0cd9983634",
-    "snapshot_at": "2026-11-28T21:01:15.688204+00:00"
+    "content_hash": "f1a621bde6e0a1dc4b94bed9f99884e0746894e078fc20c28d5be8ae8f26dcd8",
+    "snapshot_at": "2026-11-28T22:44:58.425460+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/15-candidate-seed-language-and-activation.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/15-candidate-seed-language-and-activation.md",
+        "sha256": "977183181d372de8a890c4fea5272fa21eef0c976d96484fb3577667ead6bcd5"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "977183181d372de8a890c4fea5272fa21eef0c976d96484fb3577667ead6bcd5",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-a5dbae28a31f",
@@ -799,10 +1396,26 @@
     "source_path": "docs/creation/review/16-foundational-design-synthesis.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/16-foundational-design-synthesis.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "0c53290e422fc4bbf4c3567c13be91950e2113e6e2fca4d44905e903e4b807a4",
-    "content_hash": "bb2a82df037c4e9a442a87180be4f465f31dc98727149d07f02d60a3b16f1046",
-    "snapshot_at": "2026-11-28T21:01:18.841379+00:00"
+    "content_hash": "771cc6131d56709fac96ea226644757e6861a2cc2e1dadabb588feabc83401e5",
+    "snapshot_at": "2026-11-28T22:44:59.967445+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/16-foundational-design-synthesis.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/16-foundational-design-synthesis.md",
+        "sha256": "0c53290e422fc4bbf4c3567c13be91950e2113e6e2fca4d44905e903e4b807a4"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21769-94a8-7d02-89ee-0a7944a65220",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "0c53290e422fc4bbf4c3567c13be91950e2113e6e2fca4d44905e903e4b807a4",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-9073211ab2a9",
@@ -826,10 +1439,26 @@
     "source_path": "docs/creation/review/17-conversation-coverage-and-open-obligations.md",
     "source_revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
     "source_url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/17-conversation-coverage-and-open-obligations.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "c268009c6e84b72b6515fbb93c5dedc90bc8bacef6d74e89af0309a6af060050",
-    "content_hash": "314972719aad1ba5c3ac7ae2b6691a900d744209bbb8b2451aa045d55415893f",
-    "snapshot_at": "2026-11-28T21:01:21.447343+00:00"
+    "content_hash": "0293c0693535415230de6b363fecfb8fe819bc46eb38c8d4800020a9423040d3",
+    "snapshot_at": "2026-11-28T22:45:01.447065+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+        "revision": "940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a",
+        "url": "https://github.com/babbworks/stream/blob/940df9d07c3469e4b1a8a3cbc827e8c0b7ecc91a/docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+        "sha256": "c268009c6e84b72b6515fbb93c5dedc90bc8bacef6d74e89af0309a6af060050"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21769-94a8-7d02-89ee-0a7944a65220",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "c268009c6e84b72b6515fbb93c5dedc90bc8bacef6d74e89af0309a6af060050",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-62ce6866f0d2",
@@ -851,12 +1480,35 @@
     "series": "review",
     "series_order": 18,
     "source_path": "docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "ceea3938680270d55a24a9075d46b3e573198aa0534cbf0381d9b9b826b9ceba",
-    "content_hash": "ac5908975e73bf7f1168bf2a723c7a07ed9120dfbc51050439c10b258bb92bc4",
-    "snapshot_at": "2026-11-28T21:03:07.374444+00:00",
+    "content_hash": "7e0ba99cb8d08c1fe2cdd66e2edd725bf9920f19506cff8495cf721136441209",
+    "snapshot_at": "2026-11-28T22:45:02.884654+00:00",
     "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
-    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md"
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
+        "sha256": "ceea3938680270d55a24a9075d46b3e573198aa0534cbf0381d9b9b826b9ceba"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Sonnet 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/ab7e458897842570ddcc04476524f08e2d289c53"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "ceea3938680270d55a24a9075d46b3e573198aa0534cbf0381d9b9b826b9ceba",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-6c25ff933c94",
@@ -878,12 +1530,35 @@
     "series": "review",
     "series_order": 19,
     "source_path": "docs/creation/review/18-seed-reduction-against-the-transcript.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "14747f090c2d4a068932e4a7e5597e24ac8d952e0a30cdd5825442ccb225e92a",
-    "content_hash": "f6617f21b5d632101383db07cabaef9e5ffcb1cfba264ccf0605ac4abeaf9e6d",
-    "snapshot_at": "2026-11-28T21:03:09.736421+00:00",
+    "content_hash": "f439028e12f0434ff3737340b388c91e10cbcf6c290072e881dab4475857160c",
+    "snapshot_at": "2026-11-28T22:45:04.287006+00:00",
     "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
-    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/18-seed-reduction-against-the-transcript.md"
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/18-seed-reduction-against-the-transcript.md",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/18-seed-reduction-against-the-transcript.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/18-seed-reduction-against-the-transcript.md",
+        "sha256": "14747f090c2d4a068932e4a7e5597e24ac8d952e0a30cdd5825442ccb225e92a"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Sonnet 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/ab7e458897842570ddcc04476524f08e2d289c53"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "14747f090c2d4a068932e4a7e5597e24ac8d952e0a30cdd5825442ccb225e92a",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-b70de1719e66",
@@ -905,12 +1580,35 @@
     "series": "review",
     "series_order": 20,
     "source_path": "docs/creation/review/19-generative-world-model-and-matrix.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "source_sha256": "18995fde7b8c96fced980f55a3a7ebf432c34290fdf9efa0172a9f05c53699c5",
-    "content_hash": "b402a20cfe2265c1f009eaff26234953a4e0da97d1c7c1e80fbe4cdd5aeea561",
-    "snapshot_at": "2026-11-28T21:03:12.367343+00:00",
+    "content_hash": "c96ee1bc874122815c8ef0dde074e9b4b2545888a17dbe2aa929e4c9c9aec27e",
+    "snapshot_at": "2026-11-28T22:45:05.826688+00:00",
     "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
-    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/19-generative-world-model-and-matrix.md"
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/19-generative-world-model-and-matrix.md",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/review/19-generative-world-model-and-matrix.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/19-generative-world-model-and-matrix.md",
+        "sha256": "18995fde7b8c96fced980f55a3a7ebf432c34290fdf9efa0172a9f05c53699c5"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Sonnet 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/ab7e458897842570ddcc04476524f08e2d289c53"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    },
+    "post_source_sha256": "18995fde7b8c96fced980f55a3a7ebf432c34290fdf9efa0172a9f05c53699c5",
+    "publication_kind": "verbatim"
   },
   {
     "id": "bn-5b10ce54a0cf",
@@ -936,7 +1634,18 @@
     "creator": "AI service unspecified",
     "source_sha256": "df4820b9a329f36a67ed21882675d68984269fccf0d55fb012e244127675011c",
     "content_hash": "2f6ce4c303188f9032934f75064fe3bcbeece36a631515f2026765e36ca69460",
-    "snapshot_at": "2026-11-28T21:04:10.506703+00:00"
+    "snapshot_at": "2026-11-28T21:04:10.506703+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/compact-header/bitpack-header-draft-v0.1.md",
+        "revision": "88e523e036cd0ffaf11cee5c651edb348d7896c0",
+        "url": "https://github.com/babbworks/stream/blob/88e523e036cd0ffaf11cee5c651edb348d7896c0/docs/compact-header/bitpack-header-draft-v0.1.md",
+        "sha256": "df4820b9a329f36a67ed21882675d68984269fccf0d55fb012e244127675011c"
+      }
+    ],
+    "publication_kind": "verbatim",
+    "post_source_sha256": "df4820b9a329f36a67ed21882675d68984269fccf0d55fb012e244127675011c"
   },
   {
     "id": "bn-f1c223b3f50d",
@@ -962,7 +1671,18 @@
     "creator": "AI service unspecified",
     "source_sha256": "bc90831bd00e5f966f70ee2585dd3a4ea3cd0c199c82386219dcbe81ba5e47d2",
     "content_hash": "d61a3de235a8d88423356a936c79419973fa989300df448ddf307f4eaf87e074",
-    "snapshot_at": "2026-11-28T21:04:40.928203+00:00"
+    "snapshot_at": "2026-11-28T21:04:40.928203+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/compact-header/bitpack-header-test-vectors-v0.1.md",
+        "revision": "88e523e036cd0ffaf11cee5c651edb348d7896c0",
+        "url": "https://github.com/babbworks/stream/blob/88e523e036cd0ffaf11cee5c651edb348d7896c0/docs/compact-header/bitpack-header-test-vectors-v0.1.md",
+        "sha256": "bc90831bd00e5f966f70ee2585dd3a4ea3cd0c199c82386219dcbe81ba5e47d2"
+      }
+    ],
+    "publication_kind": "verbatim",
+    "post_source_sha256": "bc90831bd00e5f966f70ee2585dd3a4ea3cd0c199c82386219dcbe81ba5e47d2"
   },
   {
     "id": "bn-9251a9f97fc1",
@@ -989,7 +1709,30 @@
     "post_source_sha256": "804ecde2c830e05eca05213366b1fc55f3430307ce2f57420a58a5eb61bc61c1",
     "source_sha256": "1199a1db861ef1fe986f926f91f857a4e5290c47c51de35485b70afb4ea39b79",
     "content_hash": "17d9d72fce3e4f8c6653403cbc37569941fe107950d822f18749752ab37af480",
-    "snapshot_at": "2026-11-28T21:12:18.249356+00:00"
+    "snapshot_at": "2026-11-28T21:12:18.249356+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/kernel-model/OVERVIEW.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/OVERVIEW.md",
+        "sha256": "1199a1db861ef1fe986f926f91f857a4e5290c47c51de35485b70afb4ea39b79"
+      },
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/kernel-model/README.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/README.md",
+        "sha256": "242a896fb39c88e50a709cfe72c28bb3905114840ab37a84f4fff0c8c4014ceb"
+      },
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/overview/current-design-vision.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/current-design-vision.md",
+        "sha256": "6539f6d93430bca7411816b6010194649c4b37c3dbe8b92c5acb8f3fb238afdc"
+      }
+    ]
   },
   {
     "id": "bn-cf7725b9dd86",
@@ -1016,7 +1759,37 @@
     "post_source_sha256": "3a2a5fc058075d88f2c031065f1756fb52243f5125157897faf61ba891b86289",
     "source_sha256": "bf8fd2d58828921bf73f3ae64a6e077344fa4acf91c29702a30f1ca776dc8dab",
     "content_hash": "9cfaf2b08e01e7eed7c7eb6df3a137c1eec5542c8c6c8a5a9c2feb624624b277",
-    "snapshot_at": "2026-11-28T21:12:20.508841+00:00"
+    "snapshot_at": "2026-11-28T21:12:20.508841+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/loom/LOOM-DESIGN-v0.1.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/loom/LOOM-DESIGN-v0.1.md",
+        "sha256": "bf8fd2d58828921bf73f3ae64a6e077344fa4acf91c29702a30f1ca776dc8dab"
+      },
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/loom/README.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/loom/README.md",
+        "sha256": "3e539e0df8e6fc6c5aacbd79f7bfe2acf21aeb65d23516528dc310c329792111"
+      },
+      {
+        "repository": "babbworks/stream",
+        "path": "spec/loom/LOOM-PACK-FORMAT.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-PACK-FORMAT.md",
+        "sha256": "38ee001a8b44d0e3c04144c639301b574de6e849f8d17af28b63298e8c94b0b0"
+      },
+      {
+        "repository": "babbworks/stream",
+        "path": "spec/loom/LOOM-RUN-FORM.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-RUN-FORM.md",
+        "sha256": "940e6565df05afbfde8dc0185c6c22195836ee65871d5d5d4b10134883598f8b"
+      }
+    ]
   },
   {
     "id": "bn-2842478ecee1",
@@ -1038,12 +1811,33 @@
     "source_path": "docs/creation/process/2026-11-26-seed-boundary.md",
     "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
     "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/2026-11-26-seed-boundary.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "publication_kind": "verbatim",
     "post_source_sha256": "198935cd909e6190e53a8c67a12b66558462c729687f5c4c2d528ec2c8d7d945",
     "source_sha256": "198935cd909e6190e53a8c67a12b66558462c729687f5c4c2d528ec2c8d7d945",
-    "content_hash": "18c76d522def63bcc2765cd9e6a5ae15594a55d123280d9bc8fa7e85af9c11f7",
-    "snapshot_at": "2026-11-28T21:13:53.769033+00:00"
+    "content_hash": "35b9d22cfd24040bee873b1f76e3cc7678d8b6081bc2f11e913ff97512582c7b",
+    "snapshot_at": "2026-11-28T22:50:59.712161+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/process/2026-11-26-seed-boundary.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/2026-11-26-seed-boundary.md",
+        "sha256": "198935cd909e6190e53a8c67a12b66558462c729687f5c4c2d528ec2c8d7d945"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Sonnet 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/ab7e458897842570ddcc04476524f08e2d289c53"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    }
   },
   {
     "id": "bn-92190147b0d5",
@@ -1065,12 +1859,33 @@
     "source_path": "docs/creation/process/2026-11-27-finite-seed-model.md",
     "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
     "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/2026-11-27-finite-seed-model.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "publication_kind": "verbatim",
     "post_source_sha256": "6282da27bd79b2da517d84ffd1d08b62b5a5fedbfff8825569e3c14279aa213a",
     "source_sha256": "6282da27bd79b2da517d84ffd1d08b62b5a5fedbfff8825569e3c14279aa213a",
-    "content_hash": "5989d54d04eebc8084961aabf7903137eafea3aad25b5fde9e487d0524375549",
-    "snapshot_at": "2026-11-28T21:13:56.067999+00:00"
+    "content_hash": "5d94b7e7ba0f77dcd0cd9dd700ac7fcaeb749047f58c63408d96d6fa6834792d",
+    "snapshot_at": "2026-11-28T22:51:00.988405+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/process/2026-11-27-finite-seed-model.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/2026-11-27-finite-seed-model.md",
+        "sha256": "6282da27bd79b2da517d84ffd1d08b62b5a5fedbfff8825569e3c14279aa213a"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Sonnet 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/ab7e458897842570ddcc04476524f08e2d289c53"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    }
   },
   {
     "id": "bn-fe781e40dbbe",
@@ -1092,12 +1907,33 @@
     "source_path": "docs/creation/process/seed-workbook.md",
     "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
     "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/seed-workbook.md",
-    "creator": "AI service unspecified",
+    "creator": "OpenAI Codex",
     "publication_kind": "verbatim",
     "post_source_sha256": "1e624df6488f9a430e5c4b5c2d6e7e88e86fda3c7aff6f634083e9b72ac9603c",
     "source_sha256": "1e624df6488f9a430e5c4b5c2d6e7e88e86fda3c7aff6f634083e9b72ac9603c",
-    "content_hash": "f8675be24d81f5c2d8dbd102ea38a2c1d988e15953be1aa03acca87b6f4307f8",
-    "snapshot_at": "2026-11-28T21:13:58.384745+00:00"
+    "content_hash": "991ddc2a480120ee64bf519a56e755d9d76566688fdfef294b0a5a690d01164e",
+    "snapshot_at": "2026-11-28T22:51:02.258688+00:00",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/creation/process/seed-workbook.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/process/seed-workbook.md",
+        "sha256": "1e624df6488f9a430e5c4b5c2d6e7e88e86fda3c7aff6f634083e9b72ac9603c"
+      }
+    ],
+    "contribution_evidence": [
+      {
+        "name": "Claude Sonnet 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/ab7e458897842570ddcc04476524f08e2d289c53"
+      }
+    ],
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21585-25c7-72b0-ad79-260f82c6a817",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    }
   },
   {
     "id": "bn-d395c5929d71",
@@ -1140,5 +1976,304 @@
     "word_count": 796,
     "content_hash": "4426ef081a733a0b4113588be75b95f9a0cfd2b7d5e031e13b9057fa9474cc91",
     "snapshot_at": "2026-11-28T20:31:52.281403+00:00"
+  },
+  {
+    "id": "bn-e3d81cc6d342",
+    "title": "Stream current design vision (26 November 2026)",
+    "excerpt": "A dated design synthesis distinguishing proposed directions from implemented behavior.",
+    "section": "stream",
+    "category": "editorial",
+    "tags": [
+      "foundations",
+      "architecture",
+      "design-vision",
+      "proposal"
+    ],
+    "date": "2026-11-26",
+    "telegraph_path": "Stream-current-design-vision-26-November-2026-11-28",
+    "telegraph_url": "https://telegra.ph/Stream-current-design-vision-26-November-2026-11-28",
+    "status": "live",
+    "word_count": 1459,
+    "source_path": "docs/overview/current-design-vision.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/current-design-vision.md",
+    "creator": "OpenAI Codex",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "6539f6d93430bca7411816b6010194649c4b37c3dbe8b92c5acb8f3fb238afdc",
+    "source_sha256": "6539f6d93430bca7411816b6010194649c4b37c3dbe8b92c5acb8f3fb238afdc",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/overview/current-design-vision.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/current-design-vision.md",
+        "sha256": "6539f6d93430bca7411816b6010194649c4b37c3dbe8b92c5acb8f3fb238afdc"
+      }
+    ],
+    "content_hash": "62ce9bb677c35f6771eb79c2b2afe6fef66babad0866b8cec2734fe93b8d8e4a",
+    "snapshot_at": "2026-11-28T22:45:07.389678+00:00",
+    "creator_evidence": {
+      "kind": "local-session",
+      "session_id": "01a21769-94a8-7d02-89ee-0a7944a65220",
+      "note": "Session records the agent creating this source file; later changes may have other contributors."
+    }
+  },
+  {
+    "id": "bn-4a8c4171dedd",
+    "title": "One Log: kernel, packs, logs and caches (November 2026)",
+    "excerpt": "A dated introductory summary of the Stream design.",
+    "section": "stream",
+    "category": "editorial",
+    "tags": [
+      "log",
+      "kernel",
+      "packs",
+      "overview"
+    ],
+    "date": "2026-11-23",
+    "telegraph_path": "One-Log-kernel-packs-logs-and-caches-November-2026-11-28",
+    "telegraph_url": "https://telegra.ph/One-Log-kernel-packs-logs-and-caches-November-2026-11-28",
+    "status": "live",
+    "word_count": 686,
+    "source_path": "docs/overview/one-log.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/one-log.md",
+    "creator": "AI service unspecified",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "5ab7eca516f1bbb1f8337d3da73528443720fc2091f2212a8667bd733e26f811",
+    "source_sha256": "5ab7eca516f1bbb1f8337d3da73528443720fc2091f2212a8667bd733e26f811",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/overview/one-log.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/one-log.md",
+        "sha256": "5ab7eca516f1bbb1f8337d3da73528443720fc2091f2212a8667bd733e26f811"
+      }
+    ],
+    "content_hash": "47f4df766b5e6b4d40e36d209f05ad632aa60d6ec88f50be0275f0a0152b8725",
+    "snapshot_at": "2026-11-28T22:42:07.498969+00:00",
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
+  },
+  {
+    "id": "bn-2e13fef087c7",
+    "title": "Stream overview (November 2026)",
+    "excerpt": "The dated overview of Stream, its design and open questions.",
+    "section": "stream",
+    "category": "editorial",
+    "tags": [
+      "overview",
+      "log",
+      "architecture",
+      "design"
+    ],
+    "date": "2026-11-23",
+    "telegraph_path": "Stream-overview-November-2026-11-28",
+    "telegraph_url": "https://telegra.ph/Stream-overview-November-2026-11-28",
+    "status": "live",
+    "word_count": 6683,
+    "source_path": "docs/overview/stream-overview.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/stream-overview.md",
+    "creator": "AI service unspecified",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "8bb449752737b8f83991d4a033226be2dac8141006bd626fa3934f70e13021e9",
+    "source_sha256": "8bb449752737b8f83991d4a033226be2dac8141006bd626fa3934f70e13021e9",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/overview/stream-overview.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/stream-overview.md",
+        "sha256": "8bb449752737b8f83991d4a033226be2dac8141006bd626fa3934f70e13021e9"
+      }
+    ],
+    "content_hash": "995c2930da314d1d667684773f10c6c11f63b7e2ea9053976424e6aa46d5d938",
+    "snapshot_at": "2026-11-28T22:42:10.350467+00:00",
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
+  },
+  {
+    "id": "bn-aaf64321bd0c",
+    "title": "The Log and the Books: one record of work (November 2026)",
+    "excerpt": "A dated explanation of records of work and resource accounting.",
+    "section": "stream",
+    "category": "editorial",
+    "tags": [
+      "log",
+      "books",
+      "accounting",
+      "resources"
+    ],
+    "date": "2026-11-23",
+    "telegraph_path": "The-Log-and-the-Books-one-record-of-work-November-2026-11-28",
+    "telegraph_url": "https://telegra.ph/The-Log-and-the-Books-one-record-of-work-November-2026-11-28",
+    "status": "live",
+    "word_count": 1871,
+    "source_path": "docs/overview/the-log-and-the-books.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/the-log-and-the-books.md",
+    "creator": "AI service unspecified",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "37c9c4c04cdb3fc21b5ade47e6bbdd27cbceb217da56869a29eb131739d7396b",
+    "source_sha256": "37c9c4c04cdb3fc21b5ade47e6bbdd27cbceb217da56869a29eb131739d7396b",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/overview/the-log-and-the-books.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/the-log-and-the-books.md",
+        "sha256": "37c9c4c04cdb3fc21b5ade47e6bbdd27cbceb217da56869a29eb131739d7396b"
+      }
+    ],
+    "content_hash": "4504681a935f8e050976243823f225d7e0f14e57266839bc4498d6ea8ad3287e",
+    "snapshot_at": "2026-11-28T22:42:12.824264+00:00",
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
+  },
+  {
+    "id": "bn-2d34d64bce01",
+    "title": "The Relativity of Data (November 2026)",
+    "excerpt": "A dated account of Stream postulates and proposed tests.",
+    "section": "stream",
+    "category": "research",
+    "tags": [
+      "data-relativity",
+      "frames",
+      "invariants",
+      "evidence"
+    ],
+    "date": "2026-11-23",
+    "telegraph_path": "The-Relativity-of-Data-November-2026-11-28",
+    "telegraph_url": "https://telegra.ph/The-Relativity-of-Data-November-2026-11-28",
+    "status": "live",
+    "word_count": 808,
+    "source_path": "docs/overview/the-relativity-of-data.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/the-relativity-of-data.md",
+    "creator": "AI service unspecified",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "267506a977b75dbf508ce4e7bf63889db35a8ba46d71f07dd7456fc3894e1a74",
+    "source_sha256": "267506a977b75dbf508ce4e7bf63889db35a8ba46d71f07dd7456fc3894e1a74",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/overview/the-relativity-of-data.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/the-relativity-of-data.md",
+        "sha256": "267506a977b75dbf508ce4e7bf63889db35a8ba46d71f07dd7456fc3894e1a74"
+      }
+    ],
+    "content_hash": "7fac78602c83d7f4e76918a16349db34caa09a744021bb3fe8fdc1d55743d211",
+    "snapshot_at": "2026-11-28T22:42:15.273800+00:00",
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/47091f25fc1f2b7168800b773883e66b0c46ab40"
+      }
+    ]
+  },
+  {
+    "id": "bn-2e77f7ab16fc",
+    "title": "Loom pack format: PACK/1",
+    "excerpt": "The repository description of the pack format used by the proposed Loom design.",
+    "section": "stream",
+    "category": "research",
+    "tags": [
+      "loom",
+      "packs",
+      "format",
+      "specification"
+    ],
+    "date": "2026-11-24",
+    "telegraph_path": "Loom-pack-format-PACK1-11-28",
+    "telegraph_url": "https://telegra.ph/Loom-pack-format-PACK1-11-28",
+    "status": "live",
+    "word_count": 464,
+    "source_path": "spec/loom/LOOM-PACK-FORMAT.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-PACK-FORMAT.md",
+    "creator": "AI service unspecified",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "38ee001a8b44d0e3c04144c639301b574de6e849f8d17af28b63298e8c94b0b0",
+    "source_sha256": "38ee001a8b44d0e3c04144c639301b574de6e849f8d17af28b63298e8c94b0b0",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "spec/loom/LOOM-PACK-FORMAT.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-PACK-FORMAT.md",
+        "sha256": "38ee001a8b44d0e3c04144c639301b574de6e849f8d17af28b63298e8c94b0b0"
+      }
+    ],
+    "content_hash": "abf8d7975db219695396ac1d1af132ba00f2f655297212d7fc81f741c52a6740",
+    "snapshot_at": "2026-11-28T22:42:17.631747+00:00",
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/c9ec0789fc668da16c857e05d9c352eac276a493"
+      }
+    ]
+  },
+  {
+    "id": "bn-e8cce4fb7e65",
+    "title": "Loom run form",
+    "excerpt": "The repository description of the compact run form and its relationship to canonical entries.",
+    "section": "stream",
+    "category": "research",
+    "tags": [
+      "loom",
+      "encoding",
+      "run-form",
+      "specification"
+    ],
+    "date": "2026-11-24",
+    "telegraph_path": "Loom-run-form-11-28",
+    "telegraph_url": "https://telegra.ph/Loom-run-form-11-28",
+    "status": "live",
+    "word_count": 579,
+    "source_path": "spec/loom/LOOM-RUN-FORM.md",
+    "source_revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+    "source_url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-RUN-FORM.md",
+    "creator": "AI service unspecified",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "940e6565df05afbfde8dc0185c6c22195836ee65871d5d5d4b10134883598f8b",
+    "source_sha256": "940e6565df05afbfde8dc0185c6c22195836ee65871d5d5d4b10134883598f8b",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "spec/loom/LOOM-RUN-FORM.md",
+        "revision": "3fd0deb1cd649d9d08b620669a21a5c72b250f38",
+        "url": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/spec/loom/LOOM-RUN-FORM.md",
+        "sha256": "940e6565df05afbfde8dc0185c6c22195836ee65871d5d5d4b10134883598f8b"
+      }
+    ],
+    "content_hash": "ca3a665ead2d1d354118e96837a9fd4bdbb8546970e285c63197a2d8510f21d4",
+    "snapshot_at": "2026-11-28T22:42:20.156294+00:00",
+    "contribution_evidence": [
+      {
+        "name": "Claude Opus 5.5",
+        "role": "commit co-author; document authorship not independently established",
+        "url": "https://github.com/babbworks/stream/commit/c9ec0789fc668da16c857e05d9c352eac276a493"
+      }
+    ]
   }
 ]

@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,foundations,bootstrap,assumptions"
+        "review, foundations, bootstrap, assumptions"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/05-foundations-and-minimal-bootstrap.md"
           ]
         }
       ]

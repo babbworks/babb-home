@@ -1,0 +1,783 @@
+{
+  "path": "The-Log-and-the-Books-one-record-of-work-November-2026-11-28",
+  "url": "https://telegra.ph/The-Log-and-the-Books-one-record-of-work-November-2026-11-28",
+  "title": "The Log and the Books: one record of work (November 2026)",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "log,books,accounting,resources"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: AI service unspecified"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/the-log-and-the-books.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source document"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "em",
+          "children": [
+            "Exported from the shareable document of the same name, 2026-11-24. Written 2026-11-23. Two stray edits in the live document (a typed \"I’m\" and a paragraph split mid-word) are repaired here."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-idea"
+      },
+      "children": [
+        "The idea"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Every undertaking records its acts in one append-only ",
+        {
+          "tag": "strong",
+          "children": [
+            "Log"
+          ]
+        },
+        ". Everything else (balances, task boards, timelines, run traces, efficiency figures) is rebuilt from that Log and is never stored as the truth. This applies to a factory, a farm, a company or an AI agent."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The problem it solves."
+          ]
+        },
+        " Work runs on limited time, energy and compute, and demand on them keeps growing. The people running an undertaking need to see where those resources went: to keep output the same with less input, or to find spare capacity they could use to grow. Today that picture is spread across task trackers, time clocks, meters, invoices and logs that don't agree with each other."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "One record, many readings."
+          ]
+        },
+        " People, machines and agents all write small entries into the same Log. The ",
+        {
+          "tag": "strong",
+          "children": [
+            "Books"
+          ]
+        },
+        " hold the balances of everything that is spent, and they are worked out from the Log. So are every board, report and chart, which we call ",
+        {
+          "tag": "strong",
+          "children": [
+            "Views"
+          ]
+        },
+        ". If a View is lost, or its rules change, it is rebuilt from the same history."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The act."
+          ]
+        },
+        " Each entry describes an act, or one end of an act. An act answers:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "When,"
+              ]
+            },
+            " and by whose clock."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "What kind of act"
+              ]
+            },
+            " it was."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "On what:"
+              ]
+            },
+            " the machine, task, account or run it was directed at."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "How much,"
+              ]
+            },
+            " and drawn from where: the energy, compute, tokens, material or money it used."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "How it is known:"
+              ]
+            },
+            " measured, estimated, or claimed by a person."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Time is the envelope."
+          ]
+        },
+        " Time is the scarcest resource and the common measure of efficiency, but it doesn't add up the way spending does. Two tool calls running side by side for ten seconds took ten seconds, not twenty. Energy, compute, tokens, material and money ",
+        {
+          "tag": "em",
+          "children": [
+            "do"
+          ]
+        },
+        " add up, so they balance like accounts. The Log keeps both: the elapsed time of each act, and what it consumed. Comparing the two gives utilisation and parallelism directly."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Making-an-entry"
+      },
+      "children": [
+        "Making an entry"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An entry carries only what is new: when, which act, on what, and how much. Everything else is said once, at the widest level where it holds."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Say things once."
+          ]
+        },
+        " Meaning sits in layers, and each layer is stated only once:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Layer\", \"Holds\", \"Stated\"], [\"Codebook\", \"Verbs, phases, units and the rules for each kind\", \"once, for every system\"], [\"Register\", \"Machines, tasks, accounts, people, agents, pools\", \"once per thing\"], [\"Session\", \"Who is recording, by which clock, in which timezone\", \"once per session\"], [\"Run\", \"What a stretch of entries shares: actor, meter, cadence\", \"once per run\"], [\"Entry\", \"Time, act, object, amounts\", \"on every entry\"], [\"Notes\", \"Anything not yet foreseen, until it is promoted\", \"only when needed\"]]\nLayer | Holds | Stated\nCodebook | Verbs, phases, units and the rules for each kind | once, for every system\nRegister | Machines, tasks, accounts, people, agents, pools | once per thing\nSession | Who is recording, by which clock, in which timezone | once per session\nRun | What a stretch of entries shares: actor, meter, cadence | once per run\nEntry | Time, act, object, amounts | on every entry\nNotes | Anything not yet foreseen, until it is promoted | only when needed"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The higher a fact sits, the less it costs. A machine's name, stated once in the Register, is never repeated on the entries that mention the machine. A note that keeps recurring is promoted upward, so the load each entry carries shrinks over time."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Verbs and phases: one byte."
+          ]
+        },
+        " The kind of act is a verb from a shared list of 64, in eight blocks: System, Identity, Structural, Exchange, Work, Observe, Schedule, Learning. The verbs are universal, so an operator at a lathe, a pump and an AI agent doing comparable things use the same verb. A two-bit ",
+        {
+          "tag": "strong",
+          "children": [
+            "phase"
+          ]
+        },
+        " says where in the act the entry falls: an instant, the beginning, the end, or one sample in a series. A verb (6 bits) and a phase (2 bits) fit in one byte. Clocking on at a machine is ATTEND-begin. A model call is QUERY-begin and QUERY-end. A meter reading in a series is MEASURE-sample."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Profiles."
+          ]
+        },
+        " The familiar single letters (T for tasks, B for presence, F for state changes, D for derived signals, A for notes) become ",
+        {
+          "tag": "strong",
+          "children": [
+            "Profiles"
+          ]
+        },
+        ". A profile is a local dialect of a universal verb. It adds the rules that verb needs in this setting: how begin and end pair up, which details are required, what must stay private. New meaning goes into verbs first. A new letter is added only for a genuinely local set of rules."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "One entry, three spellings."
+          ]
+        },
+        " The same entry can be written three ways, and each decodes exactly to the others:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Readable line:"
+              ]
+            },
+            " one self-contained line per entry, for people, shell tools and history."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Run form:"
+              ]
+            },
+            " a header states what is shared, and each row then carries only what changes. A meter reading drops from about 110 bytes to 4 (",
+            {
+              "tag": "code",
+              "children": [
+                "38J"
+              ]
+            },
+            "), and a mixed day of work shrinks by about half. It stays readable by people, tools and AI models without unpacking."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Binary:"
+              ]
+            },
+            " packed bit fields for devices and the wire. A thousand readings fit in under 900 bytes."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "What every entry must be able to say:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"The entry must say\", \"Usually stated\"], [\"When, and by whose clock\", \"once per session\"], [\"Which act, and how it behaves when replayed\", \"in the Codebook\"], [\"On what: a declared object\", \"once, in the Register\"], [\"Which version it changed, when an object has several writers\", \"on the entry\"], [\"How much, and drawn from where\", \"amounts on the entry; the pool per run\"], [\"How it is known: measured, estimated or claimed\", \"by the verb and the run\"], [\"What class of resource did it: which model, machine or grade\", \"in the Register; on the entry only if it differed\"], [\"If derived: who derived it, how, and from what\", \"on the deriving entry\"]]\nThe entry must say | Usually stated\nWhen, and by whose clock | once per session\nWhich act, and how it behaves when replayed | in the Codebook\nOn what: a declared object | once, in the Register\nWhich version it changed, when an object has several writers | on the entry\nHow much, and drawn from where | amounts on the entry; the pool per run\nHow it is known: measured, estimated or claimed | by the verb and the run\nWhat class of resource did it: which model, machine or grade | in the Register; on the entry only if it differed\nIf derived: who derived it, how, and from what | on the deriving entry"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Books,-depth-and-trust"
+      },
+      "children": [
+        "Books, depth and trust"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The Books are worked out from the Log, never written into it. Entries record movements, and balances are computed."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "The Books."
+          ]
+        },
+        " Every quantity is a movement from one account to another, and each transaction balances on its own, per unit. If two errors arrive together in one upload, they don't cancel each other out. A run's energy, a tool call's compute and a customer's invoice are each balanced in their own unit. No entry restates a balance, which would cost bytes on every line. Instead, a ",
+        {
+          "tag": "strong",
+          "children": [
+            "Close"
+          ]
+        },
+        " seals each period with a fixed-size fingerprint (a hash) of all its balances. Anyone can replay the period and check that fingerprint. Saved balances exist only as caches outside the Log, to be dropped and rebuilt at will. A correction is a new entry that points to the one it replaces. Nothing is ever erased."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Depth."
+          ]
+        },
+        " One tool call hides hundreds of system actions, and those hide millions more, down to the processor's registers. No Log keeps all of that, and none needs to. Each stream declares how deep it records. Below that depth, the parent act's entry carries the totals, plus a count of the acts it did not record one by one. The gap between what a parent used and what its recorded children account for is stated as a remainder. In a trial agent task, every token was accounted for, while 2.5 CPU-seconds and about 55 joules fell between the recorded steps. That was the agent's own overhead, now visible as a number."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Views and named concepts."
+          ]
+        },
+        " Every report, board and chart is a View computed from the Log. Many carry the names of the people whose ideas they apply:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Bundy:"
+              ]
+            },
+            " worked intervals."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Frick:"
+              ]
+            },
+            " state changes."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Dey:"
+              ]
+            },
+            " continuous signals."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Pacioli:"
+              ]
+            },
+            " balances."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Erlang:"
+              ]
+            },
+            " queues and waiting."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Gantt:"
+              ]
+            },
+            " plan against actual."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Shewhart:"
+              ]
+            },
+            " quality and variation."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "There could be hundreds of these, and that is fine, because a View never changes the Log. Each one declares what it reads and how it computes. A few concepts go further and change how entries are made. Pacioli requires that every quantity balances. Bundy requires that the clock, not the worker, supplies the time. Babbage requires recording what class of resource did the work, so cheaper ways of doing it can be found. Lovelace requires that a View's result never becomes a fact: it enters the Log only as a signed estimate, naming who made it, how, and from what."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Text and wire."
+          ]
+        },
+        " The 95 printable ASCII characters are the alphabet for what the Log says. The 33 control characters, inherited from the teleprinter, are the grammar for sending, receiving and confirming entries:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "separators for segment, run, entry and field;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "ACK and NAK for receipts;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "SYN for clock sync;"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "XON and XOFF to pause and resume a device."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Control characters are used on the wire and in device frames, where one byte can replace a whole entry. They never appear in the readable Log, where they would be invisible and would break everyday tools."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Trust."
+          ]
+        },
+        " The Log is append-only and sealed in a chain, so any change to history can be detected. Every submission gets a receipt. A retry returns the original receipt, while two identical things that really happened twice stay two entries. Each recorder numbers its entries, so the Log can show what it never received. A recorder may write on another's behalf only with a grant: a host for its agents, for example, but never one operator for another."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-it-stands"
+      },
+      "children": [
+        "Where it stands"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The core design is agreed, and much of it already runs in a trial. Four questions are still open."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Agreed:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "One append-only Log. The Books and all Views are rebuilt from it."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Verbs from one shared list of 64, with Profiles as local dialects."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Objects, actors, units, pools and clocks declared once in the Register."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Each transaction balanced on its own. Movements, never balances. A Close by hash."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Corrections appended, never erased, for every kind of entry."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Declared recording depth, with stated remainders."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Three spellings of one entry, each decoding exactly to the others."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Control characters on the wire only."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Running in the trial."
+          ]
+        },
+        " Twenty-three conformance tests and eleven notation tests pass. They cover receipts and retries, gaps, late entries, overlapping punches, balanced postings, corrections, rebuilding from the Log alone, and sealing. In the same trial, today's tooling merged two operators' overlapping 20- and 40-minute shifts into a single 10-minute interval, and silently dropped a third operator's punch."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Still open:"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Should the phase be its own two-bit part of every entry's type, with paired verbs such as start/finish kept as one-off claims?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Should today's letters formally become Profiles that map onto the shared verbs?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] In the readable form, should a verb be spelled as a block letter and digit (exact), or as a short symbol (more readable)?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] When one operator is clocked on at two machines at once, should their hours be split between the machines, or flagged as counted twice?"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Every change from today's system is traced, term by term, to the exact line it changes in the current specifications."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

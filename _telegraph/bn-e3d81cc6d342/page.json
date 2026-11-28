@@ -1,0 +1,557 @@
+{
+  "path": "Stream-current-design-vision-26-November-2026-11-28",
+  "url": "https://telegra.ph/Stream-current-design-vision-26-November-2026-11-28",
+  "title": "Stream current design vision (26 November 2026)",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "foundations, architecture, design-vision, proposal"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: OpenAI Codex"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/current-design-vision.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/overview/current-design-vision.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Design synthesis, 2026-11-26. This describes the direction developed in the recent owner dialogue. It is a design reference, not a declaration that the existing Rust kernel implements the unfolding model or that every proposed construction is ratified."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "STREAM aims to provide a compact, durable record of work across people, agents, machines, and applications. The record preserves identities, relationships, authority, evidence, and resource effects. Applications and task contexts become views of an identified history, interpreted under explicit definitions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The current foundational direction is a small fixed reader that acquires executable vocabulary through recorded, checked, and authorized definitions. Later expressions become meaningful because earlier accepted expressions established the relationships and operations they invoke. The log can preserve both the work and the development of the rules used to interpret that work."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-remains-fixed-and-what-unfolds"
+      },
+      "children": [
+        "What remains fixed and what unfolds"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The reader begins with an explicit ability to read expressions, identify occurrences, resolve references, match typed operands, evaluate bounded rules, and commit accepted changes. These are genuine supplied capabilities. They are not created from literal nothing."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Within that machinery, definitions can acquire stable identities before activation. The reader can check a proposed definition using current knowledge, record an outcome, and activate it for later positions under the applicable governance rule."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "definition proposal -> check -> recorded result -> authorized activation\n                                                       |\n                                                       v\n                                      later expressions can invoke it\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The reader/kernel dialogue is this structured exchange. A separate autonomous kernel process is not required. Concepts such as principal, book, role, and grant may be represented through later definitions rather than native categories in the first interpreter."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An inactive definition, an active rule without matching premises, a derived conclusion, and an executed action are different states. A principal may become recognizable when identity evidence satisfies a rule; that classification does not automatically grant authority. Applicability does not automatically dispatch an external action."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Structure-and-change-supply-relational-meaning"
+      },
+      "children": [
+        "Structure and change supply relational meaning"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Enclosure is a candidate construction for primitive structure. If immediate parent relationships form a finite acyclic tree, strict containment is the nonempty ancestor relation. Transitivity follows from that construction. More general organizational membership requires its own declared topology."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Occurrence identity is distinct from equal shape, equal content, location, or label. A creation address can remain stable while an entity moves or is renamed. Two equal assertions can remain separate occurrences."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For membership m_B(x,S) in boundary B, an event from S to S' has signed effect:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "[\n\\delta_B(x,e)=m_B(x,S')-m_B(x,S).\n]"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Entry gives +1, exit gives -1, and unchanged membership gives zero. For an additive quantity event with effect vector delta_e and a selector b for disjoint accounts within B:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "[\n\\Delta_B(e)=b^{\\mathsf T}\\delta_e.\n]"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An internal transfer can be a loss at one endpoint, a gain at another, and zero net change within a containing boundary. This connects containment, directed effects, and the relativity of data through a calculable relationship."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The owner's original Pairs interpretation contributes past/future (",
+        {
+          "tag": "code",
+          "children": [
+            "<"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            ">"
+          ]
+        },
+        ") and gain/loss (",
+        {
+          "tag": "code",
+          "children": [
+            "+"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "-"
+          ]
+        },
+        "). The later implementation adds typed account relationships. Current obligations and future settlement remain distinct: a presently binding obligation is not merely hypothetical because its discharge lies ahead."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Four-relation-families-and-their-operands"
+      },
+      "children": [
+        "Four relation families and their operands"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Family\", \"Intended contribution\"], [\"IN\", \"Membership, containment, scope, and temporal participation\"], [\"IS\", \"Typed attributed claims, definitions, observations, and supersession\"], [\"MAY\", \"Authority for an authenticated actor to perform an operation within scope\"], [\"TO\", \"Directed effects and paired postings under declared quantity laws\"]]\nFamily | Intended contribution\nIN | Membership, containment, scope, and temporal participation\nIS | Typed attributed claims, definitions, observations, and supersession\nMAY | Authority for an authenticated actor to perform an operation within scope\nTO | Directed effects and paired postings under declared quantity laws"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "One candidate operation model is a guard G and update U:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "[\nS\\xrightarrow{e}S'\\iff G_e(S)\\land S'=U_e(S).\n]"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Composition can build richer operations from existing ones, with explicit preconditions, failure behavior, and effect boundaries. Conserved transfers have paired exact updates; copying information and delegating authority obey different typed rules."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The four proposed fact roles remain subject, object, kind, and measure. Their candidate computational interpretation is operands plus an interpretation and typed parameter. Full sufficiency for multiparty events, evidence, and atomic bundles is still a design obligation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-finite-language-can-support-an-expanding-vocabulary"
+      },
+      "children": [
+        "A finite language can support an expanding vocabulary"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The current ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/15-candidate-seed-language-and-activation.md",
+            "target": "_blank"
+          },
+          "children": [
+            "seed proposal"
+          ]
+        },
+        " uses eight forms: relation, rule, action, activate, invoke, fresh, emit, and retire. They are definition and execution machinery, not aliases for the eight bootstrap acts or the matrix's coordinates."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Inference may derive relationships among existing values but cannot automatically create fresh referents or manufacture an unbounded sequence of values. With a finite active domain and fixed predicate arities, positive inference reaches a finite closure. Accepted actions introduce new occurrences explicitly."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Guards use completed pre-state knowledge. Effects are staged atomically and checked against registered constraints. Refusals advance audit history without changing domain projections. An action cannot use a grant that it creates in that same invocation to satisfy its pre-state authority check."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Absence can support a conclusion only within an explicitly complete scope. Partial knowledge is not proof of absence. Evaluation limits, unknown evidence, false predicates, and explicit denial need distinct outcomes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-matrix-and-compact-encoding"
+      },
+      "children": [
+        "The matrix and compact encoding"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The 128-position model organizes context and operator coordinates. The later proposed stored fact type has six bits:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "relation 2 | direction 1 | modality 1 | phase 2\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Frame/world, sign/substance, and self/other are proposed derived context coordinates. Their deterministic recovery remains to be established for the supported domain. Including two phase bits with the seven full position bits describes a nine-bit semantic coordinate, not a claim that nine independent bits are all written in the compact form."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "ASCII provides a finite alphabet; typed operands and composition provide breadth of expression. A 128-coordinate map is not automatically a printable byte protocol. The canonical semantic representation, compact spelling, binary framing, and integrity commitments need explicit correspondence."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The grid's crossings between rows deserve executable definitions. Anticipation constructs a forecast from evidence and assumptions; realization connects an earlier possibility to an observed result. Sensing, actuation, recording, and enactment require their own mappings and evidence. They are not merely unexplained bit toggles."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Pairs' fourteen financial pairs plus two controls and STREAM's later sixteen universal archetypes are related source models requiring reconciliation. Their code widths do not establish identical meanings. Domain packs should identify exact mappings, units, interpretations, and versions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Human-and-agent-work"
+      },
+      "children": [
+        "Human and agent work"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The intended record distinguishes what was proposed, authorized, attempted, observed, accepted, and consumed. A successful tool response, an accepted claim, and verified external completion establish different things."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An agent should be able to resume from a task-specific view naming its history prefix, active definitions, applicable authority, current artifacts, unresolved conflicts, and evidence. A model-generated summary remains an attributed artifact rather than an assumed deterministic view."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "External effects need dispatch, idempotency, receipts, and reconciliation. Replay reconstructs state without repeating those effects. Files retain their own storage and retention requirements while the log records content identity, versions, provenance, and acceptance."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Independent organizations may govern separate logs. Cross-log causality, partial views, receipts, resource reservations, and conflicting claims require explicit contracts. The single-log fold is a foundation within a scope, not a completed federation design."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Predictive-work-at-a-named-position"
+      },
+      "children": [
+        "Predictive work at a named position"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The same state can support three questions:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Which actions are currently enabled by authority, dependencies, and resources?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Which outcomes are reachable through a bounded sequence under declared assumptions?"
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Which outcomes and completion times are likely under a predictive model?"
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The first two draw on transition logic. Likelihood and duration require additional evidence and models. Forecast records should identify the starting prefix, assumptions, model version, horizon, and uncertainty. Later outcomes allow assessment of those forecasts without replacing their original basis."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Cost assessment should include execution, review, rework, and recovery per accepted outcome. Unlike units remain separate until an explicit valuation rule is applied. Human disagreement, correction, consent, and access boundaries remain part of the system's usefulness."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "History-remains-interpretable-as-definitions-evolve"
+      },
+      "children": [
+        "History remains interpretable as definitions evolve"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Let K_n be active definitions, B_n active base facts, and C_n their derived closure. Activation changes K; accepted ordinary effects change B; C can be rebuilt from both. History preserves the events producing those changes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each record uses the definitions effective at its position. A final bootstrap review may add retrospective checks, but later rules cannot retroactively authorize earlier actions. Supporting-fact retirement or definition activation can change derived conclusions and therefore requires correct cache invalidation or recomputation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Initial trust, authentication, canonical bytes, and integrity profiles remain explicit contracts. A hash binds bytes; it does not establish that an external claim is true."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Reading-order-and-open-work"
+      },
+      "children": [
+        "Reading order and open work"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Read the ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/16-foundational-design-synthesis.md",
+            "target": "_blank"
+          },
+          "children": [
+            "foundational synthesis"
+          ]
+        },
+        " for the mathematical progression, the ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/15-candidate-seed-language-and-activation.md",
+            "target": "_blank"
+          },
+          "children": [
+            "seed proposal"
+          ]
+        },
+        " for the detailed candidate, and the ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/12-codeable-unfolding-kernel-plan.md",
+            "target": "_blank"
+          },
+          "children": [
+            "codeable plan"
+          ]
+        },
+        " for the broader architecture and validation sequence."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+            "target": "_blank"
+          },
+          "children": [
+            "coverage audit"
+          ]
+        },
+        " identifies which recent concepts were missing from older overviews and which obligations remain unresolved. Existing implementation behavior is documented by code and ",
+        {
+          "tag": "code",
+          "children": [
+            "spec/"
+          ]
+        },
+        "; the current vision guides further design work without silently changing that implementation."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

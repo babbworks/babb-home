@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,assemble,organization,foundations"
+        "review, assemble, organization, foundations"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/07-conceptual-notes-for-assemble.md"
           ]
         }
       ]

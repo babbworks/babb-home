@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "process,foundations,seed-language,formalization"
+        "process, foundations, seed-language, formalization"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/process/seed-workbook.md"
           ]
         }
       ]

@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,evidence,grok,foundations"
+        "review, evidence, grok, foundations"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/10-response-to-grok-review.md"
           ]
         }
       ]

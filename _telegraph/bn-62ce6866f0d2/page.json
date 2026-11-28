@@ -9,13 +9,28 @@
     {
       "tag": "aside",
       "children": [
-        "review,bootstrap,seed-language,traceability"
+        "review, bootstrap, seed-language, traceability"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md"
+          ]
+        }
       ]
     },
     {
@@ -505,7 +520,8 @@
         {
           "tag": "a",
           "attrs": {
-            "href": "/15--Which-language-to-build-it-in-11-28"
+            "href": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/creation/review/15-candidate-seed-language-and-activation.md",
+            "target": "_blank"
           },
           "children": [
             "note 15"

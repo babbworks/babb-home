@@ -9,13 +9,13 @@
     {
       "tag": "aside",
       "children": [
-        "review,foundations,logic,bootstrap"
+        "review, foundations, logic, bootstrap"
       ]
     },
     {
       "tag": "p",
       "children": [
-        "Created by: AI service unspecified"
+        "Created by: OpenAI Codex"
       ]
     },
     {
@@ -28,7 +28,7 @@
             "target": "_blank"
           },
           "children": [
-            "Source document"
+            "Source: docs/creation/review/16-foundational-design-synthesis.md"
           ]
         }
       ]
