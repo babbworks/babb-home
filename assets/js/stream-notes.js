@@ -14,6 +14,42 @@
     const data = await response.json(); if (!data.ok) throw new Error('Telegraph unavailable'); return data.result;
   };
   const nodeText = node => typeof node === 'string' ? node : (node?.children || []).map(nodeText).join('');
+  function savedHighlightUrl(item) { const url=new URL('/standards/stream/notes/',location.origin);url.searchParams.set('reader','highlights');url.searchParams.set('highlight',item.id);url.hash=item.post.path;return url.href; }
+  function readHighlights() {
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open('babb-reader',4);
+      request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{const db=request.result;if(!db.objectStoreNames.contains('highlights')){db.close();resolve([]);return;}const tx=db.transaction('highlights','readonly'),get=tx.objectStore('highlights').getAll();get.onsuccess=()=>resolve(get.result||[]);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();};
+    });
+  }
+  async function decorateSavedHighlights(body,path) {
+    let records=[];try{records=(await readHighlights()).filter(item=>item.post?.path===path&&item.text).sort((a,b)=>b.text.length-a.text.length);}catch{return;}
+    if(!records.length)return;
+    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      if(node.parentElement?.closest('pre,code,script,style,mark'))return;
+      const value=node.nodeValue,fragment=document.createDocumentFragment();let cursor=0,changed=false;
+      while(cursor<value.length){
+        let match=null,position=value.length;
+        records.forEach(item=>{const at=value.indexOf(item.text,cursor);if(at!==-1&&(at<position||(at===position&&item.text.length>(match?.text.length||0)))){match=item;position=at;}});
+        if(!match){fragment.append(document.createTextNode(value.slice(cursor)));break;}
+        if(position>cursor)fragment.append(document.createTextNode(value.slice(cursor,position)));
+        const mark=document.createElement('mark');mark.className='stream-saved-highlight';mark.textContent=match.text;
+        const parentLink=node.parentElement?.closest('a');
+        if(parentLink){mark.title='Open this saved highlight';mark.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();location.href=savedHighlightUrl(match);});fragment.append(mark);}
+        else{const link=document.createElement('a');link.className='stream-saved-highlight-link';link.href=savedHighlightUrl(match);link.title='Open this saved highlight in Highlights';link.append(mark);fragment.append(link);}
+        cursor=position+match.text.length;changed=true;
+      }
+      if(changed)node.replaceWith(fragment);
+    });
+  }
+  async function recordArticleVisit(post,path,title) {
+    try {
+      const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      let resumeAt=0;await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(path);request.onsuccess=()=>{const old=request.result;resumeAt=old?.scrollTop||0;store.put({...old,path,title:title||post?.title||'',section:'stream',date:post?.date||'',tags:post?.tags||[],series:post?.series||'',order:post?.series_order||0,excerpt:post?.excerpt||'',visitedAt:new Date().toISOString(),visitCount:(old?.visitCount||0)+1});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return resumeAt;
+    } catch { return 0; }
+  }
   function parseIndex(page) {
     const legacy = (page.content || []).find(n => n.tag === 'pre' && nodeText(n).startsWith('babb-notes-index/1\n'));
     if (legacy) return JSON.parse(nodeText(legacy).split('\n').slice(1).join('\n'));
@@ -87,8 +123,10 @@
       for (const kind of ['site','web']) { const group = links.filter(e => e.link_kind === kind); if (!group.length) continue; const heading = document.createElement('strong'); heading.textContent = kind === 'site' ? 'Sites' : 'Web'; elsewhere.append(heading); group.forEach(item => { const a = document.createElement('a'); a.href = item.telegraph_url; a.textContent = item.title; a.target = '_blank'; a.rel = 'noopener noreferrer'; elsewhere.append(a); }); }
     }
   }
+  let activeArticlePath='',positionSaveTimer;
+  addEventListener('scroll',()=>{clearTimeout(positionSaveTimer);if(!activeArticlePath||article.hidden)return;positionSaveTimer=setTimeout(async()=>{try{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(activeArticlePath);request.onsuccess=()=>{if(request.result)store.put({...request.result,scrollTop:Math.max(0,Math.round(window.scrollY))});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch{}},250);},{passive:true});
   async function load() {
-    loading.hidden = false; loader.replaceChildren(); say('stream   connecting to Telegraph');
+    activeArticlePath='';loading.hidden = false; loader.replaceChildren(); say('stream   connecting to Telegraph');
     try {
       if (location.hash) {
         const path = decodeURIComponent(location.hash.slice(1)); say('post     loading article');
@@ -98,10 +136,10 @@
         if (seriesName) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesName; kicker.append(label, name); article.append(kicker); }
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
-        const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); article.append(body);
-        const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; article.append(back); indexView.hidden = true; article.hidden = false; window.scrollTo({ top: 0, behavior: 'instant' }); say('ready    article assembled');
+        const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); await decorateSavedHighlights(body,path); article.append(body);const resumeAt=new URLSearchParams(location.search).get('reader')==='highlights'?0:await recordArticleVisit(currentPost,path,page.title);activeArticlePath=path;
+        const back = document.createElement('a'); back.href = location.pathname; back.textContent = 'All Stream notes'; article.append(back); indexView.hidden = true; article.hidden = false; window.scrollTo({ top: resumeAt, behavior: 'instant' }); say('ready    article assembled');
       } else {
-        article.hidden = true; indexView.hidden = false; say('index    loading latest notes');
+        activeArticlePath='';article.hidden = true; indexView.hidden = false; say('index    loading latest notes');
         let page;
         try { page = await getPage(root.dataset.index); } catch { const fallback = JSON.parse(document.getElementById('stream-notes-fallback')?.textContent || '[]'); page = {content:[{tag:'pre', children:['babb-notes-index/1\n' + JSON.stringify(fallback)]}]}; say('offline  using saved local index'); }
         const entries = parseIndex(page);

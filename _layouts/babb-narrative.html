@@ -2,7 +2,7 @@
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 {%- include head.html -%}
 <body class="babb-redesign">
-  {%- include babb-global-nav.html -%}
+  {% if page.url == "/" %}{%- include sysbar.html reader=true -%}{% else %}{%- include babb-global-nav.html -%}{% endif %}
   <main id="main">
     {% if page.catalog_id or page.product_id %}{% include catalog-subnav.html %}{% endif %}
     {{ content }}

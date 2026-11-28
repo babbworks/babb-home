@@ -1,11 +1,15 @@
 <div class="sysbar" id="sysbar">
   <div class="shell row">
-    {% if include.section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name">{{ include.section_name }}</span><span class="stream-status-dots" aria-label="Standard status"><i class="blue"></i><i class="red"></i></span></div>{% else %}<a class="sysbar-brand" href="/" aria-label="Babb home">{% include babb-logo.html %}<span class="ascii"> / </span>tools for the frontier</a>{% endif %}
-    <nav class="sysbar-nav" aria-label="Babb navigation">
-      <a href="/products/">Products</a>
-      <a href="/standards/">Standards</a>
-      <a href="/notes/">Notes</a>
-    </nav>
+    {% if include.section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name">{{ include.section_name }}</span><span class="stream-status-dots" aria-label="Standard status"><i class="blue"></i><i class="red"></i></span></div>{% else %}<div class="sysbar-brand sysbar-home-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-tagline"><span class="sysbar-tagline-full">Tools for the frontier.</span><span class="sysbar-tagline-short">Tools.</span></span><span class="stream-status-dots" aria-label="Product and standard status"><i class="green"></i><i class="blue"></i></span></div>{% endif %}
+    <div class="sysbar-menu">
+      <button type="button" class="sysbar-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sysbar-navigation"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <nav class="sysbar-nav" id="sysbar-navigation" aria-label="Babb navigation">
+        <a href="/products/">Products</a>
+        <a href="/standards/">Standards</a>
+        <a href="/notes/">Notes</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
     <div class="site-select">
       <select id="site-switcher" aria-label="Explore Babb sites" onchange="if(this.value)window.location=this.value;this.selectedIndex=0;">
         <option value="" selected disabled>Explore</option>
@@ -19,16 +23,33 @@
       </select>
     </div>
     <div class="right">
-      <span class="ascii">build {{ site.time | date: "%Y.%m.%d" }}</span>
-      <span class="ascii">·</span>
+      <span class="ascii sysbar-build">build {{ site.time | date: "%Y.%m.%d" }}</span>
+      <span class="ascii sysbar-clock-separator">·</span>
       <span id="clock" aria-live="off">--:--:-- UTC</span>
-      <span class="ascii">·</span>
+      <span class="ascii sysbar-rss-separator">·</span>
       <a href="/feed.xml">RSS</a>
     </div>
-    {% if include.section_name == 'Stream' %}<button type="button" class="stream-reader-open" aria-label="Open Reader" title="Reader" data-reader-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5c-2.4-2-5.5-2-9-1v13c3.5-1 6.6-1 9 1m0-13c2.4-2 5.5-2 9-1v13c-3.5-1-6.6-1-9 1m0-13v13"/></svg></button>{% endif %}
+    {% if include.section_name == 'Stream' or include.reader %}<button type="button" class="stream-reader-open" aria-label="Open Reader" title="Reader" data-reader-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5c-2.4-2-5.5-2-9-1v13c3.5-1 6.6-1 9 1m0-13c2.4-2 5.5-2 9-1v13c-3.5-1-6.6-1-9 1m0-13v13"/></svg></button>{% endif %}
   </div>
 </div>
-{% if include.section_name == 'Stream' %}{% include stream-reader.html %}{% endif %}
+<script>
+(function(){
+  const menu = document.querySelector(".sysbar-menu");
+  if (!menu) return;
+  const button = menu.querySelector(".sysbar-menu-toggle");
+  const nav = menu.querySelector(".sysbar-nav");
+  const close = () => { button.setAttribute("aria-expanded", "false"); menu.classList.remove("is-open"); };
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("is-open", open);
+  });
+  document.addEventListener("click", event => { if (!menu.contains(event.target)) close(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") { close(); button.focus(); } });
+  nav.addEventListener("click", event => { if (event.target.closest("a")) close(); });
+})();
+</script>
+{% if include.section_name == 'Stream' or include.reader %}{% include stream-reader.html %}{% endif %}
 
 <img id="mascot"       src="/assets/img/mascot.png"       alt="mascot" style="cursor:pointer;">
 <img id="mascot-front" src="/assets/img/mascot-front.svg" alt="mascot" style="cursor:pointer;">
