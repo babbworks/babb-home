@@ -19,8 +19,12 @@
     {% endfor %}
   {% endunless %}
   {% assign logic = site.data.design_pages[nav_catalog_id] %}
-  {% if logic.logic_url %}<button type="button" class="logic-open" data-logic="{{ logic.logic_url | relative_url }}" data-katex="{{ '/assets/katex/' | relative_url }}" aria-label="Logic and mathematics" title="Logic and mathematics" aria-haspopup="dialog">&sum;</button>{% endif %}
   <span class="stream-nav-tools">
+    <!-- Placement rule: section-scoped module icons group together here, immediately left of Categories, inside .stream-nav-tools. -->
+    <span class="stream-nav-modules">
+      {% if logic.logic_url %}<button type="button" class="logic-open" data-logic="{{ logic.logic_url | relative_url }}" data-katex="{{ '/assets/katex/' | relative_url }}" aria-label="Logic and mathematics" title="Logic and mathematics" aria-haspopup="dialog">&sum;</button>{% endif %}
+      <!-- Feed icon: next module icon, add here, left of Categories -->
+    </span>
     <details class="stream-nav-dropdown" data-categories data-category-posts='{{ catalog_posts | jsonify | escape }}' data-notes-url="{{ notes_path | relative_url }}">
       <summary>Categories</summary>
       <div class="stream-nav-panel" data-category-menu><span>Loading…</span></div>

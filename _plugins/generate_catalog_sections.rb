@@ -45,7 +45,7 @@ module Jekyll
       if entry["section_layout"] == "catalog-section" || section == "labs"
         %({% include section-placeholder.html %})
       elsif section == "notes"
-        %(<div class="bn-wrap catalog-section-page"><header class="ww-page-head"><p class="bn-eyebrow">#{entry['name']} · Notes</p><h1>Notes about #{entry['name']}.</h1><p class="bn-deck">Published notes associated with this #{entry['kind'].downcase}.</p></header>{% include catalog-notes.html catalog_id=page.catalog_id %}</div>)
+        %(<div class="bn-wrap catalog-section-page"><header class="ww-page-head"><p class="bn-eyebrow">#{entry['name']} · Notes</p><h1>Notes about #{entry['name']}.</h1><p class="bn-deck">Published notes associated with this #{entry['kind'].downcase}.</p></header></div>)
       elsif section == "code"
         if entry["code_url"]
           %(<div class="bn-wrap catalog-section-page"><header class="ww-page-head"><p class="bn-eyebrow">#{entry['name']} · Code</p><h1>Source and implementation.</h1><p class="bn-deck">Code repositories associated with #{entry['name']}.</p><p class="bn-actions"><a class="bn-button bn-button-primary" href="#{entry['code_url']}">Open source repository</a></p></header></div>)
