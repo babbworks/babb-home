@@ -80,16 +80,16 @@ The first draft keyed record types as `OP.action` and added new op letters for m
 ### Open questions
 
 #### Do shorter spellings cost fewer tokens?
-{: data-state="open" data-from="compact-validity"}
+{: #do-shorter-spellings-cost-fewer-tokens data-state="open" data-from="compact-validity"}
 
 A tokenizer merges common words, so `start` may cost one token where `B(` costs two. Savings probably follow the dropped keys and identifiers more than the glyphs. Measuring this needs a provider's token-counting interface, and was not done.
 
 #### What does native parsing cost?
-{: data-state="open" data-from="compact-validity"}
+{: #what-does-native-parsing-cost data-state="open" data-from="compact-validity"}
 
 The Python run-form decoder was two to three times slower than a C-backed JSON parser. A fair comparison needs native code on both sides.
 
 #### Which source definition wins where specifications disagree?
-{: data-state="open" data-from="act"}
+{: #which-source-definition-wins-where-specifications-disagree data-state="open" data-from="act"}
 
 The inherited specifications disagree on some verb numbers and on the meaning of the direction bit. Choosing one keeps compatibility with part of the earlier work; defining afresh frees the design and breaks that link.

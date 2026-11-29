@@ -132,21 +132,21 @@ The eight worked examples are manual reasoning, not executed conformance results
 ### Open questions
 
 #### Is recursion worth its engine?
-{: data-state="open" data-from="finite-closure"}
+{: #is-recursion-worth-its-engine data-state="open" data-from="finite-closure"}
 
 General positive recursion expresses arbitrary declared relations and requires closure and retraction handling. Bounded traversal is smaller and cannot express multiple-parent membership or recursive delegation without further constructions.
 
 #### When may absence support a conclusion?
-{: data-state="open" data-from="transition"}
+{: #when-may-absence-support-a-conclusion data-state="open" data-from="transition"}
 
 Only within an explicitly complete scope; a partial replica must answer unknown. How completeness is declared across logs is not settled.
 
 #### What is the smallest bootstrap grammar?
-{: data-state="open" data-from="lifecycle"}
+{: #what-is-the-smallest-bootstrap-grammar data-state="open" data-from="lifecycle"}
 
 The examples use readable pseudocode. Canonical tokens, references, types, errors, limits and a complete sealed transcript are still to be written.
 
 #### Which mechanisms are fixed?
-{: data-state="open" data-from="supplied"}
+{: #which-mechanisms-are-fixed data-state="open" data-from="supplied"}
 
 Older descriptions preload containers, roles or meanings; the newer proposal supplies general admission machinery and defines more later. Every move of a capability into definitions may enlarge the interpreter that reads them.
