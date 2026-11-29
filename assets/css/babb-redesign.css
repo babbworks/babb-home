@@ -172,6 +172,8 @@ body.babb-redesign > .bn-photo-footer { flex: 0 0 auto; }
 .stream-status-dots i { width:9px; height:9px; border-radius:50%; }.stream-status-dots .blue { background:#2c79c7; }.stream-status-dots .red { background:#d53a36; }
 .stream-product-links { min-height:38px; display:flex; align-items:center; gap:22px; max-width:1200px; margin:auto; font:13px var(--bn-sans,sans-serif); }
 .stream-product-links a { color:var(--bn-ink); text-decoration:none; }
+.stream-product-links .stream-visuals-nav { display:inline-flex; align-items:center; justify-content:center; line-height:1; }
+.stream-product-links .stream-visuals-nav svg { display:block; }
 .stream-page main { flex:1 0 auto; }.stream-page { min-height:100vh; display:flex; flex-direction:column; }.stream-page > .bn-photo-footer { flex:0 0 auto; }
 @media(max-width:650px){.stream-product-brand,.stream-product-links{padding:0 18px}.stream-product-links{gap:14px;overflow-x:auto;white-space:nowrap}}
 /* Status marks and expandable gallery affordance on the homepage. */
