@@ -16,11 +16,17 @@ class StreamVisualsTest(unittest.TestCase):
     def test_every_visual_has_unique_page_and_asset(self):
         self.assertEqual(len(self.rows), 17)
         self.assertEqual(len({row['id'] for row in self.rows}), len(self.rows))
+        self.assertEqual(sum(row['section'] == 'labs' for row in self.rows), 4)
         for row in self.rows:
             with self.subTest(visual=row['id']):
-                page = ROOT / 'standards/stream/visuals' / row['id'] / 'index.html'
+                page = ROOT / 'standards/stream' / row['section'] / row['id'] / 'index.html'
                 self.assertIn('visual_id: ' + row['id'], page.read_text())
+                self.assertIn('catalog_section: ' + row['section'], page.read_text())
                 self.assertTrue((ROOT / 'assets/stream-visuals' / row['file']).is_file())
+                if row['section'] == 'labs':
+                    legacy = ROOT / 'standards/stream/visuals' / row['id'] / 'index.html'
+                    self.assertIn('/standards/stream/labs/' + row['id'] + '/', legacy.read_text())
+                    self.assertIn('http-equiv="refresh"', legacy.read_text())
         self.assertTrue((ROOT / 'assets/mermaid/mermaid.min.js').is_file())
         self.assertTrue((ROOT / 'assets/mermaid/LICENSE').is_file())
 
