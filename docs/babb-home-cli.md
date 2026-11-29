@@ -51,17 +51,17 @@ Elsewhere configuration is stored in `_data/elsewhere.json`; shared repo, websit
 Every invocation of `scripts/babb-home` prints a one-line banner to `stderr` pointing at the authoritative content pattern. Suppress it with `--quiet` / `-q` when you want clean output for a pipe:
 
 ```sh
-scripts/babb-home guide                   # full Start-page content pattern
-scripts/babb-home guide --block overview  # one block's contract
+scripts/babb-home brief works start       # files, state and the full Start-page content pattern
+scripts/babb-home brief --block overview  # one block's contract
 scripts/babb-home --quiet section list    # suppress the banner
 ```
 
-`scripts/babb-home guide` is the single source of truth for Start-page structure: the block sequence, the claim hierarchy (big / major / minor), the anti-patterns, the sourcing rule, and the reading-section post-type taxonomy. It reads `_data/start_schema.json`; if the schema changes, the guide changes with it. **Do not duplicate the pattern into prose here or into Start pages themselves** — reference the guide instead.
+`scripts/babb-home brief <id> start` prints the single source of truth for Start-page structure: the block sequence, the claim hierarchy (big / major / minor), the anti-patterns, the sourcing rule, and the reading-section post-type taxonomy. It reads `_data/start_schema.json`; if the schema changes, the guide changes with it. **Do not duplicate the pattern into prose here or into Start pages themselves** — reference the guide instead.
 
 ## Start-page authoring, in short
 
 1. Create the skeleton: `scripts/babb-home start scaffold <catalog_id>`. For an existing page, commit it first, then add `--replace`.
-2. Read the rules: `scripts/babb-home guide`.
+2. Read the rules: `scripts/babb-home brief <id> start`.
 3. Fill each block from the subject repository's default branch and replace every `TODO`. Delete optional blocks that do not fit.
 4. Build, view the page, and open each link.
 
@@ -74,6 +74,18 @@ A catalogue entry with `section_layout: catalog-section` gets the section header
 Section status copy is rendered from `_data/catalog.yml` by `_includes/catalog-kicker.html`; generated section placeholders and CLI-scaffolded Start pages use the same include. The sysbar derives its secondary dot from that same `status` value.
 
 Reference pages: `standards/stream/index.html` and `standards/works/index.html`.
+
+## Start here: brief
+
+`brief` is what to point an agent at before it changes anything.
+
+```sh
+scripts/babb-home brief                    # the commands and the content owned elsewhere
+scripts/babb-home brief stream             # status, owning repository, revision of the copies, pages
+scripts/babb-home brief stream design      # the same, plus that page's rules and index
+```
+
+`guide` is the older form and still works.
 
 ## Content owned by another repository
 
@@ -92,8 +104,7 @@ The checkout is `$STREAM_REPO` or `~/make/stream`. Without `--preview` the comma
 A Design page is one continuous page assembled from `_data/design/<id>.json` and one Markdown file per section in `_design/<id>/`. For a standard with a source repository (Stream), those two are copies and the originals are `design/<id>.json` and `design/<id>/` there. The index records order, version (`v1`, `adopted`, none), state (`open`, `proposed`, none), the basis for those labels, sources, the review record and the version's document bundle.
 
 ```sh
-scripts/babb-home guide design            # anatomy, voice, states, element marks and review rules
-scripts/babb-home guide design stream     # the same, plus Stream's index and elements, to point an agent at
+scripts/babb-home brief stream design     # source files, state, anatomy, voice, labels, element marks, review rules, index and elements
 scripts/babb-home design scaffold stream  # create missing section files (in the source checkout, if any) and the page; never overwrites
 ```
 

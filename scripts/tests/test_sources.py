@@ -199,6 +199,45 @@ class CliTests(unittest.TestCase):
             self.assertFalse(outside.exists())
 
 
+class BriefTests(unittest.TestCase):
+    def brief(self, *args):
+        out = cli("brief", *args)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return out.stdout
+
+    def test_brief_alone_lists_the_sources_and_how_to_ask_for_more(self):
+        out = self.brief()
+        self.assertIn("babbworks/stream", out)
+        self.assertIn("brief <id> [start|design]", out)
+
+    def test_brief_of_a_section_says_what_it_is_and_where_its_content_comes_from(self):
+        out = self.brief("stream")
+        self.assertIn("Status:", out)
+        self.assertIn("Owned by babbworks/stream", out)
+        recorded = json.loads((ROOT / "_data/source_revisions.json").read_text())["stream"]
+        self.assertIn(f"copies taken from {recorded[:12]}", out)
+        self.assertIn("babb-home brief stream design", out)
+
+    def test_brief_of_a_page_adds_its_rules(self):
+        design = self.brief("stream", "design")
+        self.assertIn("Owned by babbworks/stream", design)
+        self.assertIn("Review procedure", design)
+        self.assertIn("file: design/stream/entry-grammar.md", design)
+        self.assertIn("Blocks, in order", self.brief("stream", "start"))
+
+    def test_brief_of_a_section_without_a_source_says_its_files_are_here(self):
+        self.assertIn("edited in this repository", self.brief("works"))
+
+    def test_brief_refuses_an_unknown_id(self):
+        out = cli("brief", "nothing")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("Unknown catalogue id", out.stderr)
+
+    def test_other_commands_point_at_brief(self):
+        out = subprocess.run(["scripts/babb-home", "section", "list", "stream"], cwd=ROOT, capture_output=True, text=True)
+        self.assertIn("scripts/babb-home brief", out.stderr)
+
+
 STREAM = Path(os.environ.get("STREAM_REPO", str(Path.home() / "make" / "stream")))
 
 
