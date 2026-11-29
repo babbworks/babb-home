@@ -1,5 +1,6 @@
-<dialog class="stream-visual-modal" aria-labelledby="stream-visual-modal-title" data-visual-modal data-mermaid-url="{{ '/assets/mermaid/mermaid.min.js' | relative_url }}">
-  <header class="stream-visual-modal-head"><h2 id="stream-visual-modal-title" data-visual-modal-title></h2><a data-visual-modal-page>Open page</a><button type="button" data-visual-modal-close aria-label="Close preview" title="Close preview">×</button></header>
+<dialog class="stream-visual-modal" aria-label="Visual preview" data-visual-modal data-mermaid-url="{{ '/assets/mermaid/mermaid.min.js' | relative_url }}" data-assets-base="{{ '/assets/stream-visuals/' | relative_url }}" data-pages-base="{{ '/standards/stream/' | relative_url }}">
+  <header class="stream-visual-modal-head"><div class="stream-visual-modal-selectors"><select data-visual-modal-group aria-label="Visual section"></select><select data-visual-modal-item aria-label="Visual"></select></div><div class="stream-visual-modal-actions"><a data-visual-modal-page>Open page</a><button type="button" data-visual-modal-prev aria-label="Previous visual" title="Previous visual">‹</button><button type="button" data-visual-modal-next aria-label="Next visual" title="Next visual">›</button><button type="button" data-visual-modal-close aria-label="Close preview" title="Close preview">×</button></div></header>
   <div class="stream-visual-modal-content" data-visual-modal-content></div>
 </dialog>
+<script type="application/json" id="stream-visual-modal-data">{{ site.data.stream_visuals | jsonify | replace: '</', '<\/' }}</script>
 <script src="{{ '/assets/js/stream-visual-modal.js' | relative_url }}" defer></script>
