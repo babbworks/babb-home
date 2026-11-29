@@ -6,7 +6,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-1.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-2",
@@ -15,7 +16,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-2.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-3",
@@ -24,7 +26,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-3.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-4",
@@ -33,7 +36,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-4.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-5",
@@ -42,7 +46,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-5.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-6",
@@ -51,7 +56,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-6.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-7",
@@ -60,7 +66,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-7.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "kernel-8",
@@ -69,7 +76,8 @@
     "type": "diagram",
     "file": "diagrams/kernel-8.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
-    "status": "Historical design exploration, November 2026"
+    "status": "Historical design exploration, November 2026",
+    "section": "visuals"
   },
   {
     "id": "one-log-architecture",
@@ -78,7 +86,8 @@
     "type": "diagram",
     "file": "diagrams/one-log-architecture.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/one-log.md",
-    "status": "Historical overview, November 2026"
+    "status": "Historical overview, November 2026",
+    "section": "visuals"
   },
   {
     "id": "stream-overview-architecture",
@@ -87,7 +96,8 @@
     "type": "diagram",
     "file": "diagrams/stream-overview-architecture.mmd",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/stream-overview.md",
-    "status": "Historical overview, November 2026"
+    "status": "Historical overview, November 2026",
+    "section": "visuals"
   },
   {
     "id": "now-agent-operator",
@@ -96,7 +106,8 @@
     "type": "embed",
     "file": "embeds/now-agent-operator.html",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/interface/now-agent-operator.dc.html",
-    "status": "Static rendering of the original canvas mock-up"
+    "status": "Static rendering of the original canvas mock-up",
+    "section": "visuals"
   },
   {
     "id": "the-64-acts",
@@ -105,7 +116,8 @@
     "type": "embed",
     "file": "embeds/the-64-acts.html",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/interface/the-64-acts.dc.html",
-    "status": "Static rendering of the original canvas mock-up"
+    "status": "Static rendering of the original canvas mock-up",
+    "section": "visuals"
   },
   {
     "id": "stream-bitpack-header-lab",
@@ -114,7 +126,8 @@
     "type": "embed",
     "file": "embeds/stream-bitpack-header-lab.html",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-bitpack-header-lab.html",
-    "status": "Experimental prototype; not a frozen specification"
+    "status": "Experimental prototype; not a frozen specification",
+    "section": "labs"
   },
   {
     "id": "stream-caps-header-lab",
@@ -123,7 +136,8 @@
     "type": "embed",
     "file": "embeds/stream-caps-header-lab.html",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-caps-header-lab.html",
-    "status": "Experimental prototype; not a frozen specification"
+    "status": "Experimental prototype; not a frozen specification",
+    "section": "labs"
   },
   {
     "id": "stream-grammar-header-lab",
@@ -132,7 +146,8 @@
     "type": "embed",
     "file": "embeds/stream-grammar-header-lab.html",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-grammar-header-lab.html",
-    "status": "Experimental prototype; not a frozen specification"
+    "status": "Experimental prototype; not a frozen specification",
+    "section": "labs"
   },
   {
     "id": "stream-views-time-slider-demo",
@@ -141,7 +156,8 @@
     "type": "embed",
     "file": "embeds/stream-views-time-slider-demo.html",
     "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-views-time-slider-demo.html",
-    "status": "Experimental prototype; not a frozen specification"
+    "status": "Experimental prototype; not a frozen specification",
+    "section": "labs"
   },
   {
     "id": "unfolding-the-kernel",
@@ -150,6 +166,7 @@
     "type": "embed",
     "file": "embeds/unfolding-the-kernel.html",
     "status": "Historical infographic export, November 2026",
-    "source_label": "Local HTML export of the referenced Claude artifact"
+    "source_label": "Local HTML export of the referenced Claude artifact",
+    "section": "visuals"
   }
 ]

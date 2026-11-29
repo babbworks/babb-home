@@ -5,7 +5,7 @@ layout: catalog-section
 <link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
 <div class="stream-visual-page">
   <header class="stream-visual-heading">
-    <div><a class="stream-visual-back" href="{{ '/standards/stream/visuals/' | relative_url }}">← All visuals</a><p>{{ visual.group | escape }}</p><h1>{{ visual.title | escape }}</h1><p>{{ visual.status | escape }}</p></div>
+    <div>{% if page.catalog_section == 'labs' %}<a class="stream-visual-back" href="{{ '/standards/stream/labs/' | relative_url }}">← All labs</a>{% else %}<a class="stream-visual-back" href="{{ '/standards/stream/visuals/' | relative_url }}">← All visuals</a>{% endif %}<p>{{ visual.group | escape }}</p><h1>{{ visual.title | escape }}</h1><p>{{ visual.status | escape }}</p></div>
     {% if visual.source %}<a class="stream-visual-source" href="{{ visual.source | escape }}">View source ↗</a>{% else %}<span class="stream-visual-source">{{ visual.source_label | escape }}</span>{% endif %}
   </header>
   <div class="stream-visual-surface" data-visual-surface>

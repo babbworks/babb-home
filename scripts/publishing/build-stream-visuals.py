@@ -103,9 +103,15 @@ def build(stream, root, source_entry):
         emit(out / 'embeds' / (name+'.html'), sources.source_file(stream, 'docs/labs/' + name + '.html').read_bytes())
         rows.append({'id':name,'title':title,'group':'Interactive labs','type':'embed','file':'embeds/'+name+'.html','source':base+'docs/labs/'+name+'.html','status':'Experimental prototype; not a frozen specification'})
     rows.append({'id':'unfolding-the-kernel','title':'Unfolding the Kernel','group':'Infographic','type':'embed','file':'embeds/unfolding-the-kernel.html','status':'Historical infographic export, November 2026','source_label':'Local HTML export of the referenced Claude artifact'})
+    for row in rows:
+        row['section'] = 'labs' if row['group'] == 'Interactive labs' else 'visuals'
     emit(root / '_data/stream_visuals.json', json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
     for row in rows:
-        emit(root / 'standards/stream/visuals' / row['id'] / 'index.html', '---\nlayout: stream-visual\ntitle: '+json.dumps(row['title'],ensure_ascii=False)+'\ncatalog_id: stream\ncatalog_section: visuals\nvisual_id: '+row['id']+'\n---\n')
+        emit(root / 'standards/stream' / row['section'] / row['id'] / 'index.html', '---\nlayout: stream-visual\ntitle: '+json.dumps(row['title'],ensure_ascii=False)+'\ncatalog_id: stream\ncatalog_section: '+row['section']+'\nvisual_id: '+row['id']+'\n---\n')
+        if row['section'] == 'labs':
+            url = '/standards/stream/labs/' + row['id'] + '/'
+            target = "{{ '" + url + "' | relative_url }}"
+            emit(root / 'standards/stream/visuals' / row['id'] / 'index.html', '---\nlayout: null\n---\n<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0; url='+target+'"><link rel="canonical" href="'+target+'"><title>Moved to Stream Labs</title></head><body><p>This lab has moved. <a href="'+target+'">Open it in Stream Labs</a>.</p></body></html>\n')
     print('Built', len(rows), 'visual pages', file=sys.stderr)
     return written
 
