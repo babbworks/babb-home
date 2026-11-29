@@ -19,6 +19,22 @@ CONFIG = "_data/sources.json"
 REVISIONS = "_data/source_revisions.json"
 
 
+class Refused(Exception):
+    """Something in a source that must not be copied, written through or run."""
+
+
+def source_file(checkout, relative):
+    """`relative` inside a resolved checkout, refusing any symbolic link on the way.
+
+    A link in a source repository could otherwise pull a file from anywhere on
+    this machine into the website.
+    """
+    path = checkout / relative
+    if path.resolve() != path:
+        raise Refused(f"will not follow a symbolic link: {Path(relative).as_posix()}")
+    return path
+
+
 def load(root=ROOT):
     path = Path(root) / CONFIG
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -67,9 +83,10 @@ def _pairs(source, checkout, root):
     """(source file, copy) pairs, plus problems for anything required but absent."""
     pairs, extras, problems = [], [], []
     for item in source["files"]:
-        origin, target = checkout / item["from"], root / item["to"]
+        origin, target = source_file(checkout, item["from"]), root / item["to"]
         if "match" in item and origin.is_dir():
-            found = sorted(p for p in origin.glob(item["match"]) if p.is_file())
+            found = sorted(source_file(checkout, p.relative_to(checkout))
+                           for p in origin.glob(item["match"]) if p.is_file() or p.is_symlink())
             pairs += [(p, target / p.name) for p in found]
             names = {p.name for p in found}
             extras += [p for p in sorted(target.glob(item["match"])) if p.name not in names]
@@ -96,7 +113,7 @@ def drift(source, checkout, root=ROOT):
             problems.append(f"differs from source: {name}")
     problems += [f"extra copy with no source: {p.relative_to(root).as_posix()}" for p in extras]
     for builder in source.get("builders", []):
-        problems += load_builder(builder, root).drift(checkout, root, source["repository"])
+        problems += load_builder(builder, root).drift(checkout, root, source)
     return problems
 
 
@@ -106,12 +123,15 @@ def sync(source, checkout, root=ROOT):
     pairs, _, problems = _pairs(source, checkout, root)
     if problems:
         return problems
+    for builder in source.get("builders", []):
+        # A trial build, so that anything refused stops the sync before it writes.
+        load_builder(builder, root).drift(checkout, root, source)
     for origin, copy in pairs:
         copy.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(origin, copy)
     print(f"Copied {len(pairs)} files")
     for builder in source.get("builders", []):
-        load_builder(builder, root).build(checkout, root, source["repository"])
+        load_builder(builder, root).build(checkout, root, source)
     return drift(source, checkout, root)
 
 
@@ -147,7 +167,10 @@ def main(argv=None, root=ROOT):
         if problems:
             report(problems)
             return 1
-    problems = drift(source, checkout, root) if args.check else sync(source, checkout, root)
+    try:
+        problems = drift(source, checkout, root) if args.check else sync(source, checkout, root)
+    except Refused as refusal:
+        problems = [str(refusal)]
     if problems:
         report(problems)
         return 1

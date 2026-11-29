@@ -445,6 +445,13 @@ def section_elements(path):
     return found
 
 
+def source_file(checkout, relative):
+    try:
+        return sources.source_file(checkout, relative)
+    except sources.Refused as refusal:
+        raise SystemExit(str(refusal))
+
+
 def command_design_scaffold(catalog_id, entries):
     entry = entries.get(catalog_id)
     if not entry:
@@ -453,11 +460,11 @@ def command_design_scaffold(catalog_id, entries):
     if source:
         # Sections are written where the standard is owned, never into the copies here.
         base = sources.checkout_path(source)
-        index_path = base / sources.source_path(source, f"_data/design/{catalog_id}.json")
+        index_path = source_file(base, sources.source_path(source, f"_data/design/{catalog_id}.json"))
         if not index_path.is_file():
             raise SystemExit(f"No Design index at {index_path} (set {source['checkout_env']})")
         index = json.loads(index_path.read_text(encoding="utf-8"))
-        folder = base / sources.source_path(source, f"_design/{catalog_id}")
+        folder = source_file(base, sources.source_path(source, f"_design/{catalog_id}"))
     else:
         base = ROOT
         _, index = load_design(catalog_id)
@@ -465,6 +472,8 @@ def command_design_scaffold(catalog_id, entries):
     folder.mkdir(parents=True, exist_ok=True)
     for s in index["sections"]:
         path = folder / f"{s['id']}.md"
+        if source:
+            source_file(base, path.relative_to(base))
         if path.exists():
             continue
         path.write_text("---\n---\nTODO: in plain terms.\n{: .plain}\n\n### TODO: the argument\n\nTODO\n\n### Open questions\n\nTODO\n", encoding="utf-8")

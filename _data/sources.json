@@ -9,6 +9,10 @@
       {"from": "design/stream", "to": "_design/stream", "match": "*.md"},
       {"from": "design/schema.json", "to": "_data/design_schema.json", "optional": true}
     ],
-    "builders": ["scripts/publishing/build-stream-visuals.py"]
+    "builders": ["scripts/publishing/build-stream-visuals.py"],
+    "reviewed_scripts": {
+      "docs/overview/interface/now-agent-operator.dc.html": "05444322fd12e51cbac9582bac86d547c7bb47a2de07d8c4948142593d907a07",
+      "docs/overview/interface/the-64-acts.dc.html": "7a4777fa9405b8a72a5c4cdeba05d434d78ccd64afb71052270a88b9350b5cbd"
+    }
   }
 }

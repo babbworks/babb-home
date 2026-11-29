@@ -120,6 +120,32 @@ class SyncTests(Fixture):
         self.assertIn("_design/stream/stray.md", out)
         self.assertEqual((self.site / "_design/stream/one.md").read_text(), "hand edit\n")
 
+    def commit_upstream(self, message):
+        git(self.upstream, "add", "-A")
+        git(self.upstream, "commit", "-q", "-m", message)
+        git(self.checkout, "pull", "-q")
+
+    def test_refuses_a_symbolic_link_to_a_file_outside_the_source(self):
+        secret = self.site.parent / "secret.txt"
+        write(secret, "private\n")
+        (self.upstream / "design/stream/leak.md").symlink_to(secret)
+        self.commit_upstream("link")
+        code, out = self.run_sync()
+        self.assertEqual(code, 1, out)
+        self.assertIn("symbolic link: design/stream/leak.md", out)
+        self.assertFalse((self.site / "_design").exists())
+
+    def test_refuses_a_linked_source_folder(self):
+        elsewhere = self.site.parent / "elsewhere"
+        write(elsewhere / "one.md", "private\n")
+        shutil.rmtree(self.upstream / "design/stream")
+        (self.upstream / "design/stream").symlink_to(elsewhere)
+        self.commit_upstream("linked folder")
+        code, out = self.run_sync()
+        self.assertEqual(code, 1, out)
+        self.assertIn("symbolic link", out)
+        self.assertFalse((self.site / "_design").exists())
+
     def test_a_missing_checkout_is_reported(self):
         shutil.rmtree(self.checkout)
         code, out = self.run_sync()
@@ -161,6 +187,18 @@ class CliTests(unittest.TestCase):
         self.assertEqual({p: p.read_bytes() for p in (ROOT / "_design/stream").glob("*.md")}, copies)
 
 
+    def test_scaffold_does_not_write_through_a_link(self):
+        with tempfile.TemporaryDirectory() as temp:
+            checkout, outside = Path(temp) / "checkout", Path(temp) / "outside.md"
+            index = json.loads((ROOT / "_data/design/stream.json").read_text())
+            write(checkout / "design/stream.json", json.dumps({**index, "sections": [{**index["sections"][0], "id": "linked"}]}))
+            (checkout / "design/stream").mkdir()
+            (checkout / "design/stream/linked.md").symlink_to(outside)
+            out = cli("design", "scaffold", "stream", env={"STREAM_REPO": str(checkout)})
+            self.assertNotEqual(out.returncode, 0)
+            self.assertFalse(outside.exists())
+
+
 STREAM = Path(os.environ.get("STREAM_REPO", str(Path.home() / "make" / "stream")))
 
 
@@ -185,11 +223,44 @@ class VisualTests(unittest.TestCase):
             checkout = Path(temp) / "stream"
             shutil.copytree(STREAM / "docs", checkout / "docs")
             builder = sources.load_builder("scripts/publishing/build-stream-visuals.py", ROOT)
-            self.assertEqual(builder.drift(checkout, ROOT, "babbworks/stream"), [])
+            stream = sources.load(ROOT)["stream"]
+            self.assertEqual(builder.drift(checkout, ROOT, stream), [])
             lab = checkout / "docs/labs/stream-caps-header-lab.html"
             lab.write_text(lab.read_text() + "<!-- changed -->\n")
-            self.assertEqual(builder.drift(checkout, ROOT, "babbworks/stream"),
+            self.assertEqual(builder.drift(checkout, ROOT, stream),
                              ["differs from source: assets/stream-visuals/embeds/stream-caps-header-lab.html"])
+
+    def copied_docs(self, temp):
+        checkout = Path(temp) / "stream"
+        shutil.copytree(STREAM / "docs", checkout / "docs")
+        return checkout
+
+    @unittest.skipUnless((STREAM / "docs").is_dir(), "needs a Stream checkout")
+    def test_a_changed_mock_up_script_is_not_run_until_reviewed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            checkout = self.copied_docs(temp)
+            marker = Path(temp) / "ran"
+            mockup = checkout / "docs/overview/interface/the-64-acts.dc.html"
+            text = mockup.read_text()
+            end = text.index("</script>", text.index("data-dc-script"))
+            mockup.write_text(text[:end] + f"\nrequire('fs').writeFileSync({json.dumps(str(marker))}, 'x')\n" + text[end:])
+            builder = sources.load_builder("scripts/publishing/build-stream-visuals.py", ROOT)
+            with self.assertRaisesRegex(sources.Refused, "reviewed_scripts"):
+                builder.drift(checkout, ROOT, sources.load(ROOT)["stream"])
+            self.assertFalse(marker.exists())
+
+    @unittest.skipUnless((STREAM / "docs").is_dir(), "needs a Stream checkout")
+    def test_a_linked_visual_source_is_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            checkout = self.copied_docs(temp)
+            secret = Path(temp) / "secret.html"
+            write(secret, "private\n")
+            lab = checkout / "docs/labs/stream-caps-header-lab.html"
+            lab.unlink()
+            lab.symlink_to(secret)
+            builder = sources.load_builder("scripts/publishing/build-stream-visuals.py", ROOT)
+            with self.assertRaisesRegex(sources.Refused, "symbolic link"):
+                builder.drift(checkout, ROOT, sources.load(ROOT)["stream"])
 
 
 if __name__ == "__main__":
