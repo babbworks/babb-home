@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>STREAM Bitpack Header Lab</title>
+    <style>
+      :root {
+        --bg: #eef0f2;
+        --panel: #ffffff;
+        --panel-2: #f6f7f8;
+        --ink: #1b2430;
+        --muted: #5a6673;
+        --line: #d3d9df;
+        --accent: #0d7a5c;
+        --accent-soft: #e2f2ec;
+        --accent-ink: #ffffff;
+        --bad: #b3261e;
+        --bad-soft: #fbe9e7;
+        --good: #0d7a5c;
+        --good-soft: #e2f2ec;
+        --warn: #8a5a00;
+        --warn-soft: #fdf3d7;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f141a;
+          --panel: #171e27;
+          --panel-2: #1d2632;
+          --ink: #e7edf3;
+          --muted: #9dabb9;
+          --line: #2c3846;
+          --accent: #3ecf9f;
+          --accent-soft: #12352a;
+          --accent-ink: #06231a;
+          --bad: #ff9d94;
+          --bad-soft: #3d1d1a;
+          --good: #3ecf9f;
+          --good-soft: #12352a;
+          --warn: #f2c94c;
+          --warn-soft: #38300f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button, select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      main { max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+      h1 { font-size: 1.65rem; line-height: 1.2; margin: 4px 0 6px; letter-spacing: -0.01em; }
+      h2 { font-size: 1.15rem; margin: 0 0 4px; letter-spacing: -0.005em; }
+      h3 { font-size: 0.95rem; margin: 18px 0 6px; }
+      p { margin: 6px 0; }
+      .lede { color: var(--muted); max-width: 68ch; }
+      .note {
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        background: var(--panel);
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin: 14px 0 22px;
+        font-size: 0.94rem;
+      }
+      section.panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        margin: 0 0 22px;
+      }
+      .panel-head { margin-bottom: 12px; }
+      .panel-head p { color: var(--muted); font-size: 0.92rem; margin: 2px 0 0; }
+      .mono { font-family: var(--mono); }
+      code { font-family: var(--mono); font-size: 0.92em; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+
+      /* ---------- controls ---------- */
+      .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+      @media (max-width: 720px) { .controls { grid-template-columns: 1fr; } }
+      .field label.lbl, .field .lbl { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+      .field .val { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+      .field select, .field input[type="number"], .field input[type="text"] {
+        width: 100%; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px;
+        background: var(--panel); color: var(--ink); font: inherit; font-size: 0.95rem;
+      }
+      input[type="range"] { width: 100%; min-height: 2.25rem; accent-color: var(--accent); }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .chip {
+        font-family: var(--mono); font-size: 0.78rem; padding: 4px 9px; min-height: 2.25rem;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2);
+        color: var(--ink); cursor: pointer;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 700; }
+      .checks { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+      .check {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 2.5rem;
+        padding: 4px 12px 4px 8px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--panel-2); cursor: pointer; font-size: 0.92rem; user-select: none;
+      }
+      .check input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+      .ext-block { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+      .ext-block[hidden] { display: none; }
+
+      /* ---------- output ---------- */
+      .header-out {
+        margin-top: 18px; background: var(--panel-2); border: 1px solid var(--line);
+        border-radius: 8px; padding: 16px;
+      }
+      .big-header {
+        font-family: var(--mono); font-size: clamp(2.1rem, 8vw, 3.4rem); font-weight: 700;
+        letter-spacing: 0.14em; text-align: center; margin: 2px 0 4px; word-break: break-all;
+      }
+      .big-header .ext-part { color: var(--accent); }
+      .out-meta { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+      .binary {
+        font-family: var(--mono); font-size: 0.82rem; line-height: 1.9; word-break: break-all;
+        text-align: center;
+      }
+      .binary .grp { display: inline-block; margin: 0 3px; }
+      .binary .grp small { display: block; font-size: 0.68rem; color: var(--muted); letter-spacing: 0; }
+      .binary .ext-grp { color: var(--accent); }
+
+      /* ---------- tables ---------- */
+      .tbl-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 10px; }
+      th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      td.mono, th.mono { font-family: var(--mono); }
+      tr.match td { background: var(--accent-soft); }
+      tr.dim td { color: var(--muted); }
+
+      /* ---------- presets / buttons ---------- */
+      .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+      .btn {
+        border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+        border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      }
+      .btn.secondary { background: var(--panel); color: var(--accent); }
+      .btn:active { transform: translateY(1px); }
+
+      /* ---------- status ---------- */
+      .status { border-radius: 8px; padding: 10px 14px; font-weight: 600; margin-top: 12px; display: none; }
+      .status.show { display: block; }
+      .status.ok { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+      .status.err { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+      .status.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+      .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 22px; margin-top: 12px; }
+      .kv div { border-bottom: 1px solid var(--line); padding: 5px 0; }
+      .kv dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      .kv dd { margin: 1px 0 0; font-family: var(--mono); font-size: 0.95rem; }
+      .decode-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .decode-row input { flex: 1 1 220px; font-family: var(--mono); font-size: 1.05rem; letter-spacing: 0.08em; }
+      .summary-line { font-size: 1rem; margin-top: 12px; }
+      .summary-line strong { font-family: var(--mono); }
+      .test-list { list-style: none; padding: 0; margin: 8px 0 0; font-size: 0.92rem; }
+      .test-list li { padding: 6px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+      .badge.pass { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+      .badge.fail { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+      .badge.match { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+      .badge.skip { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+      .small { font-size: 0.88rem; color: var(--muted); }
+      code.long { overflow-wrap: anywhere; }
+      @media (max-width: 640px) {
+        section.panel { padding: 14px 12px; }
+        table { font-size: 0.8rem; }
+        th, td { padding: 5px 6px; }
+        td.mono { overflow-wrap: anywhere; }
+        .badge { white-space: normal; }
+        .filter-tbl th:nth-child(1), .filter-tbl td:nth-child(1),
+        .filter-tbl th:nth-child(6), .filter-tbl td:nth-child(6) { display: none; }
+      }
+      .query-row { display: flex; gap: 14px; flex-wrap: wrap; }
+      .query-row .field { flex: 1 1 180px; }
+      footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>STREAM Bitpack Header Lab</h1>
+      <p class="lede">Pack the main characteristics of a STREAM log line into a short block of symbols — 5 characters for the common case, 10 when the extended header is needed — and filter on the header bits alone, without reading payloads.</p>
+
+      <div class="note">
+        <strong>Prototype proposal.</strong> This lab is a working sketch of a <em>proposed</em> packed header for STREAM log lines. It is <strong>not</strong> the shipped Rust kernel and <strong>not</strong> Loom. The bit layout used here is this lab's own definition, defined below, and everything runs in your browser — nothing is saved or sent anywhere.
+      </div>
+
+      <!-- ================= ENCODER ================= -->
+      <section class="panel" aria-labelledby="enc-h">
+        <div class="panel-head">
+          <h2 id="enc-h">1 · Encoder</h2>
+          <p>Set the fields; the header, its binary, and the bit breakdown update live.</p>
+          <div class="preset-row" role="group" aria-label="Preset examples">
+            <button class="btn secondary" type="button" data-preset="a">Preset A — ACT end, steel transfer</button>
+            <button class="btn secondary" type="button" data-preset="b">Preset B — ATTEND begin, measure unknown</button>
+            <button class="btn secondary" type="button" data-preset="c">Preset C — FAIL sample, actor withheld</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label class="lbl" for="pos">Position <span class="val" id="posVal">32</span> <span class="small" id="posName">— ACT</span></label>
+            <input type="range" id="pos" min="0" max="127" step="1" value="32" />
+            <div class="chips" id="posChips" role="group" aria-label="Example positions"></div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="delta">Time delta, seconds <span class="val" id="deltaVal">60</span></label>
+            <input type="range" id="delta" min="0" max="4095" step="1" value="60" />
+            <div class="small">12 bits: 0–4095 s from the previous entry.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="phase">Phase</label>
+            <select id="phase">
+              <option value="0">0 — instant</option>
+              <option value="1">1 — begin</option>
+              <option value="2" selected>2 — end</option>
+              <option value="3">3 — sample</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="modality">Modality</label>
+            <select id="modality">
+              <option value="0" selected>0 — fact</option>
+              <option value="1">1 — possible</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="direction">Direction</label>
+            <select id="direction">
+              <option value="0">0 — into</option>
+              <option value="1" selected>1 — out of</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="lbl">Flags</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="estimate" /> Estimate</label>
+              <label class="check"><input type="checkbox" id="change" /> Change (new item / context reset)</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">Roles present</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="role-subject" checked /> Subject</label>
+              <label class="check"><input type="checkbox" id="role-object" checked /> Object</label>
+              <label class="check"><input type="checkbox" id="role-kind" /> Kind</label>
+              <label class="check"><input type="checkbox" id="role-measure" checked /> Measure</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="lbl">Header length</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="extended" /> Extended header (10 chars, 60 bits)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-block" id="extBlock" hidden>
+          <h3>Extended header fields</h3>
+          <p class="small">Absence kind per role — meaningful when that role is absent from the line. 0 present · 1 not-yet · 2 unknown · 3 withheld · 4 not-applicable · 5 refused · 6 ambiguous · 7 reserved.</p>
+          <div class="controls">
+            <div class="field">
+              <label class="lbl" for="abs-subject">Subject absence kind</label>
+              <select id="abs-subject" class="abs-sel"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="abs-object">Object absence kind</label>
+              <select id="abs-object" class="abs-sel"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="abs-kind">Kind absence kind</label>
+              <select id="abs-kind" class="abs-sel"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="abs-measure">Measure absence kind</label>
+              <select id="abs-measure" class="abs-sel"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="objIndex">Object / kind dictionary index (0–4095)</label>
+              <input type="number" id="objIndex" min="0" max="4095" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="header-out" aria-live="polite">
+          <div class="big-header" id="bigHeader">—</div>
+          <div class="out-meta" id="outMeta"></div>
+          <div class="binary" id="binaryOut"></div>
+        </div>
+
+        <h3>Bit breakdown</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Field</th><th>Bits</th><th>Value</th><th>Carried by</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= DECODER ================= -->
+      <section class="panel" aria-labelledby="dec-h">
+        <div class="panel-head">
+          <h2 id="dec-h">2 · Decoder</h2>
+          <p>Paste a 5-character (short) or 10-character (extended) header. Extended headers have their 6 check bits verified against the other 54 bits.</p>
+        </div>
+        <div class="decode-row">
+          <input type="text" id="decodeInput" class="mono" placeholder="e.g. paste a header here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Header to decode" />
+          <button class="btn" type="button" id="decodeBtn">Decode</button>
+          <button class="btn secondary" type="button" id="decodeFromEncoder">Use encoder output</button>
+        </div>
+        <div class="status" id="decodeStatus" role="status"></div>
+        <dl class="kv" id="decodeKv"></dl>
+      </section>
+
+      <!-- ================= FILTER TEST ================= -->
+      <section class="panel" aria-labelledby="flt-h">
+        <div class="panel-head">
+          <h2 id="flt-h">3 · Filter test — header bits only</h2>
+          <p>Six example headers, all produced by the same encoder logic as panel 1 (the three presets plus three more). Pick a position and phase: matching is decided from the decoded header bits alone, so every non-matching payload can be skipped unread.</p>
+        </div>
+        <div class="query-row">
+          <div class="field">
+            <label class="lbl" for="qPos">Query position</label>
+            <select id="qPos"></select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="qPhase">Query phase</label>
+            <select id="qPhase"></select>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="filter-tbl">
+            <thead><tr><th>#</th><th>Header</th><th>What it is</th><th>Pos</th><th>Phase</th><th>Δt (s)</th><th>Result</th></tr></thead>
+            <tbody id="filterBody"></tbody>
+          </table>
+        </div>
+        <p class="summary-line" id="filterSummary"></p>
+      </section>
+
+      <!-- ================= BIT BUDGET ================= -->
+      <section class="panel" aria-labelledby="bud-h">
+        <div class="panel-head">
+          <h2 id="bud-h">4 · Bit budget</h2>
+          <p>Alphabet: <code class="long">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_</code> — 64 symbols, 6 bits each, MSB first.</p>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Block</th><th>Bits</th><th>What fits</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">4 chars</td><td class="mono">24</td><td>Position (7) + phase (2) + role presence (4) + a short time delta (8) + flags — enough to filter and route, not enough to say <em>how</em> a role is missing.</td></tr>
+              <tr><td class="mono">5 chars</td><td class="mono">30</td><td>The short header in this lab: everything above plus modality, direction, estimate and change flags, a full 12-bit time delta, and the extended-follows bit.</td></tr>
+              <tr><td class="mono">8 chars</td><td class="mono">48</td><td>Room for absence kinds per role (12) on top of the short header, with bits to spare — but no clean place for both a dictionary index and check bits.</td></tr>
+              <tr><td class="mono">10 chars</td><td class="mono">60</td><td>The full header in this lab: short header + absence kind per role (12) + object/kind dictionary index (12) + 6 check bits.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Two honest caveats</h3>
+        <p><strong>Case is not a free bit here.</strong> In this alphabet, upper- and lower-case letters are simply different alphabet positions — <code>A</code> is value 0 and <code>a</code> is value 26 — so a capital carries ordinary payload bits, not a separate “change” signal. The caps-as-change idea (a capital marking a new item or context reset inside a compressed string) would need a different alphabet choice: one where case is reserved as a channel of its own instead of spending it on symbol values. This lab instead gives “change” its own dedicated bit (bit 13).</p>
+        <p><strong>Check bits are partial protection.</strong> The 6 check bits are an XOR fold of the other 54 bits, and because those 54 bits are exactly nine whole characters, <em>every</em> single-character error is caught: change any one data character and the computed fold changes with it; change the check character itself and stored no longer equals computed. What escapes is compensating damage — two changes that cancel in the fold, such as the same bit flipped in two different characters, or a data change paired with a matching change to the check character. So the fold is complete against single typos and partial against everything else: a tripwire, not a proof of integrity — that is what seals are for.</p>
+      </section>
+
+      <!-- ================= SELF TEST ================= -->
+      <section class="panel" aria-labelledby="tst-h">
+        <div class="panel-head">
+          <h2 id="tst-h">5 · Round-trip self-test</h2>
+          <p>Runs in your browser on load: each preset is encoded, decoded, and compared field by field; the last case corrupts one character of an extended header and expects the check bits to reject it.</p>
+        </div>
+        <ul class="test-list" id="testList"></ul>
+      </section>
+
+      <footer>Fully client-side · no state is saved · refresh resets the lab.</footer>
+    </main>
+
+    <script>
+      "use strict";
+      var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      var PHASES = ["instant", "begin", "end", "sample"];
+      var ABSENCES = ["present", "not-yet", "unknown", "withheld", "not-applicable", "refused", "ambiguous", "reserved"];
+      var ROLES = ["subject", "object", "kind", "measure"];
+      var POS_NAMES = { 0: "CREATE", 5: "ASSIGN_CLASS", 17: "FAIL", 32: "ACT", 41: "ATTEND" };
+
+      /* ---------- core encode ---------- */
+      function xorFoldCheck(full60) {
+        var v = full60 >> 6n, x = 0n, i;
+        for (i = 0; i < 9; i++) { x ^= (v >> BigInt(i * 6)) & 63n; }
+        return Number(x);
+      }
+      function toChars(val, n) {
+        var s = "", i;
+        for (i = n - 1; i >= 0; i--) { s += ALPHABET[Number((val >> BigInt(i * 6)) & 63n)]; }
+        return s;
+      }
+      function presBits(f) {
+        return (f.present.subject ? 8 : 0) | (f.present.object ? 4 : 0) | (f.present.kind ? 2 : 0) | (f.present.measure ? 1 : 0);
+      }
+      function encode(f) {
+        var short = (BigInt(f.pos) << 23n) | (BigInt(f.phase) << 21n) | (BigInt(f.modality) << 20n) |
+          (BigInt(f.direction) << 19n) | (BigInt(presBits(f)) << 15n) | (BigInt(f.estimate ? 1 : 0) << 14n) |
+          (BigInt(f.change ? 1 : 0) << 13n) | (BigInt(f.delta) << 1n) | (f.extended ? 1n : 0n);
+        if (!f.extended) {
+          return { header: toChars(short, 5), short: short, ext: null, check: null };
+        }
+        var extBase = (BigInt(f.absence.subject) << 27n) | (BigInt(f.absence.object) << 24n) |
+          (BigInt(f.absence.kind) << 21n) | (BigInt(f.absence.measure) << 18n) | (BigInt(f.index) << 6n);
+        var full = (short << 30n) | extBase;
+        var check = xorFoldCheck(full);
+        var ext = extBase | BigInt(check);
+        return { header: toChars((short << 30n) | ext, 10), short: short, ext: ext, check: check };
+      }
+
+      /* ---------- core decode ---------- */
+      function decode(str) {
+        var i, v;
+        if (typeof str !== "string") return { ok: false, error: "No header given." };
+        str = str.trim();
+        if (str.length !== 5 && str.length !== 10) {
+          return { ok: false, error: "Wrong length: got " + str.length + " character" + (str.length === 1 ? "" : "s") + " — a header is exactly 5 (short) or 10 (extended) characters." };
+        }
+        for (i = 0; i < str.length; i++) {
+          if (ALPHABET.indexOf(str[i]) === -1) {
+            return { ok: false, error: "Invalid character “" + str[i] + "” at position " + (i + 1) + " — it is not in the 64-symbol alphabet (A–Z, a–z, 0–9, -, _)." };
+          }
+        }
+        var total = 0n;
+        for (i = 0; i < str.length; i++) { total = (total << 6n) | BigInt(ALPHABET.indexOf(str[i])); }
+        var short = str.length === 10 ? (total >> 30n) : total;
+        var pb = Number((short >> 15n) & 15n);
+        var f = {
+          pos: Number((short >> 23n) & 127n),
+          phase: Number((short >> 21n) & 3n),
+          modality: Number((short >> 20n) & 1n),
+          direction: Number((short >> 19n) & 1n),
+          present: { subject: !!(pb & 8), object: !!(pb & 4), kind: !!(pb & 2), measure: !!(pb & 1) },
+          estimate: !!((short >> 14n) & 1n),
+          change: !!((short >> 13n) & 1n),
+          delta: Number((short >> 1n) & 4095n),
+          extended: !!((short >> 0n) & 1n),
+          absence: { subject: 0, object: 0, kind: 0, measure: 0 },
+          index: 0
+        };
+        var result = { ok: true, fields: f, checkOk: null, checkStored: null, checkComputed: null, warnings: [] };
+        if (str.length === 5) {
+          if (f.extended) {
+            return { ok: false, error: "This 5-character header has its extended flag set (bit 0 = 1), so 5 more characters should follow — the extended header is missing.", fields: f };
+          }
+          return result;
+        }
+        /* 10 chars */
+        var ext = total & ((1n << 30n) - 1n);
+        f.absence.subject = Number((ext >> 27n) & 7n);
+        f.absence.object = Number((ext >> 24n) & 7n);
+        f.absence.kind = Number((ext >> 21n) & 7n);
+        f.absence.measure = Number((ext >> 18n) & 7n);
+        f.index = Number((ext >> 6n) & 4095n);
+        result.checkStored = Number(ext & 63n);
+        result.checkComputed = xorFoldCheck(total);
+        result.checkOk = result.checkStored === result.checkComputed;
+        if (!f.extended) result.warnings.push("10 characters were given but the short header's extended flag is 0 — a well-formed extended header sets that flag.");
+        return result;
+      }
+
+      function binStr(val, bits) {
+        var s = val.toString(2);
+        while (s.length < bits) s = "0" + s;
+        return s;
+      }
+      function charsCarrying(hi, lo, totalBits, header) {
+        /* char c (0-based from left) covers bits [totalBits-1-6c .. totalBits-6-6c] */
+        var out = [], c, cHi, cLo;
+        for (c = 0; c < header.length; c++) {
+          cHi = totalBits - 1 - 6 * c; cLo = totalBits - 6 - 6 * c;
+          if (cLo <= hi && cHi >= lo) out.push("char " + (c + 1) + " (" + header[c] + ")");
+        }
+        return out.join(", ");
+      }
+
+      /* ---------- presets ---------- */
+      var PRESETS = {
+        a: { label: "ACT end — steel transfer", pos: 32, phase: 2, modality: 0, direction: 1,
+             present: { subject: true, object: true, kind: false, measure: true },
+             estimate: false, change: false, delta: 60, extended: false,
+             absence: { subject: 0, object: 0, kind: 0, measure: 0 }, index: 0 },
+        b: { label: "ATTEND begin — measure unknown", pos: 41, phase: 1, modality: 0, direction: 0,
+             present: { subject: true, object: true, kind: false, measure: false },
+             estimate: false, change: false, delta: 5, extended: true,
+             absence: { subject: 0, object: 0, kind: 0, measure: 2 }, index: 7 },
+        c: { label: "FAIL sample — actor withheld", pos: 17, phase: 3, modality: 0, direction: 0,
+             present: { subject: true, object: true, kind: true, measure: false },
+             estimate: false, change: false, delta: 1200, extended: true,
+             absence: { subject: 3, object: 0, kind: 0, measure: 0 }, index: 3 }
+      };
+      var EXTRA = [
+        { label: "CREATE instant — new item declared", pos: 0, phase: 0, modality: 0, direction: 0,
+          present: { subject: true, object: true, kind: true, measure: true },
+          estimate: false, change: true, delta: 0, extended: false,
+          absence: { subject: 0, object: 0, kind: 0, measure: 0 }, index: 0 },
+        { label: "ASSIGN_CLASS begin — class proposed (possible)", pos: 5, phase: 1, modality: 1, direction: 0,
+          present: { subject: true, object: true, kind: true, measure: false },
+          estimate: true, change: false, delta: 300, extended: true,
+          absence: { subject: 0, object: 0, kind: 0, measure: 4 }, index: 42 },
+        { label: "ACT begin — steel transfer starts", pos: 32, phase: 1, modality: 0, direction: 1,
+          present: { subject: true, object: true, kind: false, measure: true },
+          estimate: false, change: false, delta: 30, extended: false,
+          absence: { subject: 0, object: 0, kind: 0, measure: 0 }, index: 0 }
+      ];
+
+      /* ---------- encoder UI ---------- */
+      var $ = function (id) { return document.getElementById(id); };
+      var posChips = $("posChips");
+      Object.keys(POS_NAMES).forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = k + " · " + POS_NAMES[k];
+        b.setAttribute("aria-pressed", "false"); b.dataset.pos = k;
+        b.addEventListener("click", function () { $("pos").value = k; render(); });
+        posChips.appendChild(b);
+      });
+      document.querySelectorAll(".abs-sel").forEach(function (sel) {
+        ABSENCES.forEach(function (name, i) {
+          var o = document.createElement("option"); o.value = i; o.textContent = i + " — " + name; sel.appendChild(o);
+        });
+      });
+
+      function readFields() {
+        var idx = parseInt($("objIndex").value, 10);
+        if (isNaN(idx)) idx = 0; idx = Math.max(0, Math.min(4095, idx));
+        return {
+          pos: parseInt($("pos").value, 10),
+          phase: parseInt($("phase").value, 10),
+          modality: parseInt($("modality").value, 10),
+          direction: parseInt($("direction").value, 10),
+          present: { subject: $("role-subject").checked, object: $("role-object").checked, kind: $("role-kind").checked, measure: $("role-measure").checked },
+          estimate: $("estimate").checked,
+          change: $("change").checked,
+          delta: parseInt($("delta").value, 10),
+          extended: $("extended").checked,
+          absence: { subject: parseInt($("abs-subject").value, 10), object: parseInt($("abs-object").value, 10), kind: parseInt($("abs-kind").value, 10), measure: parseInt($("abs-measure").value, 10) },
+          index: idx
+        };
+      }
+      function writeFields(f) {
+        $("pos").value = f.pos; $("phase").value = f.phase; $("modality").value = f.modality; $("direction").value = f.direction;
+        $("role-subject").checked = f.present.subject; $("role-object").checked = f.present.object;
+        $("role-kind").checked = f.present.kind; $("role-measure").checked = f.present.measure;
+        $("estimate").checked = f.estimate; $("change").checked = f.change; $("delta").value = f.delta;
+        $("extended").checked = f.extended;
+        $("abs-subject").value = f.absence.subject; $("abs-object").value = f.absence.object;
+        $("abs-kind").value = f.absence.kind; $("abs-measure").value = f.absence.measure;
+        $("objIndex").value = f.index;
+        render();
+      }
+
+      function breakdownRows(f, enc) {
+        var rows = [], totalBits = f.extended ? 60 : 30, h = enc.header;
+        function row(name, hi, lo, value, blockOffset) {
+          /* blockOffset: 30 for extended-block fields so ranges map onto the full header */
+          var H = hi + (blockOffset || 0), L = lo + (blockOffset || 0);
+          rows.push("<tr><td>" + name + "</td><td class='mono'>" + (hi === lo ? "bit " + hi : "bits " + hi + "–" + lo) + "</td><td class='mono'>" + value + "</td><td class='mono'>" + charsCarrying(H, L, totalBits, h) + "</td></tr>");
+        }
+        var off = f.extended ? 30 : 0;
+        row("Position", 29, 23, f.pos + (POS_NAMES[f.pos] ? " (" + POS_NAMES[f.pos] + ")" : ""), off);
+        row("Phase", 22, 21, f.phase + " (" + PHASES[f.phase] + ")", off);
+        row("Modality", 20, 20, f.modality + (f.modality ? " (possible)" : " (fact)"), off);
+        row("Direction", 19, 19, f.direction + (f.direction ? " (out of)" : " (into)"), off);
+        var pb = presBits(f).toString(2); while (pb.length < 4) pb = "0" + pb;
+        var presentNames = ROLES.filter(function (r) { return f.present[r]; }).join(", ");
+        row("Role presence (subj, obj, kind, meas)", 18, 15, pb + " — " + (presentNames || "none"), off);
+        row("Estimate flag", 14, 14, f.estimate ? "1" : "0", off);
+        row("Change flag", 13, 13, f.change ? "1" : "0", off);
+        row("Time delta (s)", 12, 1, String(f.delta), off);
+        row("Extended follows", 0, 0, f.extended ? "1" : "0", off);
+        if (f.extended) {
+          row("Absence kind — subject", 29, 27, f.absence.subject + " (" + ABSENCES[f.absence.subject] + ")", 0);
+          row("Absence kind — object", 26, 24, f.absence.object + " (" + ABSENCES[f.absence.object] + ")", 0);
+          row("Absence kind — kind", 23, 21, f.absence.kind + " (" + ABSENCES[f.absence.kind] + ")", 0);
+          row("Absence kind — measure", 20, 18, f.absence.measure + " (" + ABSENCES[f.absence.measure] + ")", 0);
+          row("Object/kind dictionary index", 17, 6, String(f.index), 0);
+          row("Check bits (XOR fold)", 5, 0, binStr(BigInt(enc.check), 6) + " = " + enc.check, 0);
+        }
+        return rows.join("");
+      }
+
+      function render() {
+        var f = readFields();
+        $("posVal").textContent = f.pos;
+        $("posName").textContent = POS_NAMES[f.pos] ? "— " + POS_NAMES[f.pos] : "";
+        $("deltaVal").textContent = f.delta;
+        $("extBlock").hidden = !f.extended;
+        Array.prototype.forEach.call(posChips.children, function (chip) {
+          chip.setAttribute("aria-pressed", String(parseInt(chip.dataset.pos, 10) === f.pos));
+        });
+        var enc = encode(f);
+        var h = enc.header;
+        $("bigHeader").innerHTML = f.extended
+          ? escapeHtml(h.slice(0, 5)) + "<span class='ext-part'>" + escapeHtml(h.slice(5)) + "</span>"
+          : escapeHtml(h);
+        $("outMeta").textContent = h.length + " characters · " + (f.extended ? 60 : 30) + " bits" + (f.extended ? " · short header + extended header (accent)" : " · short header only");
+        var full = f.extended ? (enc.short << 30n) | enc.ext : enc.short;
+        var bits = binStr(full, f.extended ? 60 : 30), groups = "", i;
+        for (i = 0; i < h.length; i++) {
+          groups += "<span class='grp" + (f.extended && i >= 5 ? " ext-grp" : "") + "'>" + bits.slice(i * 6, i * 6 + 6) + "<small>" + escapeHtml(h[i]) + " = " + ALPHABET.indexOf(h[i]) + "</small></span>";
+        }
+        $("binaryOut").innerHTML = groups;
+        $("breakdownBody").innerHTML = breakdownRows(f, enc);
+      }
+      function escapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      ["pos", "delta", "phase", "modality", "direction", "estimate", "change",
+       "role-subject", "role-object", "role-kind", "role-measure", "extended",
+       "abs-subject", "abs-object", "abs-kind", "abs-measure", "objIndex"].forEach(function (id) {
+        $(id).addEventListener("input", render);
+        $(id).addEventListener("change", render);
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () { writeFields(JSON.parse(JSON.stringify(PRESETS[btn.dataset.preset]))); });
+      });
+
+      /* ---------- decoder UI ---------- */
+      function kvRow(k, v) { return "<div><dt>" + k + "</dt><dd>" + escapeHtml(v) + "</dd></div>"; }
+      function runDecode() {
+        var str = $("decodeInput").value, res = decode(str), st = $("decodeStatus"), kv = $("decodeKv");
+        kv.innerHTML = "";
+        if (!res.ok) {
+          st.className = "status show err";
+          st.textContent = "Invalid header — " + res.error;
+          if (res.fields) kv.innerHTML = fieldRows(res.fields);
+          return;
+        }
+        var f = res.fields;
+        kv.innerHTML = fieldRows(f, res);
+        if (str.trim().length === 10) {
+          if (!res.checkOk) {
+            st.className = "status show err";
+            st.textContent = "Invalid — check bits do not match. Stored check = " + res.checkStored + ", computed from the other 54 bits = " + res.checkComputed + ". At least one character is wrong or corrupted.";
+          } else if (res.warnings.length) {
+            st.className = "status show warn";
+            st.textContent = "Check bits pass, but: " + res.warnings.join(" ");
+          } else {
+            st.className = "status show ok";
+            st.textContent = "Valid extended header — check bits match (stored " + res.checkStored + " = computed " + res.checkComputed + ").";
+          }
+        } else {
+          st.className = "status show ok";
+          st.textContent = "Valid short header — 5 characters, 30 bits, no check bits in the short form.";
+        }
+      }
+      function fieldRows(f, res) {
+        var out = "";
+        out += kvRow("Position", f.pos + (POS_NAMES[f.pos] ? " (" + POS_NAMES[f.pos] + ")" : ""));
+        out += kvRow("Phase", f.phase + " (" + PHASES[f.phase] + ")");
+        out += kvRow("Modality", f.modality ? "1 (possible)" : "0 (fact)");
+        out += kvRow("Direction", f.direction ? "1 (out of)" : "0 (into)");
+        out += kvRow("Roles present", ROLES.filter(function (r) { return f.present[r]; }).join(", ") || "none");
+        out += kvRow("Roles absent", ROLES.filter(function (r) { return !f.present[r]; }).join(", ") || "none");
+        out += kvRow("Estimate", f.estimate ? "yes" : "no");
+        out += kvRow("Change", f.change ? "yes" : "no");
+        out += kvRow("Time delta", f.delta + " s");
+        out += kvRow("Extended follows", f.extended ? "yes" : "no");
+        if (res && res.checkStored !== null && res.checkStored !== undefined) {
+          out += kvRow("Absence — subject", f.absence.subject + " (" + ABSENCES[f.absence.subject] + ")");
+          out += kvRow("Absence — object", f.absence.object + " (" + ABSENCES[f.absence.object] + ")");
+          out += kvRow("Absence — kind", f.absence.kind + " (" + ABSENCES[f.absence.kind] + ")");
+          out += kvRow("Absence — measure", f.absence.measure + " (" + ABSENCES[f.absence.measure] + ")");
+          out += kvRow("Object/kind index", String(f.index));
+          out += kvRow("Check bits", "stored " + res.checkStored + " · computed " + res.checkComputed + " · " + (res.checkOk ? "match" : "MISMATCH"));
+        }
+        return out;
+      }
+      $("decodeBtn").addEventListener("click", runDecode);
+      $("decodeInput").addEventListener("input", runDecode);
+      $("decodeFromEncoder").addEventListener("click", function () {
+        $("decodeInput").value = encode(readFields()).header; runDecode();
+      });
+
+      /* ---------- filter test ---------- */
+      var FILTER_SET = [PRESETS.a, PRESETS.b, PRESETS.c].concat(EXTRA).map(function (f) {
+        var enc = encode(f);
+        return { label: f.label, header: enc.header, fields: decode(enc.header).fields };
+      });
+      var qPos = $("qPos"), qPhase = $("qPhase");
+      qPos.innerHTML = "<option value='any'>Any position</option>" +
+        [0, 5, 17, 32, 41].map(function (p) { return "<option value='" + p + "'>" + p + " — " + POS_NAMES[p] + "</option>"; }).join("");
+      qPos.value = "32";
+      qPhase.innerHTML = "<option value='any'>Any phase</option>" +
+        PHASES.map(function (n, i) { return "<option value='" + i + "'>" + i + " — " + n + "</option>"; }).join("");
+      qPhase.value = "2";
+      function renderFilter() {
+        var qp = qPos.value, qh = qPhase.value, matched = 0, rows = "";
+        FILTER_SET.forEach(function (item, i) {
+          var f = item.fields;
+          var m = (qp === "any" || f.pos === parseInt(qp, 10)) && (qh === "any" || f.phase === parseInt(qh, 10));
+          if (m) matched++;
+          rows += "<tr class='" + (m ? "match" : "dim") + "'><td>" + (i + 1) + "</td><td class='mono'>" + item.header + "</td><td>" + escapeHtml(item.label) + "</td><td class='mono'>" + f.pos + "</td><td class='mono'>" + PHASES[f.phase] + "</td><td class='mono'>" + f.delta + "</td><td>" + (m ? "<span class='badge match'>MATCH — read payload</span>" : "<span class='badge skip'>skip — payload unread</span>") + "</td></tr>";
+        });
+        $("filterBody").innerHTML = rows;
+        var skipped = FILTER_SET.length - matched;
+        $("filterSummary").innerHTML = "Query matched <strong>" + matched + " of " + FILTER_SET.length + "</strong> headers by header bits alone — <strong>" + skipped + " payload" + (skipped === 1 ? "" : "s") + " skipped unread</strong>. No payload was decoded to decide any row above.";
+      }
+      qPos.addEventListener("change", renderFilter);
+      qPhase.addEventListener("change", renderFilter);
+
+      /* ---------- self-test ---------- */
+      function fieldsEqual(a, b) {
+        return a.pos === b.pos && a.phase === b.phase && a.modality === b.modality && a.direction === b.direction &&
+          a.estimate === b.estimate && a.change === b.change && a.delta === b.delta && a.extended === b.extended &&
+          ROLES.every(function (r) { return a.present[r] === b.present[r]; }) &&
+          (!a.extended || (a.index === b.index && ROLES.every(function (r) { return a.absence[r] === b.absence[r]; })));
+      }
+      function runTests() {
+        var items = [];
+        [["A", PRESETS.a], ["B", PRESETS.b], ["C", PRESETS.c]].forEach(function (pair) {
+          var enc = encode(pair[1]), dec = decode(enc.header);
+          var pass = dec.ok && fieldsEqual(pair[1], dec.fields) && (pair[1].extended ? dec.checkOk : true);
+          items.push({ pass: pass, text: "Preset " + pair[0] + " (" + pair[1].label + ") → <span class='mono'>" + enc.header + "</span> → decode → all fields identical" + (pair[1].extended ? ", check bits verified" : "") + "." });
+        });
+        /* round-trip sweep: a spread of positions/phases/deltas */
+        var sweepOk = true, sweepCount = 0;
+        [0, 1, 63, 127].forEach(function (p) { [0, 3].forEach(function (ph) { [0, 2048, 4095].forEach(function (d) {
+          var f = { pos: p, phase: ph, modality: 1, direction: 1, present: { subject: true, object: false, kind: true, measure: false }, estimate: true, change: true, delta: d, extended: sweepCount % 2 === 0, absence: { subject: 0, object: 5, kind: 0, measure: 6 }, index: 4095 };
+          var dec = decode(encode(f).header);
+          if (!dec.ok || !fieldsEqual(f, dec.fields) || (f.extended && !dec.checkOk)) sweepOk = false;
+          sweepCount++;
+        }); }); });
+        items.push({ pass: sweepOk, text: "Round-trip sweep — " + sweepCount + " generated field combinations (positions 0/1/63/127, phases instant/sample, deltas 0/2048/4095, short and extended) all survive encode → decode unchanged." });
+        /* check-bit failure: corrupt last character of preset B */
+        var goodB = encode(PRESETS.b).header;
+        var lastIdx = ALPHABET.indexOf(goodB[goodB.length - 1]);
+        var badB = goodB.slice(0, -1) + ALPHABET[(lastIdx + 1) % 64];
+        var decBad = decode(badB);
+        var tamperPass = decBad.ok && decBad.checkOk === false;
+        items.push({ pass: tamperPass, text: "Check-bit failure — preset B with its last character changed (<span class='mono'>" + goodB + "</span> → <span class='mono'>" + badB + "</span>) decodes but is rejected: stored check ≠ computed check." });
+        /* readable errors */
+        var e1 = decode("AB!DE"), e2 = decode("ABC");
+        items.push({ pass: !e1.ok && !e2.ok, text: "Error handling — an invalid character (<span class='mono'>AB!DE</span>) and a wrong length (<span class='mono'>ABC</span>) each produce a readable error, not a crash." });
+        $("testList").innerHTML = items.map(function (it) {
+          return "<li><span class='badge " + (it.pass ? "pass" : "fail") + "'>" + (it.pass ? "PASS" : "FAIL") + "</span><span>" + it.text + "</span></li>";
+        }).join("");
+      }
+
+      render();
+      renderFilter();
+      runTests();
+      /* seed the decoder with preset A so the panel is alive on load */
+      $("decodeInput").value = encode(PRESETS.a).header;
+      runDecode();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+flowchart TB
+  classDef code fill:#e3ecff,stroke:#2741c4,color:#111
+  classDef data fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef note fill:#fff8dc,stroke:#c9a227,stroke-dasharray:4 3,color:#333
+  classDef id fill:#f1e8fb,stroke:#7a3fc2,color:#111
+  classDef human fill:#fdf0e1,stroke:#b5640f,color:#111
+
+  subgraph PRE["Before the first byte"]
+    direction LR
+    PH["a held difference"]:::human --> MC["a machine"]:::human --> CH["characters (ASCII)"]:::human --> HS["hash (SHA-256)"]:::human
+  end
+  AG["People agree on a seed<br/>short text + test vectors, both hashed"]:::human
+  HS --> AG
+
+  subgraph SEED["Seed (fixed, named by its hash)"]
+    direction TB
+    P3["3 primitives: boundary · next · same"]:::code
+    TB7["meaning of the 7 position bits + 2 phase bits"]:::code
+    FS["fact shape: relation · direction ·<br/>subject · object · kind · measure"]:::code
+    ST["4 step rules: in→structure · is→Register ·<br/>may→authority · to→Books"]:::code
+    EV["evaluator: equal and not count every first previous"]:::code
+    SC["seal check + one plain text spelling"]:::code
+  end
+  AG --> SEED
+
+  subgraph S0["S0: four empty containers"]
+    direction LR
+    C1["structure (in)"]:::data
+    C2["Register (is)"]:::data
+    C3["authority (may)"]:::data
+    C4["Books (to)"]:::data
+  end
+  SEED --> S0
+
+  subgraph SG["Segment 0 = the kernel (logic only)"]
+    direction TB
+    B0["0x00 boundary"]:::data
+    B1["kinds the rules look up<br/>record·admin · conserved · segment·seal · fingerprint·count"]:::data
+    B2["rules as expressions over codes"]:::data
+    B3["optional spellings (binary, BitPads fork)"]:::data
+    B4["0x01 seal: count + fingerprint"]:::data
+    B0 --> B1 --> B2 --> B3 --> B4
+  end
+  S0 -->|fold| B0
+  KF["kernel fingerprint<br/>never changes for wording"]:::id
+  B4 --> KF
+
+  LP["Label packs (outside the kernel)<br/>English · ZAKO names · local words"]:::data
+
+  subgraph LOG["A log"]
+    direction TB
+    HD["first line: seed hash + kernel fingerprint"]:::id
+    GB["genesis bundle: in (boundary) · is (name, clock, tz) · may (root)"]:::data
+    FB["entries = bundles of facts"]:::data
+    HD --> GB --> FB
+  end
+  KF --> HD
+  LP -->|BIND, usually first| FB
+  FB -->|each fact, by its relation| S0
+  VW["Views: questions asked of the four containers<br/>balances · running · gaps · what changed"]:::code
+  S0 --> VW
+
+  N1["Kernel = fold(step, S0, segment 0)<br/>Log state = fold(step, S0, log)<br/>the same fold for both"]:::note
+  N2["Along containment: in transitive · is inherits ·<br/>may scopes · to rolls up and balances"]:::note
+  N3["Names are is-facts applied last.<br/>Identity = address of the creating act"]:::note
+  N4["Self-check: kernel re-reads segment 0 under its own rules,<br/>then must judge the conformance logs as EXPECTED"]:::note
+  N5["Tested: 74/75 real entries round-trip byte for byte;<br/>Books from flow facts = today's rules"]:::note
+  N1 -.- SG
+  N2 -.- ST
+  N3 -.- LP
+  N4 -.- B4
+  N5 -.- FB

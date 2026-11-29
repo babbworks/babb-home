@@ -1,0 +1,44 @@
+flowchart TB
+  classDef code fill:#e3ecff,stroke:#2741c4,color:#111
+  classDef data fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef note fill:#fff8dc,stroke:#c9a227,stroke-dasharray:4 3,color:#333
+  classDef id fill:#f1e8fb,stroke:#7a3fc2,color:#111
+
+  SEED["SEED (fixed forever)<br/>flat-JSON string reader<br/>grammar engine · check engine"]:::code
+  subgraph TREE["Kernel nodes, each readable only after its parent"]
+    direction TB
+    A["alphabet<br/>95 printables + LF"]:::data
+    T["tokens"]:::data
+    P["primitives<br/>decimal · address · hash"]:::data
+    CJ["canonical-json"]:::data
+    EG["entry grammar"]:::data
+    V["verbs table (64)"]:::data
+    TY["type byte"]:::data
+    BS["bootstrap (8 verbs)"]:::data
+    GN["genesis rule"]:::data
+    SE["seals + chain"]:::data
+    CR["core rules"]:::data
+    A --> T
+    T --> P --> CJ --> EG
+    T --> V --> TY --> EG
+    TY --> BS
+    BS --> GN
+    BS --> SE
+    BS --> CR
+  end
+  CL["close node<br/>lists every node hash"]:::data
+  MR["Merkle root<br/>= kernel identity"]:::id
+  SEED -->|reads in order| A
+  CR --> CL
+  GN --> CL
+  SE --> CL
+  CL --> MR
+
+  N1["Kernel = fold(extend, Seed, nodes)<br/>each node teaches the reader one more thing"]:::note
+  N2["Fixed-point test: the finished kernel<br/>must accept its own nodes as a valid pack"]:::note
+  N3["Partial unfolding: a meter needs only<br/>grammar + seals, provable by node hashes"]:::note
+  N4["Risk: a dishonest seed. Defence: several<br/>independent seeds must reach the same root"]:::note
+  N1 -.- SEED
+  N2 -.- CL
+  N3 -.- SE
+  N4 -.- MR

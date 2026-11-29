@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  participant P as People
+  participant SD as Seed
+  participant S0 as Four containers
+  participant K0 as Segment 0
+  participant LP as Label pack
+  participant LG as Log
+  participant V as Views
+
+  P->>SD: agree on seed text + test vectors (hashed)
+  Note over P,SD: The regress ends here, in human agreement,<br/>as a log's authority ends in its root
+  SD->>S0: create structure, Register, authority, Books (all empty)
+  Note over S0: S0 = the unmarked state
+  SD->>K0: read 0x00 boundary
+  K0->>S0: in-fact → structure holds the kernel boundary
+  SD->>K0: read operational kinds (by code, no names)
+  K0->>S0: is-facts → Register holds kinds the rules need
+  SD->>K0: read rules
+  K0->>S0: is-facts → Register holds rule expressions
+  SD->>K0: read seal 0x01
+  SD-->>SD: check count + fingerprint
+  Note over SD,K0: Kernel complete. Optional: re-read segment 0<br/>under its own rules (self-check), run conformance logs
+  LG->>SD: first line names seed hash + kernel fingerprint
+  SD->>LG: read genesis bundle
+  LG->>S0: in (log boundary) · is (name, clock, tz) · may (root)
+  LP->>LG: BIND a label pack (names become readable)
+  loop every later entry
+    LG->>SD: entry = type + bundle of facts
+    SD-->>SD: check rules (evaluator)
+    SD->>S0: each fact to its container by relation
+  end
+  V->>S0: ask questions: balances, running, gaps

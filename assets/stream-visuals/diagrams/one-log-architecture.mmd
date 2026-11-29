@@ -1,0 +1,6 @@
+flowchart LR
+  P[Packs<br/>setup and apps] -- adopted --> L[Log<br/>the only truth]
+  L -- read by --> V[Views<br/>pure functions]
+  V -- saved to --> C[Caches<br/>disposable]
+  V -. published results, signed .-> L
+  K[Kernel<br/>fixed, one page] -- defines how every entry is read --> L

@@ -1,0 +1,42 @@
+flowchart TB
+  classDef code fill:#e3ecff,stroke:#2741c4,color:#111
+  classDef data fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef note fill:#fff8dc,stroke:#c9a227,stroke-dasharray:4 3,color:#333
+  classDef warn fill:#fde8e8,stroke:#b42318,color:#111
+
+  M["the mark (2)"]:::code
+  D["direction: into / out of (2)"]:::code
+  A["assertion: is / is not (2)"]:::code
+  R["4 relations: in · is · may · to"]:::code
+  AC["8 acts (each relation into/out of)"]:::data
+  FP["× fact / possible = 16"]:::data
+  FW["× frame / world = 32"]:::data
+  SS["× sign / substance = 64"]:::data
+  SO["× self / other = 128 positions"]:::data
+  PZ["× 4 phases"]:::data
+  XR["crossings between rows<br/>sensing · realising · recording …"]:::data
+  RL["4 roles inside every fact<br/>subject · object · kind · measure"]:::data
+  KT["kind trees (repeated is / is not)"]:::data
+
+  M -->|cross| D
+  M -->|call| A
+  D -->|combine| R
+  A -->|combine| R
+  R -->|cross| AC
+  AC -->|call an act| FP
+  FP -->|re-enter the log| FW
+  FW -->|call what crosses| SS
+  SS -->|call 'same' on subject/object| SO
+  SO -->|re-enter time| PZ
+  SS -->|cross a context line| XR
+  R -->|combine inside a fact| RL
+  RL -->|call, repeated| KT
+
+  N1["Forced: mark → relations → acts, and phase"]:::note
+  N2["Strong: fact/possible · frame/world · sign/substance · roles"]:::note
+  N3["Newest, softest: self / other"]:::warn
+  N4["Collapsed, no bit: must/may · authority over authority ·<br/>acts about acts · information about information"]:::note
+  N1 -.- AC
+  N2 -.- SS
+  N3 -.- SO
+  N4 -.- PZ

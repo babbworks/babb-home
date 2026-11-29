@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>STREAM Grammar Header Lab</title>
+    <style>
+      :root {
+        --bg: #eef0f2;
+        --panel: #ffffff;
+        --panel-2: #f6f7f8;
+        --ink: #1b2430;
+        --muted: #5a6673;
+        --line: #d3d9df;
+        --accent: #0d7a5c;
+        --accent-soft: #e2f2ec;
+        --accent-ink: #ffffff;
+        --bad: #b3261e;
+        --bad-soft: #fbe9e7;
+        --good: #0d7a5c;
+        --good-soft: #e2f2ec;
+        --warn: #8a5a00;
+        --warn-soft: #fdf3d7;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+        --t-marker-bg: #1b2430; --t-marker-fg: #ffffff;
+        --t-packed-bg: #dbeafe; --t-packed-fg: #1e3a5f;
+        --t-delta-bg: #fef3c7; --t-delta-fg: #6b4e00;
+        --t-abs-bg: #e0e7ff; --t-abs-fg: #2e2a6b;
+        --t-check-bg: #fbe9e7; --t-check-fg: #8c1d18;
+        --t-index-bg: #e2f2ec; --t-index-fg: #0a4d38;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f141a;
+          --panel: #171e27;
+          --panel-2: #1d2632;
+          --ink: #e7edf3;
+          --muted: #9dabb9;
+          --line: #2c3846;
+          --accent: #3ecf9f;
+          --accent-soft: #12352a;
+          --accent-ink: #06231a;
+          --bad: #ff9d94;
+          --bad-soft: #3d1d1a;
+          --good: #3ecf9f;
+          --good-soft: #12352a;
+          --warn: #f2c94c;
+          --warn-soft: #38300f;
+          --t-marker-bg: #e7edf3; --t-marker-fg: #0f141a;
+          --t-packed-bg: #1d3557; --t-packed-fg: #bcd7ff;
+          --t-delta-bg: #4a3a08; --t-delta-fg: #ffe08a;
+          --t-abs-bg: #2c2a5e; --t-abs-fg: #cfccff;
+          --t-check-bg: #4d2320; --t-check-fg: #ffb3ab;
+          --t-index-bg: #12352a; --t-index-fg: #8fe3c0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+      button, select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      main { max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+      h1 { font-size: 1.65rem; line-height: 1.2; margin: 4px 0 6px; letter-spacing: -0.01em; }
+      h2 { font-size: 1.15rem; margin: 0 0 4px; letter-spacing: -0.005em; }
+      h3 { font-size: 0.95rem; margin: 18px 0 6px; }
+      p { margin: 6px 0; }
+      .lede { color: var(--muted); max-width: 70ch; }
+      .note { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--panel); padding: 10px 14px; border-radius: 6px; margin: 14px 0 22px; font-size: 0.94rem; }
+      section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 0 0 22px; }
+      .panel-head { margin-bottom: 12px; }
+      .panel-head p { color: var(--muted); font-size: 0.92rem; margin: 2px 0 0; }
+      .mono { font-family: var(--mono); }
+      code { font-family: var(--mono); font-size: 0.92em; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+      .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+      @media (max-width: 720px) { .controls { grid-template-columns: 1fr; } }
+      .field label.lbl, .field .lbl { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+      .field .val { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+      .field select, .field input[type="number"], .field input[type="text"] { width: 100%; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: 0.95rem; }
+      input[type="range"] { width: 100%; min-height: 2.25rem; accent-color: var(--accent); }
+      .checks { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+      .check { display: inline-flex; align-items: center; gap: 8px; min-height: 2.5rem; padding: 4px 12px 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: pointer; font-size: 0.92rem; user-select: none; }
+      .check input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+      .ext-block { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+      .ext-block[hidden] { display: none; }
+      .header-out { margin-top: 18px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+      .big-header { font-family: var(--mono); font-size: clamp(1.7rem, 7vw, 3rem); font-weight: 700; letter-spacing: 0.04em; text-align: center; margin: 2px 0 6px; word-break: break-all; line-height: 1.35; }
+      .out-meta { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+      .tok { display: inline-block; padding: 0 0.14em; border-radius: 5px; }
+      .tok-marker { background: var(--t-marker-bg); color: var(--t-marker-fg); }
+      .tok-packed { background: var(--t-packed-bg); color: var(--t-packed-fg); }
+      .tok-delta { background: var(--t-delta-bg); color: var(--t-delta-fg); }
+      .tok-plus { background: var(--t-marker-bg); color: var(--t-marker-fg); }
+      .tok-abs { background: var(--t-abs-bg); color: var(--t-abs-fg); }
+      .tok-check { background: var(--t-check-bg); color: var(--t-check-fg); }
+      .tok-index { background: var(--t-index-bg); color: var(--t-index-fg); }
+      .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+      .legend .tok { font-family: var(--mono); font-weight: 700; font-size: 0.78rem; }
+      .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+      @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+      .compare .box { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--panel); }
+      .compare .box .b-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+      .compare .box .b-head { font-family: var(--mono); font-size: 1.45rem; font-weight: 700; letter-spacing: 0.06em; word-break: break-all; margin: 4px 0 2px; }
+      .compare .box .b-meta { font-size: 0.86rem; color: var(--muted); }
+      .overflow-warn { color: var(--bad); font-weight: 600; }
+      .tbl-wrap { overflow: hidden; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 10px; }
+      th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+      th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      td.mono { overflow-wrap: anywhere; }
+      td.mono, th.mono { font-family: var(--mono); }
+      tr.hl td { background: var(--warn-soft); }
+      .btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; min-height: 2.5rem; }
+      .btn.secondary { background: var(--panel); color: var(--accent); }
+      .btn:active { transform: translateY(1px); }
+      .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+      .status { border-radius: 8px; padding: 10px 14px; font-weight: 600; margin-top: 12px; display: none; overflow-wrap: anywhere; }
+      .status.show { display: block; }
+      .status.ok { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+      .status.err { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+      .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 22px; margin-top: 12px; }
+      .kv div { border-bottom: 1px solid var(--line); padding: 5px 0; }
+      .kv dt { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      .kv dd { margin: 1px 0 0; font-family: var(--mono); font-size: 0.94rem; overflow-wrap: anywhere; }
+      .decode-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .decode-row input { flex: 1 1 240px; font-family: var(--mono); font-size: 1.05rem; letter-spacing: 0.04em; padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+      .test-list { list-style: none; padding: 0; margin: 8px 0 0; font-size: 0.92rem; }
+      .test-list li { padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .badge { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+      .badge.pass { background: var(--good-soft); color: var(--good); border: 1px solid var(--good); }
+      .badge.fail { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+      .small { font-size: 0.88rem; color: var(--muted); }
+      .walk { font-family: var(--mono); font-size: clamp(1.3rem, 5.5vw, 2rem); font-weight: 700; text-align: center; letter-spacing: 0.04em; margin: 14px 0 4px; word-break: break-all; line-height: 1.5; }
+      .limits { margin: 0; padding-left: 1.2em; }
+      .limits li { margin: 0 0 12px; }
+      .limits li strong { display: block; }
+      @media (max-width: 640px) {
+        section.panel { padding: 14px 12px; }
+        table { font-size: 0.8rem; }
+        th, td { padding: 5px 6px; }
+      }
+      footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>STREAM Grammar Header Lab</h1>
+      <p class="lede">Draft v0.1 packs a log fact into a fixed-width header — 5 characters, or 10 extended. This lab explores the v0.2 question: what if the numbers in the header do their packing work <strong>as numbers</strong>, read by a small parser — decimal runs, base-36 runs, and factored durations like <code>t1d</code> — so the header becomes a tiny grammar instead of a fixed bitfield, and the time delta has no 4,095 ceiling?</p>
+
+      <div class="note">
+        <strong>Lab prototype.</strong> This page is a working sketch of a <em>proposed</em> grammar form (called G1 here). It is <strong>not</strong> the Rust kernel and <strong>not</strong> Loom, and it <strong>does not change Draft v0.1</strong> — the adopted 5+5 fixed layout stands exactly as written. Everything runs in your browser; nothing is saved or sent anywhere.
+      </div>
+
+      <!-- ================= 1 · AT A GLANCE ================= -->
+      <section class="panel" aria-labelledby="glance-h">
+        <div class="panel-head">
+          <h2 id="glance-h">1 · The grammar at a glance</h2>
+          <p>A grammar header starts with <code>#</code> — a character outside the v0.1 alphabet, so a reader can tell grammar form from fixed form at the first character — then three packed characters, then a number run the parser reads by its first character, then an optional extension. A space ends the header and the payload follows.</p>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Token</th><th>Form</th><th>What it carries</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">#</td><td>1 character, always</td><td>Grammar marker. Not in the v0.1 alphabet (<code>A–Z a–z 0–9 -_</code>), so the two forms can never be confused.</td></tr>
+              <tr><td class="mono">packed</td><td>3 base-64 characters, 18 bits</td><td>Position 7 · phase 2 · modality 1 · direction 1 · role presence 4 · estimate 1 · change 1 · extended-follows 1 — the v0.1 short fields <em>except</em> the time delta, which moves out into the run.</td></tr>
+              <tr><td class="mono">delta run</td><td>Variable length</td><td>Time delta. First character chooses the reading: a digit starts a <strong>decimal</strong> run (digits until the first non-digit, no ceiling); <code>z</code> starts a <strong>base-36</strong> run (<code>0–9 A–Z</code>); <code>t</code> starts a <strong>factored</strong> run of number+unit pairs (<code>d</code>=86400, <code>h</code>=3600, <code>m</code>=60, <code>s</code>=1). No run at all means delta 0.</td></tr>
+              <tr><td class="mono">+</td><td>1 character, only if extended-follows = 1</td><td>Extension marker. Sits where the delta run ended — the parser knows the run is over because a non-digit (or a unit boundary) stopped it.</td></tr>
+              <tr><td class="mono">absence</td><td>2 base-64 characters, 12 bits</td><td>Absence kind per role, 3 bits each (subject, object, kind, measure): 0 present · 1 not-yet · 2 unknown · 3 withheld · 4 not-applicable · 5 refused · 6 ambiguous · 7 reserved.</td></tr>
+              <tr><td class="mono">check</td><td>1 base-64 character, 6 bits</td><td>XOR-fold of the packed value, absence value, delta and index. It sits at a <em>fixed offset</em> — before the index run — on purpose: the index run is variable-length and must be last so it ends at the space, while the check stays findable without parsing the run first. Short headers carry no check character, exactly as in v0.1.</td></tr>
+              <tr><td class="mono">index run</td><td>Variable length, last</td><td>Dictionary index, as a decimal or base-36 run under the same mode rules as the delta — never factored.</td></tr>
+              <tr><td class="mono">(space)</td><td>1 character</td><td>Ends the header. Everything after it is payload.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Parser walkthrough — <span class="mono">#Uph5+ACc7</span></h3>
+        <div class="walk" aria-hidden="true"><span class="tok tok-marker">#</span><span class="tok tok-packed">Uph</span><span class="tok tok-delta">5</span><span class="tok tok-plus">+</span><span class="tok tok-abs">AC</span><span class="tok tok-check">c</span><span class="tok tok-index">7</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Text</th><th>The parser reads</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">1</td><td class="mono">#</td><td>Grammar marker — this is grammar form, not v0.1 fixed form.</td></tr>
+              <tr><td class="mono">2</td><td class="mono">Uph</td><td>3 packed characters = 18 bits: position 41, phase 1 (begin), modality 0, direction 0, roles subject+object present, estimate 0, change 0, <strong>extended-follows 1</strong>.</td></tr>
+              <tr><td class="mono">3</td><td class="mono">5</td><td>First character is a digit, so a decimal run: digits until the first non-digit. The next character is <code>+</code>, so the run ends here — delta = 5.</td></tr>
+              <tr><td class="mono">4</td><td class="mono">+</td><td>Extension marker — expected, because extended-follows was 1.</td></tr>
+              <tr><td class="mono">5</td><td class="mono">AC</td><td>2 absence characters = 12 bits: subject present, object present, kind present, measure <strong>unknown (2)</strong>.</td></tr>
+              <tr><td class="mono">6</td><td class="mono">c</td><td>Check character at its fixed offset: value 28. The parser later folds the packed, absence, delta and index values and compares.</td></tr>
+              <tr><td class="mono">7</td><td class="mono">7</td><td>Index run: a digit, so decimal — index = 7. It runs to the end of the header.</td></tr>
+              <tr><td class="mono">8</td><td class="mono">(space)</td><td>Ends the header; the payload follows. Check verifies: stored 28 = computed 28. This is preset B below.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 2 · ENCODER ================= -->
+      <section class="panel" aria-labelledby="enc-h">
+        <div class="panel-head">
+          <h2 id="enc-h">2 · Live encoder</h2>
+          <p>Set the fields; the grammar header, its token breakdown, and the v0.1 fixed-width header for the same fields update live. The encoder's AUTO run mode picks the shorter of decimal vs <code>z</code>+base-36, decimal on ties; factored is a manual choice.</p>
+          <div class="preset-row" role="group" aria-label="Preset examples">
+            <button class="btn secondary" type="button" data-preset="a">Preset A — ACT end, steel transfer</button>
+            <button class="btn secondary" type="button" data-preset="b">Preset B — ATTEND begin, measure unknown</button>
+            <button class="btn secondary" type="button" data-preset="c">Preset C — FAIL sample, actor withheld</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label class="lbl" for="pos">Position <span class="val" id="posVal">32</span> <span class="small" id="posName">— ACT</span></label>
+            <input type="range" id="pos" min="0" max="127" step="1" value="32" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="deltaNum">Time delta (seconds, no ceiling)</label>
+            <input type="number" id="deltaNum" min="0" step="1" value="60" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="deltaMode">Delta run mode</label>
+            <select id="deltaMode">
+              <option value="auto" selected>Auto — shortest of decimal / base-36</option>
+              <option value="dec">Decimal</option>
+              <option value="b36">Base-36 (z…)</option>
+              <option value="fact">Factored (t… — e.g. t1d, t2h30m)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="phase">Phase</label>
+            <select id="phase">
+              <option value="0">0 — instant</option>
+              <option value="1">1 — begin</option>
+              <option value="2" selected>2 — end</option>
+              <option value="3">3 — sample</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="modality">Modality</label>
+            <select id="modality">
+              <option value="0" selected>0 — fact</option>
+              <option value="1">1 — possible</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="direction">Direction</label>
+            <select id="direction">
+              <option value="0">0 — into</option>
+              <option value="1" selected>1 — out of</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="lbl">Flags</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="estimate" /> Estimate</label>
+              <label class="check"><input type="checkbox" id="change" /> Change</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">Roles present</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="role-subject" checked /> Subject</label>
+              <label class="check"><input type="checkbox" id="role-object" checked /> Object</label>
+              <label class="check"><input type="checkbox" id="role-kind" /> Kind</label>
+              <label class="check"><input type="checkbox" id="role-measure" checked /> Measure</label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">Header form</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="extended" /> Extended (absence + check + index)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-block" id="extBlock" hidden>
+          <h3>Extension fields</h3>
+          <p class="small">Absence kind per role — meaningful when that role is absent. 0 present · 1 not-yet · 2 unknown · 3 withheld · 4 not-applicable · 5 refused · 6 ambiguous · 7 reserved.</p>
+          <div class="controls">
+            <div class="field"><label class="lbl" for="abs-subject">Subject absence kind</label><select id="abs-subject" class="abs-sel"></select></div>
+            <div class="field"><label class="lbl" for="abs-object">Object absence kind</label><select id="abs-object" class="abs-sel"></select></div>
+            <div class="field"><label class="lbl" for="abs-kind">Kind absence kind</label><select id="abs-kind" class="abs-sel"></select></div>
+            <div class="field"><label class="lbl" for="abs-measure">Measure absence kind</label><select id="abs-measure" class="abs-sel"></select></div>
+            <div class="field"><label class="lbl" for="objIndex">Dictionary index</label><input type="number" id="objIndex" min="0" step="1" value="0" /></div>
+            <div class="field">
+              <label class="lbl" for="indexMode">Index run mode</label>
+              <select id="indexMode">
+                <option value="auto" selected>Auto — shortest of decimal / base-36</option>
+                <option value="dec">Decimal</option>
+                <option value="b36">Base-36 (z…)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-out" aria-live="polite">
+          <div class="big-header" id="bigHeader">—</div>
+          <div class="out-meta" id="outMeta"></div>
+          <div class="legend" id="tokLegend"></div>
+        </div>
+
+        <h3>Token breakdown</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Token</th><th>Text</th><th>Reading</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+
+        <div class="compare">
+          <div class="box">
+            <div class="b-label">Grammar form (G1)</div>
+            <div class="b-head" id="cmpGrammar">—</div>
+            <div class="b-meta" id="cmpGrammarMeta"></div>
+          </div>
+          <div class="box">
+            <div class="b-label">Draft v0.1 fixed form — same fields</div>
+            <div class="b-head" id="cmpV01">—</div>
+            <div class="b-meta" id="cmpV01Meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3 · DECODER ================= -->
+      <section class="panel" aria-labelledby="dec-h">
+        <div class="panel-head">
+          <h2 id="dec-h">3 · Decoder</h2>
+          <p>Paste a grammar header (a payload after a space is fine — the header ends at the space). Malformed headers produce a readable error, never a crash. Extended headers have their check character verified.</p>
+        </div>
+        <div class="decode-row">
+          <input type="text" id="decodeInput" placeholder="e.g. #Uph5+ACc7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Grammar header to decode" />
+          <button class="btn" type="button" id="decodeBtn">Decode</button>
+          <button class="btn secondary" type="button" id="decodeFromEncoder">Use encoder output</button>
+        </div>
+        <div class="status" id="decodeStatus" role="status"></div>
+        <dl class="kv" id="decodeKv"></dl>
+        <h3>Token trace</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Token</th><th>Text</th><th>Reading</th></tr></thead>
+            <tbody id="traceBody"><tr><td colspan="3" class="small">Nothing decoded yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 4 · PRESETS ================= -->
+      <section class="panel" aria-labelledby="pre-h">
+        <div class="panel-head">
+          <h2 id="pre-h">4 · Presets side by side</h2>
+          <p>The three reference presets, in both forms. Grammar forms here use AUTO run mode unless a form is named.</p>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Preset</th><th>Draft v0.1</th><th>Grammar (G1)</th></tr></thead>
+            <tbody id="presetBody"></tbody>
+          </table>
+        </div>
+        <h3>The prefix property</h3>
+        <p>The grammar header's first two characters are <strong>identical</strong> to the v0.1 header's first two — <span class="mono">QT</span>…, <span class="mono">Up</span>…, <span class="mono">I5</span>…. The third character differs only in its lowest bit: v0.1 spends that bit on the top bit of its 12-bit delta, while the grammar spends it on extended-follows (the rest of the delta having moved out into the run). Same head, one bit re-purposed — the two forms are cousins, not strangers.</p>
+      </section>
+
+      <!-- ================= 5 · THE TRADE ================= -->
+      <section class="panel" aria-labelledby="trade-h">
+        <div class="panel-head">
+          <h2 id="trade-h">5 · The trade — what a delta costs</h2>
+          <p>Drag the delta and compare run lengths. Decimal is plain and ceiling-free but spends a whole character on ~3.32 bits; base-36 spends the <code>z</code> on a denser run; factored wins only when the duration is round in days, hours or minutes.</p>
+        </div>
+        <div class="field">
+          <label class="lbl" for="tradeDelta">Time delta <span class="val" id="tradeVal">4096</span> seconds</label>
+          <input type="range" id="tradeDelta" min="0" max="200000" step="1" value="4096" />
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Encoding of the delta</th><th>Run</th><th>Characters</th><th>Verdict</th></tr></thead>
+            <tbody id="tradeBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr class="hl"><td class="mono">Delta 4096 — the overflow case</td><td>Decimal run <span class="mono">"4096"</span> costs <strong>4 characters</strong> and has <strong>no ceiling</strong>. That one row is the whole argument: 4096 is the first value v0.1's 12-bit delta cannot hold at all, and the grammar holds it for four plain digits.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 6 · OVERFLOW ================= -->
+      <section class="panel" aria-labelledby="ovf-h">
+        <div class="panel-head">
+          <h2 id="ovf-h">6 · Overflow worked example — delta 86,400 (24 hours)</h2>
+          <p>Preset A's fields with a delta of 86,400 seconds. v0.1 cannot hold this — its 12-bit delta caps at 4,095 — so in v0.1 this line would need an absolute time in the payload or a new segment. The grammar holds it three ways; each form below is encoded and decoded live, here on the page.</p>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Run mode</th><th>Grammar header</th><th>Chars</th><th>Live round-trip</th></tr></thead>
+            <tbody id="overflowBody"></tbody>
+          </table>
+        </div>
+        <p><strong>Factored wins here</strong> — <span class="mono">#QTot1d</span> at 7 characters — because 86,400 is exactly one day. That is the factored run's whole niche: round durations compress; arbitrary ones do not.</p>
+      </section>
+
+      <!-- ================= 7 · SELF-TEST ================= -->
+      <section class="panel" aria-labelledby="tst-h">
+        <div class="panel-head">
+          <h2 id="tst-h">7 · Self-test</h2>
+          <p>Runs on load and on the button: the three presets in every run mode, a few hundred random round-trips (short and extended, all run modes), single-character corruptions of extended headers, and malformed headers that must be rejected with readable errors. Exact counts are shown — a failure would be shown as a failure.</p>
+        </div>
+        <div class="preset-row">
+          <button class="btn" type="button" id="runTests">Run self-test again</button>
+        </div>
+        <ul class="test-list" id="testList"><li>Running…</li></ul>
+      </section>
+
+      <!-- ================= 8 · LIMITS ================= -->
+      <section class="panel" aria-labelledby="lim-h">
+        <div class="panel-head">
+          <h2 id="lim-h">8 · Honest limits</h2>
+          <p>What the grammar gives up, stated plainly. None of this is hidden in the sections above; it is gathered here so the trade is on one screen.</p>
+        </div>
+        <ul class="limits">
+          <li><strong>Variable length breaks fixed-width filtering.</strong> In v0.1 a reader can skip a line by character count alone and slice fields out of fixed positions. A grammar header has no fixed width, so a filter must <em>parse</em> the header instead of slicing bits — still cheap, still payload-free, but it is a parser, with a parser's failure modes, not a ruler.</li>
+          <li><strong>Decimal is wasteful per bit.</strong> A decimal digit carries about 3.32 bits; a packed-alphabet character carries 6. Ordinary small deltas therefore cost more characters in grammar form — preset A is 6 characters as <span class="mono">#QTo60</span> against 5 as v0.1's <span class="mono">QToB4</span>.</li>
+          <li><strong>It needs a version marker and defined failures.</strong> The <code>#</code> is that marker, and the decoder above defines the failure mode for every malformed shape it can meet — no leading <code>#</code>, truncated packed characters, characters outside the alphabet, <code>z</code> or <code>t</code> with nothing after them, a bad unit in a factored run, a missing or unexpected <code>+</code> section, a check mismatch, trailing characters after the index run, a number above 2<sup>53</sup>. A grammar without those definitions would fail silently; this one fails out loud.</li>
+          <li><strong>The check is an XOR fold, not a CRC.</strong> It catches every single-character error in an extended header, but compensating multi-character damage can cancel in the fold — the same caveat v0.1 carries, unchanged.</li>
+          <li><strong>It only wins past the ceiling, or on round durations.</strong> For ordinary small deltas the grammar form is longer than v0.1. It earns its length past delta 4,095 — where v0.1 cannot go at all — and for factored durations that land on whole days, hours or minutes. Everywhere else, the fixed form is shorter. That is the trade, and it may not be worth it; this lab exists so that judgement is made on working numbers, not on taste.</li>
+        </ul>
+      </section>
+
+      <footer>Fully client-side · no state is saved · refresh resets the lab.</footer>
+    </main>
+
+    <script>
+      "use strict";
+      var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      var B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      var PHASES = ["instant", "begin", "end", "sample"];
+      var ABSENCES = ["present", "not-yet", "unknown", "withheld", "not-applicable", "refused", "ambiguous", "reserved"];
+      var ROLES = ["subject", "object", "kind", "measure"];
+      var ROLE_LABEL = { subject: "Subject", object: "Object", kind: "Kind", measure: "Measure" };
+      var POS_NAMES = { 17: "FAIL", 32: "ACT", 41: "ATTEND" };
+      var UNITS = { d: 86400, h: 3600, m: 60, s: 1 };
+      var MAX_SAFE = 9007199254740991; /* 2^53 - 1 */
+
+      function $(id) { return document.getElementById(id); }
+      function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function isDigit(c) { return c >= "0" && c <= "9"; }
+
+      /* ================= core: grammar ================= */
+      function fold6(n) {
+        var x = 0;
+        n = Math.floor(Math.abs(n));
+        while (n > 0) { x ^= (n % 64); n = Math.floor(n / 64); }
+        return x;
+      }
+      function toChars(val, n) {
+        var s = "", i;
+        for (i = n - 1; i >= 0; i--) { s += ALPHABET[Math.floor(val / Math.pow(2, i * 6)) % 64]; }
+        return s;
+      }
+      function presBits(f) {
+        return (f.present.subject ? 8 : 0) | (f.present.object ? 4 : 0) | (f.present.kind ? 2 : 0) | (f.present.measure ? 1 : 0);
+      }
+      function pack18(f) {
+        return (f.pos << 11) | (f.phase << 9) | (f.modality << 8) | (f.direction << 7) |
+          (presBits(f) << 3) | (f.estimate ? 4 : 0) | (f.change ? 2 : 0) | (f.extended ? 1 : 0);
+      }
+      function absence12(f) {
+        return (f.absence.subject << 9) | (f.absence.object << 6) | (f.absence.kind << 3) | f.absence.measure;
+      }
+      function encodeRun(n, mode) {
+        var dec, b36;
+        if (mode === "dec") return String(n);
+        if (mode === "b36") return "z" + n.toString(36).toUpperCase();
+        if (mode === "fact") {
+          if (n === 0) return "t0s";
+          var s = "t", r = n, units = [[86400, "d"], [3600, "h"], [60, "m"], [1, "s"]], i, q;
+          for (i = 0; i < units.length; i++) {
+            q = Math.floor(r / units[i][0]);
+            if (q > 0) { s += q + units[i][1]; r -= q * units[i][0]; }
+          }
+          return s;
+        }
+        /* auto: shorter of decimal vs z+base-36, decimal on ties */
+        dec = String(n); b36 = "z" + n.toString(36).toUpperCase();
+        return b36.length < dec.length ? b36 : dec;
+      }
+      function runModeOf(text) {
+        if (!text) return "none";
+        if (text[0] === "z") return "base-36";
+        if (text[0] === "t") return "factored";
+        return "decimal";
+      }
+      /* Encode and also return the token spans, for display. */
+      function encodeGrammar(f, deltaMode, indexMode) {
+        var packed = pack18(f);
+        var tokens = [
+          { kind: "marker", cls: "tok-marker", text: "#", label: "Grammar marker" },
+          { kind: "packed", cls: "tok-packed", text: toChars(packed, 3), label: "Packed fields (18 bits)" }
+        ];
+        var deltaText = encodeRun(f.delta, deltaMode);
+        tokens.push({ kind: "delta", cls: "tok-delta", text: deltaText, label: "Delta run · " + runModeOf(deltaText) });
+        var header = "#" + tokens[1].text + deltaText;
+        var checkChar = null, absText = null, indexText = null;
+        if (f.extended) {
+          var a12 = absence12(f);
+          absText = toChars(a12, 2);
+          checkChar = ALPHABET[fold6(packed) ^ fold6(a12) ^ fold6(f.delta) ^ fold6(f.index)];
+          indexText = encodeRun(f.index, indexMode);
+          tokens.push({ kind: "plus", cls: "tok-plus", text: "+", label: "Extension marker" });
+          tokens.push({ kind: "abs", cls: "tok-abs", text: absText, label: "Absence kinds (12 bits)" });
+          tokens.push({ kind: "check", cls: "tok-check", text: checkChar, label: "Check character" });
+          tokens.push({ kind: "index", cls: "tok-index", text: indexText, label: "Index run · " + runModeOf(indexText) });
+          header += "+" + absText + checkChar + indexText;
+        }
+        return { header: header, tokens: tokens, packed: packed, checkChar: checkChar };
+      }
+
+      /* Run parser shared by delta and index. opts: {allowFactored, what, allowEmpty} */
+      function parseRun(s, i, opts) {
+        var c, j, text, val;
+        if (i >= s.length || s[i] === " " || s[i] === "+") {
+          if (opts.allowEmpty) return { value: 0, text: "", mode: "none", next: i };
+          return { error: "Unexpected end of header where the " + opts.what + " run was expected — the run is missing." };
+        }
+        c = s[i];
+        if (isDigit(c)) {
+          j = i;
+          while (j < s.length && isDigit(s[j])) j++;
+          text = s.slice(i, j);
+          val = Number(text);
+          if (!isFinite(val) || val > MAX_SAFE) return { error: "The number “" + text + "” in the " + opts.what + " run is too large to hold exactly (above 2^53)." };
+          return { value: val, text: text, mode: "decimal", next: j };
+        }
+        if (c === "z") {
+          j = i + 1;
+          while (j < s.length && B36.indexOf(s[j]) !== -1) j++;
+          if (j === i + 1) return { error: "“z” starts a base-36 " + opts.what + " run, but no base-36 digits (0–9, A–Z) follow it." };
+          text = s.slice(i, j);
+          val = parseInt(text.slice(1), 36);
+          if (!isFinite(val) || val > MAX_SAFE) return { error: "The base-36 number “" + text + "” in the " + opts.what + " run is too large to hold exactly (above 2^53)." };
+          return { value: val, text: text, mode: "base-36", next: j };
+        }
+        if (c === "t") {
+          if (!opts.allowFactored) {
+            return { error: "Unexpected character “t” where the " + opts.what + " run was expected — the index is never factored; use decimal or a base-36 (“z”…) run." };
+          }
+          j = i + 1;
+          if (j >= s.length || !isDigit(s[j])) {
+            return { error: "“t” starts a factored time run, but no number+unit pairs follow it." };
+          }
+          var total = 0, pairs = 0, numStart, numText, numVal, unit;
+          while (j < s.length && isDigit(s[j])) {
+            numStart = j;
+            while (j < s.length && isDigit(s[j])) j++;
+            numText = s.slice(numStart, j);
+            numVal = Number(numText);
+            if (j >= s.length) {
+              return { error: "In the factored run, the number “" + numText + "” is followed by the end of the header, not a unit — units are d (86400), h (3600), m (60), s (1)." };
+            }
+            unit = s[j];
+            if (!(unit in UNITS)) {
+              return { error: "In the factored run, the number “" + numText + "” is followed by “" + unit + "”, which is not a time unit — units are d (86400), h (3600), m (60), s (1)." };
+            }
+            total += numVal * UNITS[unit];
+            if (total > MAX_SAFE) return { error: "The factored " + opts.what + " run totals a number too large to hold exactly (above 2^53)." };
+            pairs++; j++;
+          }
+          if (pairs === 0) return { error: "“t” starts a factored time run, but no number+unit pairs follow it." };
+          return { value: total, text: s.slice(i, j), mode: "factored", next: j };
+        }
+        return { error: "Unexpected character “" + c + "” where a " + opts.what + " run, “+” or the end of the header was expected." };
+      }
+
+      function decodeGrammar(input) {
+        var trace = [];
+        function tok(kind, cls, text, reading) { trace.push({ kind: kind, cls: cls, text: text, reading: reading }); }
+        if (typeof input !== "string" || input.trim() === "") {
+          return { ok: false, error: "No header given.", trace: trace };
+        }
+        var s = input.trim();
+        if (s[0] !== "#") {
+          return { ok: false, error: "Not a grammar header — there is no leading “#”. Grammar headers start with “#”; a header without it is the v0.1 fixed form, or something else.", trace: trace };
+        }
+        tok("marker", "tok-marker", "#", "Grammar marker — grammar form, not v0.1 fixed form.");
+        if (s.length < 4) {
+          return { ok: false, error: "Fewer than 3 packed characters after “#” — got " + (s.length - 1) + ". A grammar header needs exactly 3 packed characters before the delta run.", trace: trace };
+        }
+        var vi, packed = 0, p;
+        for (p = 0; p < 3; p++) {
+          vi = ALPHABET.indexOf(s[1 + p]);
+          if (vi === -1) {
+            return { ok: false, error: "Packed character “" + s[1 + p] + "” at position " + (p + 2) + " is outside the 64-symbol alphabet (A–Z, a–z, 0–9, -, _).", trace: trace };
+          }
+          packed = (packed << 6) | vi;
+        }
+        var pb = (packed >> 3) & 15;
+        var f = {
+          pos: (packed >> 11) & 127,
+          phase: (packed >> 9) & 3,
+          modality: (packed >> 8) & 1,
+          direction: (packed >> 7) & 1,
+          present: { subject: !!(pb & 8), object: !!(pb & 4), kind: !!(pb & 2), measure: !!(pb & 1) },
+          estimate: !!((packed >> 2) & 1),
+          change: !!((packed >> 1) & 1),
+          extended: !!(packed & 1),
+          delta: 0,
+          absence: { subject: 0, object: 0, kind: 0, measure: 0 },
+          index: 0
+        };
+        tok("packed", "tok-packed", s.slice(1, 4),
+          "18 bits — position " + f.pos + ", phase " + f.phase + " (" + PHASES[f.phase] + "), modality " + f.modality +
+          ", direction " + f.direction + ", roles present: " + (ROLES.filter(function (r) { return f.present[r]; }).join(", ") || "none") +
+          ", estimate " + (f.estimate ? 1 : 0) + ", change " + (f.change ? 1 : 0) + ", extended-follows " + (f.extended ? 1 : 0) + ".");
+        var i = 4;
+        var dr = parseRun(s, i, { allowFactored: true, what: "time delta", allowEmpty: true });
+        if (dr.error) return { ok: false, error: dr.error, trace: trace, fields: f };
+        f.delta = dr.value;
+        if (dr.text) tok("delta", "tok-delta", dr.text, "Delta run (" + dr.mode + ") — the run ends at " + (dr.next >= s.length ? "the end of the header" : "“" + s[dr.next] + "”") + ", the first character that is not part of it. Delta = " + dr.value + " s.");
+        else tok("delta", "tok-delta", "(none)", "No run follows the packed characters — delta = 0.");
+        i = dr.next;
+
+        if (!f.extended) {
+          if (i < s.length) {
+            if (s[i] === "+") {
+              return { ok: false, error: "Extended flag is 0, but a “+” follows the delta — a short header carries no extension section.", trace: trace, fields: f };
+            }
+            if (s[i] !== " ") {
+              return { ok: false, error: "Unexpected character “" + s[i] + "” where the end of the header (or a space before the payload) was expected, after the delta run.", trace: trace, fields: f };
+            }
+            tok("end", "", "(space)", "Space ends the header; the payload follows.");
+          }
+          return { ok: true, fields: f, trace: trace, checkStored: null, checkComputed: null };
+        }
+
+        /* extended */
+        if (i >= s.length || s[i] !== "+") {
+          return { ok: false, error: "Extended flag is set, but no “+” section follows the delta — the extension (absence kinds, check, index) is missing.", trace: trace, fields: f };
+        }
+        tok("plus", "tok-plus", "+", "Extension marker — expected, because extended-follows was 1.");
+        i++;
+        if (i + 2 > s.length) {
+          return { ok: false, error: "Extended section is incomplete — 2 absence characters are expected after “+”.", trace: trace, fields: f };
+        }
+        var a0 = ALPHABET.indexOf(s[i]), a1 = ALPHABET.indexOf(s[i + 1]);
+        if (a0 === -1 || a1 === -1) {
+          var badCh = a0 === -1 ? s[i] : s[i + 1];
+          return { ok: false, error: "Absence character “" + badCh + "” is outside the 64-symbol alphabet (A–Z, a–z, 0–9, -, _).", trace: trace, fields: f };
+        }
+        var a12 = (a0 << 6) | a1;
+        f.absence.subject = (a12 >> 9) & 7;
+        f.absence.object = (a12 >> 6) & 7;
+        f.absence.kind = (a12 >> 3) & 7;
+        f.absence.measure = a12 & 7;
+        tok("abs", "tok-abs", s.slice(i, i + 2),
+          "12 bits — " + ROLES.map(function (r) { return r + ": " + ABSENCES[f.absence[r]] + " (" + f.absence[r] + ")"; }).join("; ") + ".");
+        i += 2;
+        if (i >= s.length) {
+          return { ok: false, error: "Extended section is incomplete — a check character is expected after the absence characters.", trace: trace, fields: f };
+        }
+        var stored = ALPHABET.indexOf(s[i]);
+        if (stored === -1) {
+          return { ok: false, error: "Check character “" + s[i] + "” is outside the 64-symbol alphabet (A–Z, a–z, 0–9, -, _).", trace: trace, fields: f };
+        }
+        var checkChar = s[i];
+        tok("check", "tok-check", checkChar, "Check character at its fixed offset — stored value " + stored + ".");
+        i++;
+        if (i >= s.length || s[i] === " ") {
+          return { ok: false, error: "Extended section is incomplete — a dictionary index run is expected after the check character.", trace: trace, fields: f };
+        }
+        var ir = parseRun(s, i, { allowFactored: false, what: "index", allowEmpty: false });
+        if (ir.error) return { ok: false, error: ir.error, trace: trace, fields: f };
+        f.index = ir.value;
+        tok("index", "tok-index", ir.text, "Index run (" + ir.mode + ") — variable-length and last, so it ends at the space. Index = " + ir.value + ".");
+        i = ir.next;
+        if (i < s.length) {
+          if (s[i] !== " ") {
+            return { ok: false, error: "Trailing characters after the index run before the space — “" + s.slice(i).split(" ")[0] + "”. The index run must be the last token and end at a space or the end of the input.", trace: trace, fields: f };
+          }
+          tok("end", "", "(space)", "Space ends the header; the payload follows.");
+        }
+        var computed = fold6(packed) ^ fold6(a12) ^ fold6(f.delta) ^ fold6(f.index);
+        if (stored !== computed) {
+          return { ok: false, error: "Check mismatch — stored check “" + checkChar + "” (value " + stored + ") does not match the computed check “" + ALPHABET[computed] + "” (value " + computed + "), folded from the packed, absence, delta and index values. At least one character is wrong or corrupted.", trace: trace, fields: f, checkStored: stored, checkComputed: computed };
+        }
+        return { ok: true, fields: f, trace: trace, checkStored: stored, checkComputed: computed };
+      }
+
+      /* ================= core: v0.1 fixed form (comparison only) ================= */
+      function encodeV01(f) {
+        if (f.delta > 4095) return { overflow: "delta " + f.delta + " exceeds the 12-bit ceiling of 4,095" };
+        if (f.extended && f.index > 4095) return { overflow: "index " + f.index + " exceeds the 12-bit ceiling of 4,095" };
+        var short = (BigInt(f.pos) << 23n) | (BigInt(f.phase) << 21n) | (BigInt(f.modality) << 20n) |
+          (BigInt(f.direction) << 19n) | (BigInt(presBits(f)) << 15n) | (BigInt(f.estimate ? 1 : 0) << 14n) |
+          (BigInt(f.change ? 1 : 0) << 13n) | (BigInt(f.delta) << 1n) | (f.extended ? 1n : 0n);
+        function chars(val, n) {
+          var s = "", k;
+          for (k = n - 1; k >= 0; k--) { s += ALPHABET[Number((val >> BigInt(k * 6)) & 63n)]; }
+          return s;
+        }
+        if (!f.extended) return { header: chars(short, 5) };
+        var extBase = (BigInt(f.absence.subject) << 27n) | (BigInt(f.absence.object) << 24n) |
+          (BigInt(f.absence.kind) << 21n) | (BigInt(f.absence.measure) << 18n) | (BigInt(f.index) << 6n);
+        var full = (short << 30n) | extBase;
+        var v = full >> 6n, x = 0n, k2;
+        for (k2 = 0; k2 < 9; k2++) { x ^= (v >> BigInt(k2 * 6)) & 63n; }
+        return { header: chars((short << 30n) | (extBase | x), 10) };
+      }
+
+      /* ================= presets ================= */
+      var PRESETS = {
+        a: { key: "A", name: "Preset A — ACT end, steel transfer", pos: 32, phase: 2, modality: 0, direction: 1,
+             present: { subject: true, object: true, kind: false, measure: true },
+             estimate: false, change: false, delta: 60, extended: false,
+             absence: { subject: 0, object: 0, kind: 0, measure: 0 }, index: 0, deltaMode: "auto", indexMode: "auto" },
+        b: { key: "B", name: "Preset B — ATTEND begin, measure unknown", pos: 41, phase: 1, modality: 0, direction: 0,
+             present: { subject: true, object: true, kind: false, measure: false },
+             estimate: false, change: false, delta: 5, extended: true,
+             absence: { subject: 0, object: 0, kind: 0, measure: 2 }, index: 7, deltaMode: "auto", indexMode: "auto" },
+        c: { key: "C", name: "Preset C — FAIL sample, actor withheld", pos: 17, phase: 3, modality: 0, direction: 0,
+             present: { subject: true, object: true, kind: true, measure: false },
+             estimate: false, change: false, delta: 1200, extended: true,
+             absence: { subject: 3, object: 0, kind: 0, measure: 0 }, index: 3, deltaMode: "auto", indexMode: "auto" }
+      };
+
+      /* ================= encoder UI ================= */
+      document.querySelectorAll(".abs-sel").forEach(function (sel) {
+        ABSENCES.forEach(function (name, idx) {
+          var o = document.createElement("option");
+          o.value = idx; o.textContent = idx + " — " + name;
+          sel.appendChild(o);
+        });
+      });
+      function readFields() {
+        var delta = parseInt($("deltaNum").value, 10);
+        if (isNaN(delta) || delta < 0) delta = 0;
+        var idx = parseInt($("objIndex").value, 10);
+        if (isNaN(idx) || idx < 0) idx = 0;
+        return {
+          pos: parseInt($("pos").value, 10),
+          phase: parseInt($("phase").value, 10),
+          modality: parseInt($("modality").value, 10),
+          direction: parseInt($("direction").value, 10),
+          present: { subject: $("role-subject").checked, object: $("role-object").checked, kind: $("role-kind").checked, measure: $("role-measure").checked },
+          estimate: $("estimate").checked,
+          change: $("change").checked,
+          delta: delta,
+          extended: $("extended").checked,
+          absence: { subject: parseInt($("abs-subject").value, 10), object: parseInt($("abs-object").value, 10), kind: parseInt($("abs-kind").value, 10), measure: parseInt($("abs-measure").value, 10) },
+          index: idx
+        };
+      }
+      function writeFields(f) {
+        $("pos").value = f.pos; $("phase").value = f.phase; $("modality").value = f.modality; $("direction").value = f.direction;
+        $("role-subject").checked = f.present.subject; $("role-object").checked = f.present.object;
+        $("role-kind").checked = f.present.kind; $("role-measure").checked = f.present.measure;
+        $("estimate").checked = f.estimate; $("change").checked = f.change; $("deltaNum").value = f.delta;
+        $("deltaMode").value = f.deltaMode || "auto"; $("indexMode").value = f.indexMode || "auto";
+        $("extended").checked = f.extended;
+        $("abs-subject").value = f.absence.subject; $("abs-object").value = f.absence.object;
+        $("abs-kind").value = f.absence.kind; $("abs-measure").value = f.absence.measure;
+        $("objIndex").value = f.index;
+        renderEncoder();
+      }
+      function tokenSpans(tokens) {
+        return tokens.map(function (t) {
+          return "<span class='tok " + t.cls + "'>" + escapeHtml(t.text) + "</span>";
+        }).join("");
+      }
+      function renderEncoder() {
+        var f = readFields();
+        $("posVal").textContent = f.pos;
+        $("posName").textContent = POS_NAMES[f.pos] ? "— " + POS_NAMES[f.pos] : "";
+        $("extBlock").hidden = !f.extended;
+        var enc = encodeGrammar(f, $("deltaMode").value, $("indexMode").value);
+        $("bigHeader").innerHTML = tokenSpans(enc.tokens);
+        $("outMeta").textContent = "Grammar header — " + enc.header.length + " characters (including the “#” marker)" + (f.extended ? " · extended" : " · short, no check character");
+        $("tokLegend").innerHTML = enc.tokens.map(function (t) {
+          return "<span><span class='tok " + t.cls + "'>" + escapeHtml(t.text === "" ? "∅" : t.text) + "</span> " + escapeHtml(t.label) + "</span>";
+        }).join("");
+        /* token breakdown */
+        var rows = "";
+        enc.tokens.forEach(function (t) {
+          var reading = "";
+          if (t.kind === "marker") reading = "Grammar form marker — not in the v0.1 alphabet.";
+          else if (t.kind === "packed") reading = "Position " + f.pos + " · phase " + PHASES[f.phase] + " · modality " + f.modality + " · direction " + f.direction + " · presence " + presBits(f).toString(2).padStart(4, "0") + " · estimate " + (f.estimate ? 1 : 0) + " · change " + (f.change ? 1 : 0) + " · extended " + (f.extended ? 1 : 0) + ".";
+          else if (t.kind === "delta") reading = "Delta = " + f.delta + " s, read as " + runModeOf(t.text) + ". No ceiling.";
+          else if (t.kind === "plus") reading = "Extension follows, as the packed extended-follows bit promised.";
+          else if (t.kind === "abs") reading = ROLES.map(function (r) { return ROLE_LABEL[r] + ": " + ABSENCES[f.absence[r]]; }).join(" · ") + ".";
+          else if (t.kind === "check") reading = "XOR-fold of packed ⊕ absence ⊕ delta ⊕ index = “" + t.text + "” (value " + ALPHABET.indexOf(t.text) + ").";
+          else if (t.kind === "index") reading = "Dictionary index = " + f.index + ", read as " + runModeOf(t.text) + ". Last token — ends at the space.";
+          rows += "<tr><td>" + escapeHtml(t.label) + "</td><td class='mono'>" + escapeHtml(t.text) + "</td><td>" + escapeHtml(reading) + "</td></tr>";
+        });
+        $("breakdownBody").innerHTML = rows;
+        /* comparison */
+        $("cmpGrammar").textContent = enc.header;
+        $("cmpGrammarMeta").textContent = enc.header.length + " characters";
+        var v = encodeV01(f);
+        if (v.overflow) {
+          $("cmpV01").innerHTML = "<span class='overflow-warn'>cannot be encoded</span>";
+          $("cmpV01Meta").textContent = "v0.1 overflow — " + v.overflow + ". This line would need an absolute time in the payload or a new segment.";
+        } else {
+          $("cmpV01").textContent = v.header;
+          $("cmpV01Meta").textContent = v.header.length + " characters · fixed width" + (f.delta <= 4095 ? "" : "");
+        }
+        return enc.header;
+      }
+      ["pos", "deltaNum", "deltaMode", "phase", "modality", "direction", "estimate", "change",
+       "role-subject", "role-object", "role-kind", "role-measure", "extended",
+       "abs-subject", "abs-object", "abs-kind", "abs-measure", "objIndex", "indexMode"].forEach(function (id) {
+        $(id).addEventListener("input", renderEncoder);
+        $(id).addEventListener("change", renderEncoder);
+      });
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () { writeFields(JSON.parse(JSON.stringify(PRESETS[btn.dataset.preset]))); });
+      });
+
+      /* ================= decoder UI ================= */
+      function kvRow(k, v) { return "<div><dt>" + escapeHtml(k) + "</dt><dd>" + escapeHtml(v) + "</dd></div>"; }
+      function runDecode() {
+        var res = decodeGrammar($("decodeInput").value);
+        var st = $("decodeStatus"), kv = $("decodeKv");
+        $("traceBody").innerHTML = res.trace.length ? res.trace.map(function (t) {
+          return "<tr><td>" + escapeHtml(t.kind) + "</td><td class='mono'>" + (t.cls ? "<span class='tok " + t.cls + "'>" + escapeHtml(t.text) + "</span>" : escapeHtml(t.text)) + "</td><td>" + escapeHtml(t.reading) + "</td></tr>";
+        }).join("") : "<tr><td colspan='3' class='small'>No tokens read.</td></tr>";
+        kv.innerHTML = "";
+        if (!res.ok) {
+          st.className = "status show err";
+          st.textContent = "Rejected — " + res.error;
+          if (res.fields) kv.innerHTML = fieldRows(res.fields, res);
+          return;
+        }
+        var f = res.fields;
+        kv.innerHTML = fieldRows(f, res);
+        st.className = "status show ok";
+        st.textContent = f.extended
+          ? "Valid extended grammar header — check character matches (stored " + res.checkStored + " = computed " + res.checkComputed + ")."
+          : "Valid short grammar header — no check character in the short form, exactly as in v0.1.";
+      }
+      function fieldRows(f, res) {
+        var out = "";
+        out += kvRow("Position", f.pos + (POS_NAMES[f.pos] ? " (" + POS_NAMES[f.pos] + ")" : ""));
+        out += kvRow("Phase", f.phase + " (" + PHASES[f.phase] + ")");
+        out += kvRow("Modality", f.modality ? "1 (possible)" : "0 (fact)");
+        out += kvRow("Direction", f.direction ? "1 (out of)" : "0 (into)");
+        out += kvRow("Roles present", ROLES.filter(function (r) { return f.present[r]; }).join(", ") || "none");
+        out += kvRow("Roles absent", ROLES.filter(function (r) { return !f.present[r]; }).join(", ") || "none");
+        out += kvRow("Estimate", f.estimate ? "yes" : "no");
+        out += kvRow("Change", f.change ? "yes" : "no");
+        out += kvRow("Time delta", f.delta + " s");
+        out += kvRow("Extended follows", f.extended ? "yes" : "no");
+        if (f.extended) {
+          out += kvRow("Absence — subject", f.absence.subject + " (" + ABSENCES[f.absence.subject] + ")");
+          out += kvRow("Absence — object", f.absence.object + " (" + ABSENCES[f.absence.object] + ")");
+          out += kvRow("Absence — kind", f.absence.kind + " (" + ABSENCES[f.absence.kind] + ")");
+          out += kvRow("Absence — measure", f.absence.measure + " (" + ABSENCES[f.absence.measure] + ")");
+          out += kvRow("Dictionary index", String(f.index));
+          if (res && res.checkStored !== null && res.checkStored !== undefined) {
+            out += kvRow("Check", "stored " + res.checkStored + " · computed " + res.checkComputed + " · " + (res.checkStored === res.checkComputed ? "match" : "MISMATCH"));
+          }
+        }
+        return out;
+      }
+      $("decodeBtn").addEventListener("click", runDecode);
+      $("decodeInput").addEventListener("input", runDecode);
+      $("decodeFromEncoder").addEventListener("click", function () {
+        $("decodeInput").value = renderEncoder();
+        runDecode();
+      });
+
+      /* ================= presets table ================= */
+      function renderPresets() {
+        var extra = { c: "<br /><span class='small'>Decimal form: <span class='mono'>#I5x1200+YA53</span> — 13 chars</span>" };
+        $("presetBody").innerHTML = ["a", "b", "c"].map(function (k) {
+          var p = PRESETS[k];
+          var g = encodeGrammar(p, "auto", "auto").header;
+          var v = encodeV01(p).header;
+          return "<tr><td><strong>" + escapeHtml(p.name) + "</strong><br /><span class='small'>pos " + p.pos + " · phase " + PHASES[p.phase] + " · delta " + p.delta + " s" + (p.extended ? " · extended · index " + p.index : " · short") + "</span></td>" +
+            "<td class='mono'>" + v + "<br /><span class='small'>" + v.length + " chars</span></td>" +
+            "<td class='mono'>" + g + "<br /><span class='small'>" + g.length + " chars</span>" + (extra[k] || "") + "</td></tr>";
+        }).join("");
+      }
+
+      /* ================= trade ================= */
+      function factoredText(n) { return encodeRun(n, "fact"); }
+      function renderTrade() {
+        var d = parseInt($("tradeDelta").value, 10);
+        $("tradeVal").textContent = d;
+        var dec = String(d), b36 = "z" + d.toString(36).toUpperCase(), fact = factoredText(d);
+        var rows = "";
+        rows += "<tr><td>Draft v0.1 — 12-bit delta inside the fixed header</td><td class='mono'>" + (d <= 4095 ? "held in the header bits" : "—") + "</td><td class='mono'>" + (d <= 4095 ? "0 extra" : "cannot hold it") + "</td><td>" + (d <= 4095 ? "Fits — 0–4,095 only." : "<span class='overflow-warn'>Does not fit</span> — above the 4,095 ceiling.") + "</td></tr>";
+        rows += "<tr><td>Grammar — decimal run</td><td class='mono'>" + dec + "</td><td class='mono'>" + dec.length + "</td><td>Plain digits, no ceiling.</td></tr>";
+        rows += "<tr><td>Grammar — base-36 run</td><td class='mono'>" + b36 + "</td><td class='mono'>" + b36.length + "</td><td>The leading <span class='mono'>z</span> is the mode switch; the run itself is denser.</td></tr>";
+        rows += "<tr><td>Grammar — factored run</td><td class='mono'>" + fact + "</td><td class='mono'>" + fact.length + "</td><td>" + (fact.length < dec.length && fact.length < b36.length ? "Shortest here — this delta is round in days/hours/minutes." : "Not shortest here — factored only wins on round durations.") + "</td></tr>";
+        $("tradeBody").innerHTML = rows;
+      }
+      $("tradeDelta").addEventListener("input", renderTrade);
+
+      /* ================= overflow example ================= */
+      function renderOverflow() {
+        var base = JSON.parse(JSON.stringify(PRESETS.a));
+        base.delta = 86400;
+        var modes = [["dec", "Decimal"], ["b36", "Base-36"], ["fact", "Factored"]];
+        $("overflowBody").innerHTML = modes.map(function (m) {
+          var h = encodeGrammar(base, m[0], "auto").header;
+          var dec = decodeGrammar(h);
+          var pass = dec.ok && dec.fields.delta === 86400 && dec.fields.pos === base.pos && dec.fields.phase === base.phase;
+          return "<tr><td>" + m[1] + "</td><td class='mono'>" + h + "</td><td class='mono'>" + h.length + "</td><td><span class='badge " + (pass ? "pass" : "fail") + "'>" + (pass ? "PASS" : "FAIL") + "</span> <span class='small'>decoded back to delta " + (dec.ok ? dec.fields.delta : "—") + " s, preset A fields intact</span></td></tr>";
+        }).join("");
+      }
+
+      /* ================= self-test ================= */
+      function fieldsEqual(a, b) {
+        return a.pos === b.pos && a.phase === b.phase && a.modality === b.modality && a.direction === b.direction &&
+          a.estimate === b.estimate && a.change === b.change && a.delta === b.delta && a.extended === b.extended &&
+          ROLES.every(function (r) { return a.present[r] === b.present[r]; }) &&
+          (!a.extended || (a.index === b.index && ROLES.every(function (r) { return a.absence[r] === b.absence[r]; })));
+      }
+      function roundTrip(f, dm, im) {
+        var h = encodeGrammar(f, dm, im).header;
+        var d = decodeGrammar(h);
+        return d.ok && fieldsEqual(f, d.fields) && (!f.extended || d.checkStored === d.checkComputed);
+      }
+      function runTests() {
+        var items = [];
+        /* 1 — presets in all run modes */
+        var pTotal = 0, pPass = 0;
+        ["a", "b", "c"].forEach(function (k) {
+          ["auto", "dec", "b36", "fact"].forEach(function (dm) {
+            ["auto", "dec", "b36"].forEach(function (im) {
+              pTotal++;
+              if (roundTrip(PRESETS[k], dm, im)) pPass++;
+            });
+          });
+        });
+        items.push({ pass: pPass, total: pTotal, text: "Presets in all run modes — the three presets × 4 delta modes (auto, decimal, base-36, factored) × 3 index modes, encoded and decoded back field by field." });
+        /* 2 — random round-trips */
+        var rTotal = 400, rPass = 0, dmList = ["auto", "dec", "b36", "fact"], imList = ["auto", "dec", "b36"], n;
+        for (n = 0; n < rTotal; n++) {
+          var rf = {
+            pos: Math.floor(Math.random() * 128),
+            phase: Math.floor(Math.random() * 4),
+            modality: Math.floor(Math.random() * 2),
+            direction: Math.floor(Math.random() * 2),
+            present: { subject: Math.random() < 0.7, object: Math.random() < 0.7, kind: Math.random() < 0.5, measure: Math.random() < 0.5 },
+            estimate: Math.random() < 0.5,
+            change: Math.random() < 0.5,
+            delta: Math.random() < 0.5 ? Math.floor(Math.random() * 5000) : Math.floor(Math.random() * 200001),
+            extended: Math.random() < 0.5,
+            absence: { subject: Math.floor(Math.random() * 8), object: Math.floor(Math.random() * 8), kind: Math.floor(Math.random() * 8), measure: Math.floor(Math.random() * 8) },
+            index: Math.floor(Math.random() * 100001)
+          };
+          if (roundTrip(rf, dmList[n % 4], imList[n % 3])) rPass++;
+        }
+        items.push({ pass: rPass, total: rTotal, text: "Random round-trips — short and extended headers, deltas up to 200,000 (well past the v0.1 ceiling), indexes up to 100,000, run modes cycled so every mode is exercised." });
+        /* 3 — single-character corruption of extended headers */
+        var cTotal = 0, cPass = 0, ci;
+        for (ci = 0; ci < 20; ci++) {
+          var cf = {
+            pos: Math.floor(Math.random() * 128), phase: Math.floor(Math.random() * 4),
+            modality: Math.floor(Math.random() * 2), direction: Math.floor(Math.random() * 2),
+            present: { subject: true, object: true, kind: Math.random() < 0.5, measure: false },
+            estimate: Math.random() < 0.5, change: Math.random() < 0.5,
+            delta: 1 + Math.floor(Math.random() * 50000), extended: true,
+            absence: { subject: Math.floor(Math.random() * 8), object: Math.floor(Math.random() * 8), kind: Math.floor(Math.random() * 8), measure: Math.floor(Math.random() * 8) },
+            index: Math.floor(Math.random() * 10000)
+          };
+          var good = encodeGrammar(cf, ["dec", "b36", "fact"][ci % 3], "dec").header;
+          /* corrupt three positions per header: a packed char, the check char, an index digit */
+          var positions = [1 + (ci % 3), good.indexOf("+") + 3, good.length - 1];
+          positions.forEach(function (at) {
+            var orig = good[at], repl;
+            if (isDigit(orig)) repl = String((parseInt(orig, 10) + 1) % 10);
+            else repl = ALPHABET[(ALPHABET.indexOf(orig) + 1) % 64];
+            if (repl === orig || at < 1 || at >= good.length) return;
+            var bad = good.slice(0, at) + repl + good.slice(at + 1);
+            cTotal++;
+            var bd = decodeGrammar(bad);
+            if (!bd.ok) cPass++;
+          });
+        }
+        items.push({ pass: cPass, total: cTotal, text: "Single-character corruption — one character changed in an extended header (packed character, check character, and index digit, across 20 generated headers) is rejected every time, by the check fold or by the parser." });
+        /* 4 — malformed headers */
+        var malformed = [
+          "QTo60",
+          "#QT",
+          "#QT!60",
+          "#QToX60",
+          "#QToz",
+          "#QTot",
+          "#QTot1x",
+          "#Uph5ACc7",
+          "#QTo60+ACc7",
+          "#Uph5+ACd7",
+          "#Uph5+ACc7X",
+          "#QTo99999999999999999999"
+        ];
+        var mPass = 0, mMsgs = [];
+        malformed.forEach(function (mh) {
+          var md = decodeGrammar(mh);
+          if (!md.ok) { mPass++; mMsgs.push(md.error); }
+        });
+        items.push({ pass: mPass, total: malformed.length, text: "Malformed headers rejected with readable errors — no “#”, truncated packed characters, a character outside the alphabet, an unexpected character, “z” and “t” with nothing after them, a bad factored unit, a missing “+” section, a “+” on a short header, a check mismatch, trailing characters after the index run, and a number above 2^53." });
+        $("testList").innerHTML = items.map(function (it) {
+          var ok = it.pass === it.total;
+          return "<li><span class='badge " + (ok ? "pass" : "fail") + "'>" + (ok ? "PASS" : "FAIL") + " " + it.pass + "/" + it.total + "</span><span>" + it.text + "</span></li>";
+        }).join("");
+      }
+      $("runTests").addEventListener("click", runTests);
+
+      /* ================= init ================= */
+      renderEncoder();
+      renderPresets();
+      renderTrade();
+      renderOverflow();
+      runTests();
+      $("decodeInput").value = "#Uph5+ACc7";
+      runDecode();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>STREAM Views Time Slider Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root{
+        --bg:#f1f2ee; --surface:#ffffff; --surface-2:#e8eae3; --ink:#191d1a; --muted:#5a645c;
+        --line:#d3d8cf; --line-strong:#b9c0b2;
+        --accent:#c2510a; --accent-ink:#ffffff; --accent-soft:#fbeadd;
+        --teal:#0e6b5c; --teal-soft:#dff0ea;
+        --danger:#b3261e; --danger-soft:#fbe7e4;
+        --amber:#9a6a00; --amber-soft:#f7ecd2;
+        --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+        --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+        --radius:10px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121413; --surface:#1b1e1b; --surface-2:#242824; --ink:#eceee8; --muted:#a3aca1;
+          --line:#31362f; --line-strong:#454b42;
+          --accent:#e07b24; --accent-ink:#16130e; --accent-soft:#3a2716;
+          --teal:#3cb59d; --teal-soft:#17352e;
+          --danger:#f0837c; --danger-soft:#3d1f1c;
+          --amber:#e0b34c; --amber-soft:#38300f;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+      .wrap{max-width:1240px;margin:0 auto;padding:0 20px 72px}
+      a{color:var(--accent)}
+      :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+      /* ---------- intro ---------- */
+      .intro{padding:40px 0 8px;max-width:820px}
+      .intro h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+      .intro h1 em{font-style:normal;color:var(--accent)}
+      .intro p{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:68ch}
+      .intro p strong{color:var(--ink);font-weight:600}
+      .fact-row{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+      .fact{font-family:var(--mono);font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+      .fact b{color:var(--accent);font-weight:600}
+
+      /* ---------- slider deck (sticky) ---------- */
+      .deck{position:sticky;top:10px;z-index:20;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px 14px;margin:18px 0 26px;box-shadow:0 10px 28px rgba(20,24,20,.10)}
+      .deck-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px}
+      .deck-readout{flex:1 1 260px;min-width:220px}
+      .deck-readout .when{font-family:var(--mono);font-size:clamp(19px,3vw,25px);font-weight:600;line-height:1.15}
+      .deck-readout .what{color:var(--muted);font-size:13.5px;margin-top:3px}
+      .deck-readout .what b{color:var(--ink)}
+      .play-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+      .btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer;min-height:38px}
+      .btn:hover{border-color:var(--accent);color:var(--accent)}
+      .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .btn.primary:hover{filter:brightness(1.07);color:var(--accent-ink)}
+      .btn.small{padding:6px 12px;font-size:13px;min-height:36px}
+      .slider-row{display:flex;align-items:center;gap:14px;margin-top:14px}
+      .slider-row .end-label{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+      input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:38px;background:transparent;cursor:pointer;padding:0}
+      input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--fill,50%),var(--surface-2) var(--fill,50%),var(--surface-2) 100%)}
+      input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);margin-top:-9px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+      input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--surface-2)}
+      input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+      input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+      .ticks{position:relative;height:22px;margin:0 52px 0 62px}
+      .tick{position:absolute;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+      .tick::before{content:"";display:block;width:1px;height:6px;background:var(--line-strong);margin:0 auto 2px}
+      .deck-note{font-size:13px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:10px}
+      .deck-note code{font-family:var(--mono);font-size:12px;color:var(--ink)}
+
+      /* ---------- sections ---------- */
+      section{margin:34px 0}
+      .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:6px}
+      .sec-head h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+      .sec-head p{margin:0;color:var(--muted);font-size:14.5px;flex:1 1 320px}
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+      @media (max-width:1020px){.grid{grid-template-columns:1fr 1fr}}
+      @media (max-width:640px){.grid{grid-template-columns:1fr}.ticks{display:none}}
+
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+      .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+      .card-head h3{margin:0;font-size:16.5px;font-weight:700}
+      .card-head .sub{font-size:12.5px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+      .tag{font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal);white-space:nowrap}
+      .tag.warn{background:var(--danger-soft);color:var(--danger)}
+      .tag.ok{background:var(--teal-soft);color:var(--teal)}
+      .empty{color:var(--muted);font-size:14px;border:1px dashed var(--line-strong);border-radius:8px;padding:14px;text-align:center}
+
+      /* balances */
+      .bal-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+      .bal-row:last-child{border-bottom:none}
+      .bal-name{font-weight:600;font-size:14.5px}
+      .bal-name span{display:block;font-weight:400;font-size:12px;color:var(--muted);font-family:var(--mono)}
+      .bal-val{font-family:var(--mono);font-size:17px;font-weight:600;text-align:right}
+      .bal-val small{font-size:11.5px;color:var(--muted);font-weight:400}
+      .bal-delta{grid-column:1/-1;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+      .bal-delta .up{color:var(--teal)} .bal-delta .down{color:var(--danger)}
+      .bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:5px;grid-column:1/-1}
+      .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .25s ease}
+      .bar i.low{background:var(--danger)}
+      .seg-toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+      .seg-toggle button{appearance:none;border:none;background:var(--surface);color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 13px;cursor:pointer;min-height:36px}
+      .seg-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+      .conservation{font-size:12.5px;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:9px 12px;font-family:var(--mono)}
+      .conservation b{color:var(--teal)}
+
+      /* board */
+      .machine{border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+      .machine + .machine{margin-top:9px}
+      .machine-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+      .machine-name{font-family:var(--mono);font-weight:600;font-size:14px}
+      .status{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}
+      .status.running{background:var(--accent-soft);color:var(--accent)}
+      .status.idle{background:var(--surface-2);color:var(--muted)}
+      .status.fault{background:var(--danger-soft);color:var(--danger)}
+      .machine-detail{font-size:13px;color:var(--muted);margin-top:4px}
+      .machine-detail b{color:var(--ink);font-weight:600}
+
+      /* attention */
+      .att-item{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+      .att-item:last-child{border-bottom:none}
+      .att-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+      .att-dot.red{background:var(--danger)} .att-dot.amber{background:var(--amber)}
+      .att-item .t{font-size:14px;font-weight:600;line-height:1.35}
+      .att-item .d{font-size:12.5px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+      .att-clear{display:flex;gap:11px;align-items:center;color:var(--teal);font-weight:600;font-size:14.5px;padding:8px 0}
+
+      /* lens */
+      .lens-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px}
+      .persona-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+      .persona{appearance:none;text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:12px 16px;cursor:pointer;flex:1 1 200px;min-height:56px;color:var(--ink)}
+      .persona .p-name{font-weight:700;font-size:15px;display:block}
+      .persona .p-role{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+      .persona[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+      .persona[aria-pressed="true"] .p-role{color:var(--accent)}
+      .lens-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+      @media (max-width:900px){.lens-grid{grid-template-columns:1fr}}
+      .lens-box{border:1px solid var(--line);border-radius:8px;padding:14px}
+      .lens-box h4{margin:0 0 8px;font-size:12px;font-family:var(--mono);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+      .lens-box .big{font-size:19px;font-weight:700;line-height:1.3}
+      .lens-box ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+      .lens-box ul b{color:var(--ink)}
+      .lens-note{font-size:13px;color:var(--muted);margin-top:14px}
+      .lens-note code{font-family:var(--mono);color:var(--ink);font-size:12px}
+
+      /* view definitions */
+      .def-shell{background:#171a17;border:1px solid #2c322c;border-radius:var(--radius);overflow:hidden;margin-top:14px}
+      @media (prefers-color-scheme: light){.def-shell{background:#1d211c;border-color:#1d211c}}
+      .def-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #333a33}
+      .def-tabs button{appearance:none;border:none;background:transparent;color:#9fb3a1;font-family:var(--mono);font-size:13px;padding:12px 18px;cursor:pointer;min-height:44px}
+      .def-tabs button[aria-pressed="true"]{color:#fff;background:#262b25;box-shadow:inset 0 -2px 0 var(--accent)}
+      .def-body{padding:18px 20px;color:#d7ded2;font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto}
+      .def-body .k{color:#e8a04c}.def-body .s{color:#8fd0b8}.def-body .c{color:#77856f}
+      .def-foot{padding:12px 20px;border-top:1px solid #333a33;color:#9fb3a1;font-size:13px;font-family:var(--sans)}
+
+      /* log explorer */
+      .filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+      .filter-field{display:flex;flex-direction:column;gap:5px}
+      .filter-field label{font-size:12px;font-weight:600;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+      .filter-field select{font-family:var(--sans);font-size:14px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);min-height:38px;min-width:150px}
+      .elim{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:14px}
+      .elim-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      @media (max-width:800px){.elim-stats{grid-template-columns:1fr 1fr}}
+      .elim-stat .n{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.1}
+      .elim-stat .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+      .elim-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-top:14px;background:var(--surface-2)}
+      .elim-bar i{display:block;height:100%}
+      .elim-bar .seg-skip{background:var(--line-strong)}
+      .elim-bar .field-out{background:var(--amber)}
+      .elim-bar .match{background:var(--teal)}
+      .elim-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px;font-family:var(--mono)}
+      .elim-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+      .seg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .seg-chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:var(--surface)}
+      .seg-chip.skipped{opacity:.45;text-decoration:line-through}
+      .seg-chip .sc{color:var(--teal);font-weight:600}
+      .seg-chip.skipped .sc{color:var(--danger);text-decoration:none}
+
+      .log-list{margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+      .log-row{display:grid;grid-template-columns:118px 118px 1fr auto;gap:6px 14px;width:100%;text-align:left;appearance:none;border:none;border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;cursor:pointer;font-family:var(--sans);align-items:baseline}
+      .log-row:last-child{border-bottom:none}
+      .log-row:hover{background:var(--surface-2)}
+      .log-row.future{opacity:.38}
+      .log-row.hidden-row{display:none}
+      .log-row .lr-time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+      .log-row .lr-code{font-family:var(--mono);font-size:12.5px;font-weight:600}
+      .log-row .lr-code .actor{color:var(--accent)}
+      .log-row .lr-sum{font-size:13.5px;color:var(--muted)}
+      .log-row .lr-sum b{color:var(--ink);font-weight:600}
+      .log-row .lr-jump{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+      @media (max-width:640px){.log-row{grid-template-columns:1fr auto}.log-row .lr-time{grid-column:1/-1}.log-row .lr-jump{display:none}}
+      .log-foot{font-size:12.5px;color:var(--muted);padding:11px 16px;font-family:var(--mono);background:var(--surface-2)}
+
+      footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px;max-width:72ch}
+      footer code{font-family:var(--mono);font-size:12px}
+      @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="intro">
+        <h1>One log. Many views. <em>Any moment in its past.</em></h1>
+        <p>STREAM stores nothing but an append-only log of acts — who did what, on which machine, consuming and producing what. Everything else is a <strong>view</strong>: a small declared function that folds the log into balances, a workshop board, or an attention list. Because a view is just a fold, running it over a <strong>prefix</strong> of the log gives you the past — so a slider becomes a time machine, and the same shared file can wear a different interface for every person who opens it.</p>
+        <div class="fact-row" id="factRow"></div>
+      </header>
+
+      <!-- ============ TIME SLIDER ============ -->
+      <div class="deck" id="deck">
+        <div class="deck-top">
+          <div class="deck-readout">
+            <div class="when" id="readoutWhen">—</div>
+            <div class="what" id="readoutWhat">—</div>
+          </div>
+          <div class="play-group">
+            <button class="btn" id="btnStart" type="button">⏮ Start</button>
+            <button class="btn primary" id="btnPlay" type="button">▶ Replay the week</button>
+            <button class="btn" id="btnEnd" type="button">End ⏭</button>
+          </div>
+        </div>
+        <div class="slider-row">
+          <span class="end-label">GENESIS</span>
+          <input type="range" id="timeSlider" min="0" max="0" step="1" value="0" aria-label="Fold the log up to this point in time" />
+          <span class="end-label">LOG END</span>
+        </div>
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+        <p class="deck-note">Every panel below is re-folded from the log on each slider move — nothing is stored as a balance or a board anywhere. Drag back to Monday and the mill's spindle fault, the second steel delivery and Friday's finished batch simply haven't happened yet.</p>
+      </div>
+
+      <!-- ============ THREE VIEWS, ONE LOG ============ -->
+      <section aria-labelledby="viewsH">
+        <div class="sec-head">
+          <h2 id="viewsH">Three views, folded live</h2>
+          <p>Balances, board and attention are three different folds over the exact same entries. Move the slider and all three travel together.</p>
+        </div>
+        <div class="grid">
+          <article class="card" aria-labelledby="balH">
+            <div class="card-head">
+              <div>
+                <h3 id="balH">Balances</h3>
+                <div class="sub">view · books/balances@1</div>
+              </div>
+              <span class="tag" id="balTag">fold · Σ deltas</span>
+            </div>
+            <div class="seg-toggle" role="group" aria-label="Balances grouping">
+              <button type="button" id="grpMaterial" aria-pressed="true">By material</button>
+              <button type="button" id="grpActivity" aria-pressed="false">By activity</button>
+            </div>
+            <div id="balancesBody"></div>
+            <div class="conservation" id="conservationNote"></div>
+          </article>
+
+          <article class="card" aria-labelledby="boardH">
+            <div class="card-head">
+              <div>
+                <h3 id="boardH">Workshop board</h3>
+                <div class="sub">view · board/machines@1</div>
+              </div>
+              <span class="tag" id="boardTag">fold · span pairing</span>
+            </div>
+            <div id="boardBody"></div>
+          </article>
+
+          <article class="card" aria-labelledby="attH">
+            <div class="card-head">
+              <div>
+                <h3 id="attH">Attention</h3>
+                <div class="sub">view · attention/needs-eyes@1</div>
+              </div>
+              <span class="tag warn" id="attTag">0 open</span>
+            </div>
+            <div>
+              <div class="filter-field">
+                <label for="attThreshold">Flag jobs running longer than</label>
+                <select id="attThreshold">
+                  <option value="4">4 hours</option>
+                  <option value="8" selected>8 hours</option>
+                  <option value="24">24 hours</option>
+                  <option value="9999">Never — faults &amp; stock only</option>
+                </select>
+              </div>
+            </div>
+            <div id="attentionBody"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PERSONALISED LENS ============ -->
+      <section aria-labelledby="lensH">
+        <div class="sec-head">
+          <h2 id="lensH">Same file, different interface</h2>
+          <p>A lens is a view plus a person: the same log, folded with one reader's machines, jobs and responsibilities in front. Nobody copies the file — they just declare a different fold over it. Pick a reader:</p>
+        </div>
+        <div class="persona-row" role="group" aria-label="Choose a reader">
+          <button class="persona" type="button" data-persona="sam" aria-pressed="true">
+            <span class="p-name">Sam Okafor</span>
+            <span class="p-role">human · lathe operator</span>
+          </button>
+          <button class="persona" type="button" data-persona="priya" aria-pressed="false">
+            <span class="p-name">Priya Nair</span>
+            <span class="p-role">human · workshop coordinator</span>
+          </button>
+          <button class="persona" type="button" data-persona="agent" aria-pressed="false">
+            <span class="p-name">claude-07</span>
+            <span class="p-role">agent · scheduling &amp; stock watcher</span>
+          </button>
+        </div>
+        <div class="lens-shell">
+          <div class="lens-grid" id="lensGrid"></div>
+          <p class="lens-note" id="lensNote"></p>
+        </div>
+      </section>
+
+      <!-- ============ VIEW DEFINITIONS ============ -->
+      <section aria-labelledby="defH">
+        <div class="sec-head">
+          <h2 id="defH">Views are small enough to redeclare on the spot</h2>
+          <p>Rapid configuration is possible because a view is a short declaration stored and versioned in the log itself — not code buried in an app. These are the actual declarations the panels above are running:</p>
+        </div>
+        <div class="def-shell">
+          <div class="def-tabs" role="group" aria-label="View definitions">
+            <button type="button" data-def="balances" aria-pressed="true">books/balances@1</button>
+            <button type="button" data-def="board" aria-pressed="false">board/machines@1</button>
+            <button type="button" data-def="attention" aria-pressed="false">attention/needs-eyes@1</button>
+            <button type="button" data-def="lens" aria-pressed="false">lens/operator@1</button>
+          </div>
+          <div class="def-body" id="defBody"></div>
+          <div class="def-foot" id="defFoot"></div>
+        </div>
+      </section>
+
+      <!-- ============ LOG EXPLORER / ELIMINATION SEARCH ============ -->
+      <section aria-labelledby="logH">
+        <div class="sec-head">
+          <h2 id="logH">Finding things without grep</h2>
+          <p>Entries are coded, not prose: a time, a one-byte verb, a phase, an actor, an object. A query checks those fixed fields and rejects most records without ever opening a payload — and whole day-segments are skipped unread when their summary can't contain a match.</p>
+        </div>
+        <div class="filter-row">
+          <div class="filter-field">
+            <label for="fVerb">Verb</label>
+            <select id="fVerb"><option value="">Any verb</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="fActor">Actor</label>
+            <select id="fActor"><option value="">Any actor</option></select>
+          </div>
+          <div class="filter-field">
+            <label for="fObject">Object contains</label>
+            <select id="fObject"><option value="">Any object</option></select>
+          </div>
+          <button class="btn small" id="fClear" type="button">Clear filters</button>
+        </div>
+
+        <div class="elim" aria-live="polite">
+          <div class="elim-stats">
+            <div class="elim-stat"><div class="n" id="stSkip">0</div><div class="l">records never opened — their segment summary ruled them out</div></div>
+            <div class="elim-stat"><div class="n" id="stField">0</div><div class="l">records rejected on coded fields alone (verb · actor · object)</div></div>
+            <div class="elim-stat"><div class="n" id="stMatch">0</div><div class="l">records that match — the only payloads worth reading</div></div>
+            <div class="elim-stat"><div class="n" id="stCost">0</div><div class="l">of <span id="stTotal">0</span> records examined at all</div></div>
+          </div>
+          <div class="elim-bar" aria-hidden="true"><i class="seg-skip" id="barSkip"></i><i class="field-out" id="barField"></i><i class="match" id="barMatch"></i></div>
+          <div class="elim-legend">
+            <span><i style="background:var(--line-strong)"></i>skipped by segment</span>
+            <span><i style="background:var(--amber)"></i>rejected on fields</span>
+            <span><i style="background:var(--teal)"></i>match</span>
+          </div>
+          <div class="seg-chips" id="segChips"></div>
+        </div>
+
+        <div class="log-list" id="logList" role="list"></div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">Tap any entry to move the time slider to the moment just after it was recorded — every view above re-folds to that instant.</p>
+      </section>
+
+      <footer>
+        <p>Demo log: one week in a small fabrication workshop — <span id="footCount"></span> coded entries across five day-segments, recorded by two people, one agent and the machines themselves. In the real system this log is the product (<code>babbworks/stream</code>: append-only entries, hash-chained segment seals, balances and boards as folds); the view layer shown here — declared views, personal lenses, prefix folding behind a slider — is the direction the design points, prototyped on this page so the interaction can be judged before it's built in Rust.</p>
+      </footer>
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ================= THE LOG =================
+         One append-only log. Each entry: time, actor, coded verb + phase,
+         object, a human summary, and — for quantity entries — deltas whose
+         transfers sum to zero inside the workshop boundary.           */
+      var E = [
+        {t:"2025-11-17T08:00", actor:"system",     verb:"RECEIVE", phase:"",  object:"stock/steel",     sum:"Steel plate delivered and booked in",            deltas:{"Steel plate":120}},
+        {t:"2025-11-17T08:05", actor:"system",     verb:"RECEIVE", phase:"",  object:"stock/aluminium", sum:"Aluminium bar delivered and booked in",          deltas:{"Aluminium bar":60}},
+        {t:"2025-11-17T08:10", actor:"system",     verb:"RECEIVE", phase:"",  object:"stock/resin",     sum:"Casting resin delivered and booked in",          deltas:{"Casting resin":40}},
+        {t:"2025-11-17T09:00", actor:"sam",        verb:"BEGIN",   phase:"(", object:"lathe-01",        sum:"<b>JOB-A</b> · bracket batch begins on the lathe", job:"JOB-A", machine:"lathe-01"},
+        {t:"2025-11-17T09:20", actor:"sam",        verb:"CONSUME", phase:"",  object:"stock/steel",     sum:"Steel drawn for JOB-A",                          deltas:{"Steel plate":-22}},
+        {t:"2025-11-17T11:40", actor:"lathe-01",   verb:"SAMPLE",  phase:"*", object:"lathe-01",        sum:"Spindle load sample · nominal"},
+        {t:"2025-11-17T13:15", actor:"sam",        verb:"END",     phase:")", object:"lathe-01",        sum:"<b>JOB-A</b> · bracket batch complete",           job:"JOB-A", machine:"lathe-01"},
+        {t:"2025-11-17T13:16", actor:"sam",        verb:"PRODUCE", phase:"",  object:"finished/brackets", sum:"24 brackets to finished stock",                deltas:{"Finished brackets":24}},
+        {t:"2025-11-17T14:00", actor:"priya",      verb:"GRANT",   phase:"",  object:"mill-02",         sum:"Mill time granted to the housing project"},
+        {t:"2025-11-17T14:05", actor:"priya",      verb:"BEGIN",   phase:"(", object:"mill-02",         sum:"<b>JOB-B</b> · pump housing begins on the mill",  job:"JOB-B", machine:"mill-02"},
+        {t:"2025-11-17T14:30", actor:"priya",      verb:"CONSUME", phase:"",  object:"stock/aluminium", sum:"Aluminium drawn for JOB-B",                      deltas:{"Aluminium bar":-15}},
+        {t:"2025-11-17T16:50", actor:"mill-02",    verb:"SAMPLE",  phase:"*", object:"mill-02",         sum:"Vibration sample · slightly high"},
+
+        {t:"2025-11-18T08:30", actor:"claude-07",  verb:"NOTE",    phase:"",  object:"mill-02",         sum:"Overnight check: JOB-B still running, vibration trending up"},
+        {t:"2025-11-18T09:10", actor:"mill-02",    verb:"FAIL",    phase:"",  object:"mill-02",         sum:"<b>JOB-B</b> · spindle fault — mill stops itself", job:"JOB-B", machine:"mill-02", fault:"Spindle fault on mill-02"},
+        {t:"2025-11-18T09:12", actor:"claude-07",  verb:"NOTE",    phase:"",  object:"mill-02",         sum:"Fault raised to Priya; JOB-B span left open pending repair"},
+        {t:"2025-11-18T10:00", actor:"sam",        verb:"BEGIN",   phase:"(", object:"bench-03",        sum:"<b>JOB-C</b> · prototype frame assembly begins",  job:"JOB-C", machine:"bench-03"},
+        {t:"2025-11-18T10:20", actor:"sam",        verb:"CONSUME", phase:"",  object:"stock/steel",     sum:"Steel drawn for JOB-C",                          deltas:{"Steel plate":-14}},
+        {t:"2025-11-18T12:00", actor:"sam",        verb:"END",     phase:")", object:"bench-03",        sum:"<b>JOB-C</b> · frame assembly complete",          job:"JOB-C", machine:"bench-03"},
+        {t:"2025-11-18T15:30", actor:"priya",      verb:"RESOLVE", phase:"",  object:"mill-02",         sum:"Spindle replaced; fault cleared, JOB-B cleared to resume", job:"JOB-B", machine:"mill-02", resolves:"Spindle fault on mill-02"},
+        {t:"2025-11-18T15:45", actor:"priya",      verb:"END",     phase:")", object:"mill-02",         sum:"<b>JOB-B</b> · housing completed after repair",   job:"JOB-B", machine:"mill-02"},
+        {t:"2025-11-18T15:46", actor:"priya",      verb:"PRODUCE", phase:"",  object:"finished/housings", sum:"6 pump housings to finished stock",             deltas:{"Finished housings":6}},
+
+        {t:"2025-11-19T08:15", actor:"system",     verb:"RECEIVE", phase:"",  object:"stock/steel",     sum:"Second steel delivery booked in",                deltas:{"Steel plate":50}},
+        {t:"2025-11-19T09:00", actor:"sam",        verb:"BEGIN",   phase:"(", object:"lathe-01",        sum:"<b>JOB-D</b> · second bracket batch begins",      job:"JOB-D", machine:"lathe-01"},
+        {t:"2025-11-19T09:25", actor:"sam",        verb:"CONSUME", phase:"",  object:"stock/steel",     sum:"Steel drawn for JOB-D",                          deltas:{"Steel plate":-30}},
+        {t:"2025-11-19T10:00", actor:"priya",      verb:"BEGIN",   phase:"(", object:"kiln-01",         sum:"<b>JOB-E</b> · resin casting cure begins in the kiln", job:"JOB-E", machine:"kiln-01"},
+        {t:"2025-11-19T10:05", actor:"priya",      verb:"CONSUME", phase:"",  object:"stock/resin",     sum:"Resin drawn for JOB-E",                          deltas:{"Casting resin":-26}},
+        {t:"2025-11-19T12:30", actor:"sam",        verb:"END",     phase:")", object:"lathe-01",        sum:"<b>JOB-D</b> · second bracket batch complete",    job:"JOB-D", machine:"lathe-01"},
+        {t:"2025-11-19T12:31", actor:"sam",        verb:"PRODUCE", phase:"",  object:"finished/brackets", sum:"36 brackets to finished stock",                deltas:{"Finished brackets":36}},
+        {t:"2025-11-19T16:00", actor:"kiln-01",    verb:"SAMPLE",  phase:"*", object:"kiln-01",         sum:"Kiln temperature sample · 61°C, on profile"},
+
+        {t:"2025-11-20T08:20", actor:"claude-07",  verb:"NOTE",    phase:"",  object:"stock/resin",     sum:"Resin below comfort level after JOB-E draw — flagged for reorder"},
+        {t:"2025-11-20T09:00", actor:"priya",      verb:"END",     phase:")", object:"kiln-01",         sum:"<b>JOB-E</b> · casting cure complete",            job:"JOB-E", machine:"kiln-01"},
+        {t:"2025-11-20T09:01", actor:"priya",      verb:"PRODUCE", phase:"",  object:"finished/castings", sum:"12 resin castings to finished stock",          deltas:{"Finished castings":12}},
+        {t:"2025-11-20T10:30", actor:"sam",        verb:"BEGIN",   phase:"(", object:"mill-02",         sum:"<b>JOB-F</b> · bracket finishing pass on the mill", job:"JOB-F", machine:"mill-02"},
+        {t:"2025-11-20T10:45", actor:"sam",        verb:"CONSUME", phase:"",  object:"stock/aluminium", sum:"Aluminium drawn for JOB-F fixtures",             deltas:{"Aluminium bar":-20}},
+        {t:"2025-11-20T13:00", actor:"sam",        verb:"END",     phase:")", object:"mill-02",         sum:"<b>JOB-F</b> · finishing pass complete",          job:"JOB-F", machine:"mill-02"},
+        {t:"2025-11-20T14:15", actor:"system",     verb:"RECEIVE", phase:"",  object:"stock/resin",     sum:"Resin reorder arrives, booked in",               deltas:{"Casting resin":30}},
+        {t:"2025-11-20T15:00", actor:"claude-07",  verb:"CLOSE",   phase:"",  object:"books/week",      sum:"Mid-week close proposed — balances snapshot offered for review"},
+
+        {t:"2025-11-21T08:30", actor:"sam",        verb:"BEGIN",   phase:"(", object:"lathe-01",        sum:"<b>JOB-G</b> · shaft turning begins",             job:"JOB-G", machine:"lathe-01"},
+        {t:"2025-11-21T08:50", actor:"sam",        verb:"CONSUME", phase:"",  object:"stock/steel",     sum:"Steel drawn for JOB-G",                          deltas:{"Steel plate":-18}},
+        {t:"2025-11-21T11:20", actor:"lathe-01",   verb:"SAMPLE",  phase:"*", object:"lathe-01",        sum:"Spindle load sample · nominal"},
+        {t:"2025-11-21T13:00", actor:"priya",      verb:"BEGIN",   phase:"(", object:"bench-03",        sum:"<b>JOB-H</b> · final assembly &amp; inspection begins", job:"JOB-H", machine:"bench-03"},
+        {t:"2025-11-21T15:30", actor:"sam",        verb:"END",     phase:")", object:"lathe-01",        sum:"<b>JOB-G</b> · shaft turning complete",           job:"JOB-G", machine:"lathe-01"},
+        {t:"2025-11-21T15:31", actor:"sam",        verb:"PRODUCE", phase:"",  object:"finished/shafts", sum:"18 shafts to finished stock",                    deltas:{"Finished shafts":18}},
+        {t:"2025-11-21T17:40", actor:"priya",      verb:"NOTE",    phase:"",  object:"bench-03",        sum:"JOB-H still on the bench at close of week — carries into Monday"}
+      ];
+      E.forEach(function(e,i){ e.i=i; e.date=new Date(e.t+":00"); });
+
+      var UNITS = {"Steel plate":"kg","Aluminium bar":"kg","Casting resin":"L","Finished brackets":"pcs","Finished housings":"pcs","Finished castings":"pcs","Finished shafts":"pcs"};
+      var PAR   = {"Steel plate":30,"Aluminium bar":15,"Casting resin":12};   // low-stock lines for attention view
+      var MACHINES = ["lathe-01","mill-02","kiln-01","bench-03"];
+      var ACTOR_NAMES = {"sam":"Sam Okafor","priya":"Priya Nair","claude-07":"claude-07","system":"system","lathe-01":"lathe-01","mill-02":"mill-02","kiln-01":"kiln-01"};
+
+      var slider = document.getElementById("timeSlider");
+      slider.max = E.length;
+      slider.value = E.length;
+
+      /* ---------- formatting ---------- */
+      var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      function fmtWhen(d){ return DAYS[d.getDay()]+" "+MONTHS[d.getMonth()]+" "+d.getDate()+" · "+pad(d.getHours())+":"+pad(d.getMinutes()); }
+      function fmtDay(d){ return DAYS[d.getDay()]+" "+MONTHS[d.getMonth()]+" "+d.getDate(); }
+      function fmtClock(d){ return pad(d.getHours())+":"+pad(d.getMinutes()); }
+      function pad(n){ return (n<10?"0":"")+n; }
+      function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      function hours(a,b){ return (b-a)/36e5; }
+
+      /* ---------- fact chips + ticks ---------- */
+      var segDays = {};
+      E.forEach(function(e){ var k=fmtDay(e.date); (segDays[k]=segDays[k]||[]).push(e); });
+      var segNames = Object.keys(segDays);
+      document.getElementById("factRow").innerHTML =
+        '<span class="fact"><b>'+E.length+'</b>&nbsp;entries</span>'+
+        '<span class="fact"><b>'+segNames.length+'</b>&nbsp;day-segments</span>'+
+        '<span class="fact"><b>4</b>&nbsp;declared views</span>'+
+        '<span class="fact"><b>3</b>&nbsp;personal lenses</span>'+
+        '<span class="fact"><b>1</b>&nbsp;shared file</span>';
+      document.getElementById("footCount").textContent = E.length;
+      var ticksEl = document.getElementById("ticks");
+      segNames.forEach(function(name){
+        var first = segDays[name][0];
+        var pos = (first.i / E.length) * 100;
+        var s = document.createElement("span");
+        s.className = "tick"; s.style.left = pos+"%"; s.textContent = name;
+        ticksEl.appendChild(s);
+      });
+
+      /* ================= FOLDS ================= */
+      function foldBalances(upto){
+        var bal = {}, act = {RECEIVE:0, CONSUME:0, PRODUCE:0}, transfers = 0;
+        for (var k in UNITS) bal[k]=0;
+        for (var n=0;n<upto;n++){
+          var e=E[n];
+          if (e.deltas){ for (var a in e.deltas){ bal[a]+=e.deltas[a]; if(act[e.verb]!==undefined) act[e.verb]+=Math.abs(e.deltas[a]); } }
+        }
+        return {bal:bal, act:act};
+      }
+      function foldBoard(upto){
+        var m = {};
+        MACHINES.forEach(function(id){ m[id]={status:"idle", job:null, since:null, actor:null, done:0, fault:null}; });
+        for (var n=0;n<upto;n++){
+          var e=E[n]; if(!e.machine) continue; var s=m[e.machine];
+          if (e.verb==="BEGIN"){ s.status="running"; s.job=e.job; s.since=e.date; s.actor=e.actor; }
+          if (e.verb==="FAIL"){ s.fault=e.fault; if(s.status==="running") s.status="fault"; }
+          if (e.verb==="RESOLVE"){ s.fault=null; if(s.status==="fault") s.status = s.job ? "running" : "idle"; }
+          if (e.verb==="END"){ s.status = s.fault ? "fault" : "idle"; s.job=null; s.since=null; s.actor=null; s.done++; }
+        }
+        return m;
+      }
+      function foldAttention(upto, thresholdH, cutoffDate){
+        var items = [];
+        var openFaults = {};
+        var openSpans = {};
+        for (var n=0;n<upto;n++){
+          var e=E[n];
+          if (e.verb==="FAIL") openFaults[e.fault]={fault:e.fault, at:e.date, machine:e.machine};
+          if (e.verb==="RESOLVE" && e.resolves) delete openFaults[e.resolves];
+          if (e.verb==="BEGIN") openSpans[e.job]={job:e.job, machine:e.machine, since:e.date, actor:e.actor};
+          if (e.verb==="END") delete openSpans[e.job];
+        }
+        for (var f in openFaults) items.push({sev:"red", t:openFaults[f].fault, d:"raised "+fmtWhen(openFaults[f].at)+" · unresolved at this point in the log"});
+        if (cutoffDate){
+          for (var j in openSpans){
+            var h = hours(openSpans[j].since, cutoffDate);
+            if (h >= thresholdH) items.push({sev:"amber", t:openSpans[j].job+" has been running "+h.toFixed(1)+"h on "+openSpans[j].machine, d:"began "+fmtWhen(openSpans[j].since)+" · "+ACTOR_NAMES[openSpans[j].actor]+" · no END recorded yet"});
+          }
+          var bal = foldBalances(upto).bal;
+          for (var a in PAR){ if (bal[a] < PAR[a]) items.push({sev:"amber", t:a+" is below its comfort line — "+bal[a]+" "+UNITS[a]+" left (line: "+PAR[a]+")", d:"derived from the balances fold at this same instant"}); }
+        }
+        return items;
+      }
+
+      /* ================= RENDER: readout ================= */
+      var balanceMode = "material";
+      var persona = "sam";
+
+      function render(){
+        var upto = parseInt(slider.value,10);
+        var pct = E.length ? (upto/E.length)*100 : 0;
+        slider.style.setProperty("--fill", pct+"%");
+        var cutoff = upto>0 ? E[upto-1].date : null;
+        var next = upto<E.length ? E[upto] : null;
+
+        document.getElementById("readoutWhen").textContent =
+          upto===0 ? "Genesis — before the first entry" : fmtWhen(cutoff);
+        document.getElementById("readoutWhat").innerHTML =
+          "Folding <b>"+upto+" of "+E.length+"</b> entries" +
+          (next ? " · next entry: <b>"+esc(next.verb)+"</b> "+fmtDay(next.date)+" "+fmtClock(next.date) : " · this is the end of the log");
+
+        renderBalances(upto);
+        renderBoard(upto);
+        renderAttention(upto, cutoff);
+        renderLens(upto, cutoff);
+        renderLogRows(upto);
+      }
+
+      function renderBalances(upto){
+        var body = document.getElementById("balancesBody");
+        var res = foldBalances(upto);
+        if (upto===0){ body.innerHTML = '<div class="empty">No entries folded yet — every account is at zero.</div>'; }
+        else if (balanceMode==="material"){
+          var maxV = 0; for (var k in res.bal) maxV=Math.max(maxV,res.bal[k]);
+          var html = "";
+          for (var a in UNITS){
+            var v = res.bal[a];
+            var pctW = maxV ? Math.max(2,(v/maxV)*100) : 0;
+            var low = PAR[a]!==undefined && v<PAR[a];
+            html += '<div class="bal-row"><div class="bal-name">'+a+'<span>'+(PAR[a]!==undefined?("comfort line "+PAR[a]+" "+UNITS[a]):"finished stock")+'</span></div>'+
+              '<div class="bal-val">'+v+' <small>'+UNITS[a]+'</small></div>'+
+              '<div class="bar"><i class="'+(low?"low":"")+'" style="width:'+pctW+'%"></i></div></div>';
+          }
+          body.innerHTML = html;
+        } else {
+          var rows = [["Received in", res.act.RECEIVE, "RECEIVE entries summed"],["Consumed by jobs", res.act.CONSUME, "CONSUME entries summed"],["Produced to finished stock", res.act.PRODUCE, "PRODUCE entries summed"]];
+          body.innerHTML = rows.map(function(r){
+            return '<div class="bal-row"><div class="bal-name">'+r[0]+'<span>'+r[2]+'</span></div><div class="bal-val">'+r[1]+' <small>units of material</small></div></div>';
+          }).join("");
+        }
+        document.getElementById("conservationNote").innerHTML =
+          upto===0 ? "Conservation check: <b>Σ deltas = 0</b> within the workshop boundary — nothing folded yet."
+                   : "Conservation check: every CONSUME is matched by work in progress or finished stock inside the boundary — <b>Σ transfers = 0</b>, only RECEIVE / PRODUCE cross the boundary, as explicit entries.";
+      }
+
+      function renderBoard(upto){
+        var body = document.getElementById("boardBody");
+        if (upto===0){ body.innerHTML = '<div class="empty">No spans opened yet — all machines idle.</div>'; return; }
+        var m = foldBoard(upto);
+        body.innerHTML = MACHINES.map(function(id){
+          var s = m[id];
+          var detail;
+          if (s.status==="running") detail = "<b>"+s.job+"</b> · running since "+fmtClock(s.since)+" · "+ACTOR_NAMES[s.actor];
+          else if (s.status==="fault") detail = "<b>"+esc(s.fault||"Fault")+"</b> · needs repair before it runs again";
+          else detail = s.done ? "Idle · "+s.done+" job"+(s.done>1?"s":"")+" completed so far" : "Idle · nothing run yet at this point";
+          return '<div class="machine"><div class="machine-top"><span class="machine-name">'+id+'</span><span class="status '+s.status+'">'+s.status.toUpperCase()+'</span></div><div class="machine-detail">'+detail+'</div></div>';
+        }).join("");
+      }
+
+      function renderAttention(upto, cutoff){
+        var th = parseFloat(document.getElementById("attThreshold").value);
+        var items = foldAttention(upto, th, cutoff);
+        var tag = document.getElementById("attTag");
+        tag.textContent = items.length===0 ? "all clear" : items.length+" open";
+        tag.className = "tag " + (items.length===0 ? "ok" : "warn");
+        var body = document.getElementById("attentionBody");
+        if (upto===0){ body.innerHTML = '<div class="empty">Nothing to attend to — the log hasn\'t started.</div>'; return; }
+        if (items.length===0){ body.innerHTML = '<div class="att-clear">✓ Nothing needs eyes at this moment.</div>'; return; }
+        body.innerHTML = items.map(function(it){
+          return '<div class="att-item"><span class="att-dot '+it.sev+'"></span><div><div class="t">'+esc(it.t)+'</div><div class="d">'+esc(it.d)+'</div></div></div>';
+        }).join("");
+      }
+
+      /* ---------- personal lens ---------- */
+      function jobsByActor(upto, actor){
+        var open={}, done=[];
+        for (var n=0;n<upto;n++){ var e=E[n];
+          if (e.verb==="BEGIN" && e.actor===actor) open[e.job]={job:e.job, machine:e.machine, since:e.date};
+          if (e.verb==="END"){ for (var j in open){ if (open[j].machine===e.machine){ done.push(open[j]); delete open[j]; } } }
+        }
+        return {open:Object.keys(open).map(function(k){return open[k];}), done:done};
+      }
+      function renderLens(upto, cutoff){
+        var grid = document.getElementById("lensGrid");
+        var note = document.getElementById("lensNote");
+        if (upto===0){ grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Every lens is empty at genesis — the log hasn\'t started.</div>'; note.textContent=""; return; }
+        var bal = foldBalances(upto).bal;
+        var board = foldBoard(upto);
+        var att = foldAttention(upto, 8, cutoff);
+
+        if (persona==="sam"){
+          var mine = jobsByActor(upto,"sam");
+          var lathe = board["lathe-01"];
+          grid.innerHTML =
+            box("My machine — lathe-01", lathe.status==="running" ? "Running "+lathe.job : "Lathe is "+lathe.status, "<li>"+(lathe.status==="running" ? "Started "+fmtClock(lathe.since)+" · your span is open" : lathe.done+" of your jobs completed so far")+"</li>") +
+            box("My open work", mine.open.length ? mine.open.map(function(j){return j.job+" on "+j.machine;}).join(", ") : "Nothing open", "<li>"+mine.done.length+" job(s) you've closed by this point</li><li>Mill &amp; kiln detail hidden — not your machines</li>") +
+            box("Stock I draw on", "Steel: "+bal["Steel plate"]+" kg", "<li>Aluminium: "+bal["Aluminium bar"]+" kg</li><li>Resin and finished-goods admin not shown in this lens</li>");
+          note.innerHTML = "Sam's lens declaration: <code>fold where machine ∈ {lathe-01, bench-03} or actor = sam</code> — the mill's spindle fault on Tuesday never appears here at all: not his machine, so his lens folds it away.";
+        } else if (persona==="priya"){
+          var running = MACHINES.filter(function(id){return board[id].status==="running"||board[id].status==="fault";});
+          var doneCount = MACHINES.reduce(function(s,id){return s+board[id].done;},0);
+          grid.innerHTML =
+            box("Whole-shop state", running.length ? running.length+" machine(s) active or faulted" : "All machines idle", MACHINES.map(function(id){return "<li><b>"+id+"</b> — "+board[id].status+(board[id].job?" · "+board[id].job:"")+"</li>";}).join("")) +
+            box("Needs a decision", att.length ? att.length+" item(s) on the attention view" : "Nothing waiting on you", att.slice(0,3).map(function(it){return "<li>"+esc(it.t)+"</li>";}).join("") || "<li>No approvals, faults or low stock</li>") +
+            box("Week so far", doneCount+" jobs completed", "<li>Brackets finished: "+bal["Finished brackets"]+" pcs</li><li>Steel remaining: "+bal["Steel plate"]+" kg · Resin: "+bal["Casting resin"]+" L</li>");
+          note.innerHTML = "Priya's lens declaration: <code>fold all · surface attention + grants + closes</code> — she sees every machine, but individual spindle samples are folded away as noise.";
+        } else {
+          var myActs = E.slice(0,upto).filter(function(e){return e.actor==="claude-07";});
+          var lowStock = Object.keys(PAR).filter(function(a){return bal[a]<PAR[a];});
+          grid.innerHTML =
+            box("Acts I recorded", myActs.length+" entr"+(myActs.length===1?"y":"ies")+" as claude-07", myActs.slice(-3).map(function(e){return "<li><b>"+e.verb+"</b> · "+fmtDay(e.date)+" "+fmtClock(e.date)+"</li>";}).join("") || "<li>None yet at this point</li>") +
+            box("What I'm watching", lowStock.length ? lowStock.join(", ") : "All stock above its line", "<li>Watch rule: flag any account under its comfort line</li><li>Currently flagging: "+(lowStock.length?lowStock.length:0)+"</li>") +
+            box("Open spans I'm tracking", MACHINES.filter(function(id){return board[id].status==="running";}).length+" running", MACHINES.filter(function(id){return board[id].status==="running";}).map(function(id){return "<li><b>"+id+"</b> — "+board[id].job+" since "+fmtClock(board[id].since)+"</li>";}).join("") || "<li>No open spans</li>");
+          note.innerHTML = "claude-07's lens declaration: <code>fold where actor = claude-07 or verb ∈ {FAIL, SAMPLE} · watch balances</code> — an agent gets the same file as everyone else; its interface is just a narrower, watch-oriented fold.";
+        }
+      }
+      function box(h, big, lis){ return '<div class="lens-box"><h4>'+h+'</h4><div class="big">'+big+'</div>'+(lis?'<ul>'+lis+'</ul>':"")+'</div>'; }
+
+      /* ================= VIEW DEFINITIONS ================= */
+      var DEFS = {
+        balances: {body:
+          '<span class="c"># declared in the log itself · adopted by hash · versioned</span><br>'+
+          '<span class="k">view</span> <span class="s">books/balances@1</span><br>'+
+          '&nbsp;&nbsp;<span class="k">from</span>&nbsp;&nbsp;&nbsp;entries where deltas exist<br>'+
+          '&nbsp;&nbsp;<span class="k">fold</span>&nbsp;&nbsp;&nbsp;sum(deltas) <span class="k">by</span> account<br>'+
+          '&nbsp;&nbsp;<span class="k">assert</span>&nbsp;Σ internal transfers = 0 <span class="c"># conservation</span><br>'+
+          '&nbsp;&nbsp;<span class="k">at</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prefix(slider) <span class="c"># any past state is the same fold, shorter log</span>',
+          foot:"Change the grouping and you've declared balances@2 — the log, and everyone else's views, are untouched."},
+        board: {body:
+          '<span class="k">view</span> <span class="s">board/machines@1</span><br>'+
+          '&nbsp;&nbsp;<span class="k">from</span>&nbsp;&nbsp;&nbsp;entries where verb ∈ {BEGIN, END, FAIL, RESOLVE}<br>'+
+          '&nbsp;&nbsp;<span class="k">fold</span>&nbsp;&nbsp;&nbsp;pair BEGIN( … END) spans <span class="k">by</span> machine<br>'+
+          '&nbsp;&nbsp;<span class="k">emit</span>&nbsp;&nbsp;&nbsp;status, current job, jobs completed<br>'+
+          '&nbsp;&nbsp;<span class="k">at</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prefix(slider)',
+          foot:"A span still open at the slider's position reads as “running” — the board needs no separate state store, in the present or the past."},
+        attention: {body:
+          '<span class="k">view</span> <span class="s">attention/needs-eyes@1</span><br>'+
+          '&nbsp;&nbsp;<span class="k">from</span>&nbsp;&nbsp;&nbsp;folds(board) + folds(balances) <span class="c"># views can fold other views</span><br>'+
+          '&nbsp;&nbsp;<span class="k">flag</span>&nbsp;&nbsp;&nbsp;FAIL with no later RESOLVE<br>'+
+          '&nbsp;&nbsp;<span class="k">flag</span>&nbsp;&nbsp;&nbsp;open span older than threshold <span class="c"># the dropdown above edits this line</span><br>'+
+          '&nbsp;&nbsp;<span class="k">flag</span>&nbsp;&nbsp;&nbsp;balance below its comfort line',
+          foot:"Attention is derived, never stored — slide back before the spindle was replaced and the fault is open again, because at that prefix it was."},
+        lens: {body:
+          '<span class="k">view</span> <span class="s">lens/operator@1</span> <span class="c"># one per reader, same log</span><br>'+
+          '&nbsp;&nbsp;<span class="k">who</span>&nbsp;&nbsp;&nbsp;&nbsp;sam <span class="c"># swap this line → a different person’s interface</span><br>'+
+          '&nbsp;&nbsp;<span class="k">from</span>&nbsp;&nbsp;&nbsp;entries where machine ∈ {lathe-01, bench-03} or actor = sam<br>'+
+          '&nbsp;&nbsp;<span class="k">show</span>&nbsp;&nbsp;&nbsp;my machine · my open work · stock I draw on<br>'+
+          '&nbsp;&nbsp;<span class="k">hide</span>&nbsp;&nbsp;&nbsp;everything else — folded away, not deleted',
+          foot:"Personalisation here is subtraction by declaration: the file stays common, the lens is personal. Priya's and claude-07's lenses above are the same mechanism with different lines."}
+      };
+      function showDef(key){
+        document.querySelectorAll("[data-def]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-def")===key ? "true":"false"); });
+        document.getElementById("defBody").innerHTML = DEFS[key].body;
+        document.getElementById("defFoot").textContent = DEFS[key].foot;
+      }
+      document.querySelectorAll("[data-def]").forEach(function(b){ b.addEventListener("click", function(){ showDef(b.getAttribute("data-def")); }); });
+      showDef("balances");
+
+      /* ================= LOG EXPLORER ================= */
+      var logList = document.getElementById("logList");
+      logList.innerHTML = E.map(function(e){
+        return '<button type="button" role="listitem" class="log-row" data-i="'+e.i+'">'+
+          '<span class="lr-time">'+fmtDay(e.date)+' '+fmtClock(e.date)+'</span>'+
+          '<span class="lr-code"><span class="actor">'+esc(e.actor)+'</span>:'+esc(e.verb)+esc(e.phase)+'</span>'+
+          '<span class="lr-sum">'+e.sum+' · <span style="font-family:var(--mono);font-size:12px">'+esc(e.object)+'</span></span>'+
+          '<span class="lr-jump">fold to here →</span></button>';
+      }).join("") + '<div class="log-foot" id="logFoot"></div>';
+      logList.querySelectorAll(".log-row").forEach(function(row){
+        row.addEventListener("click", function(){
+          stopPlay();
+          slider.value = parseInt(row.getAttribute("data-i"),10)+1;
+          render();
+          document.getElementById("deck").scrollIntoView({behavior:"smooth", block:"start"});
+        });
+      });
+
+      /* segment summaries: per day — verb set, actor set, count */
+      var segments = segNames.map(function(name){
+        var rows = segDays[name];
+        return { name:name, rows:rows,
+          verbs:{}, actors:{},
+          first:rows[0].date, last:rows[rows.length-1].date };
+      });
+      segments.forEach(function(s){ s.rows.forEach(function(e){ s.verbs[e.verb]=1; s.actors[e.actor]=1; }); });
+
+      var fVerb=document.getElementById("fVerb"), fActor=document.getElementById("fActor"), fObject=document.getElementById("fObject");
+      var verbs=[], actors=[], objects=[];
+      E.forEach(function(e){ if(verbs.indexOf(e.verb)<0)verbs.push(e.verb); if(actors.indexOf(e.actor)<0)actors.push(e.actor); if(objects.indexOf(e.object)<0)objects.push(e.object); });
+      verbs.sort(); actors.sort(); objects.sort();
+      verbs.forEach(function(v){ fVerb.innerHTML += '<option value="'+v+'">'+v+'</option>'; });
+      actors.forEach(function(a){ fActor.innerHTML += '<option value="'+a+'">'+a+' — '+ACTOR_NAMES[a]+'</option>'; });
+      objects.forEach(function(o){ fObject.innerHTML += '<option value="'+o+'">'+o+'</option>'; });
+
+      function applyFilters(){
+        var v=fVerb.value, a=fActor.value, o=fObject.value;
+        var filtering = !!(v||a||o);
+        var skip=0, fieldOut=0, match=0;
+        segments.forEach(function(s){ s._skipped=false; });
+        if (filtering){
+          segments.forEach(function(s){
+            if ( (v && !s.verbs[v]) || (a && !s.actors[a]) ){ s._skipped=true; skip += s.rows.length; }
+          });
+        }
+        E.forEach(function(e){
+          var seg = segments.filter(function(s){ return s.rows.indexOf(e)>=0; })[0];
+          var ok = (!v || e.verb===v) && (!a || e.actor===a) && (!o || e.object===o);
+          var row = logList.querySelector('[data-i="'+e.i+'"]');
+          if (seg._skipped){ row.classList.add("hidden-row"); return; }
+          if (!ok){ fieldOut++; row.classList.add("hidden-row"); }
+          else { match++; row.classList.remove("hidden-row"); }
+        });
+        if (!filtering){ skip=0; fieldOut=0; match=E.length; logList.querySelectorAll(".log-row").forEach(function(r){ r.classList.remove("hidden-row"); }); }
+        var examined = E.length - skip;
+        document.getElementById("stSkip").textContent = skip;
+        document.getElementById("stField").textContent = fieldOut;
+        document.getElementById("stMatch").textContent = match;
+        document.getElementById("stCost").textContent = examined;
+        document.getElementById("stTotal").textContent = E.length;
+        document.getElementById("barSkip").style.width = (skip/E.length*100)+"%";
+        document.getElementById("barField").style.width = (fieldOut/E.length*100)+"%";
+        document.getElementById("barMatch").style.width = (match/E.length*100)+"%";
+        document.getElementById("segChips").innerHTML = segments.map(function(s){
+          return '<span class="seg-chip'+(s._skipped?" skipped":"")+'">SEG · '+s.name+' · '+s.rows.length+' entries · <span class="sc">'+(s._skipped?"SKIPPED UNREAD":"SCANNED")+'</span></span>';
+        }).join("");
+        document.getElementById("logFoot").textContent = filtering
+          ? "Query: "+(v||"any verb")+" · "+(a||"any actor")+" · "+(o||"any object")+" → "+match+" match(es). Payloads opened: "+match+"."
+          : "No query — all "+E.length+" entries listed. Set a verb or actor to watch whole segments get eliminated.";
+        renderLogRows(parseInt(slider.value,10));
+      }
+      function renderLogRows(upto){
+        logList.querySelectorAll(".log-row").forEach(function(row){
+          var i = parseInt(row.getAttribute("data-i"),10);
+          row.classList.toggle("future", i>=upto);
+        });
+      }
+      [fVerb,fActor,fObject].forEach(function(sel){ sel.addEventListener("change", applyFilters); });
+      document.getElementById("fClear").addEventListener("click", function(){ fVerb.value=""; fActor.value=""; fObject.value=""; applyFilters(); });
+
+      /* ================= CONTROLS ================= */
+      var playTimer=null;
+      var btnPlay=document.getElementById("btnPlay");
+      function stopPlay(){ if(playTimer){ clearInterval(playTimer); playTimer=null; btnPlay.textContent="▶ Replay the week"; } }
+      btnPlay.addEventListener("click", function(){
+        if (playTimer){ stopPlay(); return; }
+        if (parseInt(slider.value,10)>=E.length) slider.value=0;
+        btnPlay.textContent="⏸ Pause";
+        playTimer=setInterval(function(){
+          var v=parseInt(slider.value,10)+1;
+          if (v>=E.length){ slider.value=E.length; render(); stopPlay(); return; }
+          slider.value=v; render();
+        }, 550);
+        render();
+      });
+      document.getElementById("btnStart").addEventListener("click", function(){ stopPlay(); slider.value=0; render(); });
+      document.getElementById("btnEnd").addEventListener("click", function(){ stopPlay(); slider.value=E.length; render(); });
+      slider.addEventListener("input", function(){ stopPlay(); render(); });
+      document.getElementById("attThreshold").addEventListener("change", render);
+      document.getElementById("grpMaterial").addEventListener("click", function(){ setBalanceMode("material"); });
+      document.getElementById("grpActivity").addEventListener("click", function(){ setBalanceMode("activity"); });
+      function setBalanceMode(m){
+        balanceMode=m;
+        document.getElementById("grpMaterial").setAttribute("aria-pressed", m==="material"?"true":"false");
+        document.getElementById("grpActivity").setAttribute("aria-pressed", m==="activity"?"true":"false");
+        render();
+      }
+      document.querySelectorAll(".persona").forEach(function(b){
+        b.addEventListener("click", function(){
+          persona=b.getAttribute("data-persona");
+          document.querySelectorAll(".persona").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+          render();
+        });
+      });
+
+      applyFilters();
+      render();
+    })();
+    </script>
+  </body>
+</html>
