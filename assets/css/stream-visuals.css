@@ -14,5 +14,4 @@
 .stream-visual-list a{display:grid;grid-template-columns:1fr auto;gap:8px;padding:18px;border:1px solid #d9dfda;border-radius:8px;background:#fff;color:#23352e;text-decoration:none}
 .stream-visual-list a:hover,.stream-visual-list a:focus-visible{border-color:#607e6f;box-shadow:0 2px 12px #23352e12}
 .stream-visual-list small{grid-column:1/-1;color:#6c7972;line-height:1.4}
-.stream-visuals-nav{display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:600px){.stream-visual-page{padding:20px 14px}.stream-visual-heading h1{font-size:30px}.stream-visual-stage{padding:20px 0}.stream-visual-embed{min-height:70vh}}
