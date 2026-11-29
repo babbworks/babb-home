@@ -7,7 +7,8 @@ module LogicElements
   class Invalid < StandardError; end
 
   KINDS = %w[math logic grammar definition question].freeze
-  VERSIONS = %w[v1 adopted none].freeze
+  # Marks that need no entry in the design index's version list.
+  PLAIN_VERSIONS = %w[adopted none].freeze
   STATES = %w[open proposed none].freeze
 
   module_function
@@ -70,7 +71,7 @@ module LogicElements
     fail_in(record, "element has no id") if local.empty?
     fail_in(record, "unknown kind #{kind}") unless KINDS.include?(kind)
     fail_in(record, "element has no data-name") if placed && record["name"] == "Unnamed equation"
-    check_values(record, block)
+    check_values(record, block, Array(section["versions"]))
     record.merge(content(document, blocks, index, block))
   end
 
@@ -79,10 +80,10 @@ module LogicElements
     value == "none" ? nil : value
   end
 
-  def check_values(record, block)
+  def check_values(record, block, versions)
     version = block.attr["data-version"]
     state = block.attr["data-state"]
-    fail_in(record, "unknown version #{version}") if version && !VERSIONS.include?(version)
+    fail_in(record, "unknown version #{version}") if version && !(versions + PLAIN_VERSIONS).include?(version)
     fail_in(record, "unknown state #{state}") if state && !STATES.include?(state)
     fail_in(record, "element with no version must have a state") unless record["version"] || record["state"]
   end
@@ -146,7 +147,7 @@ module LogicElements
     raise Invalid, "#{element['path']}: #{message}"
   end
 
-  LABELS = { "v1" => "In v1", "adopted" => "Adopted draft", "open" => "Open", "proposed" => "Proposed", "superseded" => "Superseded" }.freeze
+  LABELS = { "adopted" => "Adopted draft", "open" => "Open", "proposed" => "Proposed", "superseded" => "Superseded" }.freeze
 
   # Prefixes anchors with the section id and shows each heading's own labels and links.
   def decorate(html, section)
@@ -155,7 +156,11 @@ module LogicElements
       tag, attributes, inner = Regexp.last_match.captures
       values = attributes.scan(/data-(version|state|issue|notes)="([^"]*)"/).to_h
       labels = values.values_at("version", "state").compact.filter_map do |value|
-        %( <span class="standing standing-#{value}">#{LABELS[value]}</span>) if LABELS[value]
+        if Array(section["versions"]).include?(value)
+          %( <span class="standing standing-version">#{value}</span>)
+        elsif LABELS[value]
+          %( <span class="standing standing-#{value}">#{LABELS[value]}</span>)
+        end
       end
       "<#{tag}#{attributes}>#{inner}#{labels.join}</#{tag}>#{links(values['issue'], values['notes'].to_s.split(','), section)}"
     end

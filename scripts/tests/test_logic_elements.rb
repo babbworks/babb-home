@@ -15,7 +15,7 @@ end
 class LogicElementsTest < Check
   def section(id, body, version: "v1", state: nil)
     { "id" => id, "title" => id.capitalize, "version" => version, "state" => state,
-      "path" => "_design/x/#{id}.md", "url" => "/x/design/", "body" => body }
+      "versions" => %w[v1 v0a], "path" => "_design/x/#{id}.md", "url" => "/x/design/", "body" => body }
   end
 
   def math(id, extra = "")
@@ -83,6 +83,13 @@ class LogicElementsTest < Check
     body = "### Built\n{: data-version=\"v1\"}\n\n" + math("built") + "\n### Studied\n{: data-state=\"open\"}\n\n" + math("studied") + "\n### Plain\n\n" + math("plain")
     found = collect(section("a", body, version: nil, state: "proposed"))
     assert_equal [["v1", nil], [nil, "open"], [nil, "proposed"]], found.map { |e| e.values_at("version", "state") }
+  end
+
+  def test_a_lettered_version_is_accepted_and_labelled_by_its_id
+    body = "### Built\n{: data-version=\"v0a\"}\n\n" + math("built")
+    assert_equal "v0a", collect(section("a", body, version: nil, state: "open")).first["version"]
+    html = LogicElements.decorate(%(<h3 id="built" data-version="v0a">Built</h3>), { "id" => "a", "versions" => ["v0a"] })
+    assert_includes html, %(<span class="standing standing-version">v0a</span>)
   end
 
   def test_duplicate_id_fails

@@ -537,7 +537,7 @@ html:has(.zoom-dialog[open]) :is(#mascot, #mascot-front) { display: none; }
 .design-section h2 { margin: 0; font-size: clamp(27px, 3vw, 38px); line-height: 1.12; }
 .design-section h2 span { color: var(--muted); margin-right: 6px; }
 .standing { display: inline-block; padding: 2px 9px; border: 1px solid; font: 700 12px/1.7 var(--bn-sans); letter-spacing: .02em; white-space: nowrap; }
-.standing.standing-v1 { color: #274a2c; background: #e8eddf; border-color: #89987f; }
+.standing.standing-version { color: #274a2c; background: #e8eddf; border-color: #89987f; }
 .standing.standing-adopted { color: #274a5c; background: #e3edf1; border-color: #7196a6; }
 .standing.standing-proposed { color: #6f4b19; background: #f5ead6; border-color: #c4a36d; }
 .standing.standing-open { color: #7a2d1c; background: #f6e3de; border-color: #c98a7c; }

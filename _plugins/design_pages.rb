@@ -58,6 +58,7 @@ module Jekyll
         document = documents[path] or next
         section.merge("path" => path, "url" => route, "body" => document.content, "repo" => index["repo"],
                       "note_links" => note_links, "labels" => labels(section, index["current"]),
+                      "versions" => index.fetch("versions").map { |version| version.fetch("id") },
                       "discussion" => LogicElements.links(section["issue"], Array(section["notes"]),
                                                           "repo" => index["repo"], "note_links" => note_links))
       end
@@ -73,7 +74,7 @@ module Jekyll
         list << { "class" => "adopted", "text" => "Adopted draft", "basis" => "#{section['draft']}. #{why}" }
       when String
         carried = section["version"] != current
-        list << { "class" => "v1", "text" => carried ? "#{section['version']} \u27f6" : "In #{section['version']}",
+        list << { "class" => "version", "text" => carried ? "#{section['version']} \u27f6" : section["version"],
                   "basis" => carried ? "From #{section['version']}, still holds in #{current}. #{why}" : why }
       end
       if section["state"]
