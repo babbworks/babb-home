@@ -2,6 +2,6 @@
 layout: default
 ---
 
-{% if page.catalog_id or page.product_id %}{% include catalog-subnav.html %}{% endif %}
+{% if page.catalog_id or page.product_id %}{% include catalog-section-nav.html %}{% endif %}
 {{ content }}
 {% if page.published_with == "telepat" %}{% include telepat-credit.html %}{% endif %}

@@ -12,6 +12,9 @@ NOTES_URLS = {
     'stream': 'https://www.babb.tel/standards/stream/notes/',
     'outstack': 'https://www.babb.tel/standards/outstack/notes/',
 }
+SITE_URL = 'https://www.babb.tel'
+TELEGRAPH_IMAGE_DIR = 'assets/telegraph'
+QUEUE_STATUSES = ('draft', 'queued', 'approved', 'published', 'held')
 
 def api(method, **params):
     req = urllib.request.Request('https://api.telegra.ph/' + method, data=urllib.parse.urlencode(params).encode(), headers={'User-Agent': 'babb-notes/1'})
@@ -49,6 +52,69 @@ def validate_sources(sources):
 def source_nodes(sources):
     return [{'tag':'p', 'children':[{'tag':'a', 'attrs':{'href':s['url']}, 'children':['Source: ' + s['path']]}]} for s in sources]
 
+def resolve_image_src(src, post_id=None):
+    """Absolute URL for a Markdown image source.
+
+    Absolute http(s) URLs pass through unchanged. Site-absolute paths
+    ('/assets/...') resolve against SITE_URL. Relative paths resolve
+    against the site copy at assets/telegraph/<post-id>/<basename>; the
+    site copy is canonical, so a relative image needs a post id.
+    """
+    if not src:
+        raise ValueError('Image without a source URL')
+    if src.startswith(('https://', 'http://')):
+        return src
+    if src.startswith('data:'):
+        raise ValueError('data: image URLs are not supported; host the image on the site instead')
+    if src.startswith('/'):
+        return SITE_URL + src
+    if not post_id:
+        raise ValueError(f"Relative image '{src}' needs a post id; place the site copy at {TELEGRAPH_IMAGE_DIR}/<post-id>/ and convert with that post id")
+    filename = urllib.parse.urlparse(src).path.rsplit('/', 1)[-1]
+    if not filename:
+        raise ValueError(f"Relative image '{src}' has no file name")
+    return f"{SITE_URL}/{TELEGRAPH_IMAGE_DIR}/{post_id}/{urllib.parse.quote(filename)}"
+
+def relative_image_srcs(source):
+    """Relative (site-copy) image sources in Markdown, in document order."""
+    return [s for s in re.findall(r'!\[[^\]]*\]\(([^)\s]+)', source)
+            if not s.startswith(('https://', 'http://', '/', 'data:'))]
+
+def queue_file():
+    return DATA / 'queue.json'
+
+def load_queue():
+    p = queue_file()
+    if not p.exists():
+        return {'version': 1, 'items': []}
+    data = json.loads(p.read_text())
+    if not isinstance(data, dict) or not isinstance(data.get('items'), list):
+        raise ValueError('Queue file must be a JSON object with an items array')
+    return data
+
+def save_queue(data):
+    DATA.mkdir(parents=True, exist_ok=True)
+    p = queue_file()
+    tmp = p.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    os.replace(tmp, p)
+
+def find_queue_row(data, queue_id):
+    return next((r for r in data.get('items', []) if r.get('id') == queue_id), None)
+
+def validate_queue_row(row):
+    if not isinstance(row, dict) or not row.get('id'):
+        raise ValueError('Queue row requires an id')
+    if row.get('status') not in QUEUE_STATUSES:
+        raise ValueError(f"Queue row {row.get('id')} has invalid status {row.get('status')!r}")
+    if row.get('source_sha256') and not re.fullmatch(r'[a-f0-9]{64}', row['source_sha256']):
+        raise ValueError(f"Queue row {row.get('id')} has an invalid source SHA-256")
+    if row.get('section') and row['section'] not in ('stream', 'outstack'):
+        raise ValueError(f"Queue row {row.get('id')} has an unknown section")
+    if row.get('category') and row['category'] not in CATEGORIES:
+        raise ValueError(f"Queue row {row.get('id')} has an unknown category")
+    return row
+
 def save(rows):
     DATA.mkdir(parents=True, exist_ok=True)
     p = DATA / 'posts.json'
@@ -67,8 +133,16 @@ def snapshot(row, source=None, page=None):
     row['content_hash'] = hashlib.sha256(blob.encode()).hexdigest()
     row['snapshot_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
-def nodes(source, source_url=None):
-    """Convert Markdown to Telegraph nodes; tables travel as readable marked text."""
+def nodes(source, source_url=None, post_id=None, skip_relative_images=False):
+    """Convert Markdown to Telegraph nodes; tables travel as readable marked text.
+
+    Markdown images become Telegraph img nodes with absolute URLs, hoisted
+    to the top level in document order (an inline image lands just after
+    its paragraph). Relative image paths resolve against the site copy at
+    assets/telegraph/<post-id>/, so they need post_id; pass
+    skip_relative_images to omit them for a first-pass create. Alt text is
+    not carried: Telegraph img nodes have no alt field.
+    """
     import markdown
     from html.parser import HTMLParser
     class Convert(HTMLParser):
@@ -81,6 +155,11 @@ def nodes(source, source_url=None):
             if self.table is not None:
                 if tag=='tr': self.row=[]
                 elif tag in ('th','td'): self.cell=[]
+                return
+            if tag=='img':
+                src=attrs.get('src','')
+                if skip_relative_images and not src.startswith(('https://','http://','/','data:')): return
+                self.root.append({'tag':'img','attrs':{'src':resolve_image_src(src, post_id)}})
                 return
             tag={'h1':'h3','h2':'h3','h5':'h4','h6':'h4'}.get(tag,tag)
             if tag not in self.allowed: return
@@ -110,7 +189,9 @@ def nodes(source, source_url=None):
                 if self.cell is not None:self.cell.append(data)
             else:self.stack[-1].append(data)
     source = re.sub(r'^# [^\n]+\n+', '', source, count=1)
-    parser=Convert(); parser.feed(markdown.markdown(source,extensions=['tables','fenced_code'])); return parser.root
+    parser=Convert(); parser.feed(markdown.markdown(source,extensions=['tables','fenced_code']))
+    # An image-only paragraph leaves an empty <p> once its img node is hoisted out; drop it.
+    return [n for n in parser.root if not (isinstance(n, dict) and n.get('tag')=='p' and not any(isinstance(c, dict) or (isinstance(c, str) and c.strip()) for c in n.get('children', [])))]
 
 def index_nodes(rows, section='stream'):
     entries = []
@@ -168,12 +249,35 @@ def update_index(row=None, check_only=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    post = sub.add_parser('post'); post.add_argument('file'); post.add_argument('--title', required=True); post.add_argument('--excerpt', required=True); post.add_argument('--section', default='stream', choices=['stream', 'outstack']); post.add_argument('--category', required=True, choices=CATEGORIES); post.add_argument('--tags', default=''); post.add_argument('--series'); post.add_argument('--series-order', type=int); post.add_argument('--date', help='Original date YYYY-MM-DD'); post.add_argument('--source-path'); post.add_argument('--source-revision'); post.add_argument('--source-url'); post.add_argument('--source-sha256'); post.add_argument('--sources', help='JSON array of complete source records'); post.add_argument('--adapted', action='store_true'); post.add_argument('--creator', default='unknown', help='Evidence-based human or AI attribution'); post.add_argument('--dry-run', action='store_true')
+    post = sub.add_parser('post'); post.add_argument('file'); post.add_argument('--title', help='Required unless an approved queue row proposes one'); post.add_argument('--excerpt', help='Required unless an approved queue row proposes one'); post.add_argument('--section', default=None, choices=['stream', 'outstack']); post.add_argument('--category', choices=CATEGORIES, help='Required unless an approved queue row proposes one'); post.add_argument('--tags', default=''); post.add_argument('--series'); post.add_argument('--series-order', type=int); post.add_argument('--date', help='Original date YYYY-MM-DD'); post.add_argument('--source-path'); post.add_argument('--source-revision'); post.add_argument('--source-url'); post.add_argument('--source-sha256'); post.add_argument('--sources', help='JSON array of complete source records'); post.add_argument('--adapted', action='store_true'); post.add_argument('--creator', default=None, help='Evidence-based human or AI attribution'); post.add_argument('--from-queue', help='Queue row id; refuses unless the row is approved'); post.add_argument('--dry-run', action='store_true')
+    queue = sub.add_parser('queue', help='Publication queue: list, approve, hold'); qsub = queue.add_subparsers(dest='queue_command', required=True)
+    qsub.add_parser('list')
+    qapprove = qsub.add_parser('approve', help='Record owner approval for a queue row'); qapprove.add_argument('id'); qapprove.add_argument('--approver', required=True, help='Name of the approver: Morgen or a named delegate. Recorded, not verified: the code cannot check who typed it.')
+    qhold = qsub.add_parser('hold'); qhold.add_argument('id'); qhold.add_argument('--note', default='')
     check = sub.add_parser('check'); check.add_argument('--section', default='stream', choices=['stream', 'outstack'])
     snap = sub.add_parser('snapshot'); snap.add_argument('id', nargs='?')
     index = sub.add_parser('index'); index.add_argument('id')
     edit = sub.add_parser('edit'); edit.add_argument('id'); edit.add_argument('file')
     args = parser.parse_args(); rows = register()
+    if args.command == 'queue':
+        data = load_queue()
+        if args.queue_command == 'list':
+            for row in data['items']:
+                print(f"{row.get('id')}  {row.get('status')}  {row.get('section','')}/{row.get('category','')}  {row.get('title','') or row.get('source_path','')}")
+            if not data['items']: print('Queue is empty.')
+            return
+        row = find_queue_row(data, args.id)
+        if not row: raise SystemExit('No queue row: ' + args.id)
+        if args.queue_command == 'approve':
+            if row.get('status') == 'published': raise SystemExit(f"Queue row {args.id} is already published; it cannot be approved again")
+            if row.get('status') == 'approved': raise SystemExit(f"Queue row {args.id} is already approved by {row.get('approver')} at {row.get('approved_at')}")
+            row['status'] = 'approved'; row['approver'] = args.approver; row['approved_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            save_queue(data); print(f"Approved: {args.id} by {args.approver}"); return
+        if args.queue_command == 'hold':
+            if row.get('status') == 'published': raise SystemExit(f"Queue row {args.id} is already published; it cannot be held")
+            row['status'] = 'held'
+            if args.note: row['hold_note'] = args.note
+            save_queue(data); print(f"Held: {args.id}"); return
     if args.command == 'check':
         update_index({'section': args.section}, check_only=True); print('Index is safe to update:', args.section); return
     if args.command == 'index':
@@ -188,7 +292,7 @@ def main():
     if args.command == 'edit':
         row = next((r for r in rows if r['id'] == args.id), None)
         if not row: raise SystemExit('No matching post')
-        source = Path(args.file).read_text(); content = nodes(source, row.get('source_url'))
+        source = Path(args.file).read_text(); content = nodes(source, row.get('source_url'), post_id=row['id'])
         if row.get('sources'):
             content[0:0] = source_nodes(validate_sources(row['sources']))
         elif row.get('source_url'):
@@ -202,6 +306,32 @@ def main():
         page = api('editPage', access_token=token(), path=row['telegraph_path'], title=row['title'], author_name='Babb', author_url='https://www.babb.tel/', content=content_json, return_content='true')
         row['post_source_sha256'] = hashlib.sha256(source.encode()).hexdigest()
         snapshot(row, source, page); save(rows); print('Updated:', row['telegraph_url']); return
+    # Queue gate: runs before any live call. A row must be approved before
+    # its post is created; the row's proposals fill options the command
+    # line did not give. Command-line flags win over the row.
+    queue_row = None; queue_data = None
+    if args.from_queue:
+        queue_data = load_queue()
+        queue_row = find_queue_row(queue_data, args.from_queue)
+        if not queue_row: raise SystemExit('No queue row: ' + args.from_queue)
+        if queue_row.get('status') != 'approved':
+            raise SystemExit(f"Queue row {args.from_queue} is '{queue_row.get('status')}', not 'approved'; only the owner (Morgen or a named delegate) may approve it with: python3 scripts/publishing/telegraph.py queue approve {args.from_queue} --approver NAME. Refusing to publish.")
+        try: validate_queue_row(queue_row)
+        except ValueError as exc: raise SystemExit(str(exc))
+        if not args.title: args.title = queue_row.get('title')
+        if not args.excerpt: args.excerpt = queue_row.get('excerpt')
+        if not args.section: args.section = queue_row.get('section')
+        if not args.category: args.category = queue_row.get('category')
+        if not args.tags and queue_row.get('tags'): args.tags = ', '.join(queue_row['tags'])
+        if not args.series: args.series = queue_row.get('series')
+        if args.series_order is None: args.series_order = queue_row.get('series_order')
+        if not args.creator: args.creator = queue_row.get('creator')
+        if not args.source_path: args.source_path = queue_row.get('source_path')
+        if not args.source_revision: args.source_revision = queue_row.get('source_revision')
+        if not args.source_sha256: args.source_sha256 = queue_row.get('source_sha256')
+    if not args.section: args.section = 'stream'
+    if not args.creator: args.creator = 'unknown'
+    if not args.category: raise SystemExit('Provide --category or an approved queue row that proposes one')
     if bool(args.series) != (args.series_order is not None) or (args.series_order is not None and args.series_order < 1): raise SystemExit('Provide both --series and a positive --series-order')
     if args.series and not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.series): raise SystemExit('Series must be lowercase kebab-case')
     try: sources = validate_sources(json.loads(Path(args.sources).read_text())) if args.sources else []
@@ -211,19 +341,33 @@ def main():
     if args.adapted and not sources and (not args.source_url or not args.source_sha256): raise SystemExit('Adaptations require source records or the primary source URL and SHA-256')
     if args.source_sha256 and not re.fullmatch(r'[a-f0-9]{64}', args.source_sha256): raise SystemExit('Invalid source SHA-256')
     if args.source_path and any(r.get('source_path') == args.source_path and r.get('status') == 'live' for r in rows): raise SystemExit('Source already published; edit or reconcile its existing post')
-    source = Path(args.file).read_text(); content = nodes(source, args.source_url)
+    source = Path(args.file).read_text()
     if sources and not args.adapted and hashlib.sha256(source.encode()).hexdigest() != sources[0]['sha256']:
         raise SystemExit('Verbatim post does not match primary source SHA-256')
-    if sources:
-        content[0:0] = source_nodes(sources)
-    elif args.source_url:
-        content.insert(0, {'tag':'p', 'children':[{'tag':'a', 'attrs':{'href':args.source_url}, 'children':['Source document']}]})
-    if args.creator != 'unknown':
-        content.insert(0, {'tag':'p', 'children':['Created by: ' + args.creator]})
-    if args.tags: content.insert(0, {'tag':'aside','children':[args.tags]})
-    if not content or not args.title.strip() or not args.excerpt.strip(): raise SystemExit('Title, excerpt and content are required')
-    content_json = json.dumps(content, ensure_ascii=False)
-    if len(content_json.encode()) > 62000: raise SystemExit('Content exceeds Telegraph size limit')
+    def build_content(post_id=None, skip_relative_images=False):
+        content = nodes(source, args.source_url, post_id=post_id, skip_relative_images=skip_relative_images)
+        if sources:
+            content[0:0] = source_nodes(sources)
+        elif args.source_url:
+            content.insert(0, {'tag':'p', 'children':[{'tag':'a', 'attrs':{'href':args.source_url}, 'children':['Source document']}]})
+        if args.creator != 'unknown':
+            content.insert(0, {'tag':'p', 'children':['Created by: ' + args.creator]})
+        if args.tags: content.insert(0, {'tag':'aside','children':[args.tags]})
+        if not content or not args.title or not args.title.strip() or not args.excerpt or not args.excerpt.strip(): raise SystemExit('Title, excerpt and content are required')
+        content_json = json.dumps(content, ensure_ascii=False)
+        if len(content_json.encode()) > 62000: raise SystemExit('Content exceeds Telegraph size limit')
+        return content, content_json
+    # Relative images need the post id, which only exists after createPage.
+    # First pass converts without them; the second pass, below, puts them back.
+    pending_images = False
+    try:
+        content, content_json = build_content()
+    except ValueError as exc:
+        if not str(exc).startswith('Relative image'): raise
+        pending_images = True
+        content, content_json = build_content(skip_relative_images=True)
+    if args.dry_run and pending_images:
+        raise SystemExit('Relative image(s) ' + ', '.join(relative_image_srcs(source)) + ' cannot be resolved in a dry run: the post id does not exist yet. Preview the img node with: python3 -c "import sys; sys.path.insert(0, \'scripts/publishing\'); import telegraph, json; print(json.dumps([n for n in telegraph.nodes(open(\'draft.md\').read(), post_id=\'bn-0123456789ab\') if n.get(\'tag\')==\'img\')], indent=2))"')
     if args.dry_run: print('Ready:', args.title, '·', args.category, '·', len(content), 'blocks'); return
     update_index({'section': args.section}, check_only=True)
     # Persist a recovery record immediately after createPage; never retry uncertain sends blindly.
@@ -241,7 +385,16 @@ def main():
     if not sources and args.source_path and args.source_revision and args.source_url and args.section == 'stream':
         row['sources'] = [{'repository':'babbworks/stream', 'path':args.source_path, 'revision':args.source_revision, 'url':args.source_url, 'sha256':row['source_sha256']}]
     rows.append(row); save(rows)
+    if pending_images:
+        content, content_json = build_content(post_id=row['id'])
+        missing = [f"{TELEGRAPH_IMAGE_DIR}/{row['id']}/{urllib.parse.urlparse(s).path.rsplit('/', 1)[-1]}" for s in relative_image_srcs(source) if not (ROOT / TELEGRAPH_IMAGE_DIR / row['id'] / urllib.parse.urlparse(s).path.rsplit('/', 1)[-1]).exists()]
+        if missing:
+            print('Warning: site copy missing, Telegraph page links to it anyway: ' + ', '.join(missing) + ' — add the file(s) and deploy.', file=sys.stderr)
+        page = api('editPage', access_token=token(), path=row['telegraph_path'], title=row['title'], author_name='Babb', author_url='https://www.babb.tel/', content=content_json, return_content='true')
     snapshot(row, source, page); save(rows)
+    if queue_row is not None:
+        queue_row['status'] = 'published'; queue_row['post_id'] = row['id']; queue_row['published_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        save_queue(queue_data)
     try: update_index(row)
     except Exception as exc:
         print('Index update failed; retry with: python3 scripts/publishing/telegraph.py index ' + row['id'], file=sys.stderr)

@@ -1,9 +1,32 @@
 (() => {
-  const seriesNames = {creation: 'How Stream Was Created', review: 'Foundational Review Notes'};
   const root = document.querySelector('[data-stream-notes]');
   if (!root) return;
   const section = root.dataset.section || 'stream';
   const sectionName = root.dataset.sectionName || 'Stream';
+  // Groupings come from the common taxonomy, not from lists hardcoded here.
+  // Source of truth: docs/publishing/taxonomy.yml, synced to
+  // _data/telegraph/taxonomy.json and embedded in the Notes page as
+  // #stream-notes-taxonomy. The fallback below is used only when that block
+  // is absent or unparseable (e.g. a stale deploy); keep it in sync by
+  // re-running scripts/publishing/sync-taxonomy.py, not by editing it here.
+  const FALLBACK_TAXONOMY = {
+    categories: [
+      {id: 'research', name: 'Research', singular: 'Research'},
+      {id: 'making', name: 'Making', singular: 'Making'},
+      {id: 'editorial', name: 'Stories', singular: 'Story'}
+    ],
+    series: [
+      {id: 'creation', name: 'How Stream Was Created'},
+      {id: 'review', name: 'Foundational Review Notes'}
+    ],
+    sections: {stream: {categories: ['research', 'making', 'editorial']}}
+  };
+  let taxonomy = FALLBACK_TAXONOMY;
+  try { const embedded = JSON.parse(document.getElementById('stream-notes-taxonomy')?.textContent || 'null'); if (embedded?.categories?.length) taxonomy = embedded; } catch {}
+  const categoryIds = taxonomy.sections?.[section]?.categories || taxonomy.categories.map(c => c.id);
+  const categoryById = new Map(taxonomy.categories.map(c => [c.id, c]));
+  const seriesById = new Map((taxonomy.series || []).map(s => [s.id, s]));
+  const seriesName = id => seriesById.get(id)?.name || id;
   const indexView = root.querySelector('[data-stream-index]');
   const article = root.querySelector('[data-stream-article]');
   const loader = root.querySelector('[data-stream-loading]');
@@ -17,7 +40,7 @@
     const data = await response.json(); if (!data.ok) throw new Error('Telegraph unavailable'); return data.result;
   };
   const nodeText = node => typeof node === 'string' ? node : (node?.children || []).map(nodeText).join('');
-  const categoryLabel = (category, plural = false) => category === 'editorial' ? (plural ? 'Stories' : 'Story') : category ? category[0].toUpperCase() + category.slice(1) : '';
+  const categoryLabel = (category, plural = false) => { const record = categoryById.get(category); if (!record) return ''; return plural ? record.name : (record.singular || record.name); };
   function savedHighlightUrl(item) { const url=new URL('/standards/stream/notes/',location.origin);url.searchParams.set('reader','highlights');url.searchParams.set('highlight',item.id);url.hash=item.post.path;return url.href; }
   function readHighlights() {
     return new Promise((resolve,reject)=>{
@@ -55,13 +78,13 @@
       const meta = children.slice(0, br < 0 ? undefined : br).filter(n => typeof n === 'string').join(' ');
       const match = meta.match(/(\d{4}-\d{2}-\d{2})(?:\s*·\s*(\d+)\s*min)?(?:\s*·\s*(.*))?/);
       const cats = (match?.[3] || '').split(',').map(x => x.trim()).filter(Boolean);
-      const category = cats.find(c => ['research','making','editorial'].includes(c)) || '';
+      const category = cats.find(c => categoryById.has(c)) || '';
       const series = cats.find(c => c.startsWith('series-'))?.slice(7);
       const part = cats.find(c => /^part-\d+$/.test(c));
       return {title:nodeText(anchor),reserved:cats.some(c => ['site','web','nav'].includes(c.toLowerCase())),link_kind:cats.find(c => ['site','web'].includes(c.toLowerCase())),telegraph_path:path,telegraph_url:url.href,section,date:match?.[1] || '',category,tags:cats.filter(c => c !== category && !c.startsWith('series-') && !c.startsWith('part-')),series,series_order:part ? Number(part.slice(5)) : 0,excerpt:br < 0 ? '' : children.slice(br + 1).map(nodeText).join('').trim()};
     }).filter(Boolean);
   }
-  const tags = new Set(['p','h3','h4','strong','em','b','i','u','s','blockquote','pre','code','ul','ol','li','br','hr','a']);
+  const tags = new Set(['p','h3','h4','strong','em','b','i','u','s','blockquote','pre','code','ul','ol','li','br','hr','a','img']);
   function render(nodes, parent) {
     for (const node of nodes || []) {
       if (typeof node === 'string') { parent.append(document.createTextNode(node)); continue; }
@@ -71,6 +94,7 @@
       }
       const el = document.createElement(node.tag);
       if (node.tag === 'a') { try { const url = new URL(node.attrs?.href, 'https://telegra.ph'); if (['http:', 'https:'].includes(url.protocol)) { el.href = url.href; el.rel = 'noopener noreferrer'; } } catch {} }
+      if (node.tag === 'img') { try { const url = new URL(node.attrs?.src, 'https://telegra.ph'); if (url.protocol === 'https:') { el.src = url.href; el.loading = 'lazy'; el.alt = ''; parent.append(el); } } catch {} continue; }
       render(node.children, el); parent.append(el);
     }
   }
@@ -161,7 +185,7 @@
     const params = new URLSearchParams(location.search);
     let scoped = posts;
     if (params.get('series')) scoped = posts.filter(p => p.series === params.get('series'));
-    if (['research','making','editorial'].includes(params.get('category'))) scoped = posts.filter(p => p.category === params.get('category'));
+    if (categoryById.has(params.get('category'))) scoped = posts.filter(p => p.category === params.get('category'));
     const counts = new Map(); scoped.forEach(post => (post.tags || []).forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
     const menu = document.querySelector('[data-category-menu]');
     if (menu) {
@@ -208,10 +232,10 @@
       if (location.hash) {
         const path = decodeURIComponent(location.hash.slice(1)); say('post     loading article');
         const page = await getPage(path); article.replaceChildren();
-        let seriesName = '', currentPost = null;
-        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === section && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series) seriesName = seriesNames[currentPost.series] || currentPost.series; } catch {}
+        let seriesLabel = '', currentPost = null;
+        try { const index = await getPage(root.dataset.index); const entries = parseIndex(index); const posts = entries.filter(p => !p.reserved && p.section === section && pathOk(p.telegraph_path)); populateTools(posts); currentPost = posts.find(p => p.telegraph_path === path); if (currentPost?.series) seriesLabel = seriesName(currentPost.series); } catch {}
         if(currentPost?.category){const marker=document.createElement('p');marker.className='note-category-kicker';marker.textContent=categoryLabel(currentPost.category);article.append(marker);}
-        if (seriesName) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesName; kicker.append(label, name); article.append(kicker); }
+        if (seriesLabel) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesLabel; kicker.append(label, name); article.append(kicker); }
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
         const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); await decorateSavedHighlights(body,path); article.append(body);const resumeAt=new URLSearchParams(location.search).get('reader')==='highlights'?0:await recordArticleVisit(currentPost,path,page.title);activeArticlePath=path;
@@ -223,11 +247,11 @@
         const entries = parseIndex(page);
         const posts = entries.filter(p => !p.reserved && p.section === section && pathOk(p.telegraph_path));
         populateTools(posts);
-        if (new URLSearchParams(location.search).get('series') && !new URLSearchParams(location.search).has('tag')) { const seriesId = new URLSearchParams(location.search).get('series'); const series = posts.filter(p => p.series === seriesId).sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = seriesNames[seriesId] || seriesId; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
+        if (new URLSearchParams(location.search).get('series') && !new URLSearchParams(location.search).has('tag')) { const seriesId = new URLSearchParams(location.search).get('series'); const series = posts.filter(p => p.series === seriesId).sort((a, b) => (a.series_order || 0) - (b.series_order || 0)); indexView.replaceChildren(); const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; kicker.append(label); const h = document.createElement('h1'); h.textContent = seriesName(seriesId); const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...series.map(card)); if (!series.length) { const empty = document.createElement('li'); empty.textContent = 'The series has not been published yet.'; list.append(empty); } const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; indexView.append(kicker, h, list, back); addViewSearch(indexView, series, list); say(`ready    ${series.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const tag = new URLSearchParams(location.search).get('tag');
         if (tag) { const query = new URLSearchParams(location.search); const group = posts.filter(p => (!query.get('series') || p.series === query.get('series')) && (!query.get('category') || p.category === query.get('category')) && p.tags?.some(t => t.toLowerCase() === tag.toLowerCase())); indexView.replaceChildren(); const h = document.createElement('h1'); h.textContent = tag; const list = document.createElement('ul'); list.className = 'stream-notes-grid'; list.append(...group.map(card)); const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; indexView.append(h, list, back); addViewSearch(indexView, group, list); say(`ready    ${group.length} notes`); setTimeout(() => { loading.hidden = true; }, 2200); return; }
         const category = new URLSearchParams(location.search).get('category');
-        if (['research', 'making', 'editorial'].includes(category)) {
+        if (categoryById.has(category)) {
           const group = posts.filter(p => p.category === category);
           indexView.replaceChildren();
           const h = document.createElement('h1'); h.textContent = categoryLabel(category, true);
@@ -242,7 +266,7 @@
         const sections = [...indexView.querySelectorAll(':scope > section')].slice(1);
         attachSearch(input, results, posts, active => sections.forEach(section => { section.hidden = active; }));
         const lists = [...indexView.querySelectorAll('.stream-notes-grid')].filter(list => !results.contains(list));
-        [posts.slice(0,6), ...['research','making','editorial'].map(c => posts.filter(p => p.category === c).slice(0,6))].forEach((items, i) => { const list = lists[i]; list.replaceChildren(...items.map(card)); if (!items.length) { const li = document.createElement('li'); li.textContent = 'No notes published yet.'; list.append(li); } });
+        [posts.slice(0,6), ...categoryIds.map(c => posts.filter(p => p.category === c).slice(0,6))].forEach((items, i) => { const list = lists[i]; list.replaceChildren(...items.map(card)); if (!items.length) { const li = document.createElement('li'); li.textContent = 'No notes published yet.'; list.append(li); } });
         say(`ready    ${posts.length} notes`);
       }
     } catch { say('offline  showing local copies where available'); if (location.hash) { article.hidden = false; indexView.hidden = true; window.scrollTo({ top: 0, behavior: 'instant' }); article.replaceChildren(); const saved = [...indexView.querySelectorAll('[data-telegraph-path]')].find(el => el.dataset.telegraphPath === decodeURIComponent(location.hash.slice(1))); if (saved) { const link = document.createElement('a'); link.href = saved.dataset.localUrl || saved.querySelector('a').href; link.textContent = saved.dataset.localUrl ? 'Open saved local copy' : 'Retry article on Telegraph'; article.append(link); } else { article.textContent = 'This article is unavailable and has no saved local copy.'; } } }

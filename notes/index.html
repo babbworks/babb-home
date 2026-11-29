@@ -6,22 +6,5 @@ description: Field, product, market, customer, making, and company notes from Ba
 <div class="bn-wrap notes-home">
   <header class="ww-page-head"><p class="bn-eyebrow">Babb · Publishing</p><h1>Notes from the work.</h1><p class="bn-deck">Field observations, product learning, market and customer understanding, the process of making, and notes on the company itself.</p><p>Some notes are concise and frequent; others are edited for a slower, more immersive read. Each note can connect to the product, standard, or protocol it concerns.</p></header>
   <nav class="notes-filters" aria-label="Filter notes"><label for="notes-product-filter">Show notes for</label><select id="notes-product-filter"><option value="">All subjects</option>{% for item in site.data.catalog.items %}<option value="{{ item.id }}">{{ item.name }}</option>{% endfor %}</select><span data-notes-filter-status aria-live="polite"></span></nav>
-  {% for note_type in site.data.note-types %}
-    {% assign typed_notes = site.data.notes | where: "type", note_type.id %}
-    {% if typed_notes.size > 0 %}
-    <section class="notes-type-block" data-notes-type="{{ note_type.id }}" id="{{ note_type.id }}">
-      <header><p class="bn-label">{{ note_type.name }}</p><h2>{{ note_type.description }}</h2></header>
-      <ul class="notes-card-list">
-        {% for note in typed_notes %}
-        {% assign subject = site.data.catalog.items | where: "id", note.product_id | first %}
-        <li data-note-product="{{ note.product_id | default: "company" }}">
-          <a href="{{ note.url | relative_url }}"><span class="notes-card-date">{{ note.date | date: "%B %-d, %Y" }}{% if subject %} · {{ subject.name }}{% endif %}</span><strong>{{ note.title }}</strong><span>{{ note.excerpt }}</span></a>
-          {% if note.published_with == "telepat" %}{% include telepat-credit.html %}{% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-  {% endfor %}
 </div>
 <script src="{{ '/assets/js/notes-index.js' | relative_url }}" defer></script>
