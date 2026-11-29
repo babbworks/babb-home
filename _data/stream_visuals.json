@@ -5,7 +5,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-1.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -14,7 +14,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-2.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -23,7 +23,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-3.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -32,7 +32,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-4.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -41,7 +41,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-5.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -50,7 +50,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-6.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -59,7 +59,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-7.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -68,7 +68,7 @@
     "group": "Kernel architecture",
     "type": "diagram",
     "file": "diagrams/kernel-8.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
     "status": "Historical design exploration, November 2026"
   },
   {
@@ -77,7 +77,7 @@
     "group": "Stream overviews",
     "type": "diagram",
     "file": "diagrams/one-log-architecture.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/one-log.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/one-log.md",
     "status": "Historical overview, November 2026"
   },
   {
@@ -86,7 +86,7 @@
     "group": "Stream overviews",
     "type": "diagram",
     "file": "diagrams/stream-overview-architecture.mmd",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/stream-overview.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/stream-overview.md",
     "status": "Historical overview, November 2026"
   },
   {
@@ -95,7 +95,7 @@
     "group": "Interface mock-ups",
     "type": "embed",
     "file": "embeds/now-agent-operator.html",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/interface/now-agent-operator.dc.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/interface/now-agent-operator.dc.html",
     "status": "Static rendering of the original canvas mock-up"
   },
   {
@@ -104,7 +104,7 @@
     "group": "Interface mock-ups",
     "type": "embed",
     "file": "embeds/the-64-acts.html",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/interface/the-64-acts.dc.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/interface/the-64-acts.dc.html",
     "status": "Static rendering of the original canvas mock-up"
   },
   {
@@ -113,7 +113,7 @@
     "group": "Interactive labs",
     "type": "embed",
     "file": "embeds/stream-bitpack-header-lab.html",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-bitpack-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-bitpack-header-lab.html",
     "status": "Experimental prototype; not a frozen specification"
   },
   {
@@ -122,7 +122,7 @@
     "group": "Interactive labs",
     "type": "embed",
     "file": "embeds/stream-caps-header-lab.html",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-caps-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-caps-header-lab.html",
     "status": "Experimental prototype; not a frozen specification"
   },
   {
@@ -131,7 +131,7 @@
     "group": "Interactive labs",
     "type": "embed",
     "file": "embeds/stream-grammar-header-lab.html",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-grammar-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-grammar-header-lab.html",
     "status": "Experimental prototype; not a frozen specification"
   },
   {
@@ -140,7 +140,7 @@
     "group": "Interactive labs",
     "type": "embed",
     "file": "embeds/stream-views-time-slider-demo.html",
-    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-views-time-slider-demo.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-views-time-slider-demo.html",
     "status": "Experimental prototype; not a frozen specification"
   },
   {
