@@ -30,23 +30,10 @@
   async function decorateSavedHighlights(body,path) {
     let records=[];try{records=(await readHighlights()).filter(item=>item.post?.path===path&&item.text).sort((a,b)=>b.text.length-a.text.length);}catch{return;}
     if(!records.length)return;
-    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-    nodes.forEach(node=>{
-      if(node.parentElement?.closest('pre,code,script,style,mark'))return;
-      const value=node.nodeValue,fragment=document.createDocumentFragment();let cursor=0,changed=false;
-      while(cursor<value.length){
-        let match=null,position=value.length;
-        records.forEach(item=>{const at=value.indexOf(item.text,cursor);if(at!==-1&&(at<position||(at===position&&item.text.length>(match?.text.length||0)))){match=item;position=at;}});
-        if(!match){fragment.append(document.createTextNode(value.slice(cursor)));break;}
-        if(position>cursor)fragment.append(document.createTextNode(value.slice(cursor,position)));
-        const mark=document.createElement('mark');mark.className='stream-saved-highlight';mark.textContent=match.text;
-        const parentLink=node.parentElement?.closest('a');
-        if(parentLink){mark.title='Open this saved highlight';mark.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();location.href=savedHighlightUrl(match);});fragment.append(mark);}
-        else{const link=document.createElement('a');link.className='stream-saved-highlight-link';link.href=savedHighlightUrl(match);link.title='Open this saved highlight in Highlights';link.append(mark);fragment.append(link);}
-        cursor=position+match.text.length;changed=true;
-      }
-      if(changed)node.replaceWith(fragment);
-    });
+    const nodes=()=>{const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),result=[];while(walker.nextNode())result.push(walker.currentNode);return result;};
+    const rangeAt=(start,length)=>{if(!Number.isInteger(start)||start<0)return null;let cursor=0,startNode,endNode,startOffset=0,endOffset=0;for(const node of nodes()){const end=cursor+node.nodeValue.length;if(!startNode&&start>=cursor&&start<=end){startNode=node;startOffset=start-cursor;}if(startNode&&start+length<=end){endNode=node;endOffset=start+length-cursor;break;}cursor=end;}if(!startNode||!endNode)return null;const range=document.createRange();range.setStart(startNode,startOffset);range.setEnd(endNode,endOffset);return range;};
+    const findRange=item=>{if(Number.isInteger(item.anchorStart)){const exact=rangeAt(item.anchorStart,item.text.length);if(exact?.toString()===item.text)return exact;}const all=nodes(),joined=all.map(node=>node.nodeValue).join(''),at=joined.indexOf(item.text);return at<0?null:rangeAt(at,item.text.length);};
+    for(const item of records){const range=findRange(item);if(!range||range.startContainer.parentElement?.closest('pre,code,script,style,a,mark')||range.endContainer.parentElement?.closest('pre,code,script,style,a,mark'))continue;const mark=document.createElement('mark');mark.className='stream-saved-highlight';const parentLink=range.startContainer.parentElement?.closest('a');if(parentLink){mark.title='Open this saved highlight';mark.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();location.href=savedHighlightUrl(item);});}const contents=range.extractContents();mark.append(contents);if(parentLink)range.insertNode(mark);else{const link=document.createElement('a');link.className='stream-saved-highlight-link';link.href=savedHighlightUrl(item);link.title='Open this saved highlight in Highlights';link.append(mark);range.insertNode(link);}}
   }
   async function recordArticleVisit(post,path,title) {
     try {
