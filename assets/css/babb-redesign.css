@@ -571,18 +571,41 @@ html:has(.logic-viewer[open]) :is(#mascot, #mascot-front) { display: none; }
 .logic-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
 .logic-filters button { padding: 4px 12px; border: 1px solid var(--bn-line); background: #fff; color: var(--bn-ink); font: 13px var(--bn-sans); cursor: pointer; }
 .logic-filters button[aria-pressed="true"] { background: var(--bn-ink); border-color: var(--bn-ink); color: #fff; }
-.logic-list { margin: 0; padding: 0; list-style: none; }
-.logic-entry { scroll-margin-top: 76px; margin-bottom: 14px; padding: 16px 20px; background: #fff; border: 1px solid var(--bn-line); }
-.logic-entry[hidden], .logic-group[hidden] { display: none; }
-.logic-entry:focus { outline: 2px solid var(--bn-rust); }
-.logic-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-.logic-entry-head h3 { margin: 0; font-size: 20px; }
-.logic-number { color: var(--bn-muted); font-variant-numeric: tabular-nums; }
-.logic-kind { color: var(--bn-muted); font-size: 12.5px; }
+.logic-view[hidden], .logic-section[hidden], .logic-entry[hidden], .logic-detail[hidden] { display: none; }
+.logic-section h2 { margin: 26px 0 8px; font-size: 20px; line-height: 1.25; }
+.logic-count { color: var(--bn-muted); font: 400 13px var(--bn-sans); letter-spacing: 0; }
+.logic-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bn-line); }
+.logic-entry { scroll-margin-top: 70px; background: #fff; border: solid var(--bn-line); border-width: 0 1px 1px; }
+.logic-row { display: flex; align-items: stretch; }
+.logic-toggle { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 7px 12px; border: 0; background: none; color: var(--bn-ink); font: 14.5px/1.5 var(--bn-sans); text-align: left; cursor: pointer; }
+.logic-toggle::before { content: "\25B8"; width: 10px; color: var(--bn-muted); font-size: 11px; }
+.logic-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.logic-toggle[aria-expanded="true"] .logic-name { font-weight: 650; }
+.logic-toggle:hover, .logic-chain:hover { background: var(--bn-bg); }
+.logic-name { flex: 1 1 220px; min-width: 0; }
+.logic-kind { color: var(--bn-muted); font-size: 12px; }
+.logic-toggle .standing { font-size: 11px; line-height: 1.6; padding: 0 7px; }
+.logic-chain { flex: none; padding: 0 14px; border: 0; border-left: 1px solid var(--bn-line); background: none; color: var(--bn-copy); font: 12.5px var(--bn-sans); cursor: pointer; }
+.logic-detail { padding: 2px 20px 14px 32px; border-top: 1px dotted var(--bn-line); }
 .logic-body { max-width: none; font-size: 15.5px; }
 .logic-body > * { margin: 10px 0 0; }
 .logic-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 12px 0 0; padding-top: 10px; border-top: 1px dotted var(--bn-line); color: var(--bn-muted); font-size: 13px; }
-.logic-from { padding: 0; border: 0; background: none; color: var(--bn-ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.logic-go { margin-left: auto; }
-.logic-group { margin: 28px 0 14px; font-size: 22px; }
+.logic-from { padding: 0; border: 0; background: none; color: var(--bn-ink); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.logic-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-left: auto; }
+.logic-back { padding: 5px 14px; border: 1px solid var(--bn-ink); background: #fff; color: var(--bn-ink); font: 600 13px var(--bn-sans); cursor: pointer; }
+.logic-chain-title { margin: 18px 0 4px; font-size: 24px; line-height: 1.2; }
+.logic-chain-title:focus { outline: none; }
+.logic-part h3 { margin: 22px 0 8px; font: 700 14px/1.4 var(--bn-sans); letter-spacing: 0; }
+.logic-empty { margin: 0; color: var(--bn-muted); font-size: 14px; }
+.logic-entry.is-focus { border-left: 3px solid var(--bn-rust); }
+.logic-entry.is-focus .logic-chain { display: none; }
+.logic-search { box-sizing: border-box; width: 100%; margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--bn-line); background: #fff; color: var(--bn-ink); font: 15px var(--bn-sans); }
+.logic-found { margin: 0; color: var(--bn-muted); font-size: 13.5px; }
+.logic-found:empty { display: none; }
+.logic-chain-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.logic-copy { padding: 0; border: 0; background: none; color: var(--bn-ink); font: 13px var(--bn-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.logic-link-field { flex: 1 1 240px; min-width: 0; padding: 4px 8px; border: 1px solid var(--bn-line); font: 12.5px var(--mono); }
+.logic-entry.is-direct { border-left: 3px solid var(--bn-ink); }
+.logic-direct { display: inline-block; padding: 0 6px; border: 1px solid var(--bn-ink); font: 700 10.5px/1.6 var(--bn-sans); vertical-align: 1px; }
+@media (max-width: 640px) { .logic-detail { padding-left: 14px; padding-right: 14px; } .logic-chain { padding: 0 10px; } }
 

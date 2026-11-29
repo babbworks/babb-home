@@ -96,12 +96,13 @@ python3 -m http.server 8743 --bind 127.0.0.1 --directory _preview
 
 ### Elements and the ∑ viewer
 
-Marked pieces of a section (maths, logic, grammar, definitions, open questions) are collected by `_plugins/design_pages.rb` into `/standards/<id>/logic.json` and shown by the ∑ control in the subnav, ordered by `data-from`. A published element may only build on published ones, so publish a section together with what it builds on; the build names the missing reference.
+Marked pieces of a section (maths, logic, grammar, definitions, open questions) are collected by `_plugins/design_pages.rb` into `/standards/<id>/logic.json` and shown by the ∑ control in the subnav, ordered by `data-from`. The viewer lists one line per entry grouped by section; **Chain** shows what leads to an entry and what it supports, marking direct links (`assets/js/logic-chain.js`). Search covers names, section titles, context and maths source. Any entry or chain has a shareable address on the standard's pages: `#logic`, `#logic=<element-id>` or `#chain=<element-id>`. Element ids are therefore public links: avoid renaming them. A published element may only build on published ones, so publish a section together with what it builds on; the build names the missing reference.
 
 ### Checks
 
 ```sh
 bundle exec ruby scripts/tests/test_logic_elements.rb
+node --test scripts/tests/test_logic_chain.mjs
 python3 -m unittest scripts/tests/test_design.py   # after building both variants
 ```
 
