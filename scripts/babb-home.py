@@ -10,6 +10,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "publishing"))
+import sources  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "_data" / "catalog.yml"
 ELSEWHERE = ROOT / "_data" / "elsewhere.json"
@@ -366,10 +369,24 @@ def load_design(catalog_id=None):
 
 def command_design_guide(catalog_id):
     schema, index = load_design(catalog_id)
+    origin = sources.load(ROOT).get(catalog_id)
     print("BABB-HOME · Standards Design page")
-    print("Files:")
-    for name, path in schema["files"].items():
-        print(f"  {name:9} {path}")
+    if origin:
+        checkout = sources.checkout_path(origin)
+        print(f"Files, owned by {origin['repository']} (checkout: {checkout}):")
+        for item in origin["files"]:
+            print(f"  edit      {item['from']}{'/' + item['match'] if 'match' in item else ''}")
+        print(f"  Copies in this repository are generated: never edit them. Commit and push in the")
+        print(f"  source, then run: scripts/babb-home sync {catalog_id}")
+        print(f"  page      standards/{catalog_id}/design/index.html")
+    else:
+        print("Files:")
+        for name, path in schema["files"].items():
+            print(f"  {name:9} {path}")
+        configured = sources.load(ROOT)
+        if configured and not catalog_id:
+            print(f"  Standards with a source repository ({', '.join(sorted(configured))}) are edited there;")
+            print("  their files here are copies. See: scripts/babb-home guide design <id>")
     for title, key in (("Section anatomy", "anatomy"), ("Authoring", "authoring"), ("Voice", "voice")):
         print(f"\n{title}:")
         for line in schema[key]:
@@ -401,7 +418,8 @@ def command_design_guide(catalog_id):
         print(f"\n  {s['id']}  [{labels}]  {published} · {review}")
         print(f"    {s['title']}")
         path = ROOT / "_design" / catalog_id / f"{s['id']}.md"
-        print(f"    file: {path.relative_to(ROOT)}")
+        shown = f"{sources.source_path(origin, f'_design/{catalog_id}')}/{s['id']}.md" if origin else path.relative_to(ROOT)
+        print(f"    file: {shown}")
         print(f"    basis: {basis}")
         for source in s["sources"]:
             print(f"    source: {source}")
@@ -431,15 +449,26 @@ def command_design_scaffold(catalog_id, entries):
     entry = entries.get(catalog_id)
     if not entry:
         raise SystemExit(f"Unknown catalogue id: {catalog_id}")
-    _, index = load_design(catalog_id)
-    folder = ROOT / "_design" / catalog_id
+    source = sources.load(ROOT).get(catalog_id)
+    if source:
+        # Sections are written where the standard is owned, never into the copies here.
+        base = sources.checkout_path(source)
+        index_path = base / sources.source_path(source, f"_data/design/{catalog_id}.json")
+        if not index_path.is_file():
+            raise SystemExit(f"No Design index at {index_path} (set {source['checkout_env']})")
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        folder = base / sources.source_path(source, f"_design/{catalog_id}")
+    else:
+        base = ROOT
+        _, index = load_design(catalog_id)
+        folder = ROOT / "_design" / catalog_id
     folder.mkdir(parents=True, exist_ok=True)
     for s in index["sections"]:
         path = folder / f"{s['id']}.md"
         if path.exists():
             continue
         path.write_text("---\n---\nTODO: in plain terms.\n{: .plain}\n\n### TODO: the argument\n\nTODO\n\n### Open questions\n\nTODO\n", encoding="utf-8")
-        print(f"Created {path.relative_to(ROOT)}")
+        print(f"Created {path.relative_to(base)}" + (f" in {source['repository']}" if source else ""))
     page = route_for(entry, "design")
     if not page.exists():
         page.parent.mkdir(parents=True, exist_ok=True)
@@ -561,7 +590,13 @@ def main():
     add_link = elsewhere_commands.add_parser("add"); add_link.add_argument("catalog_id"); add_link.add_argument("section", choices=ELSEWHERE_SCOPES); add_link.add_argument("--label", default="Link"); add_link.add_argument("--url", required=True); add_link.add_argument("--kind", default="link", choices=["demo", "interactive", "video", "media", "link"]); add_link.add_argument("--key")
     remove_link = elsewhere_commands.add_parser("remove"); remove_link.add_argument("catalog_id"); remove_link.add_argument("section", choices=ELSEWHERE_SCOPES); remove_link.add_argument("key")
     show_links = elsewhere_commands.add_parser("show"); show_links.add_argument("catalog_id")
-    args = parser.parse_args()
+    sync = commands.add_parser("sync", add_help=False, help="Pull content from the repository that owns it (see _data/sources.json)")
+    sync.add_argument("sync_args", nargs=argparse.REMAINDER)
+    args, extra = parser.parse_known_args()
+    if args.command == "sync":
+        raise SystemExit(sources.main(args.sync_args + extra, root=ROOT))
+    if extra:
+        parser.error(f"unrecognized arguments: {' '.join(extra)}")
     if not args.quiet and args.command != "guide":
         print(BANNER, file=sys.stderr)
     if args.command == "guide":

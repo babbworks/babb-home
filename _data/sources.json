@@ -1,0 +1,14 @@
+{
+  "stream": {
+    "repository": "babbworks/stream",
+    "branch": "main",
+    "checkout_env": "STREAM_REPO",
+    "checkout": "~/make/stream",
+    "files": [
+      {"from": "design/stream.json", "to": "_data/design/stream.json"},
+      {"from": "design/stream", "to": "_design/stream", "match": "*.md"},
+      {"from": "design/schema.json", "to": "_data/design_schema.json", "optional": true}
+    ],
+    "builders": ["scripts/publishing/build-stream-visuals.py"]
+  }
+}

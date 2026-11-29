@@ -75,14 +75,26 @@ Section status copy is rendered from `_data/catalog.yml` by `_includes/catalog-k
 
 Reference pages: `standards/stream/index.html` and `standards/works/index.html`.
 
+## Content owned by another repository
+
+`_data/sources.json` names each source repository, its default branch, the checkout to read and which files it owns. Stream's Design files and visuals are owned by `babbworks/stream`; the files here are copies. Edit them in that repository, commit and push, then pull them in:
+
+```sh
+scripts/babb-home sync stream             # copy and build, then record the revision
+scripts/babb-home sync stream --check     # report copies that differ; writes nothing
+scripts/babb-home sync stream --preview   # copy unpublished work to look at locally; do not commit it
+```
+
+The checkout is `$STREAM_REPO` or `~/make/stream`. Without `--preview` the command refuses a checkout that is on another branch, has uncommitted changes or is not level with `origin/main`. Add another source by adding an entry to `_data/sources.json`.
+
 ## Standards Design pages
 
-A Design page is one continuous page assembled from `_data/design/<id>.json` and one Markdown file per section in `_design/<id>/`. The index records order, version (`v1`, `adopted`, none), state (`open`, `proposed`, none), the basis for those labels, sources, the review record and the version's document bundle.
+A Design page is one continuous page assembled from `_data/design/<id>.json` and one Markdown file per section in `_design/<id>/`. For a standard with a source repository (Stream), those two are copies and the originals are `design/<id>.json` and `design/<id>/` there. The index records order, version (`v1`, `adopted`, none), state (`open`, `proposed`, none), the basis for those labels, sources, the review record and the version's document bundle.
 
 ```sh
 scripts/babb-home guide design            # anatomy, voice, states, element marks and review rules
 scripts/babb-home guide design stream     # the same, plus Stream's index and elements, to point an agent at
-scripts/babb-home design scaffold stream  # create missing section files and the page; never overwrites
+scripts/babb-home design scaffold stream  # create missing section files (in the source checkout, if any) and the page; never overwrites
 ```
 
 Review is manual: the owner works through a section with an agent, using the index. A section reaches the live site only when its entry has `published: true`.
@@ -104,6 +116,7 @@ Marked pieces of a section (maths, logic, grammar, definitions, open questions) 
 bundle exec ruby scripts/tests/test_logic_elements.rb
 node --test scripts/tests/test_logic_chain.mjs
 python3 -m unittest scripts/tests/test_design.py   # after building both variants
+python3 -m unittest scripts/tests/test_sources.py  # source sync, CLI paths and visual links
 ```
 
 Maths uses KaTeX, vendored in `assets/katex/` (version and package hash in `assets/katex/VERSION`) and loaded only by the Design page and the viewer.
