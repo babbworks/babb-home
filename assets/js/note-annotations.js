@@ -11,6 +11,7 @@
       try { post = JSON.parse(container.querySelector('[data-note-post]')?.textContent || '{}'); }
       catch { return () => {}; }
     }
+    if (post?.telegraph_path && !post.path) post = {...post, path: post.telegraph_path};
     if (!post?.path) return () => {};
 
     let rail = container.querySelector('[data-note-annotations]');
