@@ -1,4 +1,42 @@
 (() => {
+  const surface = document.querySelector('[data-visual-surface]');
+  const fullscreen = document.querySelector('[data-visual-fullscreen]');
+  if (surface && fullscreen) {
+    const enterIcon = fullscreen.querySelector('[data-fullscreen-enter]');
+    const exitIcon = fullscreen.querySelector('[data-fullscreen-exit]');
+    let fallback = false, previousOverflow = '';
+    const expanded = () => document.fullscreenElement === surface || fallback;
+    const update = () => {
+      const active = expanded(), label = active ? 'Exit fullscreen' : 'Enter fullscreen';
+      fullscreen.setAttribute('aria-label', label); fullscreen.title = label;
+      fullscreen.setAttribute('aria-pressed', String(active));
+      enterIcon.hidden = active; exitIcon.hidden = !active;
+    };
+    const closeFallback = () => {
+      if (!fallback) return;
+      fallback = false; surface.classList.remove('is-window-fullscreen');
+      document.body.style.overflow = previousOverflow; update();
+    };
+    fullscreen.hidden = false;
+    fullscreen.addEventListener('click', async () => {
+      if (fallback) { closeFallback(); return; }
+      if (document.fullscreenElement === surface) {
+        try { await document.exitFullscreen(); } catch { /* Keep the existing fullscreen state. */ }
+        update(); return;
+      }
+      try {
+        if (!surface.requestFullscreen) throw Error('Fullscreen unavailable');
+        await surface.requestFullscreen();
+      } catch {
+        previousOverflow = document.body.style.overflow; fallback = true;
+        document.body.style.overflow = 'hidden'; surface.classList.add('is-window-fullscreen');
+      }
+      update();
+    });
+    document.addEventListener('fullscreenchange', update);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && fallback) closeFallback(); });
+    update();
+  }
   const stage = document.querySelector('[data-diagram-url]');
   if (stage) {
     const target = stage.querySelector('[data-diagram]'), status = stage.querySelector('[data-diagram-status]');
