@@ -8,6 +8,14 @@
 .stream-visual-diagram{width:max-content;min-width:100%;display:flex;justify-content:center;align-items:flex-start}
 .stream-visual-diagram svg{max-width:none!important;height:auto;min-width:650px}
 .stream-visual-embed{display:block;width:100%;min-height:75vh;border:0;background:white;margin-top:22px}
+.stream-visual-surface{position:relative}
+.stream-visual-fullscreen{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #cbd5cf;border-radius:50%;background:#fff;color:#263e34;box-shadow:0 3px 14px #0002;cursor:pointer}
+.stream-visual-fullscreen[hidden],.stream-visual-fullscreen svg[hidden]{display:none}
+.stream-visual-fullscreen:focus-visible{outline:2px solid #42625a;outline-offset:3px}
+.stream-visual-surface:fullscreen,.stream-visual-surface.is-window-fullscreen{box-sizing:border-box;width:100%;height:100%;overflow:auto;background:#fff}
+.stream-visual-surface.is-window-fullscreen{position:fixed;inset:0;z-index:10000}
+.stream-visual-surface:fullscreen .stream-visual-stage,.stream-visual-surface.is-window-fullscreen .stream-visual-stage{min-height:100vh;padding:20px}
+.stream-visual-surface:fullscreen .stream-visual-embed,.stream-visual-surface.is-window-fullscreen .stream-visual-embed{min-height:100vh;margin:0}
 .stream-visual-group{padding:24px 0;border-bottom:1px solid #d6dad5}
 .stream-visual-group h2{font-size:16px;font-weight:600;margin:0 0 14px;color:#53635d}
 .stream-visual-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}

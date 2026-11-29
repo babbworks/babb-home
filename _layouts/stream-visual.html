@@ -8,11 +8,14 @@ layout: catalog-section
     <div><a class="stream-visual-back" href="{{ '/standards/stream/visuals/' | relative_url }}">← All visuals</a><p>{{ visual.group | escape }}</p><h1>{{ visual.title | escape }}</h1><p>{{ visual.status | escape }}</p></div>
     {% if visual.source %}<a class="stream-visual-source" href="{{ visual.source | escape }}">View source ↗</a>{% else %}<span class="stream-visual-source">{{ visual.source_label | escape }}</span>{% endif %}
   </header>
+  <div class="stream-visual-surface" data-visual-surface>
+  <button type="button" class="stream-visual-fullscreen" data-visual-fullscreen aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false" hidden><svg data-fullscreen-enter viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg data-fullscreen-exit viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" hidden><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   {% if visual.type == 'diagram' %}
     <div class="stream-visual-stage" data-diagram-url="{{ '/assets/stream-visuals/' | append: visual.file | relative_url }}"><p data-diagram-status role="status">Loading diagram…</p><div class="stream-visual-diagram" data-diagram></div><noscript>JavaScript is required to render this diagram. <a href="{{ visual.source | escape }}">View the source</a>.</noscript></div>
     <script src="{{ '/assets/mermaid/mermaid.min.js' | relative_url }}" defer></script>
   {% else %}
     <iframe class="stream-visual-embed" title="{{ visual.title | escape }}" src="{{ '/assets/stream-visuals/' | append: visual.file | relative_url }}" sandbox="allow-scripts allow-same-origin" loading="eager"></iframe>
   {% endif %}
+  </div>
 </div>
 <script src="{{ '/assets/js/stream-visuals.js' | relative_url }}" defer></script>
