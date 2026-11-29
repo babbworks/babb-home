@@ -10,11 +10,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "publishing"))
+import sources  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "_data" / "catalog.yml"
 ELSEWHERE = ROOT / "_data" / "elsewhere.json"
 SCHEMA = ROOT / "_data" / "start_schema.json"
-BANNER = "→ agent guidance: run `scripts/babb-home guide` for block schema, claim hierarchy, and anti-patterns before authoring"
+BANNER = "→ agent guidance: run `scripts/babb-home brief <id> [start|design]` for files, rules and current state before authoring"
 SECTION_NAMES = {
     "start": "Start", "design": "Design", "handbook": "Handbook", "visuals": "Visuals", "notes": "Notes",
     "code": "Code", "docs": "Docs", "specification": "Specification", "spec": "Specification",
@@ -226,7 +229,7 @@ def scaffold_start(entry, path):
     blocks = []
     for block in sorted(load_schema()["blocks"], key=lambda b: b["order"]):
         tag = "required" if block["required"] else "optional: delete if it does not fit"
-        blocks.append(f"  <!-- BLOCK: {block['id']} ({tag}). scripts/babb-home guide --block {block['id']} -->\n{templates[block['id']]}")
+        blocks.append(f"  <!-- BLOCK: {block['id']} ({tag}). scripts/babb-home brief --block {block['id']} -->\n{templates[block['id']]}")
     family = entry.get("family", "product")
     nav = "products" if family == "product" else "standards"
     text = "\n".join(["---", "layout: catalog-section", f"title: {entry['name']}", f"nav_active: {nav}",
@@ -368,10 +371,24 @@ def load_design(catalog_id=None):
 
 def command_design_guide(catalog_id):
     schema, index = load_design(catalog_id)
+    origin = sources.load(ROOT).get(catalog_id)
     print("BABB-HOME · Standards Design page")
-    print("Files:")
-    for name, path in schema["files"].items():
-        print(f"  {name:9} {path}")
+    if origin:
+        checkout = sources.checkout_path(origin)
+        print(f"Files, owned by {origin['repository']} (checkout: {checkout}):")
+        for item in origin["files"]:
+            print(f"  edit      {item['from']}{'/' + item['match'] if 'match' in item else ''}")
+        print(f"  Copies in this repository are generated: never edit them. Commit and push in the")
+        print(f"  source, then run: scripts/babb-home sync {catalog_id}")
+        print(f"  page      standards/{catalog_id}/design/index.html")
+    else:
+        print("Files:")
+        for name, path in schema["files"].items():
+            print(f"  {name:9} {path}")
+        configured = sources.load(ROOT)
+        if configured and not catalog_id:
+            print(f"  Standards with a source repository ({', '.join(sorted(configured))}) are edited there;")
+            print("  their files here are copies. See: scripts/babb-home brief <id> design")
     for title, key in (("Section anatomy", "anatomy"), ("Authoring", "authoring"), ("Voice", "voice")):
         print(f"\n{title}:")
         for line in schema[key]:
@@ -388,7 +405,7 @@ def command_design_guide(catalog_id):
     for number, line in enumerate(schema["review"], 1):
         print(f"  {number}. {line}")
     if not index:
-        print("\n  For a standard's index: scripts/babb-home guide design <id>")
+        print("\n  For a standard's index: scripts/babb-home brief <id> design")
         return
     print(f"\nINDEX · {catalog_id} · {index['repo']} · current version {index['current']}")
     for version in index["versions"]:
@@ -403,7 +420,8 @@ def command_design_guide(catalog_id):
         print(f"\n  {s['id']}  [{labels}]  {published} · {review}")
         print(f"    {s['title']}")
         path = ROOT / "_design" / catalog_id / f"{s['id']}.md"
-        print(f"    file: {path.relative_to(ROOT)}")
+        shown = f"{sources.source_path(origin, f'_design/{catalog_id}')}/{s['id']}.md" if origin else path.relative_to(ROOT)
+        print(f"    file: {shown}")
         print(f"    basis: {basis}")
         for source in s["sources"]:
             print(f"    source: {source}")
@@ -429,19 +447,39 @@ def section_elements(path):
     return found
 
 
+def source_file(checkout, relative):
+    try:
+        return sources.source_file(checkout, relative)
+    except sources.Refused as refusal:
+        raise SystemExit(str(refusal))
+
+
 def command_design_scaffold(catalog_id, entries):
     entry = entries.get(catalog_id)
     if not entry:
         raise SystemExit(f"Unknown catalogue id: {catalog_id}")
-    _, index = load_design(catalog_id)
-    folder = ROOT / "_design" / catalog_id
+    source = sources.load(ROOT).get(catalog_id)
+    if source:
+        # Sections are written where the standard is owned, never into the copies here.
+        base = sources.checkout_path(source)
+        index_path = source_file(base, sources.source_path(source, f"_data/design/{catalog_id}.json"))
+        if not index_path.is_file():
+            raise SystemExit(f"No Design index at {index_path} (set {source['checkout_env']})")
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        folder = source_file(base, sources.source_path(source, f"_design/{catalog_id}"))
+    else:
+        base = ROOT
+        _, index = load_design(catalog_id)
+        folder = ROOT / "_design" / catalog_id
     folder.mkdir(parents=True, exist_ok=True)
     for s in index["sections"]:
         path = folder / f"{s['id']}.md"
+        if source:
+            source_file(base, path.relative_to(base))
         if path.exists():
             continue
         path.write_text("---\n---\nTODO: in plain terms.\n{: .plain}\n\n### TODO: the argument\n\nTODO\n\n### Open questions\n\nTODO\n", encoding="utf-8")
-        print(f"Created {path.relative_to(ROOT)}")
+        print(f"Created {path.relative_to(base)}" + (f" in {source['repository']}" if source else ""))
     page = route_for(entry, "design")
     if not page.exists():
         page.parent.mkdir(parents=True, exist_ok=True)
@@ -456,6 +494,58 @@ def load_schema():
     if not SCHEMA.exists():
         raise SystemExit(f"Start-page schema not found at {SCHEMA.relative_to(ROOT)}")
     return json.loads(SCHEMA.read_text(encoding="utf-8"))
+
+
+def source_state(catalog_id):
+    """Lines saying where a section's content is owned and how current the copies are."""
+    source = sources.load(ROOT).get(catalog_id)
+    if not source:
+        return [f"Content is edited in this repository (_data/, _design/, the pages under its path)."]
+    checkout = sources.checkout_path(source)
+    revisions = ROOT / sources.REVISIONS
+    recorded = json.loads(revisions.read_text(encoding="utf-8")).get(catalog_id) if revisions.exists() else None
+    lines = [f"Owned by {source['repository']} (checkout: {checkout}). Edit there; the files here are copies.",
+             f"  copies taken from {recorded[:12]}" if recorded else "  copies have no recorded revision"]
+    if (checkout / ".git").exists():
+        def git(*args):
+            return subprocess.run(["git", "-C", str(checkout), *args], capture_output=True, text=True).stdout.strip()
+        changed = len(git("status", "--porcelain").splitlines())
+        lines.append(f"  checkout is on {git('branch', '--show-current') or 'a detached commit'} at {git('rev-parse', 'HEAD')[:12]}, {changed} uncommitted")
+    else:
+        lines.append(f"  no checkout found (set {source['checkout_env']})")
+    lines.append(f"  compare with the repository: scripts/babb-home sync {catalog_id} --check")
+    return lines
+
+
+def command_brief(args, entries):
+    catalog_id, page = args.catalog_id, args.page
+    if not catalog_id:
+        if args.block:
+            command_guide(argparse.Namespace(page="start", catalog_id=None, block=args.block))
+            return
+        print("BABB-HOME · brief")
+        print("\n  brief <id> [start|design]   files, rules and current state before working on a section")
+        print("  brief --block <block-id>    one Start-page block's contract")
+        print("  sync <source> [--check]     pull content from the repository that owns it")
+        print("  section list [id]           sections and their pages")
+        sourced = sources.load(ROOT)
+        if sourced:
+            print("\nContent owned elsewhere:")
+            for name, source in sorted(sourced.items()):
+                print(f"  {name:12} {source['repository']} (checkout: {sources.checkout_path(source)})")
+        return
+    entry = entries.get(catalog_id)
+    if not entry:
+        raise SystemExit(f"Unknown catalogue id: {catalog_id}")
+    print(f"BRIEF · {entry.get('name', catalog_id)} ({catalog_id}){' · ' + page if page else ''}")
+    print(f"Status: {entry.get('status') or '(not set)'}")
+    print("\n".join(source_state(catalog_id)))
+    if not page:
+        print(f"Pages: {', '.join(sections_for(entry))}")
+        print(f"\nRules for a page: scripts/babb-home brief {catalog_id} design  (or start)")
+        return
+    print()
+    command_guide(argparse.Namespace(page=page, catalog_id=catalog_id, block=args.block))
 
 
 def command_guide(args):
@@ -516,7 +606,7 @@ def command_guide(args):
     print("  .proof-grid .pcard .aside .back .bn-chip .bn-button. Reuse them")
     print("  before inventing a new one. New CSS belongs at the bottom of")
     print("  assets/css/babb-redesign.css inside a fenced /* ... */ block.")
-    print(f"\n  For a single block's contract: scripts/babb-home guide --block <id>")
+    print(f"\n  For a single block's contract: scripts/babb-home brief --block <id>")
 
 
 def command_elsewhere_show(args, entries):
@@ -539,7 +629,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quiet", "-q", action="store_true", help="suppress the agent-guidance banner")
     commands = parser.add_subparsers(dest="command", required=True)
-    guide = commands.add_parser("guide", help="Print authoring guidance: Start pages (default) or Design pages")
+    brief = commands.add_parser("brief", help="Files, rules and current state to read before working on a section")
+    brief.add_argument("catalog_id", nargs="?"); brief.add_argument("page", nargs="?", choices=["start", "design"])
+    brief.add_argument("--block", help="one Start-page block's contract, by id")
+    guide = commands.add_parser("guide", help="Older form of brief: page rules without the section's state")
     guide.add_argument("page", nargs="?", choices=["start", "design"], default="start")
     guide.add_argument("catalog_id", nargs="?", help="with `design`: also print that standard's index")
     design = commands.add_parser("design", help="Create Design page files from a standard's index")
@@ -563,13 +656,22 @@ def main():
     add_link = elsewhere_commands.add_parser("add"); add_link.add_argument("catalog_id"); add_link.add_argument("section", choices=ELSEWHERE_SCOPES); add_link.add_argument("--label", default="Link"); add_link.add_argument("--url", required=True); add_link.add_argument("--kind", default="link", choices=["demo", "interactive", "video", "media", "link"]); add_link.add_argument("--key")
     remove_link = elsewhere_commands.add_parser("remove"); remove_link.add_argument("catalog_id"); remove_link.add_argument("section", choices=ELSEWHERE_SCOPES); remove_link.add_argument("key")
     show_links = elsewhere_commands.add_parser("show"); show_links.add_argument("catalog_id")
-    args = parser.parse_args()
-    if not args.quiet and args.command != "guide":
+    sync = commands.add_parser("sync", add_help=False, help="Pull content from the repository that owns it (see _data/sources.json)")
+    sync.add_argument("sync_args", nargs=argparse.REMAINDER)
+    args, extra = parser.parse_known_args()
+    if args.command == "sync":
+        raise SystemExit(sources.main(args.sync_args + extra, root=ROOT))
+    if extra:
+        parser.error(f"unrecognized arguments: {' '.join(extra)}")
+    if not args.quiet and args.command not in ("brief", "guide"):
         print(BANNER, file=sys.stderr)
     if args.command == "guide":
         command_guide(args)
         return
     entries = catalog_entries()
+    if args.command == "brief":
+        command_brief(args, entries)
+        return
     if args.command == "design":
         command_design_scaffold(args.catalog_id, entries)
     elif args.command == "start":

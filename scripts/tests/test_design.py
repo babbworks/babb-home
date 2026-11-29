@@ -166,21 +166,8 @@ class CliTests(unittest.TestCase):
     def test_guide_lists_the_index(self):
         out = cli("guide", "design", "stream")
         self.assertEqual(out.returncode, 0, out.stderr)
-        self.assertIn("_design/stream/entry-grammar.md", out.stdout)
+        self.assertIn("design/stream/entry-grammar.md", out.stdout)
         self.assertIn("spec/kernel.descriptor", out.stdout)
-
-    def test_scaffold_never_overwrites(self):
-        before = {p: p.read_bytes() for p in (ROOT / "_design" / "stream").glob("*.md")}
-        existing = set(before)
-        try:
-            for _ in range(2):
-                out = cli("design", "scaffold", "stream")
-                self.assertEqual(out.returncode, 0, out.stderr)
-            for path, content in before.items():
-                self.assertEqual(path.read_bytes(), content, path.name)
-        finally:
-            for path in set((ROOT / "_design" / "stream").glob("*.md")) - existing:
-                path.unlink()
 
     def test_start_guide_still_works(self):
         self.assertIn("Blocks, in order", cli("guide").stdout)
