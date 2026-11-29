@@ -1,0 +1,46 @@
+flowchart LR
+  classDef code fill:#e3ecff,stroke:#2741c4,color:#111
+  classDef data fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef note fill:#fff8dc,stroke:#c9a227,stroke-dasharray:4 3,color:#333
+  classDef warn fill:#fde8e8,stroke:#b42318,color:#111
+  classDef id fill:#f1e8fb,stroke:#7a3fc2,color:#111
+
+  subgraph SPEC["The kernel = one prose file"]
+    DESC["kernel.descriptor<br/>68 lines · 3,688 bytes<br/>10 parts: preamble, grammar, canonical JSON,<br/>primitives, type byte, 64 verbs,<br/>8 bootstrap verbs, seals, core rules"]:::data
+    KH["SHA-256 of the file<br/>= kernel identity"]:::id
+  end
+  DESC --> KH
+
+  subgraph LOGV1["A log"]
+    direction TB
+    L1["Line 1 (not an entry)<br/>STREAM/1 kernel=sha256:…"]:::id
+    G1["1:1 OPEN kind=genesis<br/>log · root · clock · tz"]:::data
+    EN["1:2 … entries<br/>time TYPE object canonical-JSON"]:::data
+    SL["COMMIT kind=seal<br/>sha256 + chain"]:::data
+    L1 --> G1 --> EN --> SL
+  end
+  KH -->|named on line 1| L1
+
+  subgraph KCR["stream-kernel crate: checks ONE line"]
+    direction TB
+    K1["grammar + canonical JSON"]:::code
+    K2["type byte = phase×64 + block×8 + index<br/>over ZAKO's 64 verbs"]:::code
+    K3["8 bootstrap verbs + required keys<br/>CREATE BIND GRANT REVOKE AMEND OPEN COMMIT ACK"]:::code
+  end
+  subgraph LCR["stream-log crate: checks the SEQUENCE"]
+    direction TB
+    R1["authority: roots + grants"]:::code
+    R2["Register: CREATE · BIND packs · AMEND set"]:::code
+    R3["seals + chain verify"]:::code
+  end
+  EN --> KCR
+  EN --> LCR
+
+  N1["Trust model: the reader must already<br/>understand the prose to read anything"]:::note
+  N2["Gap: nothing says genesis is first and only once.<br/>A 2nd genesis mid-file replaced the root in testing"]:::warn
+  N3["Gap: retries, refusals and hash agility<br/>are not in the kernel text"]:::warn
+  N4["'The kernel' is really two things:<br/>a line checker + sequence rules"]:::note
+  N1 -.- DESC
+  N2 -.- G1
+  N3 -.- KCR
+  N4 -.- LCR

@@ -1,0 +1,288 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Unfolding the Kernel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one narrow column that reads top to bottom, like the unfolding itself: seed → chain of distinctions → segment 0 → reader → checks. */
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #141a22;
+  --muted: #56606d;
+  --line: #d9dee5;
+  --accent: #2741c4;
+  --accent-soft: #e6eafb;
+  --new: #b5640f;
+  --new-soft: #fbeedd;
+  --off: #c9cfd8;
+  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1319; --panel: #171d26; --ink: #e8ecf2; --muted: #a0aab8; --line: #2a3341;
+    --accent: #8ea0ff; --accent-soft: #1e2850; --new: #f0a95a; --new-soft: #3a2a16; --off: #3a4352;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1319; --panel: #171d26; --ink: #e8ecf2; --muted: #a0aab8; --line: #2a3341;
+  --accent: #8ea0ff; --accent-soft: #1e2850; --new: #f0a95a; --new-soft: #3a2a16; --off: #3a4352;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 40px 64px; display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.02rem; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font: 600 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+code, .mono { font-family: var(--mono); }
+section { display: flex; flex-direction: column; gap: 18px; }
+
+/* ---- hero ---- */
+.hero { display: flex; flex-direction: column; gap: 16px; }
+.formula { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font: 500 1rem var(--mono); }
+.formula span.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.formula span.box b { color: var(--accent); font-weight: 600; }
+.formula .then { color: var(--muted); font-family: var(--body); font-size: 0.9rem; }
+
+/* ---- pipeline ---- */
+.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; position: relative; }
+.stage .tag { font: 600 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.stage h3 { font-size: 1.05rem; }
+.stage p { font-size: 0.9rem; color: var(--muted); }
+.stage.key { border-color: var(--accent); background: var(--accent-soft); }
+.stage:not(:last-child)::after {
+  content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%);
+  font: 600 1rem var(--mono); color: var(--accent); background: var(--bg); width: 10px; text-align: center;
+}
+
+/* ---- two columns: seed vs segment 0 ---- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card ol, .card ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: 0.93rem; }
+.card.fixed { border-top: 3px solid var(--ink); }
+.card.data { border-top: 3px solid var(--accent); }
+
+/* ---- the chain ---- */
+.chain { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.step { display: grid; grid-template-columns: 2.2rem minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step .n { font: 600 0.9rem var(--mono); color: var(--muted); }
+.step .what b { display: block; font-family: var(--display); font-size: 1rem; }
+.step .what span { font-size: 0.86rem; color: var(--muted); }
+.step .act { font: 500 0.85rem var(--mono); }
+.step .act em { font-style: normal; color: var(--muted); }
+.bits { display: grid; grid-template-columns: repeat(8, 1.55rem); gap: 3px; }
+.bit { height: 1.55rem; border-radius: 4px; display: grid; place-items: center; font: 600 0.62rem var(--mono); border: 1px solid var(--off); color: var(--muted); background: transparent; }
+.bit.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.bit.new { background: var(--new); border-color: var(--new); color: #fff; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.82rem; color: var(--muted); align-items: center; }
+.legend .bit { display: inline-grid; width: 1.2rem; height: 1.2rem; vertical-align: middle; margin-right: 6px; }
+.bitkey { font: 500 0.8rem var(--mono); color: var(--muted); }
+
+/* ---- segment 0 growth ---- */
+.seg { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.seg-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.seg th, .seg td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.seg thead th { border-top: 0; font: 600 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.seg td.code { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.seg tr.seal td { background: var(--accent-soft); }
+
+/* ---- layers ---- */
+.layers { display: flex; flex-direction: column; gap: 8px; }
+.layer { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 7rem; gap: 12px; align-items: center; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.layer b { font-family: var(--display); }
+.layer .fix { font: 600 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; text-align: right; }
+.layer.l1 { border-left: 6px solid var(--ink); }
+.layer.l2 { border-left: 6px solid var(--accent); }
+.layer.l3 { border-left: 6px solid var(--off); }
+.layer.l3 .fix { color: var(--muted); }
+
+/* ---- checks ---- */
+.checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.checks .card h3 { font-size: 0.98rem; }
+.checks .card p { font-size: 0.9rem; color: var(--muted); }
+
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+
+@media (max-width: 760px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); }
+  .stage:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -15px; transform: translateX(-50%); width: auto; padding: 0 4px; }
+  .split, .checks { grid-template-columns: minmax(0, 1fr); }
+  .step { grid-template-columns: 2rem minmax(0, 1fr); }
+  .step .act, .step .bits { grid-column: 2; }
+  .layer { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .layer .fix { text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bit.new { animation: glow 2.4s ease-in-out 1; }
+  @keyframes glow { 0% { box-shadow: 0 0 0 0 var(--new); } 40% { box-shadow: 0 0 0 4px var(--new-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">STREAM · kernel creation</div>
+    <h1>A small fixed reader reads the kernel into being</h1>
+    <p class="muted">The kernel is not a program you install. It is a short list of entries, segment 0. A tiny program, the seed, reads them in order, and each entry it reads lets it read more. When it reaches the seal, what it has built is the kernel, and with it the seed can read any log.</p>
+    <div class="formula" aria-label="Kernel equals fold of apply over seed and segment 0; then state equals fold of step under the kernel over the log">
+      <span class="box"><b>K</b> = fold(apply, <b>seed</b>, segment 0)</span>
+      <span class="then">then</span>
+      <span class="box">S = fold(step<sub>K</sub>, S₀, <b>log</b>)</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-flow">
+    <h2 id="h-flow">Four moments</h2>
+    <div class="pipeline">
+      <div class="stage"><span class="tag">Before</span><h3>The seed</h3><p>A small fixed program. It can read nothing yet but segment 0.</p></div>
+      <div class="stage"><span class="tag">During</span><h3>Reading segment 0</h3><p>Entry by entry it adds names, phases, positions and rules to its state K.</p></div>
+      <div class="stage key"><span class="tag">After</span><h3>Seed + K = the reader</h3><p>At the seal, K is complete. Its identity is the seal's hash.</p></div>
+      <div class="stage"><span class="tag">Use</span><h3>Reading logs</h3><p>Any log that names this kernel's hash is read with the full reader.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-split">
+    <h2 id="h-split">What is fixed, and what unfolds</h2>
+    <div class="split">
+      <div class="card fixed">
+        <span class="eyebrow" style="color:var(--ink)">The seed · fixed forever</span>
+        <ol>
+          <li>What an entry is: a type of six answers, plus named fields</li>
+          <li>The ordering rule: a distinction is used only after the act it depends on</li>
+          <li>One plain text spelling, so there is something to read</li>
+          <li>One hash function</li>
+          <li>A small check evaluator: equal, and, not, count, every, first</li>
+        </ol>
+        <p class="muted" style="font-size:.88rem">No verb names, no codebook, no rules about authority.</p>
+      </div>
+      <div class="card data">
+        <span class="eyebrow">Segment 0 · data, stored by hash</span>
+        <ul>
+          <li>The names of the four phases and all 32 positions</li>
+          <li>The fields every entry may carry</li>
+          <li>The rules: genesis first, re-entry only after a seal, authority, packs, canonical form</li>
+          <li>Other spellings, such as a binary head, declared as options</li>
+          <li>The seal whose hash is the kernel's identity</li>
+        </ul>
+        <p class="muted" style="font-size:.88rem">A new kernel is a new segment 0, read by the same seed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-chain">
+    <h2 id="h-chain">The chain of distinctions</h2>
+    <p class="muted">Each step adds one distinction, and needs the step before it to have something to act on. The type byte records the answers. Read across a row to see which bit the step makes available.</p>
+    <div class="legend">
+      <span class="bitkey">bits: p p · F · M · R R · D · x</span>
+      <span><span class="bit new"></span>made available by this step</span>
+      <span><span class="bit on"></span>available already</span>
+      <span><span class="bit"></span>not yet</span>
+    </div>
+    <div class="chain">
+      <div class="step">
+        <span class="n">1</span>
+        <div class="what"><b>in · a boundary</b><span>Inside versus outside. Every other relation is about a boundary.</span></div>
+        <div class="act">OPEN <em>0x00, the zero byte</em></div>
+        <div class="bits" aria-label="No bits set"><span class="bit">p</span><span class="bit">p</span><span class="bit">F</span><span class="bit">M</span><span class="bit">R</span><span class="bit">R</span><span class="bit">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <div class="what"><b>is · things inside</b><span>An inside with nothing told apart is no inside. Genesis names the log and its root.</span></div>
+        <div class="act">CREATE <em>0x04</em></div>
+        <div class="bits" aria-label="Relation bits begin"><span class="bit">p</span><span class="bit">p</span><span class="bit">F</span><span class="bit">M</span><span class="bit new">R</span><span class="bit new">R</span><span class="bit">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div class="what"><b>may · to · crossing</b><span>A boundary carries a rule about who may cross, and something to cross. Both need named things.</span></div>
+        <div class="act">GRANT <em>0x08</em> · BIND <em>0x0C</em></div>
+        <div class="bits" aria-label="All four relations available"><span class="bit">p</span><span class="bit">p</span><span class="bit">F</span><span class="bit">M</span><span class="bit new">R</span><span class="bit new">R</span><span class="bit">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">4</span>
+        <div class="what"><b>direction · crossing back</b><span>Close what was opened, supersede what was said, withdraw what was given, answer what arrived.</span></div>
+        <div class="act">COMMIT · AMEND · REVOKE · ACK <em>0x02–0x0E</em></div>
+        <div class="bits" aria-label="Direction bit available"><span class="bit">p</span><span class="bit">p</span><span class="bit">F</span><span class="bit">M</span><span class="bit on">R</span><span class="bit on">R</span><span class="bit new">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">5</span>
+        <div class="what"><b>phase · sequence</b><span>Repeated boundaries leave a between. Begin, end, instant, and sample: looking without crossing.</span></div>
+        <div class="act">( ) * <em>time shapes</em></div>
+        <div class="bits" aria-label="Phase bits available"><span class="bit new">p</span><span class="bit new">p</span><span class="bit">F</span><span class="bit">M</span><span class="bit on">R</span><span class="bit on">R</span><span class="bit on">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">6</span>
+        <div class="what"><b>possible · what isn't yet</b><span>Plans, claims, offers and estimates need facts and sequence to be about.</span></div>
+        <div class="act">ATTEST · SCHEDULE · OFFER</div>
+        <div class="bits" aria-label="Fact or possible bit available"><span class="bit on">p</span><span class="bit on">p</span><span class="bit">F</span><span class="bit new">M</span><span class="bit on">R</span><span class="bit on">R</span><span class="bit on">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">7</span>
+        <div class="what"><b>world · beyond the log</b><span>The same relations applied to the work: places, states, energy, money.</span></div>
+        <div class="act">ENTER · BECOME · SEND</div>
+        <div class="bits" aria-label="Frame or world bit available"><span class="bit on">p</span><span class="bit on">p</span><span class="bit new">F</span><span class="bit on">M</span><span class="bit on">R</span><span class="bit on">R</span><span class="bit on">D</span><span class="bit">x</span></div>
+      </div>
+      <div class="step">
+        <span class="n">8</span>
+        <div class="what"><b>profile · local words</b><span>Dialects declared in packs: R:ACT( is ENTER( underneath.</span></div>
+        <div class="act">a profile byte follows</div>
+        <div class="bits" aria-label="Profile bit available"><span class="bit on">p</span><span class="bit on">p</span><span class="bit on">F</span><span class="bit on">M</span><span class="bit on">R</span><span class="bit on">R</span><span class="bit on">D</span><span class="bit new">x</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-seg">
+    <h2 id="h-seg">How the reader grows while reading segment 0</h2>
+    <p class="muted">Segment 0 uses only OPEN, CREATE and COMMIT, whose meanings follow from the bits alone. Nothing it needs comes later in the list.</p>
+    <div class="seg-wrap">
+      <table class="seg">
+        <thead><tr><th>Entry</th><th>What it says</th><th>The reader can now</th></tr></thead>
+        <tbody>
+          <tr><td class="code">00 kernel</td><td>Open the kernel's boundary</td><td>Recognise a kernel and read plain fields</td></tr>
+          <tr><td class="code">04 phase:…</td><td>Name the four phases</td><td>Tell instant, begin, end and sample apart by name</td></tr>
+          <tr><td class="code">04 position:…</td><td>Name all 32 positions</td><td>Print any type as a word, such as OPEN or SEND</td></tr>
+          <tr><td class="code">04 field:…</td><td>Declare the fields entries carry</td><td>Read every field the kernel uses</td></tr>
+          <tr><td class="code">04 rule:…</td><td>Genesis first, re-entry only after a seal, authority, packs</td><td>Judge whether an entry is valid</td></tr>
+          <tr><td class="code">04 spelling:…</td><td>Optional binary spellings</td><td>Read the same entries written compactly</td></tr>
+          <tr class="seal"><td class="code">02 kernel</td><td>Seal: count and hash of everything above</td><td>Prove it read exactly these entries, and name itself by that hash</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-layers">
+    <h2 id="h-layers">Three layers, one of them free</h2>
+    <div class="layers">
+      <div class="layer l1"><b>Logic</b><span>The distinctions and the order they unfold in. This is the kernel.</span><span class="fix">fixed</span></div>
+      <div class="layer l2"><b>Shape</b><span>An entry is a type, named fields and a position in the log. No bytes yet.</span><span class="fix">fixed</span></div>
+      <div class="layer l3"><b>Spelling</b><span>Text lines, run form, a 40-bit binary head, a BitPads fork. Any spelling that decodes to the same entries.</span><span class="fix">free</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-checks">
+    <h2 id="h-checks">How we know it worked</h2>
+    <div class="checks">
+      <div class="card"><h3>It accepts itself</h3><p>The finished reader reads segment 0 again under every rule it now holds. A kernel that would refuse its own description is rejected.</p></div>
+      <div class="card"><h3>It agrees with today's kernel</h3><p>It must judge the six conformance logs exactly as their EXPECTED file says.</p></div>
+      <div class="card"><h3>The genesis hole closes</h3><p>A log must start with 0x00, and 0x00 may follow only a seal (0x02). A missing or second genesis is refused by the ordering rule itself.</p></div>
+    </div>
+  </section>
+
+  <footer>A design proposal from the STREAM kernel work, November 2026. Not yet built: the next step is a seed reader that unfolds a real segment 0 and passes the conformance logs.</footer>
+</div>
+
+</body></html>

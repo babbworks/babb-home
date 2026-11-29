@@ -1,0 +1,39 @@
+flowchart LR
+  classDef code fill:#e3ecff,stroke:#2741c4,color:#111
+  classDef data fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef note fill:#fff8dc,stroke:#c9a227,stroke-dasharray:4 3,color:#333
+  classDef id fill:#f1e8fb,stroke:#7a3fc2,color:#111
+
+  E["Entry at address 1:18<br/>ACT ending (agent tool call)"]:::data
+
+  subgraph TY["Type"]
+    direction TB
+    POS["position 0x60 = 1100000<br/>world · substance · fact · self · in · into<br/>ZAKO label: ACT"]:::code
+    PHS["phase: end"]:::code
+  end
+
+  subgraph MF["Main fact"]
+    direction TB
+    M1["relation in · out of"]:::code
+    M2["subject: agent:claude-07 (identity)"]:::id
+    M3["object: run k83.t1 (identity)"]:::id
+  end
+
+  subgraph AF["Attached facts (each its own modality)"]
+    direction TB
+    A1["to · subject host pool · object task-83<br/>kind xs · measure 24.5"]:::data
+    A2["to · subject host pool · object task-83<br/>kind J · measure ~343 (estimate)"]:::data
+    A3["may · subject host:build-01 · kind record<br/>(who wrote it)"]:::data
+    A4["in · measure ps 6<br/>(position in the recorder's stream)"]:::data
+  end
+
+  E --> TY
+  E --> MF
+  E --> AF
+
+  N1["Role decides encoding:<br/>subject/object = address · kind = code ·<br/>measure = as the kind declares"]:::note
+  N2["Flows post to the Books directly:<br/>no special 'implied posting' rule"]:::note
+  N3["Same line today: ~160 bytes of JSON.<br/>As facts: ~15 bytes binary"]:::note
+  N1 -.- MF
+  N2 -.- A1
+  N3 -.- E

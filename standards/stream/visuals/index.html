@@ -1,0 +1,16 @@
+---
+layout: catalog-section
+title: Stream visuals
+catalog_id: stream
+catalog_section: visuals
+---
+<link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
+<div class="stream-visual-page stream-visual-index">
+  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Visuals</h1><p>Diagrams, interface studies, and interactive explorations.</p></div></header>
+  {% assign groups = site.data.stream_visuals | group_by: 'group' %}
+  {% for group in groups %}
+    <section class="stream-visual-group"><h2>{{ group.name | escape }}</h2><div class="stream-visual-list">
+      {% for visual in group.items %}<a href="{{ '/standards/stream/visuals/' | append: visual.id | append: '/' | relative_url }}"><span>{{ visual.title | escape }}</span><span aria-hidden="true">↗</span><small>{{ visual.status | escape }}</small></a>{% endfor %}
+    </div></section>
+  {% endfor %}
+</div>

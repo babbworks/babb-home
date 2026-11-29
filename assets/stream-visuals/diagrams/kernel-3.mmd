@@ -1,0 +1,41 @@
+flowchart LR
+  classDef code fill:#e3ecff,stroke:#2741c4,color:#111
+  classDef data fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef note fill:#fff8dc,stroke:#c9a227,stroke-dasharray:4 3,color:#333
+  classDef id fill:#f1e8fb,stroke:#7a3fc2,color:#111
+
+  subgraph SD["Seed"]
+    direction TB
+    S1["head layout (40 bits)"]:::code
+    S2["meaning of type bits<br/>phase·2 F M R·2 D x"]:::code
+    S3["3 starting fields: id kind text"]:::code
+    S4["ordering rule"]:::code
+    S5["SHA-256 + small evaluator"]:::code
+  end
+  subgraph SG0["Segment 0 (data, stored by hash)"]
+    direction TB
+    Z0["00 OPEN kernel"]:::data
+    Z1["04 CREATE field:… (declare fields)"]:::data
+    Z2["04 CREATE phase:… · position:… ×32"]:::data
+    Z3["04 CREATE rule:…<br/>first type is 00 · 00 only after 02"]:::data
+    Z4["04 CREATE spelling:… (optional)"]:::data
+    Z5["02 COMMIT seal<br/>count + hash"]:::data
+    Z0 --> Z1 --> Z2 --> Z3 --> Z4 --> Z5
+  end
+  K["K: tables of fields, names,<br/>positions, rules"]:::code
+  KID["seal hash = kernel identity"]:::id
+  RD["Seed + K = full reader"]:::code
+  LG["Logs naming this kernel"]:::data
+  SD -->|reads| Z0
+  Z5 --> KID
+  SG0 -->|builds| K
+  K --> RD -->|reads| LG
+
+  N1["Genesis = byte 0x00: every question at its default.<br/>Bootstrap verbs = even bytes 0x00–0x0E"]:::note
+  N2["Each bit usable only after the act it depends on:<br/>reverse after forward · phases after clock · world after rules"]:::note
+  N3["Genesis hole closed by construction:<br/>0x00 may only follow 0x02"]:::note
+  N4["Later split: logic + shape fixed, spelling free.<br/>The 40-bit head became optional"]:::note
+  N1 -.- Z0
+  N2 -.- S4
+  N3 -.- Z3
+  N4 -.- S1

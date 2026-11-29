@@ -1,0 +1,18 @@
+---
+layout: catalog-section
+---
+{% assign visual = site.data.stream_visuals | where: 'id', page.visual_id | first %}
+<link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
+<div class="stream-visual-page">
+  <header class="stream-visual-heading">
+    <div><a class="stream-visual-back" href="{{ '/standards/stream/visuals/' | relative_url }}">← All visuals</a><p>{{ visual.group | escape }}</p><h1>{{ visual.title | escape }}</h1><p>{{ visual.status | escape }}</p></div>
+    {% if visual.source %}<a class="stream-visual-source" href="{{ visual.source | escape }}">View source ↗</a>{% else %}<span class="stream-visual-source">{{ visual.source_label | escape }}</span>{% endif %}
+  </header>
+  {% if visual.type == 'diagram' %}
+    <div class="stream-visual-stage" data-diagram-url="{{ '/assets/stream-visuals/' | append: visual.file | relative_url }}"><p data-diagram-status role="status">Loading diagram…</p><div class="stream-visual-diagram" data-diagram></div><noscript>JavaScript is required to render this diagram. <a href="{{ visual.source | escape }}">View the source</a>.</noscript></div>
+    <script src="{{ '/assets/mermaid/mermaid.min.js' | relative_url }}" defer></script>
+  {% else %}
+    <iframe class="stream-visual-embed" title="{{ visual.title | escape }}" src="{{ '/assets/stream-visuals/' | append: visual.file | relative_url }}" sandbox="allow-scripts allow-same-origin" loading="eager"></iframe>
+  {% endif %}
+</div>
+<script src="{{ '/assets/js/stream-visuals.js' | relative_url }}" defer></script>

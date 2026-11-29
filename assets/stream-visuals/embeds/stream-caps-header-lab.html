@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>STREAM Caps Header Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#eef0ec; --surface:#ffffff; --surface2:#f6f7f3; --ink:#171a17; --muted:#5c665c;
+        --line:#d4d9d0; --line-strong:#aeb8ab;
+        --accent:#b33a12; --accent-ink:#ffffff; --accent-soft:#fdeee7;
+        --teal:#14594f; --teal-soft:#e2efec;
+        --amber:#8a5a00; --amber-soft:#fdf3d7;
+        --red:#9f1d1d; --red-soft:#fdecec;
+        --green:#1d6b35; --green-soft:#e6f4e9;
+        --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans:"IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+        --radius:10px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#111311; --surface:#1a1d1a; --surface2:#222622; --ink:#ecefec; --muted:#a7b0a5;
+          --line:#333833; --line-strong:#4a534a;
+          --accent:#ff7847; --accent-ink:#1a100b; --accent-soft:#3a2117;
+          --teal:#5ec2b2; --teal-soft:#17302c;
+          --amber:#f2c14e; --amber-soft:#332a12;
+          --red:#ff8a8a; --red-soft:#3a1a1a;
+          --green:#7ed492; --green-soft:#17301e;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      button{cursor:pointer}
+      a{color:var(--teal);text-underline-offset:3px}
+      .wrap{max-width:1140px;margin:0 auto;padding:28px 18px 56px}
+      /* intro */
+      .kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+      h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:.98;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;max-width:14ch}
+      .lede{font-size:1.08rem;color:var(--muted);max-width:68ch;margin:0 0 18px}
+      .lede strong{color:var(--ink)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+      .chip{font-family:var(--mono);font-size:.76rem;font-weight:600;padding:7px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
+      .chip.hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+      .chip.teal{background:var(--teal-soft);color:var(--teal);border-color:transparent}
+      /* sections */
+      section.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:22px}
+      section.panel > h2{font-size:1.55rem;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+      .sec-num{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:8px}
+      .sub{color:var(--muted);max-width:72ch;margin:0 0 18px}
+      h3{font-size:1.05rem;margin:22px 0 8px}
+      p{margin:0 0 12px}
+      .small{font-size:.9rem;color:var(--muted)}
+      .mono{font-family:var(--mono)}
+      /* budget table */
+      .table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+      table{width:100%;border-collapse:collapse;font-size:.95rem}
+      th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+      th{background:var(--surface2);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+      tr:last-child td{border-bottom:none}
+      td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+      @media(max-width:680px){
+        table{font-size:.82rem}
+        th,td{padding:9px 8px}
+        td.num,th.num{white-space:normal}
+        th{font-size:.68rem}
+      }
+      .bar-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+      .bar-label{font-family:var(--mono);font-size:.8rem;width:118px;flex:none}
+      .bar-track{flex:1;height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+      .bar-fill{height:100%;background:var(--teal)}
+      .bar-fill.acc{background:var(--accent)}
+      .bar-fill.grey{background:var(--line-strong)}
+      .bar-val{font-family:var(--mono);font-size:.82rem;width:64px;text-align:right;flex:none}
+      .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+      @media(max-width:760px){.fact-grid{grid-template-columns:1fr}}
+      .fact-box{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--surface2)}
+      .fact-box h4{margin:0 0 10px;font-size:.95rem}
+      .fact-list{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:.86rem}
+      .fact-list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+      .fact-list li:last-child{border-bottom:none}
+      .fact-list li.total{font-weight:700;border-top:2px solid var(--line-strong);border-bottom:none;margin-top:4px;padding-top:8px}
+      .verdict{border-radius:var(--radius);padding:16px;margin-top:16px}
+      .verdict.pass{background:var(--green-soft);border:1px solid var(--green)}
+      .verdict.fail{background:var(--red-soft);border:1px solid var(--red)}
+      .verdict strong{display:block;margin-bottom:4px}
+      .note-box{background:var(--amber-soft);border:1px solid var(--amber);border-radius:var(--radius);padding:14px 16px;margin-top:16px;font-size:.94rem}
+      .note-box strong{color:var(--amber)}
+      @media(prefers-color-scheme:dark){.note-box strong{color:var(--amber)}}
+      /* caps demo */
+      .mode-toggle{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+      .mode-btn{font-family:var(--sans);font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);min-height:44px}
+      .mode-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .legend{border:1px solid var(--line);background:var(--surface2);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
+      .legend p{margin:0}
+      .legend .ex{font-family:var(--mono);font-size:1.05rem;letter-spacing:.08em;margin-top:8px}
+      .log-list{display:flex;flex-direction:column;gap:8px}
+      .log-row{display:grid;grid-template-columns:86px 132px 1fr;gap:14px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-family:var(--sans);color:var(--ink)}
+      .log-row:hover{border-color:var(--line-strong)}
+      .log-row.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+      @media(max-width:680px){.log-row{grid-template-columns:1fr;gap:6px}.log-row .hdr{font-size:1.7rem !important}}
+      .log-time{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+      .log-row .hdr{font-family:var(--mono);font-size:1.45rem;font-weight:700;letter-spacing:.12em;line-height:1}
+      .hdr .cap{color:var(--accent)}
+      .hdr .low{color:var(--ink);opacity:.62}
+      .log-desc{font-size:.92rem;line-height:1.4}
+      .log-desc strong{display:block;font-size:.95rem}
+      .log-desc span{color:var(--muted)}
+      .reading{margin-top:16px;background:var(--teal-soft);border:1px solid var(--teal);border-radius:var(--radius);padding:16px}
+      .reading .r-label{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:6px}
+      .reading p{margin:0;font-size:1rem}
+      .reading .r-hdr{font-family:var(--mono);font-weight:700;letter-spacing:.1em}
+      /* encoder */
+      .enc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+      @media(max-width:860px){.enc-grid{grid-template-columns:1fr}}
+      .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media(max-width:480px){.field-grid{grid-template-columns:1fr}}
+      .field label{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:600}
+      .field select,.field input{width:100%;padding:9px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:.95rem;min-height:44px}
+      .field .hint{font-size:.78rem;color:var(--muted);margin-top:4px;font-family:var(--sans);text-transform:none;letter-spacing:0}
+      .output-box{background:var(--ink);color:var(--bg);border-radius:12px;padding:20px}
+      @media(prefers-color-scheme:dark){.output-box{background:#000;border:1px solid var(--line-strong);color:#fff}}
+      .output-box .o-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+      .big-header{font-family:var(--mono);font-size:clamp(2rem,7vw,3.2rem);font-weight:700;letter-spacing:.06em;line-height:1.05;word-break:break-all;margin:0 0 10px}
+      .output-meta{font-family:var(--mono);font-size:.84rem;opacity:.85;line-height:1.7;word-break:break-all}
+      .output-meta b{opacity:1}
+      .bits-break{font-family:var(--mono);font-size:.8rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:14px;line-height:1.8;word-break:break-all}
+      .decode-box{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:18px;background:var(--surface2)}
+      .decode-box input{width:100%;font-family:var(--mono);font-size:1.25rem;letter-spacing:.08em;padding:12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);min-height:52px}
+      .decoded-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-family:var(--mono);font-size:.86rem;margin-top:12px}
+      @media(max-width:560px){.decoded-grid{grid-template-columns:1fr}}
+      .decoded-grid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
+      .status-pill{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:5px 9px;border-radius:999px;margin-top:10px}
+      .status-pill.ok{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+      .status-pill.bad{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+      .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+      @media(max-width:860px){.presets{grid-template-columns:1fr}}
+      .preset{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--surface)}
+      .preset h4{margin:0 0 4px;font-size:.98rem}
+      .preset p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+      .preset .cmp{font-family:var(--mono);font-size:.84rem;line-height:1.9;word-break:break-all}
+      .preset .cmp b{font-size:1rem}
+      .preset button{margin-top:12px;width:100%;padding:10px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;min-height:44px}
+      /* self test */
+      .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+      @media(max-width:760px){.test-grid{grid-template-columns:1fr}}
+      .test-card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--surface2)}
+      .test-card .t-num{font-family:var(--mono);font-size:1.7rem;font-weight:700;line-height:1}
+      .test-card .t-label{font-size:.88rem;color:var(--muted);margin-top:6px}
+      .btn{padding:11px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;font-family:var(--sans);min-height:44px}
+      .btn.secondary{background:var(--surface);color:var(--ink)}
+      .corrupt{font-family:var(--mono);font-size:.9rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:14px;line-height:1.9;word-break:break-all;margin-top:12px}
+      .corrupt .diff-char{color:var(--red);font-weight:700;text-decoration:underline}
+      /* paired alphabet section */
+      .mode-tag{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;margin-bottom:12px}
+      .mode-tag.v01{background:var(--surface2);color:var(--muted);border:1px solid var(--line-strong)}
+      .mode-tag.paired{background:var(--teal);color:#fff;border:1px solid var(--teal)}
+      @media(prefers-color-scheme:dark){.mode-tag.paired{color:#0b1512}}
+      .pair-symbols{font-family:var(--mono);font-size:.88rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:2;word-break:break-all;margin:12px 0}
+      .closeup{border:1px solid var(--teal);background:var(--teal-soft);border-radius:var(--radius);padding:16px;margin-top:16px}
+      .closeup h4{margin:0 0 8px;font-size:1rem}
+      .closeup .big-pattern{font-family:var(--mono);font-size:1.6rem;font-weight:700;letter-spacing:.14em}
+      .p-log-note{font-size:.88rem;color:var(--muted);margin-top:10px}
+      /* caveats */
+      .caveats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+      .caveats li{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--surface2)}
+      .caveats li strong{display:block;margin-bottom:4px}
+      footer{margin-top:26px;color:var(--muted);font-size:.88rem;text-align:center}
+      .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="kicker">STREAM · Working prototype · Follows Bitpack Header Draft v0.1</p>
+        <h1>Caps Header Lab</h1>
+        <p class="lede">Draft v0.1 packs a log fact into a <strong>5-character short header (30 bits)</strong> over a 64-symbol alphabet, plus a 5-character extension to 60 bits. This lab asks a different question: <strong>what happens if we take more of ASCII as usable</strong> — and what could capitalisation itself mean, if case were a designed bit instead of an accident of the alphabet? A new paired-alphabet mode (section 04) rebuilds the alphabet so case <strong>is</strong> one bit, on purpose.</p>
+        <div class="chips">
+          <span class="chip hot">Prototype — not the Rust kernel</span>
+          <span class="chip">Not Loom</span>
+          <span class="chip teal">Draft v0.1 layout unchanged by this lab</span>
+          <span class="chip teal">New: paired-alphabet mode</span>
+          <span class="chip">Fully client-side · no saved state</span>
+        </div>
+      </header>
+
+      <!-- 1 BIT BUDGET -->
+      <section class="panel" id="budget">
+        <span class="sec-num">01 — Bit budget</span>
+        <span class="mode-tag v01">Background · applies to both alphabets</span>
+        <h2>More alphabet, more bits per character</h2>
+        <p class="sub">Three alphabets, four header lengths. The 64-symbol alphabet is clean — exactly 6 bits per character, tidy boundaries. Base-95 uses every printable character and gains about half a bit per character, at the cost of arithmetic instead of bit-slicing. Full 128 ASCII gives a clean 7 bits — on paper.</p>
+
+        <div class="table-wrap" role="region" aria-label="Bit budget comparison table">
+          <table>
+            <thead>
+              <tr>
+                <th>Header length</th>
+                <th class="num">64 symbols<br>6.00 bits / char</th>
+                <th class="num">95 printable ASCII<br>≈ 6.57 bits / char</th>
+                <th class="num">128 ASCII<br>7.00 bits / char</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>4 characters</strong></td><td class="num">24 bits</td><td class="num">26.3 bits</td><td class="num">28 bits</td></tr>
+              <tr><td><strong>5 characters</strong></td><td class="num">30 bits</td><td class="num">32.8 bits</td><td class="num">35 bits</td></tr>
+              <tr><td><strong>8 characters</strong></td><td class="num">48 bits</td><td class="num">52.6 bits</td><td class="num">56 bits</td></tr>
+              <tr><td><strong>10 characters</strong></td><td class="num">60 bits</td><td class="num">65.7 bits</td><td class="num">70 bits</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:10px">Base-95 figures are log<sub>2</sub>(95) ≈ 6.5699 bits per character, multiplied out. A 5-character base-95 string can actually hold a full 32-bit value, because 95<sup>5</sup> = 7,737,809,375 &gt; 2<sup>32</sup> — the fractional bits add up across the block.</p>
+
+        <h3>Visualised — bits at 10 characters</h3>
+        <div aria-hidden="true">
+          <div class="bar-row"><span class="bar-label">64 symbols</span><div class="bar-track"><div class="bar-fill grey" style="width:85.7%"></div></div><span class="bar-val">60 bits</span></div>
+          <div class="bar-row"><span class="bar-label">95 printable</span><div class="bar-track"><div class="bar-fill" style="width:93.8%"></div></div><span class="bar-val">65.7 bits</span></div>
+          <div class="bar-row"><span class="bar-label">128 ASCII</span><div class="bar-track"><div class="bar-fill acc" style="width:100%"></div></div><span class="bar-val">70 bits</span></div>
+          <div class="bar-row"><span class="bar-label">Full fact needs</span><div class="bar-track"><div class="bar-fill acc" style="width:100%;opacity:.45"></div></div><span class="bar-val">70 bits</span></div>
+        </div>
+
+        <div class="fact-grid">
+          <div class="fact-box">
+            <h4>A full fact header — what it costs</h4>
+            <ul class="fact-list">
+              <li><span>Position</span><span>7 bits</span></li>
+              <li><span>Phase</span><span>2 bits</span></li>
+              <li><span>Modality</span><span>1 bit</span></li>
+              <li><span>Direction</span><span>1 bit</span></li>
+              <li><span>Role presence (4 roles)</span><span>4 bits</span></li>
+              <li><span>Absence kinds (4 × 3 bits)</span><span>12 bits</span></li>
+              <li><span>Time delta</span><span>16 bits</span></li>
+              <li><span>Object / kind index</span><span>12 bits</span></li>
+              <li><span>Version</span><span>3 bits</span></li>
+              <li><span>Check bits</span><span>7 bits</span></li>
+              <li><span>Change flags</span><span>5 bits</span></li>
+              <li class="total"><span>Total</span><span>70 bits</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="verdict pass" style="margin-top:0">
+              <strong>✓ At 7 bits per character: fits, exactly</strong>
+              10 characters × 7 bits = 70 bits. The full fact header above fits in 10 characters with nothing to spare — every field, including absence kinds, version and check bits.
+            </div>
+            <div class="verdict fail">
+              <strong>✗ At 6 bits per character: does not fit</strong>
+              10 characters × 6 bits = 60 bits — 10 bits short. Something has to be left out, split off, or moved to the payload. That shortfall is exactly why Draft v0.1 uses a short header plus an extension, and why absence <em>kind</em> lives only in the extended half.
+            </div>
+            <div class="verdict fail" style="background:var(--surface2);border-color:var(--line-strong)">
+              <strong>Base-95 gets close, not all the way</strong>
+              10 characters × ≈6.57 bits = ≈65.7 bits — about 4 bits short of 70. Better than 60, still not the whole fact in 10 characters.
+            </div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>The 128 figure is theoretical.</strong> Control characters 0–31, DEL (127) and space cannot go in a text log line — space is the field separator, and controls break terminals, editors and parsers. Quotes (<span class="mono">&quot;</span>) and backslash (<span class="mono">\</span>) need escaping in JSON, which would break the plain-text, fixed-width idea. So the practical alphabet is the printable subset: 95 characters at most, and fewer if you also drop characters that break shells or URLs.
+        </div>
+      </section>
+
+      <!-- 2 CAPS DEMO -->
+      <section class="panel" id="caps">
+        <span class="sec-num">02 — The centrepiece</span>
+        <span class="mode-tag v01">v0.1 exploration · caps as an idea only — not real in v0.1</span>
+        <h2>Caps as&hellip; what?</h2>
+        <p class="sub">Eight entries from a fabrication workshop — meter samples and steel transfers, the same actors and objects across most lines, only time and measure changing. Each entry has a 5-character short header. Pick a meaning for capitalisation and watch the same eight headers re-render. Then tap any line to read what its caps are saying.</p>
+        <p class="small">Header character positions, for the diff reading: <span class="mono">1 position/verb · 2 phase · 3 role set · 4 time delta · 5 object/kind</span>. Capital letters are shown in orange.</p>
+
+        <div class="mode-toggle" role="group" aria-label="Caps meaning">
+          <button type="button" class="mode-btn" data-mode="diff" aria-pressed="true">Caps as diff</button>
+          <button type="button" class="mode-btn" data-mode="presence" aria-pressed="false">Caps as presence</button>
+          <button type="button" class="mode-btn" data-mode="provenance" aria-pressed="false">Caps as provenance</button>
+          <button type="button" class="mode-btn" data-mode="shadow" aria-pressed="false">Caps as shadow header</button>
+        </div>
+
+        <div class="legend" id="caps-legend" aria-live="polite"></div>
+        <div class="log-list" id="log-list"></div>
+
+        <div class="reading" aria-live="polite">
+          <div class="r-label">Reading the selected line</div>
+          <p id="caps-reading"></p>
+        </div>
+
+        <div class="note-box">
+          <strong>Important:</strong> in the Draft v0.1 64-symbol alphabet, case is alphabet position, not a free bit — <span class="mono">A</span> and <span class="mono">a</span> are simply different symbols at different positions, the way <span class="mono">B</span> and <span class="mono">7</span> are different. So none of these four meanings exist in v0.1 today. Each one needs either a letter-based alphabet (where case really is one bit per character, bit 5 in ASCII) or a separate home for the caps channel. This lab is exploring the idea — it is not claiming v0.1 already does it.
+        </div>
+      </section>
+
+      <!-- 3 BASE-95 ENCODER -->
+      <section class="panel" id="encoder">
+        <span class="sec-num">03 — Base-95 encoder</span>
+        <span class="mode-tag v01">Lab exploration · base-95 — neither v0.1 nor the paired alphabet</span>
+        <h2>The same fields, in printable ASCII</h2>
+        <p class="sub">A live encoder/decoder using the 95 printable ASCII characters as a base-95 number, most significant character first, computed with <span class="mono">BigInt</span>. A counting note the lab had to learn the hard way: codes 33–126 (<span class="mono">!</span> to <span class="mono">~</span>) are only <em>94</em> characters — the 95 printable characters are codes 32–126, space included. So space is a digit here too, assigned the highest digit value (94) so headers seldom begin with it; where a space digit appears inside a header it is displayed as <span class="mono">␣</span>. The short fields are exactly Draft v0.1's: position 7, phase 2, modality 1, direction 1, role presence 4, estimate 1, change 1, time delta 12, extended-follows 1 — 30 bits of field, carried in a 32-bit value space and shown as 5 base-95 characters. With the extension, the absence kinds (3 bits per role), object/kind index (12 bits) and check bits (6-bit XOR fold) bring the total to 60 bits, shown as 10 characters.</p>
+
+        <div class="enc-grid">
+          <div>
+            <h3 style="margin-top:0">Short-header fields</h3>
+            <div class="field-grid">
+              <div class="field"><label for="f-pos">Position · 7 bits (0–127)</label><input id="f-pos" type="number" min="0" max="127" value="44"></div>
+              <div class="field"><label for="f-phase">Phase · 2 bits</label><select id="f-phase"><option value="0">0 — instant</option><option value="1">1 — begin (</option><option value="2" selected>2 — end )</option><option value="3">3 — sample *</option></select></div>
+              <div class="field"><label for="f-mod">Modality · 1 bit</label><select id="f-mod"><option value="0" selected>0 — asserted</option><option value="1">1 — other modality</option></select></div>
+              <div class="field"><label for="f-dir">Direction · 1 bit</label><select id="f-dir"><option value="0">0 — inbound / to</option><option value="1" selected>1 — outbound / from</option></select></div>
+              <div class="field"><label for="f-est">Estimate · 1 bit</label><select id="f-est"><option value="0" selected>0 — exact</option><option value="1">1 — estimate (~)</option></select></div>
+              <div class="field"><label for="f-change">Change · 1 bit</label><select id="f-change"><option value="0">0 — continuation</option><option value="1" selected>1 — context changed</option></select></div>
+              <div class="field"><label for="f-time">Time delta · 12 bits (0–4095 s)</label><input id="f-time" type="number" min="0" max="4095" value="47"></div>
+              <div class="field"><label for="f-ext">Extended follows · 1 bit</label><select id="f-ext"><option value="0" selected>0 — short only (5 chars)</option><option value="1">1 — extended (10 chars)</option></select></div>
+            </div>
+
+            <h3>Role presence · 4 bits</h3>
+            <div class="field-grid">
+              <div class="field"><label for="rp-0">Role 1 — Actor</label><select id="rp-0"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+              <div class="field"><label for="rp-1">Role 2 — Counterparty</label><select id="rp-1"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+              <div class="field"><label for="rp-2">Role 3 — Object</label><select id="rp-2"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+              <div class="field"><label for="rp-3">Role 4 — Measure</label><select id="rp-3"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+            </div>
+
+            <div id="ext-controls">
+              <h3>Extended fields <span class="small">(used when extended follows = 1)</span></h3>
+              <div class="field-grid">
+                <div class="field"><label for="ak-0">Absence kind — Actor · 3 bits</label><select id="ak-0"></select></div>
+                <div class="field"><label for="ak-1">Absence kind — Counterparty · 3 bits</label><select id="ak-1"></select></div>
+                <div class="field"><label for="ak-2">Absence kind — Object · 3 bits</label><select id="ak-2"></select></div>
+                <div class="field"><label for="ak-3">Absence kind — Measure · 3 bits</label><select id="ak-3"></select></div>
+                <div class="field"><label for="f-obj">Object / kind index · 12 bits</label><input id="f-obj" type="number" min="0" max="4095" value="212"></div>
+                <div class="field"><label>Check bits · 6 bits</label><input id="f-check" type="text" readonly value="—" aria-label="Computed check bits"><div class="hint">Computed automatically as an XOR fold of the other 54 bits. Not set by hand.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="output-box">
+              <div class="o-label">Base-95 header · live</div>
+              <p class="big-header" id="enc-output">—</p>
+              <div class="output-meta" id="enc-meta"></div>
+            </div>
+            <div class="bits-break" id="enc-bits"></div>
+
+            <div class="decode-box">
+              <h3 style="margin-top:0">Decode it back</h3>
+              <p class="small">Type or paste any 5- or 10-character base-95 header (printable ASCII, <span class="mono">!</span>–<span class="mono">~</span>, plus space as digit 94 — shown as <span class="mono">␣</span> in displays). The fields below are recovered from the string alone.</p>
+              <label class="sr" for="decode-input">Header to decode</label>
+              <input id="decode-input" type="text" maxlength="10" spellcheck="false" autocomplete="off">
+              <div id="decode-status"></div>
+              <div class="decoded-grid" id="decoded-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Draft v0.1 presets, re-encoded</h3>
+        <p class="sub" style="margin-bottom:0">The three presets from the adopted draft, with their original v0.1 headers beside the base-95 form produced by the encoder above. Load any preset into the controls to inspect its fields.</p>
+        <div class="presets" id="presets"></div>
+      </section>
+
+      <!-- 4 PAIRED ALPHABET -->
+      <section class="panel" id="paired">
+        <span class="sec-num">04 — Paired alphabet</span>
+        <span class="mode-tag paired">New · paired alphabet — not Draft v0.1</span>
+        <h2>Case as a designed bit</h2>
+        <p class="sub">A second mode for the lab, built so capitalisation can actually carry meaning. Everything in this section is the paired alphabet; sections 01–03 stay as they were and are labelled v0.1 or base-95 where they belong.</p>
+
+        <h3>Why v0.1 cannot do this — and what changed</h3>
+        <div class="fact-grid">
+          <div class="fact-box">
+            <h4>In Draft v0.1, case is already spent</h4>
+            <p style="margin:0">The v0.1 alphabet is <span class="mono">A–Z a–z 0–9 -_</span>, in that order: <span class="mono">A</span> is value 0 and <span class="mono">a</span> is value 26. They are not the same character in two cases — they are two unrelated symbols that happen to look like a pair. Flipping the case of a character does not flip one bit; it adds or subtracts 26 and scrambles whatever field the character was carrying. So in v0.1 a capital cannot mean &ldquo;this field changed&rdquo;, or &ldquo;this role is present&rdquo;, or anything else separate — there is no separate bit left for it to be. Case there is alphabet position, not a free bit.</p>
+          </div>
+          <div class="fact-box">
+            <h4>In the paired alphabet, case is one bit — on purpose</h4>
+            <p style="margin:0">The alphabet is rebuilt as <strong>pairs that differ only by ASCII bit 5 (0x20)</strong> — the case bit itself. Each character is now <strong>5 bits of pair identity plus 1 bit of case</strong>: the pair says <em>which</em> symbol it is, the case bit is a separate, assignable flag riding on that symbol. Still 6 bits per character, still 30 bits in a 5-character header — no capacity is lost versus v0.1. What changed is the bookkeeping: case stopped being part of the value and became a designed bit with a named meaning per character, assigned in the layout table below.</p>
+          </div>
+        </div>
+        <div class="pair-symbols" aria-label="The paired alphabet">
+          <strong>The 31 usable pairs</strong> (first form = case bit 0, second form = case bit 1; pair number = the 5-bit identity):<br>
+          0 <span class="mono">@ / `</span> · 1–26 <span class="mono">A/a B/b C/c D/d E/e F/f G/g H/h I/i J/j K/k L/l M/m N/n O/o P/p Q/q R/r S/s T/t U/u V/v W/w X/x Y/y Z/z</span> · 27 <span class="mono">[ / {</span> · 28 <span class="mono">\ / |</span> · 29 <span class="mono">] / }</span> · 30 <span class="mono">^ / ~</span><br>
+          Pair 31 would be <span class="mono">_ / DEL</span> — <strong>excluded</strong>, because DEL is not printable, so pair 31 is reserved and never appears in a valid header. The digits <span class="mono">0–9</span> are <strong>excluded</strong> too: a digit has no uppercase form, so it cannot carry a case bit.
+        </div>
+        <p class="small">The pairing is not a trick of the table — it is ASCII itself: a pair's two forms are exactly 0x20 apart, the pair identity is the character code with bit 5 removed, and the case bit is bit 5. Any tool that can read an ASCII code can split a paired character into its 5 + 1 without a lookup table.</p>
+
+        <h3>Re-aligned header layout — paired alphabet</h3>
+        <p>The v0.1 layout packs one continuous 30-bit stream and slices it into 6-bit characters, so fields spill across character boundaries (the 7-bit position field leaks one bit into character 2, and so on). That cannot survive here: if a field straddled characters arbitrarily, a character's case bit would belong to no one field. So the paired layout is re-aligned into <strong>per-character 5-bit slots</strong>. Every field either occupies whole characters or a named bit range inside exactly one character, and <strong>each character's case bit is assigned to exactly one named flag</strong> — the five one-bit fields of v0.1 (extended-follows, estimate, change, modality, direction) no longer sit in the data stream at all; they <em>are</em> the case bits of characters 1–5.</p>
+        <div class="table-wrap" role="region" aria-label="Paired alphabet header layout table">
+          <table>
+            <thead><tr><th>Character</th><th>5-bit value field</th><th>Case-bit meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td>Position bits 0–4 (low 5 of 7)</td><td><strong>Extended-follows</strong> — second form = a 5-character extension follows</td></tr>
+              <tr><td><strong>2</strong></td><td>Time delta bits 0–4 (low 5 of 12)</td><td><strong>Estimate</strong> — second form = the entry's value is an estimate</td></tr>
+              <tr><td><strong>3</strong></td><td>Time delta bits 5–9 (middle 5 of 12)</td><td><strong>Change</strong> — second form = context changed on this line</td></tr>
+              <tr><td><strong>4</strong></td><td>Role presence bits 0–3 (actor, counterparty, object, measure), with time-delta bit 10 in the top bit</td><td><strong>Modality</strong> — first form = asserted, second form = other modality</td></tr>
+              <tr><td><strong>5</strong></td><td>Phase bits 0–1, position bits 5–6 (bits 2–3), time-delta bit 11 in the top bit</td><td><strong>Direction</strong> — first form = inbound / to, second form = outbound / from</td></tr>
+              <tr><td><strong>6</strong> <span class="small">(ext)</span></td><td>Object / kind index bits 0–4</td><td><strong>Check bit 0</strong></td></tr>
+              <tr><td><strong>7</strong> <span class="small">(ext)</span></td><td>Object / kind index bits 5–9</td><td><strong>Check bit 1</strong></td></tr>
+              <tr><td><strong>8</strong> <span class="small">(ext)</span></td><td>Object bits 10–11 (bits 0–1) + absence kind, actor (bits 2–4)</td><td><strong>Check bit 2</strong></td></tr>
+              <tr><td><strong>9</strong> <span class="small">(ext)</span></td><td>Absence kind, counterparty (bits 0–2) + absence kind, object, bits 0–1 (bits 3–4)</td><td><strong>Check bit 3</strong></td></tr>
+              <tr><td><strong>10</strong> <span class="small">(ext)</span></td><td>Absence kind, object, bit 2 (bit 0) + absence kind, measure (bits 1–3) + check bit 5 (top bit)</td><td><strong>Check bit 4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Where the layout had to change to fit the 5+1 alignment — said plainly</h3>
+        <ul>
+          <li><strong>No continuous bit stream.</strong> v0.1 slices one 30-bit stream into 6-bit characters; the paired layout packs each character separately as 5 + 1. Same field sizes throughout — position 7, phase 2, role presence 4, time delta 12, object index 12, absence kinds 12, check 6 — but gathered differently.</li>
+          <li><strong>Position and time delta are no longer contiguous.</strong> Their high bits would not fit beside the other fields, so they ride in the spare top bits of characters 4 and 5 (time bits 10–11, position bits 5–6 sit with phase in character 5). A decoder gathers those fields from more than one character. That scattering is the price of the alignment, and it is documented in the table rather than hidden.</li>
+          <li><strong>The five one-bit fields moved house.</strong> Extended-follows, estimate, change, modality and direction are carried entirely by case. Set a flag and the character's letter stays the same — only its form flips.</li>
+          <li><strong>The check bits are split.</strong> The extension offers only five case slots, so check bits 0–4 live in the case of characters 6–10 and check bit 5 lives in character 10's top data bit. The check itself is unchanged in spirit: a 6-bit XOR fold of the other 54 bits — which now include the short header's case flags, so flipping any character's case breaks the fold and the header is rejected (the self-test in section 05 proves this).</li>
+          <li><strong>Pair 31 is a hole.</strong> A 5-bit chunk can name 32 values but only 31 pairs exist, so a chunk value of 31 has no paired encoding. The encoder below flags that combination instead of emitting the excluded <span class="mono">_</span>, and the decoder rejects any header containing it.</li>
+        </ul>
+
+        <h3>Live paired-alphabet encoder / decoder</h3>
+        <p class="sub" style="margin-bottom:14px">Every v0.1 short-header field has a control, and every case-bit flag has its own control — changing a flag flips only the form of its character; the letter (the pair identity) does not move. The extension fields and the computed check bits work as in the layout table above.</p>
+        <div class="enc-grid">
+          <div>
+            <h3 style="margin-top:0">Value fields · 5 bits per character</h3>
+            <div class="field-grid">
+              <div class="field"><label for="pf-pos">Position · 7 bits (0–127)</label><input id="pf-pos" type="number" min="0" max="127" value="44"><div class="hint">Split: low 5 in char 1, high 2 in char 5.</div></div>
+              <div class="field"><label for="pf-phase">Phase · 2 bits (char 5)</label><select id="pf-phase"><option value="0">0 — instant</option><option value="1">1 — begin (</option><option value="2" selected>2 — end )</option><option value="3">3 — sample *</option></select></div>
+              <div class="field"><label for="pf-time">Time delta · 12 bits (0–4095 s)</label><input id="pf-time" type="number" min="0" max="4095" value="47"><div class="hint">Chars 2–3, plus bits 10–11 in chars 4–5.</div></div>
+            </div>
+            <h3>Role presence · 4 bits (char 4)</h3>
+            <div class="field-grid">
+              <div class="field"><label for="prp-0">Role 1 — Actor</label><select id="prp-0"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+              <div class="field"><label for="prp-1">Role 2 — Counterparty</label><select id="prp-1"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+              <div class="field"><label for="prp-2">Role 3 — Object</label><select id="prp-2"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+              <div class="field"><label for="prp-3">Role 4 — Measure</label><select id="prp-3"><option value="1" selected>Present</option><option value="0">Absent</option></select></div>
+            </div>
+            <h3>Case-bit flags · 1 bit each, carried by case</h3>
+            <div class="field-grid">
+              <div class="field"><label for="pflag-ext">Char 1 case — Extended-follows</label><select id="pflag-ext"><option value="0" selected>0 — first form (short only)</option><option value="1">1 — second form (extended, 10 chars)</option></select></div>
+              <div class="field"><label for="pflag-est">Char 2 case — Estimate</label><select id="pflag-est"><option value="0" selected>0 — first form (exact)</option><option value="1">1 — second form (estimate)</option></select></div>
+              <div class="field"><label for="pflag-change">Char 3 case — Change</label><select id="pflag-change"><option value="0">0 — first form (continuation)</option><option value="1" selected>1 — second form (context changed)</option></select></div>
+              <div class="field"><label for="pflag-mod">Char 4 case — Modality</label><select id="pflag-mod"><option value="0" selected>0 — first form (asserted)</option><option value="1">1 — second form (other modality)</option></select></div>
+              <div class="field"><label for="pflag-dir">Char 5 case — Direction</label><select id="pflag-dir"><option value="0">0 — first form (inbound / to)</option><option value="1" selected>1 — second form (outbound / from)</option></select></div>
+            </div>
+            <div id="p-ext-controls">
+              <h3>Extended fields <span class="small">(used when char 1 case = extended)</span></h3>
+              <div class="field-grid">
+                <div class="field"><label for="pak-0">Absence kind — Actor · 3 bits</label><select id="pak-0"></select></div>
+                <div class="field"><label for="pak-1">Absence kind — Counterparty · 3 bits</label><select id="pak-1"></select></div>
+                <div class="field"><label for="pak-2">Absence kind — Object · 3 bits</label><select id="pak-2"></select></div>
+                <div class="field"><label for="pak-3">Absence kind — Measure · 3 bits</label><select id="pak-3"></select></div>
+                <div class="field"><label for="pf-obj">Object / kind index · 12 bits</label><input id="pf-obj" type="number" min="0" max="4095" value="212"><div class="hint">Expressed in 5-bit pair values across chars 6–8 — this alphabet has no digits.</div></div>
+                <div class="field"><label>Check bits · 6 bits</label><input id="pf-check" type="text" readonly value="—" aria-label="Computed paired check bits"><div class="hint">Computed as an XOR fold of the other 54 bits. Bits 0–4 ride in the case of chars 6–10; bit 5 in char 10's top data bit. Not set by hand.</div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="output-box">
+              <div class="o-label">Paired-alphabet header · live</div>
+              <p class="big-header" id="p-enc-output">—</p>
+              <div class="output-meta" id="p-enc-meta"></div>
+            </div>
+            <div class="bits-break" id="p-enc-bits"></div>
+            <div class="decode-box">
+              <h3 style="margin-top:0">Decode it back</h3>
+              <p class="small">Type or paste any 5- or 10-character paired header. Only the 62 paired symbols are valid — digits, space and <span class="mono">_</span> are rejected, and an extended header whose case was flipped will fail its check bits.</p>
+              <label class="sr" for="p-decode-input">Paired header to decode</label>
+              <input id="p-decode-input" type="text" maxlength="10" spellcheck="false" autocomplete="off">
+              <div id="p-decode-status"></div>
+              <div class="decoded-grid" id="p-decoded-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>The three Draft v0.1 presets, in the paired alphabet</h3>
+        <p class="sub" style="margin-bottom:0">The same field values as the adopted presets, encoded both ways, side by side. Same fields, same bit totals — different alphabet, and in the paired column the case of every character is a flag you can read off the layout table. Load any preset into the paired controls to inspect it.</p>
+        <div class="presets" id="p-presets"></div>
+
+        <h3>The four caps meanings — now actually working</h3>
+        <p class="sub" style="margin-bottom:0">The same eight workshop entries as section 02, with the same letter skeletons — but here the skeletons are pair identities, so flipping a character's case changes <em>only</em> its case bit and leaves its 5-bit value untouched. That is what section 02 could only pretend at. In this demo the case channel is assigned to the meaning you pick below (a different assignment from the encoder layout's flags — the paired alphabet makes either possible, because the bits are real and independent; a draft picks one assignment and sticks to it). Tap any line to read its caps.</p>
+        <div class="mode-toggle" role="group" aria-label="Paired caps meaning">
+          <button type="button" class="mode-btn p-mode-btn" data-pmode="diff" aria-pressed="true">Caps as diff</button>
+          <button type="button" class="mode-btn p-mode-btn" data-pmode="presence" aria-pressed="false">Caps as presence</button>
+          <button type="button" class="mode-btn p-mode-btn" data-pmode="provenance" aria-pressed="false">Caps as provenance</button>
+          <button type="button" class="mode-btn p-mode-btn" data-pmode="shadow" aria-pressed="false">Caps as shadow header</button>
+        </div>
+        <div class="legend" id="p-caps-legend" aria-live="polite"></div>
+        <div class="log-list" id="p-log-list"></div>
+        <div class="reading" aria-live="polite">
+          <div class="r-label">Reading the selected line · paired alphabet</div>
+          <p id="p-caps-reading"></p>
+        </div>
+
+        <div class="closeup">
+          <h4>Diff close-up — what changes the pattern, and what doesn't</h4>
+          <p>Line 1 → line 2 is the same sample, same phase, same roles, same object — <strong>only the time delta moved</strong>. In the paired alphabet the line-2 header is <span class="big-pattern">smpLq</span>: four characters stay in their first form because their fields stayed the same, and exactly one — character 4, the time delta — flips to its second form. Compare line 4, where a new kind of entry starts and every field changes: <span class="big-pattern">ACTTR</span>, all five in second form. And a line where nothing in the header changed would be all first-form — a pure continuation you can spot without decoding anything. In v0.1 none of this could be shown honestly, because flipping a character's case there would have changed its value, not just its form.</p>
+        </div>
+        <p class="p-log-note">A note on forms: for letter pairs the two forms are upper and lower case. For the five symbol pairs (<span class="mono">@/`</span>, <span class="mono">[/{</span>, <span class="mono">\/|</span>, <span class="mono">]/}</span>, <span class="mono">^/~</span>) &ldquo;case&rdquo; means the second ASCII form — same bit, less familiar shape. Headers built mostly from letters read as caps; headers that land on symbol pairs read as form flips.</p>
+      </section>
+
+      <!-- 5 SELF TEST -->
+      <section class="panel" id="selftest">
+        <span class="sec-num">05 — Self-test</span>
+        <span class="mode-tag v01">Base-95 (v0.1 fields) above · paired alphabet below</span>
+        <h2>Does it round-trip?</h2>
+        <p class="sub">Run on load, and again whenever you press the button. Random headers are encoded and decoded and every field is compared. The corruption test takes one extended header, changes a single character, and checks that the check bits reject it. The paired-alphabet tests below do the same for the new mode, plus the test v0.1 could never run: flip one character's <em>case</em> — same letter, other form — and the check bits must reject the header. Results are shown as they come out — a failure would be shown as a failure.</p>
+        <button type="button" class="btn" id="run-tests">Run self-test again</button>
+        <span class="small" id="test-when" style="margin-left:10px"></span>
+        <div class="test-grid">
+          <div class="test-card"><div class="t-num" id="t-short">—</div><div class="t-label">Short headers (5 chars) round-tripped</div><div class="t-label" id="t-short-detail"></div></div>
+          <div class="test-card"><div class="t-num" id="t-ext">—</div><div class="t-label">Extended headers (10 chars) round-tripped</div><div class="t-label" id="t-ext-detail"></div></div>
+          <div class="test-card"><div class="t-num" id="t-corrupt">—</div><div class="t-label">One-character corruption</div><div class="t-label" id="t-corrupt-detail"></div></div>
+        </div>
+        <div class="corrupt" id="corrupt-detail">Running…</div>
+
+        <h3>Paired alphabet — self-test</h3>
+        <p class="sub" style="margin-bottom:0">Random paired headers, generated field by field and round-tripped through the paired encoder and decoder in section 04. A generated combination whose 5-bit chunk would be 31 — the reserved <span class="mono">_/DEL</span> pair — has no paired encoding; those draws are skipped and counted openly below, never silently counted as passes.</p>
+        <div class="test-grid">
+          <div class="test-card"><div class="t-num" id="pt-short">—</div><div class="t-label">Paired short headers (5 chars) round-tripped</div><div class="t-label" id="pt-short-detail"></div></div>
+          <div class="test-card"><div class="t-num" id="pt-ext">—</div><div class="t-label">Paired extended headers (10 chars) round-tripped</div><div class="t-label" id="pt-ext-detail"></div></div>
+          <div class="test-card"><div class="t-num" id="pt-flip">—</div><div class="t-label">Case-flip corruption (one character, case only)</div><div class="t-label" id="pt-flip-detail"></div></div>
+        </div>
+        <div class="corrupt" id="p-corrupt-detail">Running…</div>
+        <p class="small" id="pt-skip" style="margin-top:10px"></p>
+      </section>
+
+      <!-- 5 CAVEATS -->
+      <section class="panel" id="caveats">
+        <span class="sec-num">06 — Caveats, in plain words</span>
+        <h2>What could bite</h2>
+        <ul class="caveats">
+          <li><strong>Case is fragile.</strong> Some systems fold case without asking — filesystems, email headers, some databases and search indexes treat <span class="mono">A</span> and <span class="mono">a</span> as the same. And a human retyping a header from a screen will get the letters right and the case wrong, because case is the hardest part to copy by eye.</li>
+          <li><strong>So a case-carrying log must be case-sensitive end to end.</strong> Every tool that touches the line — storage, transport, search, display — has to preserve case exactly, and the check bits must be able to catch a case flip, or a flipped capital silently becomes a different meaning.</li>
+          <li><strong>The full-128 figure is theoretical.</strong> Control characters, DEL and space cannot live in a text log line, and quotes and backslash need escaping in JSON. The printable 95 are the practical ceiling, not 128.</li>
+          <li><strong>This lab is a prototype.</strong> It is not the Rust kernel and it is not Loom. Nothing here is wired into STREAM itself; it exists so the caps and base-95 ideas can be tried, broken and argued with.</li>
+          <li><strong>Draft v0.1 is unchanged.</strong> The adopted 5+5 layout, its 64-symbol alphabet and its bit tables stay exactly as adopted. Anything this lab suggests would be a future draft, decided separately — not a quiet edit to v0.1.</li>
+          <li><strong>The paired alphabet has no digits.</strong> Digits have no uppercase form, so they are excluded — which means object/kind indexes and time deltas cannot be written as decimal-looking characters and must be expressed in the 5-bit pair values, exactly as the paired layout table in section 04 does. A paired header never looks like a number, and tools must not expect one.</li>
+          <li><strong>Case remains fragile — the paired alphabet does not fix that.</strong> Making case a designed bit makes it <em>meaningful</em>, not <em>sturdy</em>: systems that fold case (filesystems, email headers, some databases and search indexes) will silently destroy a paired header's flags and half its check bits, and a human retyping one will still get the letters right and the forms wrong. A paired-alphabet log has to be case-sensitive end to end, and its check bits — which the self-test shows do catch a single case flip — are the safety net, not a cure.</li>
+          <li><strong>Pair 31 is a permanent hole in the paired alphabet.</strong> The <span class="mono">_/DEL</span> pair is unusable, so one of the 32 five-bit values can never appear. Field combinations that would need it have no encoding in this mode; the encoder flags them rather than inventing a symbol.</li>
+        </ul>
+      </section>
+
+      <footer>STREAM Caps Header Lab · a working prototype exploring caps and wider alphabets for compact log headers · all computation happens in this page, nothing is saved.</footer>
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+      function $(id){ return document.getElementById(id); }
+      function clampNum(v,min,max){ v=parseInt(v,10); if(isNaN(v)) v=min; return Math.max(min,Math.min(max,v)); }
+
+      /* ============ CAPS DEMO ============ */
+      var FIELD_NAMES=["position / verb","phase","role set","time delta","object / kind"];
+      var ROLE_NAMES=["actor","counterparty","object","measure","recorder"];
+      var SHADOW_NAMES=["extended-follows","estimate","change","spare bit A","spare bit B"];
+      // base: lowercase skeleton header. diff/presence/shadow: 5 bits each. human: recorder provenance.
+      var ENTRIES=[
+        {time:"09:00:00", base:"smplq", title:"SAMPLE * — steel coil A", detail:"op-03 (human) · meter sample · 86.0 kg", recorder:"op-03, a human",
+         diff:[1,1,1,1,1], presence:[1,1,1,1,1], human:true,  shadow:[0,0,1,0,0]},
+        {time:"09:01:47", base:"smplq", title:"SAMPLE * — steel coil A", detail:"op-03 (human) · meter sample · 85.8 kg — only time and measure moved", recorder:"op-03, a human",
+         diff:[0,0,0,1,0], presence:[1,1,1,1,1], human:true,  shadow:[0,0,0,0,0]},
+        {time:"09:02:31", base:"smplq", title:"SAMPLE * — steel coil A", detail:"meter-01 (machine) · auto sample · 85.9 kg — recorder changed, human stepped back", recorder:"meter-01, a machine",
+         diff:[0,0,1,1,0], presence:[1,0,1,1,1], human:false, shadow:[0,0,1,0,0]},
+        {time:"09:04:10", base:"acttr", title:"ACT ) — steel transfer", detail:"op-03 (human) · bench-03 → store · 18 kg", recorder:"op-03, a human",
+         diff:[1,1,1,1,1], presence:[1,1,1,1,1], human:true,  shadow:[1,0,1,0,0]},
+        {time:"09:05:55", base:"acttr", title:"ACT ) — steel transfer", detail:"op-03 (human) · bench-03 → store · 12 kg — same transfer again, only time and measure moved", recorder:"op-03, a human",
+         diff:[0,0,0,1,0], presence:[1,1,1,1,1], human:true,  shadow:[0,0,0,0,0]},
+        {time:"09:07:20", base:"attnd", title:"ATTEND ( — lathe-01 check begins", detail:"claude-07 (agent) · begins inspection · measure not yet taken — unknown", recorder:"claude-07, an agent",
+         diff:[1,1,1,1,1], presence:[1,1,1,0,1], human:false, shadow:[1,1,0,0,0]},
+        {time:"09:08:58", base:"smplq", title:"SAMPLE * — steel coil A", detail:"meter-01 (machine) · auto sample · 84.7 kg", recorder:"meter-01, a machine",
+         diff:[1,1,1,1,1], presence:[1,0,1,1,1], human:false, shadow:[0,0,1,0,0]},
+        {time:"09:10:12", base:"failx", title:"FAIL * — sample rejected", detail:"actor withheld · sample failed, no measure recorded", recorder:"meter-01, a machine",
+         diff:[1,0,1,1,0], presence:[0,1,1,0,1], human:false, shadow:[1,0,1,0,0]}
+      ];
+      var MODES={
+        diff:{legend:"<strong>Caps as diff.</strong> A character is <strong>capitalised exactly when its field changed</strong> since the previous line, and lowercase when it stayed the same. The caps pattern <em>is</em> a visual diff: scan the column and you can see where the story moves and where it just ticks on.",
+              ex:"Example: line 2 differs from line 1 only in its time delta, so only character 4 is capital."},
+        presence:{legend:"<strong>Caps as presence.</strong> <strong>Capital means the role is present</strong> on this line; <strong>lowercase means it is absent — withdrawn</strong> — for that role. Characters read across as actor, counterparty, object, measure, recorder. The shape of the header shows the pattern of holes at a glance.",
+              ex:"Example: line 8 starts lowercase — the actor is withheld on that line, present everywhere else."},
+        provenance:{legend:"<strong>Caps as provenance.</strong> <strong>Capital means recorded by a human; lowercase means recorded by a machine or an agent.</strong> The whole header takes one case, so provenance is visible from across the room — and a view could filter &ldquo;human-recorded only&rdquo; by scanning for capitals.",
+              ex:"Example: lines 1, 2, 4 and 5 are all-capital (op-03, a human); the meter and agent lines are all-lowercase."},
+        shadow:{legend:"<strong>Caps as shadow header.</strong> Ignore the letters and read <strong>only the five case bits</strong>, one per character: <span class='mono'>1 extended-follows · 2 estimate · 3 change · 4 spare · 5 spare</span>. The two spare bits are labelled as spare — unassigned, held for a future draft. It is a five-bit summary hiding inside the header, readable without decoding anything.",
+              ex:"Example: line 6 reads 11000 — an extended header follows, and this line is an estimate / unknown."}
+      };
+      var capsMode="diff", selectedLine=1; // line 2 — the clean diff example
+
+      function bitsFor(entry, mode){
+        if(mode==="diff") return entry.diff;
+        if(mode==="presence") return entry.presence;
+        if(mode==="shadow") return entry.shadow;
+        // provenance: whole header one case
+        var b=entry.human?1:0; return [b,b,b,b,b];
+      }
+      function renderHeader(entry, mode){
+        var bits=bitsFor(entry,mode), out="";
+        for(var i=0;i<5;i++){
+          var ch=entry.base.charAt(i);
+          if(bits[i]) out+='<span class="cap">'+ch.toUpperCase()+'</span>';
+          else out+='<span class="low">'+ch+'</span>';
+        }
+        return out;
+      }
+      function plainHeader(entry, mode){
+        var bits=bitsFor(entry,mode), out="";
+        for(var i=0;i<5;i++){ var ch=entry.base.charAt(i); out+= bits[i]? ch.toUpperCase(): ch; }
+        return out;
+      }
+      function listNames(names, bits, want){
+        var r=[]; for(var i=0;i<names.length;i++) if(!!bits[i]===want) r.push(names[i]);
+        return r;
+      }
+      function readingFor(idx, mode){
+        var e=ENTRIES[idx], hdr=plainHeader(e,mode), head='<span class="r-hdr">'+hdr+'</span> — line '+(idx+1)+' ('+e.time+'): ';
+        if(mode==="diff"){
+          if(idx===0) return head+"first line of the log — every character is capital because there is no previous line; everything is new.";
+          var changed=listNames(FIELD_NAMES,e.diff,true), same=listNames(FIELD_NAMES,e.diff,false);
+          if(changed.length===0) return head+"no capitals at all — nothing in the header changed since the previous line; this is a pure continuation.";
+          if(changed.length===5) return head+"all five characters are capital — every header field changed since the previous line; a new kind of entry starts here.";
+          return head+"only <strong>"+changed.join(", ")+"</strong> changed since the previous line — capital where it changed, lowercase where it stayed the same ("+same.join(", ")+"). The caps are the diff.";
+        }
+        if(mode==="presence"){
+          var present=listNames(ROLE_NAMES,e.presence,true), absent=listNames(ROLE_NAMES,e.presence,false);
+          if(absent.length===0) return head+"all capitals — every role is present on this line: "+present.join(", ")+". Nothing is withdrawn.";
+          return head+"lowercase marks what is withdrawn here — <strong>"+absent.join(", ")+"</strong> absent; "+present.join(", ")+" present. You can see the hole without reading the payload.";
+        }
+        if(mode==="provenance"){
+          return head+(e.human
+            ? "all capitals — this line was recorded by a <strong>human</strong> ("+e.recorder+")."
+            : "all lowercase — this line was recorded by a <strong>machine or agent</strong> ("+e.recorder+"), not a human.");
+        }
+        // shadow
+        var bits=e.shadow, set=listNames(SHADOW_NAMES,bits,true), unset=listNames(SHADOW_NAMES,bits,false);
+        var bitStr=bits.join("");
+        return head+"the case bits alone read <strong>"+bitStr+"</strong> — set: "+(set.length?set.join(", "):"none")+"; clear: "+(unset.length?unset.join(", "):"none")+". The last two bits are spare, labelled as such, and carry nothing yet.";
+      }
+      function renderCaps(){
+        $("caps-legend").innerHTML="<p>"+MODES[capsMode].legend+"</p><p class='ex'>"+MODES[capsMode].ex+"</p>";
+        var list=$("log-list"); list.innerHTML="";
+        ENTRIES.forEach(function(e,idx){
+          var btn=document.createElement("button");
+          btn.type="button";
+          btn.className="log-row"+(idx===selectedLine?" selected":"");
+          btn.setAttribute("aria-pressed", idx===selectedLine?"true":"false");
+          btn.innerHTML='<span class="log-time">'+e.time+'<br>line '+(idx+1)+'</span><span class="hdr">'+renderHeader(e,capsMode)+'</span><span class="log-desc"><strong>'+e.title+'</strong><span>'+e.detail+'</span></span>';
+          btn.addEventListener("click",function(){ selectedLine=idx; renderCaps(); });
+          list.appendChild(btn);
+        });
+        $("caps-reading").innerHTML=readingFor(selectedLine,capsMode);
+      }
+      var modeBtns=document.querySelectorAll(".mode-btn");
+      modeBtns.forEach(function(b){
+        b.addEventListener("click",function(){
+          capsMode=b.getAttribute("data-mode");
+          modeBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+          renderCaps();
+        });
+      });
+      renderCaps();
+
+      /* ============ BASE-95 CODEC ============ */
+      var ABSENCE=["0 — present","1 — not-yet","2 — unknown","3 — withheld","4 — not-applicable","5 — refused","6 — ambiguous","7 — reserved"];
+      var ABSENCE_SHORT=["present","not-yet","unknown","withheld","not-applicable","refused","ambiguous","reserved"];
+      for(var a=0;a<4;a++){
+        var sel=$("ak-"+a);
+        ABSENCE.forEach(function(label,v){ var o=document.createElement("option"); o.value=v; o.textContent=label; sel.appendChild(o); });
+        sel.value="0";
+      }
+      function xorFold(v){ // v: BigInt -> 0..63
+        var r=0n; while(v>0n){ r ^= (v & 63n); v >>= 6n; } return Number(r);
+      }
+      function packShort(f){
+        return ((f.pos<<23)|(f.phase<<21)|(f.mod<<20)|(f.dir<<19)|(f.roles<<15)|(f.est<<14)|(f.change<<13)|(f.time<<1)|f.ext) >>> 0;
+      }
+      function unpackShort(v){
+        return { pos:(v>>>23)&127, phase:(v>>>21)&3, mod:(v>>>20)&1, dir:(v>>>19)&1,
+                 roles:(v>>>15)&15, est:(v>>>14)&1, change:(v>>>13)&1, time:(v>>>1)&4095, ext:v&1 };
+      }
+      // Returns {str, check, full} ; check only meaningful when ext=1
+      function encodeHeader(f){
+        var short=packShort(f);
+        if(!f.ext){ return { str: encodeB95(BigInt(short),5), check:null, value:BigInt(short) }; }
+        var absencePacked=((f.absence[0]<<9)|(f.absence[1]<<6)|(f.absence[2]<<3)|f.absence[3]) & 4095;
+        var data54=(BigInt(short)<<24n)|(BigInt(absencePacked)<<12n)|BigInt(f.obj & 4095);
+        var check=xorFold(data54);
+        var full=(data54<<6n)|BigInt(check);
+        return { str: encodeB95(full,10), check:check, value:full };
+      }
+      // The 95 printable ASCII characters are codes 32-126. Digit values 0-93 map
+      // to codes 33-126 (! to ~); digit value 94 maps to space (32), so a space
+      // digit is rare and seldom leads a header. (Codes 33-126 alone are only 94
+      // symbols — an earlier version of this lab encoded digit 94 as DEL (127),
+      // which its own decoder rejected; the self-test below caught it.)
+      function charForDigit(d){ return d===94 ? " " : String.fromCharCode(33+d); }
+      function digitForChar(ch){
+        var c=ch.charCodeAt(0);
+        if(c===32) return 94;
+        if(c>=33&&c<=126) return c-33;
+        throw new Error("character at this position is outside printable ASCII 32–126");
+      }
+      function visStr(s){ return s.replace(/ /g,"␣"); }
+      function encodeB95(value, len){
+        var out="", v=value;
+        for(var i=0;i<len;i++){ var d=Number(v % 95n); out=charForDigit(d)+out; v=v/95n; }
+        if(v!==0n) throw new Error("value does not fit in "+len+" base-95 characters");
+        return out;
+      }
+      function decodeB95(str){
+        var v=0n;
+        for(var i=0;i<str.length;i++){
+          var d;
+          try{ d=digitForChar(str.charAt(i)); }catch(err){ throw new Error("character at position "+(i+1)+" is outside printable ASCII 32–126"); }
+          v=v*95n+BigInt(d);
+        }
+        return v;
+      }
+      // Decode a 5- or 10-char header. Returns {ok, fields, checkOk, error}
+      function decodeHeader(str){
+        if(str.length!==5 && str.length!==10) return {ok:false, error:"Header must be 5 or 10 characters long — got "+str.length+"."};
+        var v;
+        try{ v=decodeB95(str); }catch(err){ return {ok:false, error:err.message}; }
+        if(str.length===5){
+          if(v>0xFFFFFFFFn) return {ok:false, error:"Value exceeds the 32-bit short-header space."};
+          var f=unpackShort(Number(v));
+          if(f.ext) return {ok:false, error:"This 5-character header has its extended-follows bit set — it needs its 5 extension characters (10 in total).", fields:f};
+          f.absence=null; f.obj=null;
+          return {ok:true, fields:f, checkOk:null};
+        }
+        // 10 chars
+        var storedCheck=Number(v & 63n);
+        var data54=v>>6n;
+        var calcCheck=xorFold(data54);
+        var shortVal=Number(data54>>24n);
+        var f2=unpackShort(shortVal);
+        var absencePacked=Number((data54>>12n)&4095n);
+        f2.absence=[(absencePacked>>9)&7,(absencePacked>>6)&7,(absencePacked>>3)&7,absencePacked&7];
+        f2.obj=Number(data54 & 4095n);
+        f2.check=storedCheck;
+        if(!f2.ext) return {ok:false, error:"This 10-character header has extended-follows = 0 — a short header should be 5 characters.", fields:f2, checkOk:storedCheck===calcCheck};
+        if(storedCheck!==calcCheck) return {ok:false, error:"Check bits reject this header: stored check is "+storedCheck+", but the other 54 bits fold to "+calcCheck+". A character has changed — possibly a case flip or a retyping slip.", fields:f2, checkOk:false};
+        return {ok:true, fields:f2, checkOk:true};
+      }
+      function fieldsEqual(a,b){
+        if(a.pos!==b.pos||a.phase!==b.phase||a.mod!==b.mod||a.dir!==b.dir||a.roles!==b.roles||a.est!==b.est||a.change!==b.change||a.time!==b.time||a.ext!==b.ext) return false;
+        if(a.ext){
+          if(a.obj!==b.obj) return false;
+          for(var i=0;i<4;i++) if(a.absence[i]!==b.absence[i]) return false;
+        }
+        return true;
+      }
+
+      /* --- encoder UI --- */
+      function readControls(){
+        var roles=0;
+        for(var i=0;i<4;i++) roles |= (parseInt($("rp-"+i).value,10)<<(3-i));
+        var absence=[];
+        for(var j=0;j<4;j++) absence.push(parseInt($("ak-"+j).value,10));
+        return {
+          pos:clampNum($("f-pos").value,0,127),
+          phase:parseInt($("f-phase").value,10),
+          mod:parseInt($("f-mod").value,10),
+          dir:parseInt($("f-dir").value,10),
+          roles:roles, est:parseInt($("f-est").value,10),
+          change:parseInt($("f-change").value,10),
+          time:clampNum($("f-time").value,0,4095),
+          ext:parseInt($("f-ext").value,10),
+          absence:absence,
+          obj:clampNum($("f-obj").value,0,4095)
+        };
+      }
+      function setControls(f){
+        $("f-pos").value=f.pos; $("f-phase").value=f.phase; $("f-mod").value=f.mod; $("f-dir").value=f.dir;
+        $("f-est").value=f.est; $("f-change").value=f.change; $("f-time").value=f.time; $("f-ext").value=f.ext;
+        for(var i=0;i<4;i++) $("rp-"+i).value=(f.roles>>(3-i))&1;
+        if(f.absence) for(var j=0;j<4;j++) $("ak-"+j).value=f.absence[j];
+        if(typeof f.obj==="number") $("f-obj").value=f.obj;
+        refreshEncoder();
+      }
+      function bin(v,n){ var s=v.toString(2); while(s.length<n) s="0"+s; return s; }
+      function refreshEncoder(){
+        var f=readControls();
+        var enc=encodeHeader(f);
+        $("enc-output").textContent=visStr(enc.str);
+        $("f-check").value= f.ext? (enc.check+"  ("+bin(enc.check,6)+")") : "— (extended only)";
+        $("ext-controls").style.opacity=f.ext? "1":"0.45";
+        var meta="Length: <b>"+enc.str.length+" characters</b> · Value: <b>"+enc.value.toString()+"</b> · Hex: <b>0x"+enc.value.toString(16).toUpperCase()+"</b><br>"+
+                 "Alphabet: printable ASCII 32–126 (␣ = a literal space, digit 94) · most significant character first";
+        if(f.ext) meta+="<br>Check bits: <b>"+enc.check+"</b> (XOR fold of the other 54 bits)";
+        $("enc-meta").innerHTML=meta;
+        var absencePacked=((f.absence[0]<<9)|(f.absence[1]<<6)|(f.absence[2]<<3)|f.absence[3]);
+        var bits="position "+bin(f.pos,7)+" · phase "+bin(f.phase,2)+" · modality "+f.mod+" · direction "+f.dir+
+                 " · roles "+bin(f.roles,4)+" · est "+f.est+" · change "+f.change+" · time "+bin(f.time,12)+" · ext "+f.ext;
+        if(f.ext) bits+="<br>absence "+bin(absencePacked,12)+" ("+f.absence.map(function(x){return ABSENCE_SHORT[x];}).join(", ")+") · object "+bin(f.obj,12)+" · check "+bin(enc.check,6);
+        $("enc-bits").innerHTML="<strong>Bit layout</strong><br>"+bits;
+        // sync decode box
+        var di=$("decode-input");
+        if(document.activeElement!==di){ di.value=enc.str; }
+        runDecode();
+      }
+      function phaseLabel(p){ return ["instant","begin (","end )","sample *"][p]; }
+      function runDecode(){
+        var str=$("decode-input").value; // no trim: a leading/trailing space is a valid digit (94) here
+        var grid=$("decoded-grid"), status=$("decode-status");
+        grid.innerHTML="";
+        if(!str){ status.innerHTML=""; return; }
+        var res=decodeHeader(str);
+        if(!res.ok && !res.fields){
+          status.innerHTML='<span class="status-pill bad">✗ Cannot decode</span>';
+          grid.innerHTML='<div><span>Error</span><span style="text-align:right;max-width:60%">'+res.error+'</span></div>';
+          return;
+        }
+        var f=res.fields;
+        var rows=[
+          ["Position", f.pos], ["Phase", f.phase+" — "+phaseLabel(f.phase)],
+          ["Modality", f.mod], ["Direction", f.dir],
+          ["Role presence", bin(f.roles,4)+"  ("+[(f.roles>>3)&1,(f.roles>>2)&1,(f.roles>>1)&1,f.roles&1].join(", ")+")"],
+          ["Estimate", f.est], ["Change", f.change],
+          ["Time delta", f.time+" s"], ["Extended follows", f.ext]
+        ];
+        if(f.absence){
+          rows.push(["Absence — actor", f.absence[0]+" — "+ABSENCE_SHORT[f.absence[0]]]);
+          rows.push(["Absence — counterparty", f.absence[1]+" — "+ABSENCE_SHORT[f.absence[1]]]);
+          rows.push(["Absence — object", f.absence[2]+" — "+ABSENCE_SHORT[f.absence[2]]]);
+          rows.push(["Absence — measure", f.absence[3]+" — "+ABSENCE_SHORT[f.absence[3]]]);
+          rows.push(["Object / kind index", f.obj]);
+          rows.push(["Check bits (stored)", f.check]);
+        }
+        rows.forEach(function(r){ var d=document.createElement("div"); d.innerHTML="<span>"+r[0]+"</span><span>"+r[1]+"</span>"; grid.appendChild(d); });
+        if(res.ok) status.innerHTML='<span class="status-pill ok">✓ Decoded'+(res.checkOk===true?" · check bits pass":"")+'</span>';
+        else status.innerHTML='<span class="status-pill bad">✗ Rejected</span><p class="small" style="margin-top:8px">'+res.error+'</p>';
+      }
+      ["f-pos","f-phase","f-mod","f-dir","f-est","f-change","f-time","f-ext","f-obj","rp-0","rp-1","rp-2","rp-3","ak-0","ak-1","ak-2","ak-3"].forEach(function(id){
+        $(id).addEventListener("input",refreshEncoder);
+        $(id).addEventListener("change",refreshEncoder);
+      });
+      $("decode-input").addEventListener("input",runDecode);
+
+      /* --- presets --- */
+      var PRESETS=[
+        {name:"ACT — end, steel transfer", v01:"QToB4",
+         desc:"A steel transfer ends. All four roles present, context changed, 47 s after the previous line. Short header only.",
+         fields:{pos:44,phase:2,mod:0,dir:1,roles:15,est:0,change:1,time:47,ext:0,absence:[0,0,0,0],obj:212}},
+        {name:"ATTEND — begin, measure unknown", v01:"UpgALACAHT",
+         desc:"An inspection begins. The measure role is absent and its absence kind is unknown — not withheld, not refused, simply not known yet.",
+         fields:{pos:18,phase:1,mod:0,dir:0,roles:14,est:0,change:1,time:203,ext:1,absence:[0,0,0,2],obj:312}},
+        {name:"FAIL — sample, actor withheld", v01:"I5wlhYAADe",
+         desc:"A sample fails. The actor role is absent and its absence kind is withheld — known to someone, not shared in the log.",
+         fields:{pos:71,phase:3,mod:0,dir:0,roles:7,est:0,change:1,time:112,ext:1,absence:[3,0,0,0],obj:98}}
+      ];
+      var presetsEl=$("presets");
+      PRESETS.forEach(function(p){
+        var enc=encodeHeader(p.fields);
+        var card=document.createElement("div"); card.className="preset";
+        card.innerHTML="<h4>"+p.name+"</h4><p>"+p.desc+"</p>"+
+          '<div class="cmp">Draft v0.1<br><b>'+p.v01+'</b><br>Base-95 (this lab)<br><b></b></div>';
+        card.querySelectorAll("b")[1].textContent=visStr(enc.str);
+        var btn=document.createElement("button"); btn.type="button"; btn.textContent="Load into encoder";
+        btn.addEventListener("click",function(){ setControls(JSON.parse(JSON.stringify(p.fields))); $("encoder").scrollIntoView({behavior:"smooth",block:"start"}); });
+        card.appendChild(btn);
+        presetsEl.appendChild(card);
+      });
+      refreshEncoder();
+
+      /* ============ SELF TEST ============ */
+      function rnd(n){ return Math.floor(Math.random()*n); }
+      function randomFields(ext){
+        var absence=[]; for(var i=0;i<4;i++) absence.push(rnd(8));
+        return {pos:rnd(128),phase:rnd(4),mod:rnd(2),dir:rnd(2),roles:rnd(16),est:rnd(2),change:rnd(2),time:rnd(4096),ext:ext?1:0,absence:absence,obj:rnd(4096)};
+      }
+      function runTests(){
+        var N=500, shortPass=0, shortFail=0, extPass=0, extFail=0, i, f, enc, dec;
+        for(i=0;i<N;i++){
+          f=randomFields(false); enc=encodeHeader(f); dec=decodeHeader(enc.str);
+          if(dec.ok && fieldsEqual(f,dec.fields) && enc.str.length===5) shortPass++; else shortFail++;
+        }
+        for(i=0;i<N;i++){
+          f=randomFields(true); enc=encodeHeader(f); dec=decodeHeader(enc.str);
+          if(dec.ok && dec.checkOk && fieldsEqual(f,dec.fields) && enc.str.length===10) extPass++; else extFail++;
+        }
+        // Corruption: pick an extended header whose check is not 63 and whose last
+        // digit is not 94, then bump the last digit by one. That adds exactly 1 to
+        // the stored check value and touches nothing else, so a correct decoder
+        // must reject it.
+        var cf=null, cEnc=null, guard=0;
+        while(guard++<500){
+          var cand=randomFields(true); var e2=encodeHeader(cand);
+          if(e2.check<63 && digitForChar(e2.str.charAt(9))<94){ cf=cand; cEnc=e2; break; }
+        }
+        var corruptInfo="", corruptRejected=false, corruptStr="";
+        if(cEnc){
+          var lastDigit=digitForChar(cEnc.str.charAt(9));
+          var newChar=charForDigit(lastDigit+1);
+          corruptStr=cEnc.str.substring(0,9)+newChar;
+          var cDec=decodeHeader(corruptStr);
+          corruptRejected=!cDec.ok;
+          corruptInfo={orig:cEnc.str, corr:corruptStr, pos:10, from:cEnc.str.charAt(9), to:newChar, error:cDec.ok?"—":cDec.error};
+        }
+        $("t-short").textContent=shortPass+" / "+N;
+        $("t-short-detail").textContent= shortFail===0 ? "0 failures — every field recovered exactly." : shortFail+" FAILURES — see honest count above.";
+        $("t-short").style.color= shortFail===0 ? "var(--green)":"var(--red)";
+        $("t-ext").textContent=extPass+" / "+N;
+        $("t-ext-detail").textContent= extFail===0 ? "0 failures — every field, absence kind and check bit recovered exactly." : extFail+" FAILURES — see honest count above.";
+        $("t-ext").style.color= extFail===0 ? "var(--green)":"var(--red)";
+        $("t-corrupt").textContent= corruptRejected? "Rejected ✓":"NOT rejected ✗";
+        $("t-corrupt").style.color= corruptRejected? "var(--green)":"var(--red)";
+        $("t-corrupt-detail").textContent= corruptRejected? "The check bits caught a single changed character." : "The corrupted header was accepted — that is a failure, shown as one.";
+        if(corruptInfo){
+          var cd=$("corrupt-detail");
+          var esc=function(s){ return visStr(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
+          var origHtml="", corrHtml="";
+          for(var k=0;k<10;k++){
+            origHtml+=esc(corruptInfo.orig.charAt(k));
+            corrHtml+= (k===9? '<span class="diff-char">'+esc(corruptInfo.corr.charAt(k))+'</span>' : esc(corruptInfo.corr.charAt(k)));
+          }
+          cd.innerHTML="Original extended header: &nbsp;"+origHtml+"<br>One character changed (position 10, <span class='mono'>"+esc(corruptInfo.from)+"</span> → <span class='mono'>"+esc(corruptInfo.to)+"</span>): &nbsp;"+corrHtml+"<br>Decoder verdict: <strong>"+(corruptRejected?"REJECTED — "+corruptInfo.error:"ACCEPTED — FAILURE")+"</strong>";
+        }
+        $("test-when").textContent="Last run: "+new Date().toLocaleTimeString()+" · "+(shortPass+extPass)+" of "+(2*N)+" round-trips passed"+((shortFail+extFail)===0?" · zero failures.":" · "+(shortFail+extFail)+" failures.");
+      }
+      $("run-tests").addEventListener("click",runTests);
+      runTests();
+    })();
+    </script>
+    <script>
+    (function(){
+      "use strict";
+      function $(id){ return document.getElementById(id); }
+      function clampNum(v,min,max){ v=parseInt(v,10); if(isNaN(v)) v=min; return Math.max(min,Math.min(max,v)); }
+      function bin(v,n){ var s=v.toString(2); while(s.length<n) s="0"+s; return s; }
+
+      /* ============ PAIRED ALPHABET CODEC ============ */
+      // Pair identity = ASCII code with bit 5 removed; case bit = bit 5.
+      // Pair 0 = @/`, 1-26 = A/a .. Z/z, 27 = [/{, 28 = backslash/|, 29 = ]/}, 30 = ^/~.
+      // Pair 31 (_/DEL) is excluded: DEL is not printable.
+      var P_UPPER=["@","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z","[","\\","]","^"];
+      var P_LOWER=["`","a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","{","|","}","~"];
+      function pairChar(id,c){ return c? P_LOWER[id] : P_UPPER[id]; }
+      function parsePairChar(ch){
+        var i=P_UPPER.indexOf(ch); if(i>=0) return {id:i, kase:0};
+        i=P_LOWER.indexOf(ch); if(i>=0) return {id:i, kase:1};
+        return null;
+      }
+      function xorFold(v){ var r=0n; while(v>0n){ r ^= (v & 63n); v >>= 6n; } return Number(r); }
+      var P_ABSENCE=["0 — present","1 — not-yet","2 — unknown","3 — withheld","4 — not-applicable","5 — refused","6 — ambiguous","7 — reserved"];
+      var P_ABSENCE_SHORT=["present","not-yet","unknown","withheld","not-applicable","refused","ambiguous","reserved"];
+      for(var a=0;a<4;a++){
+        var sel=$("pak-"+a);
+        P_ABSENCE.forEach(function(label,v){ var o=document.createElement("option"); o.value=v; o.textContent=label; sel.appendChild(o); });
+        sel.value="0";
+      }
+      // Build the 54 checked bits (short 30 + extended data 24) as a BigInt.
+      function checkedBits54(v,c){
+        var bits=0n, i;
+        for(i=0;i<5;i++) bits=(bits<<6n)|BigInt((c[i]<<5)|v[i]);
+        bits=(bits<<5n)|BigInt(v[5]); bits=(bits<<5n)|BigInt(v[6]);
+        bits=(bits<<5n)|BigInt(v[7]); bits=(bits<<5n)|BigInt(v[8]);
+        bits=(bits<<4n)|BigInt(v[9]&15);
+        return bits;
+      }
+      // Returns {str, check, error, badChunk}
+      function encodePaired(f){
+        var v=[], c=[];
+        v[0]=f.pos & 31;
+        v[1]=f.time & 31;
+        v[2]=(f.time>>5)&31;
+        v[3]=f.roles | (((f.time>>10)&1)<<4);
+        v[4]=f.phase | (((f.pos>>5)&3)<<2) | (((f.time>>11)&1)<<4);
+        c[0]=f.ext; c[1]=f.est; c[2]=f.change; c[3]=f.mod; c[4]=f.dir;
+        var check=null, n=f.ext?10:5, i;
+        if(f.ext){
+          v[5]=f.obj & 31;
+          v[6]=(f.obj>>5)&31;
+          v[7]=((f.obj>>10)&3) | (f.absence[0]<<2);
+          v[8]=f.absence[1] | ((f.absence[2]&3)<<3);
+          v[9]=((f.absence[2]>>2)&1) | (f.absence[3]<<1);
+          check=xorFold(checkedBits54(v,c));
+          c[5]=check&1; c[6]=(check>>1)&1; c[7]=(check>>2)&1; c[8]=(check>>3)&1; c[9]=(check>>4)&1;
+          v[9]=v[9] | (((check>>5)&1)<<4);
+        }
+        for(i=0;i<n;i++){
+          if(v[i]===31) return {str:null, check:check, error:"Character "+(i+1)+" would need pair 31 — the excluded _/DEL pair. This exact field combination has no paired encoding; nudge a field so that chunk is 0–30.", badChunk:i+1};
+        }
+        var s=""; for(i=0;i<n;i++) s+=pairChar(v[i],c[i]);
+        return {str:s, check:check, error:null};
+      }
+      function decodePaired(str){
+        if(str.length!==5 && str.length!==10) return {ok:false, error:"Header must be 5 or 10 characters long — got "+str.length+"."};
+        var v=[], c=[], i, p;
+        for(i=0;i<str.length;i++){
+          p=parsePairChar(str.charAt(i));
+          if(!p) return {ok:false, error:"Character "+(i+1)+" ("+str.charAt(i)+") is not one of the 62 paired symbols — digits, space and _ have no place in this alphabet."};
+          v[i]=p.id; c[i]=p.kase;
+        }
+        var f={};
+        f.pos=v[0] | (((v[4]>>2)&3)<<5);
+        f.phase=v[4]&3;
+        f.time=v[1] | (v[2]<<5) | (((v[3]>>4)&1)<<10) | (((v[4]>>4)&1)<<11);
+        f.roles=v[3]&15;
+        f.ext=c[0]; f.est=c[1]; f.change=c[2]; f.mod=c[3]; f.dir=c[4];
+        if(str.length===5){
+          if(f.ext) return {ok:false, error:"This 5-character header's char-1 case says an extension follows — it needs its 5 extension characters (10 in total).", fields:f};
+          f.absence=null; f.obj=null;
+          return {ok:true, fields:f, checkOk:null};
+        }
+        f.obj=v[5] | (v[6]<<5) | ((v[7]&3)<<10);
+        f.absence=[(v[7]>>2)&7, v[8]&7, ((v[8]>>3)&3) | ((v[9]&1)<<2), (v[9]>>1)&7];
+        var stored=(c[5]) | (c[6]<<1) | (c[7]<<2) | (c[8]<<3) | (c[9]<<4) | (((v[9]>>4)&1)<<5);
+        var calc=xorFold(checkedBits54(v,c));
+        f.check=stored;
+        if(!f.ext) return {ok:false, error:"This 10-character header's char-1 case says short-only — a short header should be 5 characters.", fields:f, checkOk:stored===calc};
+        if(stored!==calc) return {ok:false, error:"Check bits reject this header: stored check is "+stored+", but the other 54 bits fold to "+calc+". A character has changed — a case flip alone is enough to do this, because case is half the check bits here.", fields:f, checkOk:false};
+        return {ok:true, fields:f, checkOk:true};
+      }
+      function pFieldsEqual(a,b){
+        if(a.pos!==b.pos||a.phase!==b.phase||a.mod!==b.mod||a.dir!==b.dir||a.roles!==b.roles||a.est!==b.est||a.change!==b.change||a.time!==b.time||a.ext!==b.ext) return false;
+        if(a.ext){ if(a.obj!==b.obj) return false; for(var i=0;i<4;i++) if(a.absence[i]!==b.absence[i]) return false; }
+        return true;
+      }
+
+      /* --- paired encoder UI --- */
+      function readPairedControls(){
+        var roles=0, i, absence=[];
+        for(i=0;i<4;i++) roles |= (parseInt($("prp-"+i).value,10)<<(3-i));
+        for(i=0;i<4;i++) absence.push(parseInt($("pak-"+i).value,10));
+        return {
+          pos:clampNum($("pf-pos").value,0,127),
+          phase:parseInt($("pf-phase").value,10),
+          mod:parseInt($("pflag-mod").value,10),
+          dir:parseInt($("pflag-dir").value,10),
+          roles:roles,
+          est:parseInt($("pflag-est").value,10),
+          change:parseInt($("pflag-change").value,10),
+          time:clampNum($("pf-time").value,0,4095),
+          ext:parseInt($("pflag-ext").value,10),
+          absence:absence,
+          obj:clampNum($("pf-obj").value,0,4095)
+        };
+      }
+      function setPairedControls(f){
+        $("pf-pos").value=f.pos; $("pf-phase").value=f.phase; $("pf-time").value=f.time;
+        $("pflag-ext").value=f.ext; $("pflag-est").value=f.est; $("pflag-change").value=f.change;
+        $("pflag-mod").value=f.mod; $("pflag-dir").value=f.dir;
+        for(var i=0;i<4;i++) $("prp-"+i).value=(f.roles>>(3-i))&1;
+        if(f.absence) for(var j=0;j<4;j++) $("pak-"+j).value=f.absence[j];
+        if(typeof f.obj==="number") $("pf-obj").value=f.obj;
+        refreshPaired();
+      }
+      var FLAG_NAMES=["extended-follows","estimate","change","modality","direction"];
+      function refreshPaired(){
+        var f=readPairedControls();
+        var enc=encodePaired(f);
+        $("p-ext-controls").style.opacity=f.ext? "1":"0.45";
+        if(enc.error){
+          $("p-enc-output").textContent="⚠ pair 31";
+          $("pf-check").value="—";
+          $("p-enc-meta").innerHTML="<b>Not encodable:</b> "+enc.error;
+          $("p-enc-bits").innerHTML="<strong>Bit layout</strong><br>Reserved pair 31 reached — see the note above. Every other combination of these controls encodes normally.";
+          var di0=$("p-decode-input");
+          if(document.activeElement!==di0) di0.value="";
+          runPairedDecode();
+          return;
+        }
+        $("p-enc-output").textContent=enc.str;
+        $("pf-check").value= f.ext? (enc.check+"  ("+bin(enc.check,6)+")") : "— (extended only)";
+        var meta="Length: <b>"+enc.str.length+" characters</b> · Alphabet: 31 pairs / 62 symbols · 5 bits pair identity + 1 bit case per character";
+        if(f.ext) meta+="<br>Check bits: <b>"+enc.check+"</b> — bits 0–4 in the case of chars 6–10, bit 5 in char 10's top data bit";
+        $("p-enc-meta").innerHTML=meta;
+        // per-character breakdown
+        var lines=[], i, p;
+        var valDesc=[
+          "position low "+bin(f.pos&31,5),
+          "time low "+bin(f.time&31,5),
+          "time mid "+bin((f.time>>5)&31,5),
+          "roles "+bin(f.roles,4)+" + time bit 10",
+          "phase "+bin(f.phase,2)+" + position high "+bin((f.pos>>5)&3,2)+" + time bit 11"
+        ];
+        var n=enc.str.length;
+        for(i=0;i<Math.min(5,n);i++){
+          p=parsePairChar(enc.str.charAt(i));
+          lines.push("char "+(i+1)+" <b>"+enc.str.charAt(i)+"</b> — pair "+p.id+" ("+valDesc[i]+") · case "+p.kase+" = "+FLAG_NAMES[i]);
+        }
+        if(f.ext){
+          var extDesc=["object low "+bin(f.obj&31,5),"object mid "+bin((f.obj>>5)&31,5),"object high + absence actor","absence counterparty + object","absence object/measure + check bit 5"];
+          for(i=5;i<10;i++){
+            p=parsePairChar(enc.str.charAt(i));
+            lines.push("char "+(i+1)+" <b>"+enc.str.charAt(i)+"</b> — pair "+p.id+" ("+extDesc[i-5]+") · case "+p.kase+" = check bit "+(i-5));
+          }
+        }
+        $("p-enc-bits").innerHTML="<strong>Per-character layout</strong><br>"+lines.join("<br>");
+        var di=$("p-decode-input");
+        if(document.activeElement!==di){ di.value=enc.str; }
+        runPairedDecode();
+      }
+      function phaseLabel(p){ return ["instant","begin (","end )","sample *"][p]; }
+      function runPairedDecode(){
+        var str=$("p-decode-input").value;
+        var grid=$("p-decoded-grid"), status=$("p-decode-status");
+        grid.innerHTML="";
+        if(!str){ status.innerHTML=""; return; }
+        var res=decodePaired(str);
+        if(!res.ok && !res.fields){
+          status.innerHTML='<span class="status-pill bad">✗ Cannot decode</span>';
+          grid.innerHTML='<div><span>Error</span><span style="text-align:right;max-width:60%">'+res.error+'</span></div>';
+          return;
+        }
+        var f=res.fields;
+        var rows=[
+          ["Position", f.pos], ["Phase", f.phase+" — "+phaseLabel(f.phase)],
+          ["Time delta", f.time+" s"],
+          ["Role presence", bin(f.roles,4)+"  ("+[(f.roles>>3)&1,(f.roles>>2)&1,(f.roles>>1)&1,f.roles&1].join(", ")+")"],
+          ["Case · char 1 — extended-follows", f.ext], ["Case · char 2 — estimate", f.est],
+          ["Case · char 3 — change", f.change], ["Case · char 4 — modality", f.mod],
+          ["Case · char 5 — direction", f.dir]
+        ];
+        if(f.absence){
+          rows.push(["Absence — actor", f.absence[0]+" — "+P_ABSENCE_SHORT[f.absence[0]]]);
+          rows.push(["Absence — counterparty", f.absence[1]+" — "+P_ABSENCE_SHORT[f.absence[1]]]);
+          rows.push(["Absence — object", f.absence[2]+" — "+P_ABSENCE_SHORT[f.absence[2]]]);
+          rows.push(["Absence — measure", f.absence[3]+" — "+P_ABSENCE_SHORT[f.absence[3]]]);
+          rows.push(["Object / kind index", f.obj]);
+          rows.push(["Check bits (stored)", f.check]);
+        }
+        rows.forEach(function(r){ var d=document.createElement("div"); d.innerHTML="<span>"+r[0]+"</span><span>"+r[1]+"</span>"; grid.appendChild(d); });
+        if(res.ok) status.innerHTML='<span class="status-pill ok">✓ Decoded'+(res.checkOk===true?" · check bits pass":"")+'</span>';
+        else status.innerHTML='<span class="status-pill bad">✗ Rejected</span><p class="small" style="margin-top:8px">'+res.error+'</p>';
+      }
+      ["pf-pos","pf-phase","pf-time","pf-obj","prp-0","prp-1","prp-2","prp-3","pak-0","pak-1","pak-2","pak-3","pflag-ext","pflag-est","pflag-change","pflag-mod","pflag-dir"].forEach(function(id){
+        $(id).addEventListener("input",refreshPaired);
+        $(id).addEventListener("change",refreshPaired);
+      });
+      $("p-decode-input").addEventListener("input",runPairedDecode);
+
+      /* --- paired presets --- */
+      var P_PRESETS=[
+        {name:"ACT — end, steel transfer", v01:"QToB4",
+         desc:"A steel transfer ends. All four roles present, context changed, 47 s after the previous line. Short header only.",
+         fields:{pos:44,phase:2,mod:0,dir:1,roles:15,est:0,change:1,time:47,ext:0,absence:[0,0,0,0],obj:212}},
+        {name:"ATTEND — begin, measure unknown", v01:"UpgALACAHT",
+         desc:"An inspection begins. The measure role is absent and its absence kind is unknown — not withheld, not refused, simply not known yet.",
+         fields:{pos:18,phase:1,mod:0,dir:0,roles:14,est:0,change:1,time:203,ext:1,absence:[0,0,0,2],obj:312}},
+        {name:"FAIL — sample, actor withheld", v01:"I5wlhYAADe",
+         desc:"A sample fails. The actor role is absent and its absence kind is withheld — known to someone, not shared in the log.",
+         fields:{pos:71,phase:3,mod:0,dir:0,roles:7,est:0,change:1,time:112,ext:1,absence:[3,0,0,0],obj:98}}
+      ];
+      var pPresetsEl=$("p-presets");
+      P_PRESETS.forEach(function(p){
+        var enc=encodePaired(p.fields);
+        var card=document.createElement("div"); card.className="preset";
+        card.innerHTML="<h4>"+p.name+"</h4><p>"+p.desc+"</p>"+
+          '<div class="cmp">Draft v0.1<br><b>'+p.v01+'</b><br>Paired alphabet<br><b></b></div>';
+        card.querySelectorAll("b")[1].textContent= enc.str? enc.str : "(reserved pair 31)";
+        var btn=document.createElement("button"); btn.type="button"; btn.textContent="Load into paired encoder";
+        btn.addEventListener("click",function(){ setPairedControls(JSON.parse(JSON.stringify(p.fields))); $("paired").scrollIntoView({behavior:"smooth",block:"start"}); });
+        card.appendChild(btn);
+        pPresetsEl.appendChild(card);
+      });
+      refreshPaired();
+
+      /* ============ PAIRED CAPS DEMO ============ */
+      var P_FIELD_NAMES=["position / verb","phase","role set","time delta","object / kind"];
+      var P_ROLE_NAMES=["actor","counterparty","object","measure","recorder"];
+      var P_SHADOW_NAMES=["extended-follows","estimate","change","spare bit A","spare bit B"];
+      var P_ENTRIES=[
+        {time:"09:00:00", base:"smplq", title:"SAMPLE * — steel coil A", detail:"op-03 (human) · meter sample · 86.0 kg", recorder:"op-03, a human",
+         diff:[1,1,1,1,1], presence:[1,1,1,1,1], human:true,  shadow:[0,0,1,0,0]},
+        {time:"09:01:47", base:"smplq", title:"SAMPLE * — steel coil A", detail:"op-03 (human) · meter sample · 85.8 kg — only time and measure moved", recorder:"op-03, a human",
+         diff:[0,0,0,1,0], presence:[1,1,1,1,1], human:true,  shadow:[0,0,0,0,0]},
+        {time:"09:02:31", base:"smplq", title:"SAMPLE * — steel coil A", detail:"meter-01 (machine) · auto sample · 85.9 kg — recorder changed, human stepped back", recorder:"meter-01, a machine",
+         diff:[0,0,1,1,0], presence:[1,0,1,1,1], human:false, shadow:[0,0,1,0,0]},
+        {time:"09:04:10", base:"acttr", title:"ACT ) — steel transfer", detail:"op-03 (human) · bench-03 → store · 18 kg", recorder:"op-03, a human",
+         diff:[1,1,1,1,1], presence:[1,1,1,1,1], human:true,  shadow:[1,0,1,0,0]},
+        {time:"09:05:55", base:"acttr", title:"ACT ) — steel transfer", detail:"op-03 (human) · bench-03 → store · 12 kg — same transfer again, only time and measure moved", recorder:"op-03, a human",
+         diff:[0,0,0,1,0], presence:[1,1,1,1,1], human:true,  shadow:[0,0,0,0,0]},
+        {time:"09:07:20", base:"attnd", title:"ATTEND ( — lathe-01 check begins", detail:"claude-07 (agent) · begins inspection · measure not yet taken — unknown", recorder:"claude-07, an agent",
+         diff:[1,1,1,1,1], presence:[1,1,1,0,1], human:false, shadow:[1,1,0,0,0]},
+        {time:"09:08:58", base:"smplq", title:"SAMPLE * — steel coil A", detail:"meter-01 (machine) · auto sample · 84.7 kg", recorder:"meter-01, a machine",
+         diff:[1,1,1,1,1], presence:[1,0,1,1,1], human:false, shadow:[0,0,1,0,0]},
+        {time:"09:10:12", base:"failx", title:"FAIL * — sample rejected", detail:"actor withheld · sample failed, no measure recorded", recorder:"meter-01, a machine",
+         diff:[1,0,1,1,0], presence:[0,1,1,0,1], human:false, shadow:[1,0,1,0,0]}
+      ];
+      var P_MODES={
+        diff:{legend:"<strong>Caps as diff — working.</strong> A character takes its second form <strong>exactly when its field changed</strong> since the previous line, first form when it stayed the same. Because each character here is a pair identity plus a case bit, flipping the form leaves the letter — and its 5-bit value — untouched. The pattern <em>is</em> a visual diff.",
+              ex:"Example: line 2 differs from line 1 only in its time delta, so only character 4 changes form."},
+        presence:{legend:"<strong>Caps as presence — working.</strong> <strong>Second form means the role is present</strong>; <strong>first form means it is absent — withdrawn</strong>. Characters read across as actor, counterparty, object, measure, recorder. The hole sits exactly where the presence would have been, as a letter in its other form — not a blank, not a different symbol.",
+              ex:"Example: line 8 starts in first form — the actor is withheld on that line, present everywhere else."},
+        provenance:{legend:"<strong>Caps as provenance — working.</strong> <strong>Second form throughout means recorded by a human; first form throughout means recorded by a machine or an agent.</strong> The whole header takes one form, so provenance is visible from across the room — and a view could filter &ldquo;human-recorded only&rdquo; by scanning forms, without decoding a single value.",
+              ex:"Example: lines 1, 2, 4 and 5 are all second-form (op-03, a human); the meter and agent lines are all first-form."},
+        shadow:{legend:"<strong>Caps as shadow header — working.</strong> Ignore the letters and read <strong>only the five case bits</strong>, one per character: <span class='mono'>1 extended-follows · 2 estimate · 3 change · 4 spare · 5 spare</span>. The two spare bits are labelled as spare — unassigned, held for a future draft. In the encoder layout above, this is exactly how the case channel is used: five real bits, each with a name.",
+              ex:"Example: line 6 reads 11000 — an extended header follows, and this line is an estimate / unknown."}
+      };
+      var pCapsMode="diff", pSelectedLine=1;
+      function pBitsFor(entry, mode){
+        if(mode==="diff") return entry.diff;
+        if(mode==="presence") return entry.presence;
+        if(mode==="shadow") return entry.shadow;
+        var b=entry.human?1:0; return [b,b,b,b,b];
+      }
+      function pRenderHeader(entry, mode){
+        var bits=pBitsFor(entry,mode), out="";
+        for(var i=0;i<5;i++){
+          var ch=entry.base.charAt(i);
+          if(bits[i]) out+='<span class="cap">'+ch.toUpperCase()+'</span>';
+          else out+='<span class="low">'+ch+'</span>';
+        }
+        return out;
+      }
+      function pPlainHeader(entry, mode){
+        var bits=pBitsFor(entry,mode), out="";
+        for(var i=0;i<5;i++){ var ch=entry.base.charAt(i); out+= bits[i]? ch.toUpperCase(): ch; }
+        return out;
+      }
+      function pListNames(names, bits, want){
+        var r=[]; for(var i=0;i<names.length;i++) if(!!bits[i]===want) r.push(names[i]);
+        return r;
+      }
+      function pReadingFor(idx, mode){
+        var e=P_ENTRIES[idx], hdr=pPlainHeader(e,mode), head='<span class="r-hdr">'+hdr+'</span> — line '+(idx+1)+' ('+e.time+'): ';
+        if(mode==="diff"){
+          if(idx===0) return head+"first line of the log — every character is in second form because there is no previous line; everything is new. And unlike v0.1, those forms carry no value change: decode this header and you get the same five pair values as the all-first-form version.";
+          var changed=pListNames(P_FIELD_NAMES,e.diff,true), same=pListNames(P_FIELD_NAMES,e.diff,false);
+          if(changed.length===0) return head+"no second forms at all — nothing in the header changed since the previous line; a pure continuation.";
+          if(changed.length===5) return head+"all five characters in second form — every header field changed since the previous line; a new kind of entry starts here.";
+          return head+"only <strong>"+changed.join(", ")+"</strong> changed since the previous line — second form where it changed, first form where it stayed the same ("+same.join(", ")+"). The forms are the diff, and the letters underneath never moved.";
+        }
+        if(mode==="presence"){
+          var present=pListNames(P_ROLE_NAMES,e.presence,true), absent=pListNames(P_ROLE_NAMES,e.presence,false);
+          if(absent.length===0) return head+"all second form — every role is present on this line: "+present.join(", ")+". Nothing is withdrawn.";
+          return head+"first form marks what is withdrawn here — <strong>"+absent.join(", ")+"</strong> absent; "+present.join(", ")+" present. The absent roles are still letters in the header, in their other form — visible holes, not blanks.";
+        }
+        if(mode==="provenance"){
+          return head+(e.human
+            ? "all second form — this line was recorded by a <strong>human</strong> ("+e.recorder+")."
+            : "all first form — this line was recorded by a <strong>machine or agent</strong> ("+e.recorder+"), not a human.");
+        }
+        var bits=e.shadow, set=pListNames(P_SHADOW_NAMES,bits,true), unset=pListNames(P_SHADOW_NAMES,bits,false);
+        return head+"the case bits alone read <strong>"+bits.join("")+"</strong> — set: "+(set.length?set.join(", "):"none")+"; clear: "+(unset.length?unset.join(", "):"none")+". The last two bits are spare, labelled as such, and carry nothing yet.";
+      }
+      function renderPairedCaps(){
+        $("p-caps-legend").innerHTML="<p>"+P_MODES[pCapsMode].legend+"</p><p class='ex'>"+P_MODES[pCapsMode].ex+"</p>";
+        var list=$("p-log-list"); list.innerHTML="";
+        P_ENTRIES.forEach(function(e,idx){
+          var btn=document.createElement("button");
+          btn.type="button";
+          btn.className="log-row"+(idx===pSelectedLine?" selected":"");
+          btn.setAttribute("aria-pressed", idx===pSelectedLine?"true":"false");
+          btn.innerHTML='<span class="log-time">'+e.time+'<br>line '+(idx+1)+'</span><span class="hdr">'+pRenderHeader(e,pCapsMode)+'</span><span class="log-desc"><strong>'+e.title+'</strong><span>'+e.detail+'</span></span>';
+          btn.addEventListener("click",function(){ pSelectedLine=idx; renderPairedCaps(); });
+          list.appendChild(btn);
+        });
+        $("p-caps-reading").innerHTML=pReadingFor(pSelectedLine,pCapsMode);
+      }
+      var pModeBtns=document.querySelectorAll(".p-mode-btn");
+      pModeBtns.forEach(function(b){
+        b.addEventListener("click",function(){
+          pCapsMode=b.getAttribute("data-pmode");
+          pModeBtns.forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+          renderPairedCaps();
+        });
+      });
+      renderPairedCaps();
+
+      /* ============ PAIRED SELF TEST ============ */
+      function pRnd(n){ return Math.floor(Math.random()*n); }
+      function pRandomFields(ext){
+        var absence=[]; for(var i=0;i<4;i++) absence.push(pRnd(8));
+        return {pos:pRnd(128),phase:pRnd(4),mod:pRnd(2),dir:pRnd(2),roles:pRnd(16),est:pRnd(2),change:pRnd(2),time:pRnd(4096),ext:ext?1:0,absence:absence,obj:pRnd(4096)};
+      }
+      function runPairedTests(){
+        var N=500, shortPass=0, shortFail=0, extPass=0, extFail=0, skipped=0, tries=0, f, enc, dec;
+        while(shortPass+shortFail<N && tries<20000){
+          tries++; f=pRandomFields(false); enc=encodePaired(f);
+          if(!enc.str){ skipped++; continue; }
+          dec=decodePaired(enc.str);
+          if(dec.ok && pFieldsEqual(f,dec.fields) && enc.str.length===5) shortPass++; else shortFail++;
+        }
+        tries=0;
+        while(extPass+extFail<N && tries<20000){
+          tries++; f=pRandomFields(true); enc=encodePaired(f);
+          if(!enc.str){ skipped++; continue; }
+          dec=decodePaired(enc.str);
+          if(dec.ok && dec.checkOk && pFieldsEqual(f,dec.fields) && enc.str.length===10) extPass++; else extFail++;
+        }
+        // Case-flip corruption: take an extended paired header and flip ONLY the
+        // case of character 2 (the estimate flag). Same pair, same letter, other
+        // form. The flag is part of the checked 54 bits, so the stored check
+        // bits must no longer match and the decoder must reject it.
+        var flipRejected=false, flipInfo=null, guard=0;
+        while(guard++<2000){
+          var cand=pRandomFields(true); var e2=encodePaired(cand);
+          if(!e2.str) continue;
+          var pp=parsePairChar(e2.str.charAt(1));
+          var flipped=e2.str.substring(0,1)+pairChar(pp.id, pp.kase?0:1)+e2.str.substring(2);
+          var fd=decodePaired(flipped);
+          flipRejected=!fd.ok;
+          flipInfo={orig:e2.str, corr:flipped, from:e2.str.charAt(1), to:flipped.charAt(1), error:fd.ok?"—":fd.error};
+          break;
+        }
+        $("pt-short").textContent=shortPass+" / "+N;
+        $("pt-short-detail").textContent= shortFail===0 ? "0 failures — every field and every case-bit flag recovered exactly." : shortFail+" FAILURES — see honest count above.";
+        $("pt-short").style.color= shortFail===0 ? "var(--green)":"var(--red)";
+        $("pt-ext").textContent=extPass+" / "+N;
+        $("pt-ext-detail").textContent= extFail===0 ? "0 failures — every field, absence kind, case flag and check bit recovered exactly." : extFail+" FAILURES — see honest count above.";
+        $("pt-ext").style.color= extFail===0 ? "var(--green)":"var(--red)";
+        $("pt-flip").textContent= flipRejected? "Rejected ✓":"NOT rejected ✗";
+        $("pt-flip").style.color= flipRejected? "var(--green)":"var(--red)";
+        $("pt-flip-detail").textContent= flipRejected? "The check bits caught a single case flip — same letter, other form." : "The case-flipped header was accepted — that is a failure, shown as one.";
+        if(flipInfo){
+          var esc=function(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); };
+          var origHtml="", corrHtml="", k;
+          for(k=0;k<10;k++){
+            origHtml+=esc(flipInfo.orig.charAt(k));
+            corrHtml+= (k===1? '<span class="diff-char">'+esc(flipInfo.corr.charAt(k))+'</span>' : esc(flipInfo.corr.charAt(k)));
+          }
+          $("p-corrupt-detail").innerHTML="Original paired extended header: &nbsp;"+origHtml+"<br>Case of character 2 flipped only (<span class='mono'>"+esc(flipInfo.from)+"</span> → <span class='mono'>"+esc(flipInfo.to)+"</span> — same pair, same letter): &nbsp;"+corrHtml+"<br>Decoder verdict: <strong>"+(flipRejected?"REJECTED — "+esc(flipInfo.error):"ACCEPTED — FAILURE")+"</strong>";
+        }
+        $("pt-skip").textContent="Reserved-pair draws skipped during generation: "+skipped+" (a 5-bit chunk of 31 has no paired symbol — counted here, never as a pass).";
+      }
+      $("run-tests").addEventListener("click",runPairedTests);
+      runPairedTests();
+    })();
+    </script>
+  </body>
+</html>

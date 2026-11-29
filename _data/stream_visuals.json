@@ -1,0 +1,155 @@
+[
+  {
+    "id": "kernel-1",
+    "title": "Kernel v1: the text descriptor (as built)",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-1.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-2",
+    "title": "Iteration 2: a kernel that unfolds itself from a node tree",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-2.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-3",
+    "title": "Iteration 3: unfolding from the zero byte (32 positions)",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-3.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-4",
+    "title": "Current architecture: seed, segment 0, label packs, logs, the four containers",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-4.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-5",
+    "title": "Current: anatomy of one entry (a tool call ending)",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-5.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-6",
+    "title": "Current: how the model multiplies from one boundary",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-6.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-7",
+    "title": "Current: the loading sequence, step by step",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-7.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "kernel-8",
+    "title": "Comparing the iterations",
+    "group": "Kernel architecture",
+    "type": "diagram",
+    "file": "diagrams/kernel-8.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/kernel-model/DIAGRAMS.md",
+    "status": "Historical design exploration, November 2026"
+  },
+  {
+    "id": "one-log-architecture",
+    "title": "One Log architecture",
+    "group": "Stream overviews",
+    "type": "diagram",
+    "file": "diagrams/one-log-architecture.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/one-log.md",
+    "status": "Historical overview, November 2026"
+  },
+  {
+    "id": "stream-overview-architecture",
+    "title": "Stream overview architecture",
+    "group": "Stream overviews",
+    "type": "diagram",
+    "file": "diagrams/stream-overview-architecture.mmd",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/stream-overview.md",
+    "status": "Historical overview, November 2026"
+  },
+  {
+    "id": "now-agent-operator",
+    "title": "Now: agent operator",
+    "group": "Interface mock-ups",
+    "type": "embed",
+    "file": "embeds/now-agent-operator.html",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/interface/now-agent-operator.dc.html",
+    "status": "Static rendering of the original canvas mock-up"
+  },
+  {
+    "id": "the-64-acts",
+    "title": "The 64 acts",
+    "group": "Interface mock-ups",
+    "type": "embed",
+    "file": "embeds/the-64-acts.html",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/overview/interface/the-64-acts.dc.html",
+    "status": "Static rendering of the original canvas mock-up"
+  },
+  {
+    "id": "stream-bitpack-header-lab",
+    "title": "Bitpack header lab",
+    "group": "Interactive labs",
+    "type": "embed",
+    "file": "embeds/stream-bitpack-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-bitpack-header-lab.html",
+    "status": "Experimental prototype; not a frozen specification"
+  },
+  {
+    "id": "stream-caps-header-lab",
+    "title": "Caps header lab",
+    "group": "Interactive labs",
+    "type": "embed",
+    "file": "embeds/stream-caps-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-caps-header-lab.html",
+    "status": "Experimental prototype; not a frozen specification"
+  },
+  {
+    "id": "stream-grammar-header-lab",
+    "title": "Grammar header lab",
+    "group": "Interactive labs",
+    "type": "embed",
+    "file": "embeds/stream-grammar-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-grammar-header-lab.html",
+    "status": "Experimental prototype; not a frozen specification"
+  },
+  {
+    "id": "stream-views-time-slider-demo",
+    "title": "Views time slider",
+    "group": "Interactive labs",
+    "type": "embed",
+    "file": "embeds/stream-views-time-slider-demo.html",
+    "source": "https://github.com/babbworks/stream/blob/3fd0deb1cd649d9d08b620669a21a5c72b250f38/docs/labs/stream-views-time-slider-demo.html",
+    "status": "Experimental prototype; not a frozen specification"
+  },
+  {
+    "id": "unfolding-the-kernel",
+    "title": "Unfolding the Kernel",
+    "group": "Infographic",
+    "type": "embed",
+    "file": "embeds/unfolding-the-kernel.html",
+    "status": "Historical infographic export, November 2026",
+    "source_label": "Local HTML export of the referenced Claude artifact"
+  }
+]
