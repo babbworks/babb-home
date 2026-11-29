@@ -113,9 +113,12 @@ Review is manual: the owner works through a section with an agent, using the ind
 ### Previewing unreviewed sections
 
 ```sh
-bundle exec jekyll build --config _config.yml,_config.preview.yml
-python3 -m http.server 8743 --bind 127.0.0.1 --directory _preview
+scripts/preview.sh
 ```
+
+Open <http://127.0.0.1:8743/>. This builds the preview on startup, watches the source files and refreshes the browser after Jekyll rebuilds. Keep the command running in a terminal; press `Ctrl-C` to stop it. If port 8743 is already in use, stop the older preview process or choose another port with `BABHOME_PREVIEW_PORT=8744 scripts/preview.sh`.
+
+If the page still looks stale after a rebuild, hard-refresh the browser with `Ctrl-Shift-R` to bypass its cache.
 
 ### Elements and the ∑ viewer
 
