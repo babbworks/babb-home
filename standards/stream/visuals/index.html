@@ -6,16 +6,13 @@ catalog_section: visuals
 ---
 <link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
 <div class="stream-visual-page stream-visual-index">
-  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Visuals</h1><p>Diagrams, interface studies, and interactive explorations.</p></div></header>
-  {% assign groups = site.data.stream_visuals | group_by: 'group' %}
+  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Visuals</h1><p>Diagrams, interface studies, and infographics.</p></div></header>
+  {% assign visuals = site.data.stream_visuals | where: 'section', 'visuals' %}
+  {% assign groups = visuals | group_by: 'group' %}
   {% for group in groups %}
     <section class="stream-visual-group"><h2>{{ group.name | escape }}</h2><div class="stream-visual-list">
-      {% for visual in group.items %}<article class="stream-visual-card"><a href="{{ '/standards/stream/visuals/' | append: visual.id | append: '/' | relative_url }}">{{ visual.title | escape }}</a><button type="button" class="stream-visual-preview" data-visual-preview data-title="{{ visual.title | escape }}" data-kind="{{ visual.type | escape }}" data-id="{{ visual.id | escape }}" data-asset="{{ '/assets/stream-visuals/' | append: visual.file | relative_url }}" data-page="{{ '/standards/stream/visuals/' | append: visual.id | append: '/' | relative_url }}" aria-label="Preview {{ visual.title | escape }}" title="Preview {{ visual.title | escape }}" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="15" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/><path d="M3 10h15"/></svg></button><small>{{ visual.status | escape }}</small></article>{% endfor %}
+      {% for visual in group.items %}{% include stream-visual-card.html visual=visual %}{% endfor %}
     </div></section>
   {% endfor %}
 </div>
-<dialog class="stream-visual-modal" aria-labelledby="stream-visual-modal-title" data-visual-modal data-mermaid-url="{{ '/assets/mermaid/mermaid.min.js' | relative_url }}">
-  <header class="stream-visual-modal-head"><h2 id="stream-visual-modal-title" data-visual-modal-title></h2><a data-visual-modal-page>Open page</a><button type="button" data-visual-modal-close aria-label="Close preview" title="Close preview">×</button></header>
-  <div class="stream-visual-modal-content" data-visual-modal-content></div>
-</dialog>
-<script src="{{ '/assets/js/stream-visual-modal.js' | relative_url }}" defer></script>
+{% include stream-visual-modal.html %}

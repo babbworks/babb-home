@@ -1,0 +1,15 @@
+---
+layout: catalog-section
+title: Stream labs
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
+<div class="stream-visual-page stream-visual-index">
+  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Labs</h1><p>Interactive experiments exploring Stream's headers and views.</p><p>These are prototypes, not frozen specifications or the production kernel.</p></div></header>
+  {% assign labs = site.data.stream_visuals | where: 'section', 'labs' %}
+  <section class="stream-visual-group"><h2>Interactive experiments</h2><div class="stream-visual-list">
+    {% for visual in labs %}{% include stream-visual-card.html visual=visual %}{% endfor %}
+  </div></section>
+</div>
+{% include stream-visual-modal.html %}
