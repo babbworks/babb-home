@@ -361,6 +361,11 @@
         return; // Exit if workpad not found
       } 
 
+      // Workpad content comes from share links and browser storage: write it as text.
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+      }
+
       const pad = workpads[workpadId];
       document.getElementById('workpad-title').textContent = pad.process || 'Untitled Workpad';
       document.getElementById('customerName').textContent = pad.process || 'N/A';
@@ -376,8 +381,8 @@
           const div = document.createElement('div');
           div.className = 'action-item';
           div.innerHTML = `
-            <p><strong>${action.title || '(Untitled Action)'}</strong></p>
-            <p>${action.notes || ''}</p>
+            <p><strong>${escapeHTML(action.title || '(Untitled Action)')}</strong></p>
+            <p>${escapeHTML(action.notes || '')}</p>
           `;
           actionsList.appendChild(div);
         });
@@ -518,28 +523,28 @@
       document.getElementById('download-btn').addEventListener('click', () => {
         const exportBox = document.getElementById('jpeg-export');
         exportBox.innerHTML = `
-          <h2>${pad.process || 'Untitled Workpad'}</h2>
+          <h2>${escapeHTML(pad.process || 'Untitled Workpad')}</h2>
           <div class="section">
-            <b>DATE</b><br> ${pad.date || ''}<hr>
-            <b>MEETING TIME</b><br> ${pad.meetingTime || ''}<hr>
-            <b>MEETING LOCATION</b><br>${pad.location || ''}<hr>
+            <b>DATE</b><br> ${escapeHTML(pad.date || '')}<hr>
+            <b>MEETING TIME</b><br> ${escapeHTML(pad.meetingTime || '')}<hr>
+            <b>MEETING LOCATION</b><br>${escapeHTML(pad.location || '')}<hr>
           </div>
           <div class="section">
             <b>ACTIONS</b><hr>
             ${(pad.actions || []).map(action => `
               <div class="action-item">
-                <p><strong>${action.title || ''}</strong></p>
-                <p>${action.notes || ''}</p>
+                <p><strong>${escapeHTML(action.title || '')}</strong></p>
+                <p>${escapeHTML(action.notes || '')}</p>
               </div>
             `).join('')}
           </div>
           <div class="section">
             <b>DETAILS</b><br>
-            <p>${pad.details || ''}</p>
+            <p>${escapeHTML(pad.details || '')}</p>
           </div>
           <div class="section">
             <b>STORY</b><br>
-            <p>${pad.story || ''}</p>
+            <p>${escapeHTML(pad.story || '')}</p>
           </div>
         `;
         exportBox.style.display = 'block';
