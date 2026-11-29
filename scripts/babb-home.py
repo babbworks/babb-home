@@ -19,7 +19,7 @@ ELSEWHERE = ROOT / "_data" / "elsewhere.json"
 SCHEMA = ROOT / "_data" / "start_schema.json"
 BANNER = "→ agent guidance: run `scripts/babb-home brief <id> [start|design]` for files, rules and current state before authoring"
 SECTION_NAMES = {
-    "start": "Start", "design": "Design", "handbook": "Handbook", "notes": "Notes",
+    "start": "Start", "design": "Design", "handbook": "Handbook", "visuals": "Visuals", "notes": "Notes",
     "code": "Code", "docs": "Docs", "specification": "Specification", "spec": "Specification",
     "implementations": "Implementations", "implementation": "Implementations", "labs": "Labs",
 }
@@ -90,6 +90,8 @@ def sections_for(entry):
     if entry.get("section_pages", "true").lower() == "false":
         return ["start"]
     sections = ["start", "design", "handbook", "notes", "code", "docs", "specification"]
+    if entry.get("id") == "stream":
+        sections.insert(sections.index("notes"), "visuals")
     if entry.get("implementations_path"):
         sections.append("implementations")
     sections.append("labs")

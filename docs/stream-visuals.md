@@ -1,6 +1,6 @@
 # Stream visuals
 
-The image icon in Stream's section navigation opens a catalogue of individual visual pages. `_data/stream_visuals.json` records each item's title, kind, source and status. Kernel and overview diagrams are Mermaid source, rendered with the pinned Mermaid 11.4.1 distribution under `assets/mermaid/` (MIT license included). Historical proposed architectures are not presented as the current implemented kernel.
+The Visuals link in Stream's section navigation opens a catalogue of individual visual pages. Each page offers fullscreen for the visual; when the browser cannot enter native fullscreen it uses a window-sized view. `_data/stream_visuals.json` records each item's title, kind, source and status. Kernel and overview diagrams are Mermaid source, rendered with the pinned Mermaid 11.4.1 distribution under `assets/mermaid/` (MIT license included). Historical proposed architectures are not presented as the current implemented kernel.
 
 The two canvas mock-ups are converted into static HTML from their declared component data because their original canvas runtime is not in the Stream repository. The four self-contained lab files are copied unchanged and retain their experimental status. `unfolding-the-kernel.html` is a local HTML export of the referenced Claude infographic, not an independent implementation or a replacement for the source design.
 
