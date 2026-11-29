@@ -165,6 +165,11 @@
         marks.forEach(mark => (mark.comments || []).forEach(comment => entries.push({kind:'comment', item:{...comment, quote:mark.text, anchorStart:mark.anchorStart}})));
       }
       if (activeTab === 'discussion') entries = comments.filter(item => !item.quote).map(item => ({kind:'comment', item}));
+      if (!entries.length) {
+        const empty = document.createElement('p'); empty.className = 'note-annotation-empty';
+        empty.textContent = ({highlights:'No highlights on this page yet.',comments:'No comments on this page yet.',discussion:'No page discussion yet.'})[activeTab];
+        list.append(empty); list.style.height = 'auto'; drawLines(); return;
+      }
       entries.sort((a,b) => {
         const ar = quoteRects(a.item.text || a.item.quote, a.item.anchorStart)[0], br = quoteRects(b.item.text || b.item.quote, b.item.anchorStart)[0];
         return (ar?.top ?? Number.MAX_SAFE_INTEGER) - (br?.top ?? Number.MAX_SAFE_INTEGER);
@@ -173,14 +178,22 @@
       layoutNotes(); drawLines();
     }
     function layoutNotes() {
-      const listTop = list.getBoundingClientRect().top; let nextTop = 0;
+      const railTop = rail.getBoundingClientRect().top;
+      const viewportBottom = innerHeight;
+      let packedBottom = -Infinity;
+      let maxBottom = 0;
       for (const note of list.children) {
         const rects = quoteRects(note.dataset.anchor, Number(note.dataset.anchorStart)), anchorTop = rects[0]?.top;
-        const top = Math.max(nextTop, anchorTop === undefined ? nextTop : anchorTop - listTop);
+        const hasAnchor = anchorTop !== undefined;
+        const desiredTop = hasAnchor ? anchorTop - railTop : 0;
+        const startsInRail = !hasAnchor || (anchorTop >= railTop && anchorTop < viewportBottom);
+        const top = !hasAnchor ? Math.max(0, packedBottom + 14) : startsInRail ? Math.max(desiredTop, packedBottom + 14) : desiredTop;
         note.style.top = `${top}px`; note.style.position = 'absolute';
-        nextTop = top + note.getBoundingClientRect().height + 14;
+        const bottom = top + note.getBoundingClientRect().height;
+        maxBottom = Math.max(maxBottom, bottom);
+        if (startsInRail) packedBottom = bottom;
       }
-      list.style.height = `${nextTop}px`;
+      list.style.height = `${Math.max(0, maxBottom)}px`;
     }
     async function refresh() {
       marks = (await all('highlights')).filter(item => item.post?.path === post.path);
