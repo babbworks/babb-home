@@ -40,6 +40,11 @@
       "2026-11-29-unfolding-kernel-muse",
       "2026-11-30-primitives-verbs-lineage-muse"
     ],
+    "titles": {
+      "2026-11-29-unfolding-kernel-muse": {
+        "notes-2026-11-29-prep-02-direction-bit-test": "02 — Direction bit: choosing by testing outcomes"
+      }
+    },
     "related": {
       "2026-11-29-unfolding-kernel-muse": [
         {
