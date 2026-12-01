@@ -18,14 +18,13 @@
   };
   const nodeText = node => typeof node === 'string' ? node : (node?.children || []).map(nodeText).join('');
   const categoryLabel = (category, plural = false) => category === 'editorial' ? (plural ? 'Stories' : 'Story') : category ? category[0].toUpperCase() + category.slice(1) : '';
-  function savedHighlightUrl(item) { const url=new URL('/standards/stream/notes/',location.origin);url.searchParams.set('reader','highlights');url.searchParams.set('highlight',item.id);url.hash=item.post.path;return url.href; }
+  function savedHighlightUrl(item) { const url=new URL(location.pathname,location.origin);url.searchParams.set('annotation',item.id);url.hash=item.post.path;return url.href; }
   function readHighlights() {
-    return new Promise((resolve,reject)=>{
-      const request=indexedDB.open('babb-reader',4);
-      request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};
-      request.onerror=()=>reject(request.error);
-      request.onsuccess=()=>{const db=request.result;if(!db.objectStoreNames.contains('highlights')){db.close();resolve([]);return;}const tx=db.transaction('highlights','readonly'),get=tx.objectStore('highlights').getAll();get.onsuccess=()=>resolve(get.result||[]);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();};
-    });
+    return window.BabbReaderStorage.open().then(db => new Promise((resolve,reject)=>{
+      if(!db.objectStoreNames.contains('highlights')){db.close();resolve([]);return;}
+      const tx=db.transaction('highlights','readonly'),get=tx.objectStore('highlights').getAll();
+      get.onsuccess=()=>resolve(get.result||[]);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error);};
+    }));
   }
   async function decorateSavedHighlights(body,path) {
     let records=[];try{records=(await readHighlights()).filter(item=>item.post?.path===path&&item.text).sort((a,b)=>b.text.length-a.text.length);}catch{return;}
@@ -33,11 +32,11 @@
     const nodes=()=>{const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),result=[];while(walker.nextNode())result.push(walker.currentNode);return result;};
     const rangeAt=(start,length)=>{if(!Number.isInteger(start)||start<0)return null;let cursor=0,startNode,endNode,startOffset=0,endOffset=0;for(const node of nodes()){const end=cursor+node.nodeValue.length;if(!startNode&&start>=cursor&&start<=end){startNode=node;startOffset=start-cursor;}if(startNode&&start+length<=end){endNode=node;endOffset=start+length-cursor;break;}cursor=end;}if(!startNode||!endNode)return null;const range=document.createRange();range.setStart(startNode,startOffset);range.setEnd(endNode,endOffset);return range;};
     const findRange=item=>{if(Number.isInteger(item.anchorStart)){const exact=rangeAt(item.anchorStart,item.text.length);if(exact?.toString()===item.text)return exact;}const all=nodes(),joined=all.map(node=>node.nodeValue).join(''),at=joined.indexOf(item.text);return at<0?null:rangeAt(at,item.text.length);};
-    for(const item of records){const range=findRange(item);if(!range||range.startContainer.parentElement?.closest('pre,code,script,style,a,mark')||range.endContainer.parentElement?.closest('pre,code,script,style,a,mark'))continue;const mark=document.createElement('mark');mark.className='stream-saved-highlight';const parentLink=range.startContainer.parentElement?.closest('a');if(parentLink){mark.title='Open this saved highlight';mark.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();location.href=savedHighlightUrl(item);});}const contents=range.extractContents();mark.append(contents);if(parentLink)range.insertNode(mark);else{const link=document.createElement('a');link.className='stream-saved-highlight-link';link.href=savedHighlightUrl(item);link.title='Open this saved highlight in Highlights';link.append(mark);range.insertNode(link);}}
+    for(const item of records){const range=findRange(item);if(!range||range.startContainer.parentElement?.closest('pre,code,script,style,a,mark')||range.endContainer.parentElement?.closest('pre,code,script,style,a,mark'))continue;const mark=document.createElement('mark');mark.className='stream-saved-highlight';mark.dataset.highlightId=item.id;const parentLink=range.startContainer.parentElement?.closest('a');if(parentLink){mark.title='Open this saved highlight';mark.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();location.href=savedHighlightUrl(item);});}const contents=range.extractContents();mark.append(contents);if(parentLink)range.insertNode(mark);else{const link=document.createElement('a');link.className='stream-saved-highlight-link';link.href=savedHighlightUrl(item);link.title='Open this saved highlight in Highlights';link.append(mark);range.insertNode(link);}}
   }
   async function recordArticleVisit(post,path,title) {
     try {
-      const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const db=await window.BabbReaderStorage.open();
       let resumeAt=0;await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(path);request.onsuccess=()=>{const old=request.result;resumeAt=old?.scrollTop||0;store.put({...old,path,title:title||post?.title||'',section,date:post?.date||'',tags:post?.tags||[],series:post?.series||'',order:post?.series_order||0,excerpt:post?.excerpt||'',visitedAt:new Date().toISOString(),visitCount:(old?.visitCount||0)+1});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();return resumeAt;
     } catch { return 0; }
   }
@@ -200,7 +199,7 @@
     });
     article.append(section);
   }
-  addEventListener('scroll',()=>{clearTimeout(positionSaveTimer);if(!activeArticlePath||article.hidden)return;positionSaveTimer=setTimeout(async()=>{try{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('babb-reader',4);request.onupgradeneeded=()=>{for(const name of ['articles','highlights','comments','history'])if(!request.result.objectStoreNames.contains(name))request.result.createObjectStore(name,{keyPath:name==='articles'||name==='history'?'path':'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(activeArticlePath);request.onsuccess=()=>{if(request.result)store.put({...request.result,scrollTop:Math.max(0,Math.round(window.scrollY))});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch{}},250);},{passive:true});
+  addEventListener('scroll',()=>{clearTimeout(positionSaveTimer);if(!activeArticlePath||article.hidden)return;positionSaveTimer=setTimeout(async()=>{try{const db=await window.BabbReaderStorage.open();await new Promise((resolve,reject)=>{const tx=db.transaction('history','readwrite'),store=tx.objectStore('history'),request=store.get(activeArticlePath);request.onsuccess=()=>{if(request.result)store.put({...request.result,scrollTop:Math.max(0,Math.round(window.scrollY))});};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch{}},250);},{passive:true});
   async function load() {
     window.BabbNoteAnnotations?.dispose?.();
     activeArticlePath='';loading.hidden = false; loader.replaceChildren(); say(`${section}   connecting to Telegraph`);
@@ -214,8 +213,8 @@
         if (seriesName) { const kicker = document.createElement('div'); kicker.className = 'kicker stream-series-kicker'; const label = document.createElement('span'); label.className = 'k1'; label.textContent = 'Series'; const name = document.createElement('span'); name.textContent = seriesName; kicker.append(label, name); article.append(kicker); }
         const title = document.createElement('h1'); title.textContent = page.title; article.append(title);
         if (currentPost) { const byline = document.createElement('p'); byline.className = 'tp-byline'; byline.textContent = `Babb · ${currentPost.date || ''}`; article.append(byline); const tagBox = document.createElement('div'); tagBox.className = 'tp-article-tags'; (currentPost.tags || []).forEach(tag => { const a = document.createElement('a'); a.className = 'tp-tag'; a.href = '?tag=' + encodeURIComponent(tag); a.textContent = tag; tagBox.append(a); }); article.append(tagBox); }
-        const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); await decorateSavedHighlights(body,path); article.append(body);const resumeAt=new URLSearchParams(location.search).get('reader')==='highlights'?0:await recordArticleVisit(currentPost,path,page.title);activeArticlePath=path;
-        appendProvenance(article, path); const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; article.append(back); indexView.hidden = true; article.hidden = false; window.BabbNoteAnnotations?.mount(article, currentPost); window.scrollTo({ top: resumeAt, behavior: 'instant' }); say('ready    article assembled');
+        const body = document.createElement('div'); body.className = 'stream-article-body'; render(page.content, body); await decorateSavedHighlights(body,path); article.append(body);const params=new URLSearchParams(location.search),annotationId=params.get('annotation')||(location.hash&&params.get('reader')==='highlights'?params.get('highlight'):''),resumeAt=params.get('reader')==='highlights'?0:await recordArticleVisit(currentPost,path,page.title);activeArticlePath=path;
+        appendProvenance(article, path); const back = document.createElement('a'); back.href = location.pathname; back.textContent = `All ${sectionName} notes`; article.append(back); indexView.hidden = true; article.hidden = false; window.BabbNoteAnnotations?.mount(article, currentPost); window.scrollTo({ top: resumeAt, behavior: 'instant' }); if(annotationId)requestAnimationFrame(()=>[...body.querySelectorAll('[data-highlight-id]')].find(mark=>mark.dataset.highlightId===annotationId)?.scrollIntoView({block:'center'})); say('ready    article assembled');
       } else {
         activeArticlePath='';article.hidden = true; indexView.hidden = false; say('index    loading latest notes');
         let page;
