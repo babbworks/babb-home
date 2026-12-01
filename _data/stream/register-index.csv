@@ -1,0 +1,4 @@
+id,file,sheet_name,title,description,owner,source,generated_by,updated,rows
+elements,elements.csv,Elements,Design elements,Marked pieces and open questions in the design prose,peers8862,design/stream/*.md,design/tools/record.py elements build,,
+authors,authors.csv,Authors,Authors,Who can be named as the author of a build or lab,peers8862,owner,,,
+tools,tools.csv,Tools,Tools,"Interfaces, command-line tools, libraries and mock-ups",peers8862,owner,,,

@@ -1,0 +1,38 @@
+---
+layout: catalog-section
+title: Stream · Handbook | Babb
+description: A practical guide to the Stream browser demo and command line.
+catalog_id: stream
+catalog_section: handbook
+---
+{% assign handbook = site.data.handbook[page.catalog_id] %}
+<link rel="stylesheet" href="{{ '/assets/css/handbook.css' | relative_url }}">
+<div class="handbook-page">
+  <header class="handbook-hero">
+    <div class="handbook-hero-copy"><p class="handbook-eyebrow">Stream · Handbook</p><h1>{{ handbook.title | escape }}<span>.</span></h1><p class="handbook-intro">{{ handbook.intro | escape }}</p><p class="handbook-status"><span aria-hidden="true"></span>{{ handbook.status | escape }}</p></div>
+    <div class="handbook-hero-aside"><span>START HERE</span><p>Choose a path, then return to the reference as you work.</p><a href="#browser">Explore in your browser <span aria-hidden="true">↗</span></a><a href="#first-log">Create a local log <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <nav class="handbook-paths" aria-label="Ways to start">
+    {% for route in handbook.routes %}<a href="#{{ route.id | escape }}"><span>{{ route.eyebrow | escape }}</span><strong>{{ route.title | escape }}</strong><small>{{ route.description | escape }}</small><b aria-hidden="true">↗</b></a>{% endfor %}
+  </nav>
+  <div class="handbook-columns">
+    <nav class="handbook-contents" aria-label="Handbook contents"><p>CONTENTS</p><ol>{% for section in handbook.sections %}<li><a href="#{{ section.id | escape }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ section.title | escape }}</a></li>{% endfor %}</ol><a class="handbook-source-link" href="{{ handbook.source_repo | escape }}">Stream repository ↗</a></nav>
+    <div class="handbook-sections">
+      {% for section in handbook.sections %}<section class="handbook-section" id="{{ section.id | escape }}" aria-labelledby="{{ section.id | escape }}-title">
+        <header><p>{{ section.label | escape }} <span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span></p><h2 id="{{ section.id | escape }}-title">{{ section.title | escape }}</h2><p class="handbook-lead">{{ section.lead | escape }}</p></header>
+        {% for block in section.blocks %}
+          {% case block.type %}
+          {% when 'paragraph' %}<p>{{ block.text | escape }}</p>
+          {% when 'notice' %}<aside class="handbook-notice">{{ block.text | escape }}</aside>
+          {% when 'code' %}<div class="handbook-code"><div class="handbook-code-head"><span>{{ block.language | escape }}</span><button type="button" data-handbook-copy hidden>Copy</button></div><pre><code>{{ block.text | escape }}</code></pre></div>
+          {% when 'list' %}<ul>{% for item in block.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+          {% when 'links' %}<div class="handbook-links">{% for item in block.items %}{% assign link_url = item.url %}{% unless link_url contains '://' %}{% assign link_url = link_url | relative_url %}{% endunless %}<a href="{{ link_url | escape }}">{{ item.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+          {% endcase %}
+        {% endfor %}
+        <footer><span>Sources</span>{% for source in section.sources %}<a href="{{ handbook.source_repo | append: '/blob/HEAD/' | append: source.path | escape }}">{{ source.label | escape }} ↗</a>{% endfor %}</footer>
+      </section>{% endfor %}
+    </div>
+  </div>
+  <p class="handbook-revision">Based on Stream source revision <code>{{ handbook.source_revision | slice: 0, 7 | escape }}</code>. Source links open the current repository files.</p>
+</div>
+<script src="{{ '/assets/js/handbook.js' | relative_url }}" defer></script>

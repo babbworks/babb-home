@@ -1,20 +1,88 @@
 # Shared vocabulary for Babb Telegraph notes.
-version: 1
+#
+# SOURCE OF TRUTH: this file is the human-readable source of truth for
+# sections, categories, series, and tags.
+# MACHINE-READABLE COPY: _data/telegraph/taxonomy.json is generated from
+# this file — never edit it by hand. Regenerate after any change here:
+#   python3 scripts/publishing/sync-taxonomy.py
+# The Notes page (Liquid) and assets/js/stream-notes.js read the generated
+# JSON; no category or series list is hardcoded in either.
+#
+# GROUPING DECISIONS (2026-11-29)
+# Cost rule: series/tags are cheapest (no publisher change); a new category
+# needs taxonomy + Notes page + reader + publisher change
+# (scripts/publishing/telegraph.py CATEGORIES is a hardcoded tuple); a new
+# section needs a Telegraph index too. Prefer series/tags unless a category
+# is genuinely warranted. No new section was created.
+# | grouping               | kind | value        | rationale                                  |
+# | decisions              | tag  | decision     | cuts across categories; purpose axis stays single-choice |
+# | lab notes              | tag  | lab-note     | a working style inside making, not a separate purpose |
+# | replies/discussion     | tag  | reply        | defined by its relation (responds-to), not a purpose or a run |
+# | announcements/releases | tag  | announcement | infrequent dated notices; release is the narrower companion tag |
+# | errata/corrections      | tag  | errata       | rare, attached to one post via relations; a near-empty category |
+# | visuals-as-notes       | tag  | visual       | a medium, not a purpose; the Visuals page already collects them |
+# No new category: none of the six is a distinct primary purpose, and
+# making already covers decisions and lab work in its description.
+version: 2
 status: active
 axes:
   section: Product or standard the post belongs to; use the catalogue id.
   category: The primary purpose of the post; choose one category.
+  series: An ordered run of posts; each series belongs to one category.
   tags: Optional specific topics; use short lowercase terms.
 categories:
   - id: research
     name: Research
+    singular: Research
     description: Questions, evidence, investigations, and findings.
   - id: making
     name: Making
+    singular: Making
     description: Work in progress, methods, decisions, and development processes.
   - id: editorial
     name: Stories
+    singular: Story
     description: Essays and arguments about a standard or its context.
+series:
+  - id: creation
+    name: How Stream Was Created
+    description: The development story, from the starting inquiry onward.
+    category: making
+    sections: [stream]
+  - id: review
+    name: Foundational Review Notes
+    description: Reviews, questions, and working design explorations.
+    category: making
+    sections: [stream]
+tags:
+  - id: decision
+    name: Decision
+    description: A recorded decision, with its reasons and what it settles.
+    rationale: Decisions cut across categories (a research decision is research, a build decision is making); the primary-purpose axis stays single-choice, so a tag keeps them findable without splitting it.
+  - id: lab-note
+    name: Lab note
+    description: A note from lab work — an experiment, probe, or trial.
+    rationale: Lab work is a working style inside making, not a separate purpose; a tag groups experiments without a publisher or category change.
+  - id: reply
+    name: Reply
+    description: A post written as a reply to, or discussion of, another post.
+    rationale: A reply is defined by its relation to another post — record the link with a responds-to edge in _data/telegraph/relations.json; ad-hoc threads are neither an ordered series nor a purpose.
+  - id: announcement
+    name: Announcement
+    description: A dated notice about the standard, the site, or the work.
+    rationale: Announcements are infrequent dated notices; a tag marks them without a near-empty category, and the narrower release tag covers versioned releases.
+  - id: release
+    name: Release
+    description: A versioned release note; a kind of announcement.
+    rationale: Companion to announcement — a release is an announcement about a version, but not every announcement is a release.
+  - id: errata
+    name: Errata
+    description: A correction to a published post.
+    rationale: Corrections are rare and attach to one specific post (use a supersedes edge where the corrected version replaces the old); a category would be near-empty and a series implies an ordered run.
+  - id: visual
+    name: Visual
+    description: A note that is primarily a visual — a diagram, map, or figure.
+    rationale: Visual is a medium, not a purpose — a diagram note is still research, making, or editorial; the Visuals section page already collects visuals as a set, so the tag just marks notes that are primarily visual.
 sections:
   stream:
     name: Stream

@@ -12,12 +12,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "publishing"))
 import sources  # noqa: E402
+import handbook as handbook_support  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "_data" / "catalog.yml"
 ELSEWHERE = ROOT / "_data" / "elsewhere.json"
 SCHEMA = ROOT / "_data" / "start_schema.json"
-BANNER = "→ agent guidance: run `scripts/babb-home brief <id> [start|design]` for files, rules and current state before authoring"
+BANNER = "→ agent guidance: run `scripts/babb-home brief <id> [start|design|handbook]` for files, rules and current state before authoring"
 SECTION_NAMES = {
     "start": "Start", "design": "Design", "handbook": "Handbook", "visuals": "Visuals", "notes": "Notes",
     "code": "Code", "docs": "Docs", "specification": "Specification", "spec": "Specification",
@@ -524,7 +525,7 @@ def command_brief(args, entries):
             command_guide(argparse.Namespace(page="start", catalog_id=None, block=args.block))
             return
         print("BABB-HOME · brief")
-        print("\n  brief <id> [start|design]   files, rules and current state before working on a section")
+        print("\n  brief <id> [start|design|handbook]   files, rules and current state before working on a section")
         print("  brief --block <block-id>    one Start-page block's contract")
         print("  sync <source> [--check]     pull content from the repository that owns it")
         print("  section list [id]           sections and their pages")
@@ -540,15 +541,32 @@ def command_brief(args, entries):
     print(f"BRIEF · {entry.get('name', catalog_id)} ({catalog_id}){' · ' + page if page else ''}")
     print(f"Status: {entry.get('status') or '(not set)'}")
     print("\n".join(source_state(catalog_id)))
+    if page == 'handbook': print('Handbook narrative is maintained in this site; cited technical sources remain owned by the source repository.')
     if not page:
         print(f"Pages: {', '.join(sections_for(entry))}")
-        print(f"\nRules for a page: scripts/babb-home brief {catalog_id} design  (or start)")
+        print(f"\nRules for a page: scripts/babb-home brief {catalog_id} design  (or start or handbook)")
         return
     print()
     command_guide(argparse.Namespace(page=page, catalog_id=catalog_id, block=args.block))
 
 
 def command_guide(args):
+    if args.page == "handbook":
+        if not args.catalog_id: raise SystemExit('Provide a catalogue id for the Handbook brief')
+        try:
+            path, data = handbook_support.load(args.catalog_id)
+            errors = handbook_support.validate(data)
+        except (ValueError, json.JSONDecodeError) as exc: raise SystemExit(str(exc))
+        print('HANDBOOK · practical, source-linked instructions')
+        print(f'Content: {path.relative_to(ROOT)}')
+        print('Keep implementation behavior, proposed design, evidence and limits distinct.')
+        print('Each section names its source files; refresh the recorded revision only after reviewing changes.')
+        print(f"Source revision: {data.get('source_revision', '(missing)')}")
+        print('Sections: ' + ', '.join(s.get('id', '?') for s in data.get('sections', [])))
+        print('Check: scripts/babb-home handbook check ' + args.catalog_id)
+        print('Compare source: scripts/babb-home handbook sources ' + args.catalog_id)
+        if errors: raise SystemExit('\n'.join(errors))
+        return
     if args.page == "design":
         command_design_guide(args.catalog_id)
         return
@@ -630,7 +648,7 @@ def main():
     parser.add_argument("--quiet", "-q", action="store_true", help="suppress the agent-guidance banner")
     commands = parser.add_subparsers(dest="command", required=True)
     brief = commands.add_parser("brief", help="Files, rules and current state to read before working on a section")
-    brief.add_argument("catalog_id", nargs="?"); brief.add_argument("page", nargs="?", choices=["start", "design"])
+    brief.add_argument("catalog_id", nargs="?"); brief.add_argument("page", nargs="?", choices=["start", "design", "handbook"])
     brief.add_argument("--block", help="one Start-page block's contract, by id")
     guide = commands.add_parser("guide", help="Older form of brief: page rules without the section's state")
     guide.add_argument("page", nargs="?", choices=["start", "design"], default="start")
@@ -638,6 +656,10 @@ def main():
     design = commands.add_parser("design", help="Create Design page files from a standard's index")
     design_commands = design.add_subparsers(dest="design_command", required=True)
     design_scaffold = design_commands.add_parser("scaffold"); design_scaffold.add_argument("catalog_id")
+    handbook = commands.add_parser("handbook", help="Check or edit structured Handbook content")
+    handbook_commands = handbook.add_subparsers(dest="handbook_command", required=True)
+    for action in ("check", "sources", "open"):
+        handbook_commands.add_parser(action).add_argument("catalog_id")
     guide.add_argument("--block", help="Show detail for one block only, by id (e.g. hero, differentiation, overview, framing, builtness, reading)")
     start = commands.add_parser("start", help="Create a Start page from the block schema")
     start_commands = start.add_subparsers(dest="start_command", required=True)
@@ -658,9 +680,14 @@ def main():
     show_links = elsewhere_commands.add_parser("show"); show_links.add_argument("catalog_id")
     sync = commands.add_parser("sync", add_help=False, help="Pull content from the repository that owns it (see _data/sources.json)")
     sync.add_argument("sync_args", nargs=argparse.REMAINDER)
+    review = commands.add_parser("review", add_help=False, help="Read Lab artifacts before they are published")
+    review.add_argument("review_args", nargs=argparse.REMAINDER)
     args, extra = parser.parse_known_args()
     if args.command == "sync":
         raise SystemExit(sources.main(args.sync_args + extra, root=ROOT))
+    if args.command == "review":
+        import lab_review  # needs BeautifulSoup, which the other commands do not
+        raise SystemExit(lab_review.main(args.review_args + extra, root=ROOT))
     if extra:
         parser.error(f"unrecognized arguments: {' '.join(extra)}")
     if not args.quiet and args.command not in ("brief", "guide"):
@@ -671,6 +698,28 @@ def main():
     entries = catalog_entries()
     if args.command == "brief":
         command_brief(args, entries)
+        return
+    if args.command == "handbook":
+        try:
+            if args.handbook_command == 'open':
+                if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.catalog_id): raise ValueError('Invalid catalogue id')
+                path = ROOT / '_data' / 'handbook' / (args.catalog_id + '.json')
+                if not path.is_file(): raise ValueError('No Handbook content: ' + str(path))
+                editor = shlex.split(os.environ.get('EDITOR', 'vi'))
+                raise SystemExit(subprocess.call([*editor, str(path)]))
+            path, data = handbook_support.load(args.catalog_id)
+            errors = handbook_support.validate(data)
+            if errors: raise ValueError('\n'.join(errors))
+            if args.handbook_command == 'sources':
+                source = sources.load(ROOT).get(args.catalog_id)
+                if not source: raise ValueError('No source repository configured for this Handbook')
+                checkout = sources.checkout_path(source)
+                changes = handbook_support.source_changes(data, checkout)
+                print('Source comparison uses local HEAD; fetch the source repository first.')
+                if changes: print(changes); raise SystemExit('Handbook sources changed; review before updating the recorded revision')
+                print('No changes in declared Handbook sources since ' + data['source_revision'])
+            else: print(f"Handbook valid: {path.relative_to(ROOT)} · {len(data['sections'])} sections")
+        except (ValueError, json.JSONDecodeError) as exc: raise SystemExit(str(exc))
         return
     if args.command == "design":
         command_design_scaffold(args.catalog_id, entries)

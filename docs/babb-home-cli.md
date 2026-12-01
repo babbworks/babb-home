@@ -116,7 +116,7 @@ Review is manual: the owner works through a section with an agent, using the ind
 scripts/preview.sh
 ```
 
-Open <http://127.0.0.1:8743/>. This builds the preview on startup, watches the source files and refreshes the browser after Jekyll rebuilds. Keep the command running in a terminal; press `Ctrl-C` to stop it. If port 8743 is already in use, stop the older preview process or choose another port with `BABHOME_PREVIEW_PORT=8744 scripts/preview.sh`.
+Open the URL printed by the script (normally <http://127.0.0.1:8743/>). It builds the preview on startup, watches source files and refreshes the browser after Jekyll rebuilds. Keep the command running in a terminal; press `Ctrl-C` to stop it. If the preferred port is occupied, the script picks the next free port and prints its URL. Set `BABHOME_PREVIEW_PORT` to choose a starting port.
 
 If the page still looks stale after a rebuild, hard-refresh the browser with `Ctrl-Shift-R` to bypass its cache.
 
@@ -134,3 +134,16 @@ python3 -m unittest scripts/tests/test_sources.py  # source sync, CLI paths and 
 ```
 
 Maths uses KaTeX, vendored in `assets/katex/` (version and package hash in `assets/katex/VERSION`) and loaded only by the Design page and the viewer.
+
+## Handbook pages
+
+A Handbook provides practical, source-linked instructions and distinguishes current behavior from proposals. The Stream page uses site-authored structured content in `_data/handbook/stream.json`, rendered by `standards/stream/handbook/index.html`; the cited implementation and design sources remain owned by the Stream repository. Sections contain paragraphs, notices, code, lists or links, plus source references. Stable section IDs are the anchors used by the contents and starting paths.
+
+```sh
+scripts/babb-home brief stream handbook   # content location, authoring rules and section IDs
+scripts/babb-home handbook check stream   # validate structure, anchors and declared sources
+scripts/babb-home handbook sources stream # compare cited files against the recorded revision
+scripts/babb-home handbook open stream    # edit the JSON in $EDITOR
+```
+
+Fetch the source repository before comparing it. `sources` checks the declared paths against the recorded source revision and detects local uncommitted changes; it reports only what is present in the local checkout. Review the differences and verify examples before updating `source_revision`. Copy buttons appear on code examples when the browser's clipboard API is available.

@@ -16,7 +16,82 @@ python3 scripts/publishing/telegraph.py edit bn-0123456789ab revised.md
 python3 scripts/publishing/telegraph.py snapshot bn-0123456789ab
 ```
 
-If the index update fails after publication, run `python3 scripts/publishing/telegraph.py index POST_ID` to retry without creating another post. Snapshot without an ID refreshes all posts. The local reader accepts text, headings, lists, quotes and HTTP(S) links; unsupported Telegraph nodes, including images and embeds, are omitted. The publisher currently treats inline Markdown as plain text. Categories are research, making and editorial. Add a taxonomy entry and a Notes page before enabling another section in the publisher.
+If the index update fails after publication, run `python3 scripts/publishing/telegraph.py index POST_ID` to retry without creating another post. Snapshot without an ID refreshes all posts. The local reader accepts text, headings, lists, quotes and HTTP(S) links; unsupported Telegraph nodes, including embeds, are omitted. Images are published as Telegraph img nodes (see Images); the local reader renders them (https: sources only, lazy-loaded). The publisher currently treats inline Markdown as plain text. Categories are research, making and editorial. Add a taxonomy entry and a Notes page before enabling another section in the publisher.
+
+## Images in Telegraph
+
+Markdown images map to Telegraph `img` nodes with absolute URLs, in
+document order at block level: a standalone image becomes an `img` node
+where it appears, and an inline image moves to just after its paragraph.
+Alt text is not carried — Telegraph `img` nodes have no alt field — and
+images inside tables are not carried (tables travel as marked text).
+
+The site copy is canonical. A relative image path resolves against
+`assets/telegraph/<post-id>/<basename>` and is referenced as
+`https://www.babb.tel/assets/telegraph/<post-id>/<basename>`; place the
+file there (distinct file names only — only the base name is kept) and
+deploy it so the link resolves. Absolute `http(s)` image URLs pass
+through unchanged; site-absolute paths (`/assets/…`) resolve against
+`https://www.babb.tel`; `data:` URLs are refused. The 62,000-byte JSON
+limit check runs on the final node JSON including `img` nodes, and the
+verbatim hash check is on the source file, not the converted nodes, so
+images affect neither check's input beyond the size they add.
+
+A new post's id only exists after creation, so `post` with relative
+images runs in two steps inside one run: create the page without them,
+then edit it with the resolved URLs. If a site copy is missing at that
+point the run warns with its path — add the file and deploy; the
+Telegraph page already links to it. `edit` resolves against the post's
+known id. A dry run cannot resolve relative images (no id exists yet)
+and refuses with a preview command instead of guessing a URL.
+
+Preview the conversion without any live call (needs the `markdown`
+package the publisher already depends on):
+
+```sh
+python3 -c "import sys, json; sys.path.insert(0, 'scripts/publishing'); import telegraph; md = open('draft.md').read(); print(json.dumps([n for n in telegraph.nodes(md, post_id='bn-0123456789ab') if isinstance(n, dict) and n.get('tag') == 'img'], indent=2))"
+```
+
+Reader change (done in this PR, in `assets/js/stream-notes.js`): the
+reader's allowed-tags set includes `img`, and `render()` handles it
+after the `a` branch — it creates the element, sets `src` only if it
+parses as an `https:` URL, sets `loading="lazy"` and an empty `alt`,
+appends it, and continues. That is the whole change; no other reader
+behaviour moved.
+
+## Publication queue
+
+`_data/telegraph/queue.json` holds posts proposed for publication; it
+ships empty (`{"items": [], "version": 1}`). One documented example row
+lives in `_data/telegraph/queue.example.json` — copy its shape, never its
+values. Never seed the queue from inventory files without an owner
+decision. Each row carries `id`, `title`, `excerpt`, `section`,
+`category`, `tags`, `series`/`series_order`, `source_path`,
+`source_revision`, `source_sha256`, `creator`, and `status`, plus
+`approver`/`approved_at` once approved and `post_id`/`published_at`
+once published. Statuses run `draft` → `queued` → `approved` →
+`published`, with `held` for anything paused.
+
+Only Morgen or a named delegate may approve a row. The code records the
+approver's name and the approval time; it cannot verify who typed the
+name, so approval is a recorded owner act, not an enforced identity
+check.
+
+```sh
+python3 scripts/publishing/telegraph.py queue list
+python3 scripts/publishing/telegraph.py queue approve q-20261129-01 --approver Morgen
+python3 scripts/publishing/telegraph.py queue hold q-20261129-01 --note 'Waiting on the source revision.'
+python3 scripts/publishing/telegraph.py post draft.md --from-queue q-20261129-01 --dry-run
+```
+
+`post --from-queue <id>` loads the row, refuses with a non-zero exit
+unless its status is `approved`, and otherwise fills any option the
+command line did not give (title, excerpt, section, category, tags,
+series, creator, source fields) — command-line flags win over the row.
+After a successful post the row is marked `published` with its post id
+and publish time; that marking happens once the page is created and the
+register saved, before the index update, so a failed index update still
+leaves an accurate queue row (retry the index with `index POST_ID`).
 
 ## Telepatch collection compatibility
 

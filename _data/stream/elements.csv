@@ -1,0 +1,151 @@
+id,section,kind,name
+starting-inquiry-replay-test,starting-inquiry,logic,The replay test
+starting-inquiry-compact-validity,starting-inquiry,logic,When a compact form is valid
+starting-inquiry-act,starting-inquiry,math,The act
+starting-inquiry-time-envelope,starting-inquiry,logic,Time does not add; resources do
+starting-inquiry-do-shorter-spellings-cost-fewer-tokens,starting-inquiry,question,Do shorter spellings cost fewer tokens?
+starting-inquiry-what-does-native-parsing-cost,starting-inquiry,question,What does native parsing cost?
+starting-inquiry-which-source-definition-wins-where-specifications-disagree,starting-inquiry,question,Which source definition wins where specifications disagree?
+one-log-log,one-log,definition,Log
+one-log-pure-view,one-log,logic,Purity of views
+one-log-authority-rule,one-log,logic,What may be authoritative
+one-log-register,one-log,definition,Register
+one-log-result-identity,one-log,math,Identity of a view result
+one-log-cache,one-log,definition,Cache
+one-log-pack,one-log,definition,Pack
+one-log-how-is-a-view-declared-so-that-it-can-be-checked,one-log,question,How is a view declared so that it can be checked?
+one-log-how-does-state-beyond-one-log-work,one-log,question,How does state beyond one log work?
+relativity-of-data-postulates,relativity-of-data,logic,Six postulates
+relativity-of-data-append-rule,relativity-of-data,math,The append rule
+relativity-of-data-fold,relativity-of-data,math,State as a fold
+relativity-of-data-view,relativity-of-data,definition,View
+relativity-of-data-state-in-time,relativity-of-data,math,State indexed by time
+relativity-of-data-entry-cost,relativity-of-data,math,The cost of an entry
+relativity-of-data-legs-sum,relativity-of-data,math,Postings sum to zero
+relativity-of-data-balance-and-close,relativity-of-data,math,Balance and Close
+relativity-of-data-remainder,relativity-of-data,math,Use nests with a remainder
+relativity-of-data-utilisation,relativity-of-data,math,Utilisation and parallelism
+relativity-of-data-balance-at-position,relativity-of-data,math,Balance bounded by position
+relativity-of-data-seal-chain,relativity-of-data,math,The seal chain
+relativity-of-data-retry,relativity-of-data,math,When two submissions are one retry
+relativity-of-data-gaps,relativity-of-data,math,A recorder's gaps
+relativity-of-data-do-the-shared-verbs-reach-other-domains,relativity-of-data,question,Do the shared verbs reach other domains?
+relativity-of-data-does-a-larger-frame-pay-off-for-readers,relativity-of-data,question,Does a larger frame pay off for readers?
+relativity-of-data-which-applications-are-not-folds,relativity-of-data,question,Which applications are not folds?
+kernel-identity-identity,kernel-identity,math,Kernel identity
+kernel-identity-preamble,kernel-identity,grammar,The preamble
+kernel-identity-core-rules,kernel-identity,logic,The three core rules
+kernel-identity-how-does-a-running-log-move-to-a-new-kernel,kernel-identity,question,How does a running log move to a new kernel?
+kernel-identity-is-the-page-sufficient-on-its-own,kernel-identity,question,Is the page sufficient on its own?
+entry-grammar-line,entry-grammar,grammar,The entry line
+entry-grammar-entry,entry-grammar,definition,Entry
+entry-grammar-type-byte,entry-grammar,math,The type byte
+entry-grammar-primitives,entry-grammar,grammar,Primitive values
+entry-grammar-canonical,entry-grammar,logic,The canonical rule
+entry-grammar-one-spelling,entry-grammar,logic,Parsing is injective on accepted lines
+entry-grammar-validity,entry-grammar,logic,Validity and reading position
+entry-grammar-where-do-implementation-limits-belong,entry-grammar,question,Where do implementation limits belong?
+entry-grammar-which-characters-are-spaces,entry-grammar,question,Which characters are spaces?
+entry-grammar-how-will-other-spellings-be-framed-on-the-wire,entry-grammar,question,How will other spellings be framed on the wire?
+entry-grammar-what-replaces-sha-256,entry-grammar,question,What replaces SHA-256?
+verbs-and-phases-widest-scope,verbs-and-phases,logic,State meaning at the widest scope
+verbs-and-phases-type-space,verbs-and-phases,math,The type space
+verbs-and-phases-phase-claim,verbs-and-phases,logic,What a phase does not claim
+verbs-and-phases-profile,verbs-and-phases,definition,Profile
+verbs-and-phases-do-64-verbs-cover-enough-domains,verbs-and-phases,question,Do 64 verbs cover enough domains?
+verbs-and-phases-which-further-families-deserve-a-letter,verbs-and-phases,question,Which further families deserve a letter?
+verbs-and-phases-should-case-say-how-a-value-is-known,verbs-and-phases,question,Should case say how a value is known?
+authority-and-packs-traced-authority,authority-and-packs,logic,Authority traces to genesis
+authority-and-packs-actor,authority-and-packs,math,Who acted
+authority-and-packs-submission,authority-and-packs,logic,When a submission is accepted
+authority-and-packs-declaration-conflict,authority-and-packs,logic,One meaning per declared name
+authority-and-packs-pack-format,authority-and-packs,grammar,A pack
+authority-and-packs-pack-identity,authority-and-packs,math,Pack identity
+authority-and-packs-should-acting-as-root-need-more-than-one-root,authority-and-packs,question,Should acting as root need more than one root?
+authority-and-packs-how-is-a-recorder-authenticated,authority-and-packs,question,How is a recorder authenticated?
+authority-and-packs-should-pack-conflicts-always-refuse,authority-and-packs,question,Should pack conflicts always refuse?
+the-books-balance-key,the-books,definition,"Balance, per book, account and unit"
+the-books-book-rules,the-books,logic,The five rules of the Books
+the-books-transformation,the-books,math,A balanced transformation
+the-books-implied-posting,the-books,math,Implied posting from use
+the-books-conversion-price,the-books,logic,Conversion is not pricing
+the-books-balance-table,the-books,grammar,The balance table
+the-books-close-hash,the-books,math,What a Close commits to
+the-books-pairing,the-books,logic,How intervals are paired
+the-books-allotment,the-books,math,Variance and headroom
+the-books-one-person-on-two-machines-at-once,the-books,question,One person on two machines at once
+the-books-closing-without-replaying-everything,the-books,question,Closing without replaying everything
+integrity-and-replay-address,integrity-and-replay,math,Address
+integrity-and-replay-segment-digest,integrity-and-replay,math,Segment digest
+integrity-and-replay-chain,integrity-and-replay,math,The chain
+integrity-and-replay-tamper,integrity-and-replay,logic,What the chain detects
+integrity-and-replay-late-valid,integrity-and-replay,logic,Late is not invalid
+integrity-and-replay-apply,integrity-and-replay,math,One fold for writing and replay
+integrity-and-replay-conformance,integrity-and-replay,logic,Agreement by conformance logs
+integrity-and-replay-who-witnesses-the-chain,integrity-and-replay,question,Who witnesses the chain?
+integrity-and-replay-more-than-one-writer,integrity-and-replay,question,More than one writer
+integrity-and-replay-verifying-a-long-history-cheaply,integrity-and-replay,question,Verifying a long history cheaply
+text-wire-header-round-trip,text-wire-header,math,The round-trip rule
+text-wire-header-text-capacity,text-wire-header,math,Capacity of a printable character
+text-wire-header-run-form,text-wire-header,grammar,Run header and row
+text-wire-header-control-rule,text-wire-header,logic,The rule for control characters
+text-wire-header-short-header,text-wire-header,math,"Short header, 30 bits"
+text-wire-header-extension,text-wire-header,math,"Extension, 30 more bits"
+text-wire-header-absence,text-wire-header,logic,Absence has kinds
+text-wire-header-header-canonical,text-wire-header,logic,"One fact, one header"
+text-wire-header-freeze-gates,text-wire-header,logic,Gates before freezing
+text-wire-header-successor-rules,text-wire-header,logic,What any successor must keep
+text-wire-header-what-happens-when-the-time-difference-overflows,text-wire-header,question,What happens when the time difference overflows?
+text-wire-header-how-does-a-header-announce-its-version,text-wire-header,question,How does a header announce its version?
+text-wire-header-which-control-character-grid-is-right,text-wire-header,question,Which control-character grid is right?
+people-and-agents-distinctions,people-and-agents,logic,Seven things that are not one
+people-and-agents-approval,people-and-agents,logic,Approval binds a proposal
+people-and-agents-effects,people-and-agents,logic,Replay never repeats an effect
+people-and-agents-enabled,people-and-agents,math,Enabled actions
+people-and-agents-likely,people-and-agents,math,Likely outcomes need a model
+people-and-agents-now,people-and-agents,logic,What is happening now
+people-and-agents-how-is-an-approval-tied-to-exactly-what-it-approved,people-and-agents,question,How is an approval tied to exactly what it approved?
+people-and-agents-how-do-independent-organisations-reconcile,people-and-agents,question,How do independent organisations reconcile?
+people-and-agents-how-can-people-contest-a-record-about-them,people-and-agents,question,How can people contest a record about them?
+unfolding-kernel-supplied,unfolding-kernel,logic,What the reader must be given
+unfolding-kernel-expressions,unfolding-kernel,grammar,Enclosure and juxtaposition
+unfolding-kernel-containment,unfolding-kernel,math,Containment from construction
+unfolding-kernel-occurrence,unfolding-kernel,math,Identity precedes naming
+unfolding-kernel-membership-change,unfolding-kernel,math,Entry and exit
+unfolding-kernel-boundary-effect,unfolding-kernel,math,"One event, read from a boundary"
+unfolding-kernel-lifecycle,unfolding-kernel,grammar,From proposal to activation
+unfolding-kernel-principal,unfolding-kernel,logic,A concept that can wait
+unfolding-kernel-finite-closure,unfolding-kernel,math,Finite closure
+unfolding-kernel-transition,unfolding-kernel,math,Guard and update
+unfolding-kernel-consume-produce,unfolding-kernel,math,Consume and produce
+unfolding-kernel-conservation,unfolding-kernel,logic,Conservation under transfer
+unfolding-kernel-prefix,unfolding-kernel,logic,No retroactive authority
+unfolding-kernel-is-recursion-worth-its-engine,unfolding-kernel,question,Is recursion worth its engine?
+unfolding-kernel-when-may-absence-support-a-conclusion,unfolding-kernel,question,When may absence support a conclusion?
+unfolding-kernel-what-is-the-smallest-bootstrap-grammar,unfolding-kernel,question,What is the smallest bootstrap grammar?
+unfolding-kernel-which-mechanisms-are-fixed,unfolding-kernel,question,Which mechanisms are fixed?
+relations-and-matrix-in-is,relations-and-matrix,math,Membership and claim
+relations-and-matrix-may-to,relations-and-matrix,math,Permission and effect
+relations-and-matrix-coordinate,relations-and-matrix,math,The 128-position coordinate
+relations-and-matrix-count,relations-and-matrix,math,Counting the addresses
+relations-and-matrix-meaning,relations-and-matrix,math,Interpreting a position
+relations-and-matrix-earn,relations-and-matrix,logic,Every bit must earn its place
+relations-and-matrix-not-transport,relations-and-matrix,logic,A coordinate is not a spelling
+relations-and-matrix-can-all-128-be-inhabited,relations-and-matrix,question,Can all 128 be inhabited?
+relations-and-matrix-can-the-stored-bits-recover-the-context,relations-and-matrix,question,Can the stored bits recover the context?
+relations-and-matrix-what-happens-across-row-boundaries,relations-and-matrix,question,What happens across row boundaries?
+relations-and-matrix-how-do-pairs-account-relations-map,relations-and-matrix,question,How do Pairs' account relations map?
+loom-one-effect,loom,logic,One effect
+loom-constructs,loom,grammar,A view and a rule
+loom-unit-types,loom,grammar,Units as types
+loom-weakest,loom,math,Combining how values are known
+loom-no-retroactive,loom,logic,No rule reaches backwards
+loom-where-do-rules-run,loom,question,Where do rules run?
+loom-how-much-general-programming,loom,question,How much general programming?
+loom-who-may-adopt-an-application,loom,question,Who may adopt an application?
+persistent-questions-defaults,persistent-questions,logic,A default is not a decision
+persistent-questions-evidence-classes,persistent-questions,logic,Three kinds of evidence
+persistent-questions-what-stays-fixed,persistent-questions,question,What stays fixed?
+persistent-questions-does-one-vocabulary-cover-real-work,persistent-questions,question,Does one vocabulary cover real work?
+persistent-questions-is-the-economy-real-for-readers,persistent-questions,question,Is the economy real for readers?
+persistent-questions-what-does-a-record-establish-about-the-world,persistent-questions,question,What does a record establish about the world?

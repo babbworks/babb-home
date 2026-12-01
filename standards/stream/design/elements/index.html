@@ -1,0 +1,32 @@
+---
+layout: catalog-section
+title: Stream · Elements | Babb
+description: Every marked element of the Stream design — logic, math, grammar, definitions and open questions — each linkable to its place in the Design.
+nav_active: standards
+catalog_id: stream
+catalog_section: design
+---
+<link rel="stylesheet" href="{{ '/assets/css/stream-labs.css' | relative_url }}">
+<div class="shell lab-elements-page">
+  <header class="lab-elements-heading">
+    <div>
+      <p><a href="{{ '/standards/stream/design/' | relative_url }}">← Design</a></p>
+      <p>STREAM</p>
+      <h1>Elements</h1>
+      <p>Every marked piece of the design — logic, math, grammar, definitions and open questions. Each element links to its exact place in the <a href="{{ '/standards/stream/design/' | relative_url }}">Design</a>, and the Labs link here too: a Lab footprint names the elements it tests, uses or changes.</p>
+      <p class="meta">{% assign elements = site.data.stream.elements %}{{ elements | size }} elements · kinds: math, logic, grammar, question, definition · source: <code>design/register/elements.csv</code> in babbworks/stream, kept current by <code>sync stream</code>.</p>
+    </div>
+  </header>
+  {% assign sections = site.data.design.stream.sections %}
+  {% for s in sections %}
+    {% assign in_section = site.data.stream.elements | where: "section", s.id %}
+    {% if in_section.size > 0 %}
+    <section class="lab-elements-group" aria-labelledby="elements-{{ s.id }}">
+      <h2 id="elements-{{ s.id }}"><a href="{{ '/standards/stream/design/' | relative_url }}#{{ s.id }}">{{ s.title }}</a></h2>
+      <ul class="lab-elements-list">
+        {% for el in in_section %}<li><a href="{{ '/standards/stream/design/' | relative_url }}#{{ el.id }}"><code>{{ el.id }}</code></a> <span class="lab-kind lab-kind-{{ el.kind }}">{{ el.kind }}</span> {{ el.name }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  {% endfor %}
+</div>

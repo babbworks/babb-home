@@ -5,11 +5,20 @@ catalog_id: stream
 catalog_section: labs
 ---
 <link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/stream-labs.css' | relative_url }}">
 <div class="stream-visual-page stream-visual-index">
-  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Labs</h1><p>Interactive experiments exploring Stream's headers and views.</p><p>These are prototypes, not frozen specifications or the production kernel.</p></div></header>
-  {% assign labs = site.data.stream_visuals | where: 'section', 'labs' %}
-  <section class="stream-visual-group"><h2>Interactive experiments</h2><div class="stream-visual-list">
-    {% for visual in labs %}{% include stream-visual-card.html visual=visual %}{% endfor %}
-  </div></section>
+  <header class="stream-visual-heading"><div><h1>Labs</h1><p>Dated records of work that tests the Stream design, and interactive prototypes made along the way.</p></div></header>
+  <section class="stream-visual-group"><h2>Lab records</h2>
+    <p class="lab-legend">Each strip is the design's sections in order. <span><i class="lab-cell is-changes"></i>changes</span> <span><i class="lab-cell is-tests"></i>tests</span> <span><i class="lab-cell is-uses"></i>uses</span> Hatched marks are proposed, not yet recorded.</p>
+    {% assign formal = site.data.stream_labs | sort: 'created' | reverse %}
+    <div class="lab-card-list">
+      {% for lab in formal %}{% include stream-lab-card.html lab=lab %}{% endfor %}
+    </div>
+  </section>
+  <section class="stream-visual-group"><h2>Interactive prototypes</h2><p class="lab-legend">Experiments with Stream's headers and views. Not frozen specifications or the production kernel.</p>
+    {% assign labs = site.data.stream_visuals | where: 'section', 'labs' %}
+    <div class="stream-visual-list">
+      {% for visual in labs %}{% include stream-visual-card.html visual=visual %}{% endfor %}
+    </div></section>
 </div>
 {% include stream-visual-modal.html %}
