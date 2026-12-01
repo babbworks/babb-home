@@ -88,6 +88,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -121,6 +125,10 @@
         {
           "date": "2026-11-28",
           "note": "Added how later entries revise earlier ones, replacing an open question about past states."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -144,6 +152,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -177,6 +189,10 @@
         {
           "date": "2026-11-28",
           "note": "Presented differences between the descriptor and version 1 as findings."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -203,6 +219,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -228,6 +248,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -253,6 +277,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -277,6 +305,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -355,6 +387,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -380,6 +416,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -404,6 +444,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -428,6 +472,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     }

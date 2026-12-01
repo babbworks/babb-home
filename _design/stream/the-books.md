@@ -53,7 +53,7 @@ $$
 A conversion stays within one dimension and always holds, such as 1 kWh = 1000 Wh, so it belongs in the Register. A price crosses dimensions and is contingent, such as an hour being worth a sum of money, so it belongs in a view. Changing a price never touches the Books.
 {: #conversion-price data-kind="logic" data-name="Conversion is not pricing" data-from="book-rules"}
 
-Each value stays marked as **measured** (a meter, a counter, an API usage report), **estimated** (`~`, such as a run's share of host energy) or **settled** (confirmed by a counterparty, such as an invoice). An invoice supersedes a provisional charge and the difference shows as a correction. In version 1 a balance is flagged estimated if any contribution to it was.
+Each value stays marked as **measured** (a meter, a counter, an API usage report), **estimated** (`~`, such as a run's share of host energy) or **settled** (confirmed by a counterparty, such as an invoice). An invoice supersedes a provisional charge and the difference shows as a correction. In the 24 November Rust build a balance is flagged estimated if any contribution to it was.
 
 ### Closing a period
 {: data-version="v0a"}
@@ -70,12 +70,12 @@ C = \mathrm{SHA256}(\mathrm{table}(\text{book},\ \text{upto}))
 $$
 {: #close-hash data-kind="math" data-name="What a Close commits to" data-from="balance-table,relativity-of-data-balance-at-position"}
 
-The COMMIT entry names the book, the address and that hash, and restates no balance. Anyone can replay to the address and compare. If the table were hashed as a tree, one account's balance could be proven without revealing the others; that is a design option, not what version 1 computes. The recommended treatment of a late entry for a closed period is an adjustment posted in the open period that references the closed one.
+The COMMIT entry names the book, the address and that hash, and restates no balance. Anyone can replay to the address and compare. If the table were hashed as a tree, one account's balance could be proven without revealing the others; that is a design option, not what the 24 November Rust build computes. The recommended treatment of a late entry for a closed period is an adjustment posted in the open period that references the closed one.
 
 ### Spans, remainders and ratios
 {: data-version="v0a"}
 
-Version 1 pairs begin and end entries into spans in occurrence order. Pairing is by `run` when present, otherwise by verb, object and actor, and never by object alone. A second begin on an open interval and an end with no begin are reported.
+The 24 November Rust build pairs begin and end entries into spans in occurrence order. Pairing is by `run` when present, otherwise by verb, object and actor, and never by object alone. A second begin on an open interval and an end with no begin are reported.
 {: #pairing data-kind="logic" data-name="How intervals are paired" data-from="book-rules"}
 
 For each closed span, the view reports what its children account for, the remainder left below the recorded depth, and any quantity the children claim beyond the parent's use. See [use nests with a remainder](#relativity-of-data-remainder) and [utilisation and parallelism](#relativity-of-data-utilisation).
@@ -114,4 +114,4 @@ Overlapping capacity can be split between the machines or flagged as counted twi
 #### Closing without replaying everything
 {: #closing-without-replaying-everything data-state="open" data-from="close-hash"}
 
-Version 1 verifies a Close by recomputing from the start of the log. Verifying from a checkpoint would bound the cost and requires the checkpoint itself to be trusted.
+The 24 November Rust build verifies a Close by recomputing from the start of the log. Verifying from a checkpoint would bound the cost and requires the checkpoint itself to be trusted.

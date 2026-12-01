@@ -23,8 +23,8 @@ $$
 
 A host may record on behalf of its agents under a grant. One operator may not record for another without one.
 
-### What version 1 enforces
-{: data-version="v0a"}
+### What the 24 November Rust build enforces
+{: #what-version-1-enforces data-version="v0a"}
 
 | Submission | Requirement |
 | --- | --- |
@@ -40,13 +40,13 @@ A submission is permitted only if it passes the kernel's structural check, claim
 
 The same checks can be run without writing, as a dry run. The state they consult is folded from committed entries by the same function whether a log is being appended to or reopened, so the two cannot disagree.
 
-Version 1 treats every actor listed at genesis as a root.
+The 24 November Rust build treats every actor listed at genesis as a root.
 
 ### The Register
 
 The Register is what the log has declared: objects, actors, units, accounts, pools, clocks, profiles, prices, grants and views. It is rebuilt from CREATE, BIND, AMEND, GRANT and REVOKE entries.
 
-Declaring an existing `(kind, object)` again with a different payload is refused; changing it takes an AMEND, which in version 1 carries `set`, merged into the declaration. References to objects never declared are accepted and flagged.
+Declaring an existing `(kind, object)` again with a different payload is refused; changing it takes an AMEND, which in the 24 November Rust build carries `set`, merged into the declaration. References to objects never declared are accepted and flagged.
 {: #declaration-conflict data-kind="logic" data-name="One meaning per declared name" data-from="one-log-register"}
 
 ### Packs
@@ -74,7 +74,7 @@ Today a pack holds declarations of units, profiles and views. The Loom draft wou
 #### Should acting as root need more than one root?
 {: #should-acting-as-root-need-more-than-one-root data-state="open" data-from="traced-authority"}
 
-The recommended default is to allow several roots with a threshold to act as root, so shared undertakings need shared authority from the first entry. Version 1 lets any single listed root act. A threshold protects against one compromised key and needs a way to collect several approvals for one entry.
+The recommended default is to allow several roots with a threshold to act as root, so shared undertakings need shared authority from the first entry. The 24 November Rust build lets any single listed root act. A threshold protects against one compromised key and needs a way to collect several approvals for one entry.
 
 #### How is a recorder authenticated?
 {: #how-is-a-recorder-authenticated data-state="open" data-from="actor"}

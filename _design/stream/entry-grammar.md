@@ -70,7 +70,7 @@ hash    = "sha256:" 64 lowercase hex, or bare 64 lowercase hex where stated
 ```
 {: #primitives data-kind="grammar" data-name="Primitive values" data-from="line"}
 
-This avoids binary floating point in anything the Books add up, and keeps the stated precision. The cost is that a generic JSON tool sees text where it might expect a number. Version 1 computes with exact decimals of at most 18 fractional digits.
+This avoids binary floating point in anything the Books add up, and keeps the stated precision. The cost is that a generic JSON tool sees text where it might expect a number. The 24 November Rust build computes with exact decimals of at most 18 fractional digits.
 
 ### One fact, one byte string
 
@@ -108,12 +108,12 @@ Parsing and the kernel's structural rules are separate stages. Every entry carri
 Beyond form, an entry is valid only if its recorder's authority traces to a root named in genesis, and it is read under the declarations in force at its position.
 {: #validity data-kind="logic" data-name="Validity and reading position" data-from="canonical"}
 
-### Where the page and version 1 differ
-{: data-version="v0a"}
+### Where the page and the 24 November Rust build differ
+{: #where-the-page-and-version-1-differ data-version="v0a"}
 
 The descriptor is the normative text, and building a reader from it surfaced choices the page does not spell out. Those differences are findings about the design. The Rust parser was run on the lines below at repository commit `3fd0deb` on 28 November 2026, with the hash function stubbed out because hashing was not under test.
 
-| Input | Descriptor says | Version 1 does |
+| Input | Descriptor says | The 24 November Rust build does |
 | --- | --- | --- |
 | Seconds with a leading zero | The grammar allows any run of digits | Rejects |
 | Seconds larger than unsigned 64-bit | No bound | Rejects |
@@ -139,14 +139,14 @@ run form    @1752300096 %dt=8 %op=M= %obj=pdu-4.out3 %ps=1 iv=8 rec=meter:pdu-4 
 binary      context entry once, then a packed block: 23-byte header + 6 bits per reading
 ```
 
-That example comes from the reference trial and uses its earlier letter-and-action type, not the version 1 verb names. Version 1 has a run form; packed binary framing is still to be built.
+That example comes from the reference trial and uses its earlier letter-and-action type, not the version 1 verb names. The 24 November Rust build has a run form; packed binary framing is still to be built.
 
 ### Open questions
 
 #### Where do implementation limits belong?
 {: #where-do-implementation-limits-belong data-state="open" data-from="canonical,primitives"}
 
-Building version 1 raised limits the page does not mention, such as integer size and nesting depth. A second reader built from the page alone would have to choose its own, which makes this a question about what a kernel should say.
+Making the 24 November Rust build raised limits the page does not mention, such as integer size and nesting depth. A second reader built from the page alone would have to choose its own, which makes this a question about what a kernel should say.
 
 - **State the limits in the descriptor.** Unambiguous, but it changes the kernel's identity, and existing logs stay under the old kernel.
 - **Pin them with conformance cases.** No new kernel, but a rule then lives outside the page that is meant to be sufficient.
@@ -155,7 +155,7 @@ Building version 1 raised limits the page does not mention, such as integer size
 #### Which characters are spaces?
 {: #which-characters-are-spaces data-state="open" data-from="line"}
 
-Version 1 rejects any Unicode whitespace or control character in an object. The set of such characters is defined by Unicode, not by the descriptor. Listing the excluded code points fixes behaviour across Unicode versions at the cost of length. Restricting objects to ASCII is simplest and excludes names in most writing systems.
+The 24 November Rust build rejects any Unicode whitespace or control character in an object. The set of such characters is defined by Unicode, not by the descriptor. Listing the excluded code points fixes behaviour across Unicode versions at the cost of length. Restricting objects to ASCII is simplest and excludes names in most writing systems.
 
 #### How will other spellings be framed on the wire?
 {: #how-will-other-spellings-be-framed-on-the-wire data-state="open" data-from="line"}

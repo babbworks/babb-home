@@ -49,7 +49,7 @@ A claim is checked only for what it states on its own, so a valid record that ar
 
 ### Replay
 
-All state other than the log is derived. Version 1 rebuilds it when a log is opened, using the same function that folds each new entry, and can recompute every seal and chain value and list the problems found. The kernel interpretation rule governs replay: each entry is read under the declarations in force at its position.
+All state other than the log is derived. The 24 November Rust build rebuilds it when a log is opened, using the same function that folds each new entry, and can recompute every seal and chain value and list the problems found. The kernel interpretation rule governs replay: each entry is read under the declarations in force at its position.
 
 $$
 \mathrm{state}_n = \mathrm{apply}(\mathrm{state}_{n-1},\ \mathrm{address}_n,\ e_n)
@@ -74,8 +74,8 @@ Conformance logs fix what a correct reader reports.
 Every implementation of the kernel runs these cases. Two that pass the same cases agree on what a valid log is.
 {: #conformance data-kind="logic" data-name="Agreement by conformance logs" data-from="chain,entry-grammar-canonical"}
 
-### Limits of version 1
-{: data-version="v0a"}
+### Limits of the 24 November Rust build
+{: #limits-of-version-1 data-version="v0a"}
 
 There is one writer per log directory. The full Register and index are held in memory. Closes are verified by recomputing from the start of the log.
 

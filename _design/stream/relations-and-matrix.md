@@ -1,6 +1,6 @@
 ---
 ---
-This line of work asks whether all recorded acts can be described by a few basic questions, such as where something is, what is claimed about it, who may act and what moves, combined into a table of 128 positions. This section presents that proposal, what its tests showed, and what remains assumed. It matters because it would replace a list of verbs with a structure from which meanings are calculated. It is a design inquiry and is not part of the version 1 implementation.
+This line of work asks whether all recorded acts can be described by a few basic questions, such as where something is, what is claimed about it, who may act and what moves, combined into a table of 128 positions. This section presents that proposal, what its tests showed, and what remains assumed. It matters because it would replace a list of verbs with a structure from which meanings are calculated. It is a design inquiry and is not part of the 24 November Rust build.
 {: .plain}
 
 ### Four relations

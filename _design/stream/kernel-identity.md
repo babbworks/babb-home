@@ -56,7 +56,7 @@ The design set a size test for this page: it should fit on one page, and a compe
 ### Binding a reader to a log
 {: data-version="v0a"}
 
-Version 1 is built without operating-system dependencies, so the same kernel code runs on servers, in a browser through WebAssembly and on small devices. It includes the descriptor byte for byte and derives the identity from it.
+The 24 November Rust build has no operating-system dependencies, so the same kernel code runs on servers, in a browser through WebAssembly and on small devices. It includes the descriptor byte for byte and derives the identity from it.
 
 Every implementation is meant to judge the conformance logs the same way:
 

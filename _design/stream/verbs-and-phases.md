@@ -65,8 +65,8 @@ A profile is a single uppercase letter that adds local rules to a universal verb
 
 The recommendation followed is one meaning per letter. A printable block-letter code for verbs was proposed and then argued against, because it would give letters a second meaning. New meaning goes into verbs first, and a letter is added only for a genuinely local set of rules.
 
-### Version 1
-{: data-version="v0a"}
+### The 24 November Rust build
+{: #version-1 data-version="v0a"}
 
 The Rust kernel implements the byte as `phase << 6 | code` and the type token as an optional profile letter, a colon, the verb name and a phase mark. ZAKO's Codebook uses ASSIGN and DELEGATE twice each, so 0x05 is `ASSIGN_CLASS` and 0x37 is `DELEGATE_EVENT`, and mapping to ZAKO is always by code.
 
