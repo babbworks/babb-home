@@ -1,0 +1,252 @@
+{
+  "title": "The Stream handbook",
+  "intro": "A practical guide to trying the current Stream implementation, reading a log, and understanding what its tools do.",
+  "status": "Working implementation · Rust CLI and browser demo",
+  "source_repo": "https://github.com/babbworks/stream",
+  "source_revision": "850c32cba8b2add29fbb75fd301d7791cd770398",
+  "source_files": [
+    "README.md",
+    "web/README.md",
+    "crates/stream-cli/src/main.rs",
+    "spec/kernel.descriptor",
+    "docs/overview/current-design-vision.md",
+    "spec/conformance/README.md"
+  ],
+  "routes": [
+    {
+      "id": "browser",
+      "eyebrow": "01 · Explore",
+      "title": "Try the browser demo",
+      "description": "Run the Now and Act screens locally and explore an example log."
+    },
+    {
+      "id": "first-log",
+      "eyebrow": "02 · Build",
+      "title": "Create a log with the CLI",
+      "description": "Build the Rust command, initialize a log, and inspect its entries."
+    },
+    {
+      "id": "read-the-log",
+      "eyebrow": "03 · Understand",
+      "title": "Read what was recorded",
+      "description": "Learn how entries, phases, receipts, and views fit together."
+    }
+  ],
+  "sections": [
+    {
+      "id": "before-you-start",
+      "title": "Before you start",
+      "label": "Orientation",
+      "lead": "Stream records work as entries in an append-only log. The browser demo and Rust CLI use the current implementation; newer design proposals are being developed separately.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use the browser demo to explore a prepared example. Use the CLI when you want to create and inspect a log directory yourself."
+        },
+        {
+          "type": "notice",
+          "text": "This is an early implementation, not a finished standard. Treat the examples as a local exercise and consult the repository for the latest behavior."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Stream repository README",
+          "path": "README.md"
+        },
+        {
+          "label": "Current design vision",
+          "path": "docs/overview/current-design-vision.md"
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "title": "Try the browser demo",
+      "label": "Browser",
+      "lead": "The Now and Act screens run the log engine in your browser and start with a prepared example.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From a checkout of the Stream repository, serve the web directory over HTTP, then open http://localhost:8000 in your browser. The repository includes the current WebAssembly build."
+        },
+        {
+          "type": "code",
+          "language": "sh",
+          "text": "python3 -m http.server -d web 8000"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Choose who you are recording as and inspect the running work.",
+            "Use Act to preview an entry and whether it would be accepted.",
+            "Try the simulated agent, then use Seal and Verify to inspect the log."
+          ]
+        },
+        {
+          "type": "notice",
+          "text": "The demo keeps its log in browser storage. Timeline, Books, Things, Attention and This app are described as not yet built in the web README."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Browser demo README",
+          "path": "web/README.md"
+        }
+      ]
+    },
+    {
+      "id": "first-log",
+      "title": "Create a log with the CLI",
+      "label": "Command line",
+      "lead": "Build the stream command and initialize a separate directory for a local example.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From the root of a Stream checkout with a Rust toolchain installed, build the CLI and create a log. Choose a new directory; this example uses ./demo."
+        },
+        {
+          "type": "code",
+          "language": "sh",
+          "text": "cargo build --release\nS=target/release/stream\n$S init ./demo --log demo --root actor:founder --tz UTC\n$S view ./demo entries"
+        },
+        {
+          "type": "paragraph",
+          "text": "The initialized log begins with a genesis entry. The --root value names the starting authority for this example; it is a local identity in the log, not proof of a real-world identity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Adopt the example packs from the checkout to add declarations, then inspect the Register:"
+        },
+        {
+          "type": "code",
+          "language": "sh",
+          "text": "$S adopt ./demo --as actor:founder packs/si-units@1.pack\n$S adopt ./demo --as actor:founder packs/agent-ops@1.pack\n$S view ./demo register"
+        },
+        {
+          "type": "notice",
+          "text": "The examples create and modify ./demo. Use a fresh directory and keep any existing log you want to preserve separate."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CLI quick start",
+          "path": "README.md"
+        },
+        {
+          "label": "CLI commands in source",
+          "path": "crates/stream-cli/src/main.rs"
+        }
+      ]
+    },
+    {
+      "id": "read-the-log",
+      "title": "Read an entry",
+      "label": "Model",
+      "lead": "An entry combines a time, a verb and phase, an object, and a canonical JSON payload.",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "text": "<time> [P:]VERB[phase] <object> <canonical JSON payload>"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A profile is an optional uppercase letter before the verb.",
+            "A phase mark identifies a begin (, end ), or sample *; no mark means an instant.",
+            "The log records who submitted an entry, and a receipt reports whether the submission was accepted, duplicated or refused."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the entries view to inspect a log, or the register and gaps views to see declarations and missing recorder sequence numbers."
+        },
+        {
+          "type": "code",
+          "language": "sh",
+          "text": "$S view ./demo entries\n$S view ./demo register\n$S view ./demo gaps"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Entries and CLI reference",
+          "path": "README.md"
+        },
+        {
+          "label": "Kernel descriptor",
+          "path": "spec/kernel.descriptor"
+        }
+      ]
+    },
+    {
+      "id": "views-and-verification",
+      "title": "Views, seals and verification",
+      "label": "Operations",
+      "lead": "Views derive answers from the log. A seal closes a segment, and verify checks the log's seals, chain and recorded closes.",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "sh",
+          "text": "$S view ./demo balances\n$S view ./demo spans\n$S seal ./demo\n$S verify ./demo"
+        },
+        {
+          "type": "paragraph",
+          "text": "A newly initialized example may have no balances or spans until suitable entries have been recorded. Verification checks the properties implemented by this version; it does not establish the truth of external claims."
+        },
+        {
+          "type": "notice",
+          "text": "The README lists one writer per log directory and an in-memory Register and index among the current limits."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Implementation status and limits",
+          "path": "README.md"
+        },
+        {
+          "label": "CLI view and verify commands",
+          "path": "crates/stream-cli/src/main.rs"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Where to go next",
+      "label": "Reference",
+      "lead": "Follow the source for current implementation details, or explore the design and experiments separately.",
+      "blocks": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Stream design",
+              "url": "/standards/stream/design/"
+            },
+            {
+              "label": "Stream Labs",
+              "url": "/standards/stream/labs/"
+            },
+            {
+              "label": "Stream Notes",
+              "url": "/standards/stream/notes/"
+            },
+            {
+              "label": "Stream repository",
+              "url": "https://github.com/babbworks/stream"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Stream repository README",
+          "path": "README.md"
+        },
+        {
+          "label": "Conformance examples",
+          "path": "spec/conformance/README.md"
+        }
+      ]
+    }
+  ]
+}
