@@ -21,11 +21,11 @@
       },
       {
         "from": "design/register/elements.csv",
-        "to": "_data/design/elements.csv"
+        "to": "_data/stream/elements.csv"
       },
       {
         "from": "design/register/index.csv",
-        "to": "_data/design/index.csv"
+        "to": "_data/stream/register-index.csv"
       }
     ],
     "builders": [
