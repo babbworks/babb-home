@@ -4,23 +4,4 @@ title: Outstack · Notes
 catalog_id: outstack
 catalog_section: notes
 ---
-<div class="shell stream-notes" data-stream-notes data-section="outstack" data-section-name="Outstack" data-index="{{ site.data.telegraph.index.outstack | escape }}">
-  <div class="stream-loading" aria-live="polite" hidden><pre data-stream-loading></pre></div>
-  <div data-stream-index>
-  <section class="ptitle"><div><div class="kicker">{% include catalog-kicker.html catalog_id="outstack" %}</div><h1>Notes</h1><input id="stream-notes-search" class="stream-search" type="search" aria-label="Search notes" placeholder="Search notes" autocomplete="off"></div></section>
-  <div class="stream-search-results" data-search-results hidden><p data-search-count aria-live="polite"></p><ul class="stream-search-results-list"></ul></div>
-  {% assign notes = site.data.telegraph.posts | where: 'section', 'outstack' | where: 'status', 'live' | sort: 'date' | reverse %}
-  <script type="application/json" id="stream-notes-fallback">{{ notes | jsonify | replace: "</", "<\/" }}</script>
-  <section aria-labelledby="recent-notes"><h2 id="recent-notes">Recent notes</h2>
-    <ul class="stream-notes-grid">{% for note in notes limit: 6 %}{% include stream-note-card.html note=note notes_url='/standards/outstack/notes/' %}{% else %}<li>No notes published yet.</li>{% endfor %}</ul>
-  </section>
-  {% assign categories = 'research,making,editorial' | split: ',' %}
-  {% for category in categories %}{% assign group = notes | where: 'category', category %}
-  {% assign category_label = category | capitalize %}{% if category == 'editorial' %}{% assign category_label = 'Stories' %}{% endif %}
-  <section class="stream-notes-category" id="{{ category }}"><h2><a class="stream-category-link" href="?category={{ category }}">{{ category_label }} <span aria-hidden="true">→</span></a></h2>
-    <ul class="stream-notes-grid">{% for note in group limit: 6 %}{% include stream-note-card.html note=note notes_url='/standards/outstack/notes/' %}{% else %}<li>No {{ category_label | downcase }} notes yet.</li>{% endfor %}</ul>
-  </section>{% endfor %}
-  </div><article data-stream-article class="stream-article" hidden></article>
-</div>
-<script src="{{ '/assets/js/note-annotations.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/stream-notes.js' | relative_url }}" defer></script>
+{% include notes-section.html section="outstack" %}

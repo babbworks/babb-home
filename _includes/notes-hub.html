@@ -1,0 +1,36 @@
+{% comment %}The one Notes layout. Without `scope` it lists every section; with one, that
+section's notes, filtered by category and series. Filtering is assets/js/notes-index.js.{% endcomment %}
+{% assign scope = include.scope %}
+{% assign listed = site.data.notes_index %}
+{% if scope %}{% assign listed = listed | where: "section", scope %}{% assign offered = site.data.notes_filters[scope] %}{% assign entry = site.data.catalog.items | where: "id", scope | first %}{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="Babb Notes" href="{{ '/feed.xml' | relative_url }}">
+<div class="notes-hub" data-notes-hub{% if scope %} data-scope="{{ scope | escape }}"{% endif %}>
+  <header class="notes-head">
+    <h1>Notes</h1>
+    <div class="notes-tools">
+      {% if scope %}<a href="{{ '/notes/' | relative_url }}">All Babb notes</a>{% endif %}
+      {% if listed.size > 0 %}<input type="search" data-notes-search placeholder="Search notes" aria-label="Search notes" autocomplete="off">{% endif %}
+    </div>
+  </header>
+  {% if listed.size > 0 %}
+  <nav class="notes-filter-bar" aria-label="Filter notes">
+    <a class="notes-filter" data-key="all" href="?" aria-current="true">All <span>{{ listed.size }}</span></a>
+    {% if scope %}
+      {% for item in offered.categories %}<a class="notes-filter" data-key="category" data-value="{{ item.id | escape }}" href="?category={{ item.id | url_encode }}">{{ item.name | escape }} <span>{{ item.count }}</span></a>{% endfor %}
+      {% if offered.series.size > 0 %}<span class="notes-filter-group">Series</span>{% endif %}
+      {% for item in offered.series %}<a class="notes-filter" data-key="series" data-value="{{ item.id | escape }}" data-name="{{ item.name | escape }}" data-about="{{ item.about | escape }}" href="?series={{ item.id | url_encode }}">{{ item.name | escape }} <span>{{ item.count }}</span></a>{% endfor %}
+    {% else %}
+      {% for item in site.data.notes_sections %}<a class="notes-filter is-{{ item.family }}" data-key="section" data-value="{{ item.id | escape }}" href="?section={{ item.id | url_encode }}">{{ item.name | escape }} <span>{{ item.count }}</span></a>{% endfor %}
+    {% endif %}
+  </nav>
+  <p class="notes-tag" hidden>Tagged <strong></strong> <button type="button">Clear</button></p>
+  <p class="notes-about" hidden></p>
+  <p class="notes-status" data-notes-status aria-live="polite"></p>
+  {% include notes-list.html section=scope %}
+  {% unless scope %}<p class="notes-feed"><a href="{{ '/feed.xml' | relative_url }}">Follow by RSS</a></p>{% endunless %}
+  {% else %}
+  <p class="notes-empty">No notes about {{ entry.name }} yet.</p>
+  {% endif %}
+</div>
+<script src="{{ '/assets/js/notes-index.js' | relative_url }}" defer></script>

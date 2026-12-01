@@ -1,0 +1,9 @@
+# The current focus. These lead the footer and are left out of its Products and
+# Standards columns, which are otherwise built from _data/catalog.yml.
+focus:
+  - id: heavymap
+    name: HeavyMap
+    path: /products/heavymap/
+  - id: assemble
+    name: Assemble
+    path: /products/assemble/

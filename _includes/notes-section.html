@@ -1,0 +1,20 @@
+{% comment %}A product's or standard's Notes page. A section with a Telegraph index also reads
+its notes in place and picks up posts published since the last deploy.{% endcomment %}
+{% assign section_id = include.section | default: page.catalog_id | default: page.product_id %}
+{% assign section_entry = site.data.catalog.items | where: "id", section_id | first %}
+{% assign telegraph_index = site.data.telegraph.index[section_id] %}
+{% if telegraph_index %}
+<div data-stream-notes data-section="{{ section_id | escape }}" data-section-name="{{ section_entry.name | escape }}" data-index="{{ telegraph_index | escape }}">
+  <div class="shell stream-loading" aria-live="polite" hidden><pre data-stream-loading></pre></div>
+  <div data-stream-index>{% include notes-hub.html scope=section_id %}</div>
+  <article data-stream-article class="shell stream-article" hidden></article>
+</div>
+{% assign section_posts = site.data.telegraph.posts | where: "section", section_id | where: "status", "live" %}
+<script type="application/json" id="stream-notes-fallback">{{ section_posts | jsonify | replace: "</", "<\/" }}</script>
+<script type="application/json" id="stream-notes-relations">{{ site.data.telegraph.relations | jsonify | replace: "</", "<\/" }}</script>
+<script type="application/json" id="stream-notes-taxonomy">{{ site.data.telegraph.taxonomy | jsonify | replace: "</", "<\/" }}</script>
+<script src="{{ '/assets/js/note-annotations.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/stream-notes.js' | relative_url }}" defer></script>
+{% else %}
+{% include notes-hub.html scope=section_id %}
+{% endif %}

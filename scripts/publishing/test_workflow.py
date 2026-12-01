@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Checks for source provenance and explicit note relationships."""
+import contextlib
 import hashlib
 import importlib.util
+import io
 import unittest
+from unittest import mock
 from pathlib import Path
 
 
@@ -29,6 +32,34 @@ class SourceTests(unittest.TestCase):
     def test_relative_source_links_resolve_to_source_revision(self):
         nodes = telegraph.nodes('# A\n\n[Next](02-next.md)', 'https://github.com/x/y/blob/abc/docs/01.md')
         self.assertEqual(nodes[0]['children'][0]['attrs']['href'], 'https://github.com/x/y/blob/abc/docs/02-next.md')
+
+
+class NativeRowTests(unittest.TestCase):
+    """Notes that live on the site have no Telegraph page to fetch or index."""
+    rows = [{'id':'bn-a', 'status':'live', 'section':'stream', 'source':'native', 'title':'On site',
+             'date':'2026-12-01', 'local_url':'/standards/stream/notes/on-site/'},
+            {'id':'bn-b', 'status':'live', 'section':'stream', 'title':'Remote', 'date':'2026-11-01',
+             'category':'making', 'excerpt':'x', 'telegraph_url':'https://telegra.ph/x', 'telegraph_path':'x'}]
+
+    def test_the_telegraph_index_leaves_native_notes_out(self):
+        text = str(telegraph.index_nodes(self.rows, 'stream'))
+        self.assertIn('Remote', text)
+        self.assertNotIn('On site', text)
+
+    def test_refreshing_snapshots_skips_native_notes(self):
+        taken = []
+        with mock.patch.object(telegraph, 'register', return_value=[dict(r) for r in self.rows]), \
+             mock.patch.object(telegraph, 'snapshot', side_effect=lambda row: taken.append(row['id'])), \
+             mock.patch.object(telegraph, 'save'), mock.patch('sys.argv', ['telegraph.py', 'snapshot']), \
+             contextlib.redirect_stdout(io.StringIO()):
+            telegraph.main()
+        self.assertEqual(taken, ['bn-b'])
+
+    def test_a_native_note_cannot_be_edited_on_telegraph(self):
+        with mock.patch.object(telegraph, 'register', return_value=[dict(r) for r in self.rows]), \
+             mock.patch('sys.argv', ['telegraph.py', 'edit', 'bn-a', 'draft.md']):
+            with self.assertRaisesRegex(SystemExit, 'lives on the site'):
+                telegraph.main()
 
 
 class RelationTests(unittest.TestCase):

@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Babb Notes</title>
+  <id>{{ '/notes/' | absolute_url }}</id>
+  <link href="{{ '/notes/' | absolute_url }}"/>
+  <link rel="self" href="{{ '/feed.xml' | absolute_url }}"/>
+  <updated>{{ site.data.feed_entries.first.date }}T00:00:00Z</updated>
+  <author><name>Babb</name></author>
+  {% for note in site.data.feed_entries %}
+  <entry>
+    <title>{{ note.title | xml_escape }}</title>
+    <id>{{ note.url | absolute_url | xml_escape }}</id>
+    <link rel="alternate" href="{{ note.url | absolute_url | xml_escape }}"/>
+    <updated>{{ note.date }}T00:00:00Z</updated>
+    <category term="{{ note.section | xml_escape }}" label="{{ note.section_name | xml_escape }}"/>
+    <summary>{{ note.excerpt | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

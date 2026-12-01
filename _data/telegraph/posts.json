@@ -2275,5 +2275,89 @@
         "url": "https://github.com/babbworks/stream/commit/c9ec0789fc668da16c857e05d9c352eac276a493"
       }
     ]
+  },
+  {
+    "id": "bn-8ec7a8f4d98f",
+    "title": "Five Tools, One Profile, Zero Leakage",
+    "excerpt": "How the profile boundary made the rest of Workwarrior possible.",
+    "section": "workwarrior",
+    "category": "making",
+    "tags": [],
+    "date": "2026-04-20",
+    "status": "live",
+    "source": "native",
+    "local_url": "/workwarrior/field-notes/five-tools-one-profile.html",
+    "source_path": "workwarrior/field-notes/five-tools-one-profile.md",
+    "source_sha256": "fef64daa32db68d78c9963660d06656975e7e3e8a3c444e817a8a3a17b8aad38"
+  },
+  {
+    "id": "bn-25fe827a649d",
+    "title": "627 Rules and the Case Against Always Needing AI",
+    "excerpt": "A heuristic-first command layer makes routine interactions work without a model call.",
+    "section": "workwarrior",
+    "category": "making",
+    "tags": [],
+    "date": "2026-04-21",
+    "status": "live",
+    "source": "native",
+    "local_url": "/workwarrior/field-notes/natural-language.html",
+    "source_path": "workwarrior/field-notes/natural-language.md",
+    "source_sha256": "e8c1cb4175655c0237a874296878a0e0787ff01aed0dbe4d5f9e195f3dbe6736"
+  },
+  {
+    "id": "bn-c6395c7f53de",
+    "title": "The Browser UI: No npm Required",
+    "excerpt": "A local interface built around the Python standard library and a bounded command surface.",
+    "section": "workwarrior",
+    "category": "making",
+    "tags": [],
+    "date": "2026-04-22",
+    "status": "live",
+    "source": "native",
+    "local_url": "/workwarrior/field-notes/browser-ui.html",
+    "source_path": "workwarrior/field-notes/browser-ui.md",
+    "source_sha256": "4e033dfb365600089c24280ca7e8927df1b270a866a176210b3409a8bc8f7021"
+  },
+  {
+    "id": "bn-454e62213b70",
+    "title": "Why We Wrapped Instead of Built",
+    "excerpt": "Workwarrior connects mature tools instead of replacing them.",
+    "section": "workwarrior",
+    "category": "editorial",
+    "tags": [],
+    "date": "2026-04-28",
+    "status": "live",
+    "source": "native",
+    "local_url": "/workwarrior/field-notes/why-we-wrapped.html",
+    "source_path": "workwarrior/field-notes/why-we-wrapped.md",
+    "source_sha256": "ebb2763b63d31899e0e79f359c14b7cfdf4a18a89024b72eae8df8dbec6114ad"
+  },
+  {
+    "id": "bn-8cb18101be4a",
+    "title": "The Stack",
+    "excerpt": "A tour through the tools Workwarrior coordinates and the role each one plays.",
+    "section": "workwarrior",
+    "category": "making",
+    "tags": [],
+    "date": "2026-04-29",
+    "status": "live",
+    "source": "native",
+    "local_url": "/workwarrior/field-notes/the-stack.html",
+    "source_path": "workwarrior/field-notes/the-stack.html",
+    "source_sha256": "382d9e791d86acb6a9142f336c3b276c088d67fe5b55c156ad8809a203afbf44"
+  },
+  {
+    "id": "bn-8cd12adbcbf3",
+    "title": "Living the Problems",
+    "excerpt": "An edited archival essay on firsthand experience in trades, moving work, and the administrative barriers that shape how people get things done.",
+    "section": "company",
+    "category": "editorial",
+    "tags": [],
+    "date": "2025-06-08",
+    "status": "live",
+    "source": "native",
+    "local_url": "/notes/living-the-problems.html",
+    "source_path": "dispatches/living-the-problems.html",
+    "source_sha256": "2c5fff609bd77b39086922413c2fd833637ed3c8675a2c750e8adbdac7487020"
   }
 ]

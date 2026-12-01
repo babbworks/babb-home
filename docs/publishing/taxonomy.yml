@@ -90,3 +90,11 @@ sections:
   outstack:
     name: Outstack
     categories: [research, making, editorial]
+  workwarrior:
+    name: Workwarrior
+    categories: [research, making, editorial]
+  # Notes about Babb itself, belonging to no product or standard. Published as
+  # on-site pages (scripts/babb-home note register); Telegraph is not set up for them.
+  company:
+    name: Company
+    categories: [research, making, editorial]

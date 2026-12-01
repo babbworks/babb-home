@@ -1,18 +1,1 @@
-<footer class="bn-photo-footer">
-  <img src="{{ '/assets/images/babb/mktgspace-steel-mill-hamilton.webp' | relative_url }}" alt="Hamilton steel mill beneath a wide open sky">
-  <div class="bn-footer-wrap">
-    <div class="bn-footer-main">
-      <div class="bn-footer-brand">
-        <a href="{{ '/' | relative_url }}" class="bn-footer-logo">{% include babb-logo.html %}</a>
-        <p>Building solutions for the entrepreneurs, operators and teams who produce things everyday.</p>
-      </div>
-      <div class="bn-footer-cols">
-        <section><h2>Focus</h2><a href="{{ '/products/heavymap/' | relative_url }}">HeavyMap</a><a href="{{ '/products/assemble/' | relative_url }}">Assemble</a></section>
-        <section><h2>Our work</h2><a href="{{ '/#work' | relative_url }}">Catalogue</a><a href="{{ '/workwarrior/' | relative_url }}">Workwarrior</a><a href="{{ '/workpads/' | relative_url }}">Workpads</a><a href="{{ '/standards/' | relative_url }}">Standards and protocols</a><a href="{{ '/basics/' | relative_url }}">BASICS</a><a href="{{ '/bitpads/' | relative_url }}">BitPads + BitLedger</a></section>
-        <section><h2>Notes</h2><a href="{{ '/notes/' | relative_url }}">All notes</a><a href="{{ '/notes/?product=workwarrior' | relative_url }}">Workwarrior notes</a></section>
-        <section><h2>Connect</h2><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="https://github.com/babbworks">GitHub</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a></section>
-      </div>
-    </div>
-    <div class="bn-footer-bottom"><span>© {{ 'now' | date: '%Y' }} Babb Works · Tools for the frontier.</span><span>Hamilton, Ontario · Working everywhere</span></div>
-  </div>
-</footer>
+{% include site-footer.html %}
