@@ -56,7 +56,7 @@ A conversion stays within one dimension and always holds, such as 1 kWh = 1000 W
 Each value stays marked as **measured** (a meter, a counter, an API usage report), **estimated** (`~`, such as a run's share of host energy) or **settled** (confirmed by a counterparty, such as an invoice). An invoice supersedes a provisional charge and the difference shows as a correction. In version 1 a balance is flagged estimated if any contribution to it was.
 
 ### Closing a period
-{: data-version="v1"}
+{: data-version="v0a"}
 
 A Close hashes a book's balance table up to an address. The table is canonical text, one line per account and unit, sorted, with zero balances kept:
 
@@ -73,7 +73,7 @@ $$
 The COMMIT entry names the book, the address and that hash, and restates no balance. Anyone can replay to the address and compare. If the table were hashed as a tree, one account's balance could be proven without revealing the others; that is a design option, not what version 1 computes. The recommended treatment of a late entry for a closed period is an adjustment posted in the open period that references the closed one.
 
 ### Spans, remainders and ratios
-{: data-version="v1"}
+{: data-version="v0a"}
 
 Version 1 pairs begin and end entries into spans in occurrence order. Pairing is by `run` when present, otherwise by verb, object and actor, and never by object alone. A second begin on an open interval and an end with no begin are reported.
 {: #pairing data-kind="logic" data-name="How intervals are paired" data-from="book-rules"}

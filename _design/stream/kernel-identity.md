@@ -54,7 +54,7 @@ Only eight verbs have kernel meaning. The other 56 have names and codes in the d
 The design set a size test for this page: it should fit on one page, and a competent programmer should be able to write a validating reader from it in an afternoon.
 
 ### Binding a reader to a log
-{: data-version="v1"}
+{: data-version="v0a"}
 
 Version 1 is built without operating-system dependencies, so the same kernel code runs on servers, in a browser through WebAssembly and on small devices. It includes the descriptor byte for byte and derives the identity from it.
 

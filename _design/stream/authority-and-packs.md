@@ -24,7 +24,7 @@ $$
 A host may record on behalf of its agents under a grant. One operator may not record for another without one.
 
 ### What version 1 enforces
-{: data-version="v1"}
+{: data-version="v0a"}
 
 | Submission | Requirement |
 | --- | --- |

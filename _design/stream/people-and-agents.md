@@ -4,7 +4,7 @@ People and AI agents increasingly share work, and someone has to be able to say 
 {: .plain}
 
 ### An agent recorded like a factory
-{: data-version="v1"}
+{: data-version="v0a"}
 
 An agent given one task may make dozens of model and tool calls, each hiding many more actions. Stream records it as acts with identities, parents and resource use, down to a declared depth. Each unit of work is an interval: a task, a model call or a tool call. The host records on the agent's behalf under a grant, so an entry carries both who acted and who wrote it down.
 

@@ -2,7 +2,7 @@
   const opener = document.querySelector('.logic-open');
   if (!opener || typeof HTMLDialogElement !== 'function') return;
   const KINDS = { math: 'Maths', logic: 'Logic', grammar: 'Grammar', definition: 'Definitions', question: 'Open questions' };
-  const LABELS = { v1: 'In v1', adopted: 'Adopted draft', open: 'Open', proposed: 'Proposed' };
+  const LABELS = { adopted: 'Adopted draft', open: 'Open', proposed: 'Proposed' };
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -40,7 +40,7 @@
   const linkTo = (view, element) => new URL(element.url.split('#')[0] + LogicChain.address(view, element.id), location.origin).href;
 
   const maths = node => renderMathInElement(node, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
-  const labels = element => [element.version, element.state].filter(Boolean).map(value => make('span', `standing standing-${value}`, LABELS[value] || value));
+  const labels = element => [element.version, element.state].filter(Boolean).map(value => make('span', `standing standing-${/^v\d/.test(value) ? 'version' : value}`, LABELS[value] || value));
   const button = (className, text, action) => {
     const node = make('button', className, text);
     node.type = 'button';

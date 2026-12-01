@@ -72,7 +72,7 @@ The frame is layered, and each fact is stated once, at the widest scope where it
 In the reference trial, a meter reading costs about 110 bytes in canonical form, 4 in run form, and under 1 in packed binary over a thousand readings. The Rust version 1 run form is much less developed: it reaches about 3.2 times smaller than canonical, against about 28 times in the trial, and packed binary is not yet built.
 
 ### Conservation
-{: data-version="v1"}
+{: data-version="v0a"}
 
 Postulate 5 is where the record becomes accounting. Each posting's legs sum to zero for every unit $$u$$ and book $$b$$:
 
@@ -105,7 +105,7 @@ Quantities in different units are never added. Comparing them needs a price tabl
 Version 1 implements balances from explicit legs and implied use, Close by hash, span pairing and attribution with remainders. It verifies a Close by recomputing from the start of the log, not from a checkpoint.
 
 ### Later entries revise earlier ones
-{: data-version="v1"}
+{: data-version="v0a"}
 
 Nothing written is changed. A later entry may refer to an earlier one, and the fold takes that reference into account, so a reading changes while the record does not. An AMEND names its target by address and gives a reason. In version 1, an AMEND that carries legs replaces its target's postings, and one without legs reverses them. An entry already superseded cannot be amended again; the latest version is amended instead. OPEN, COMMIT and ACK entries cannot be amended.
 
@@ -119,7 +119,7 @@ $$
 An entry counts as superseded only if the entry superseding it also lies within the bound. One of the implementation's tests posts a transformation yielding 92 kg of product, closes the period, then amends the yield to 91 kg. Folding the whole log gives 91. Folding to the earlier position gives 92, and the Close still verifies, because the amendment came after it. Both are correct readings of one record, taken at different positions.
 
 ### Order and trust
-{: data-version="v1"}
+{: data-version="v0a"}
 
 Only position is absolute. Integrity therefore attaches to position: each segment is sealed, and each seal chains onto the one before.
 
