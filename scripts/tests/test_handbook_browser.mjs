@@ -5,6 +5,7 @@ import path from 'node:path';
 import { strict as assert } from 'node:assert';
 
 const site = path.resolve(process.argv[2] || '_site');
+const handbook = JSON.parse(await readFile('_data/handbook/stream.json', 'utf8'));
 const mime = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png' };
 const server = createServer(async (req, res) => {
   try {
@@ -23,8 +24,8 @@ try {
     await context.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', {value:{writeText:async text => { window.__handbookCopied = text; }}, configurable:true}); });
     const page = await context.newPage();
     await page.goto(`http://127.0.0.1:${server.address().port}/standards/stream/handbook/`);
-    assert.equal(await page.locator('.handbook-section').count(), 6);
-    assert.equal(await page.locator('.handbook-paths a').count(), 3);
+    assert.equal(await page.locator('.handbook-section').count(), handbook.sections.length);
+    assert.equal(await page.locator('.handbook-paths a').count(), handbook.routes.length);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'page overflows viewport');
     const example = page.locator('.handbook-code').first();
     assert.ok(await example.locator('pre').evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 12 && ['auto','scroll'].includes(getComputedStyle(el).overflowX)), 'code must be readable and scrollable');
@@ -35,8 +36,8 @@ try {
     await page.waitForFunction(() => window.__handbookCopied && document.querySelector('[data-handbook-copy]').textContent === 'Copied');
     assert.equal(await page.evaluate(() => window.__handbookCopied), await example.locator('code').textContent());
     await page.locator('.handbook-paths a').first().click();
-    assert.equal(new URL(page.url()).hash, '#browser');
-    assert.equal(await page.locator('#browser').count(), 1);
+    assert.equal(new URL(page.url()).hash, '#' + handbook.routes[0].id);
+    assert.equal(await page.locator('#' + handbook.routes[0].id).count(), 1);
     console.log(`Handbook browser checks passed at ${viewport.width}×${viewport.height}`);
     await context.close();
   }
