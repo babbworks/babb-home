@@ -1,0 +1,22 @@
+[
+  {
+    "id": "2026-11-29-unfolding-kernel-muse",
+    "title": "unfolding-kernel",
+    "question": "Can a small fixed reader learn its vocabulary from the record — proposal, check, activation — and can six stored bits recover the full 128-position context?",
+    "status": "open",
+    "by": "muse",
+    "date": "2026-11-29",
+    "base": "5d18970655d14a4bf67394345e377c7a763c73f0",
+    "url": "/standards/stream/labs/2026-11-29-unfolding-kernel-muse/"
+  },
+  {
+    "id": "2026-11-30-primitives-verbs-lineage-muse",
+    "title": "primitives-verbs-lineage",
+    "question": "Can the 128 positions be asked afresh as universal verbs, and what does the lineage of the core concepts actually rest on — resonance or direct influence?",
+    "status": "open",
+    "by": "muse",
+    "date": "2026-11-30",
+    "base": "ccecd0d30062fc77ca18e95c0a454d553867f605",
+    "url": "/standards/stream/labs/2026-11-30-primitives-verbs-lineage-muse/"
+  }
+]
