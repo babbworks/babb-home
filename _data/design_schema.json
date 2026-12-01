@@ -24,14 +24,14 @@
     "A section file starts with two lines of ---, then prose. No headings above ###.",
     "Heading anchors become <section-id>-<heading-id>; link across sections with that form.",
     "Maths: write $$...$$ for both inline and display TeX. Do not use \\( or \\[ in Markdown.",
-    "A subsection with its own version or state: add {: data-version=\"v1\"} or {: data-state=\"open\"} on the line after its heading.",
+    "A subsection with its own version or state: add {: data-version=\"v0a\"} or {: data-state=\"open\"} on the line after its heading.",
     "Replaced ideas stay: add {: data-state=\"none\" .superseded} to the heading and link to the replacement.",
     "Set published to true in the index only after the owner accepts the section. Preview drafts with: bundle exec jekyll build --config _config.yml,_config.preview.yml"
   ],
   "voice": [
     "Write for someone who will test the claims: state assumptions, derive results, show the mathematics, name costs and failure cases.",
     "Say which statements are definitions, which are derived, which are tested and which are hypotheses.",
-    "Cite the v1 implementation as evidence of one attempt; it does not set the limits of the architecture.",
+    "Cite the Rust build as evidence of one attempt; it does not set the limits of the architecture.",
     "Differences between the descriptive text, an implementation and design generations are findings. Show them and explore what they open; do not reconcile or hide them.",
     "The record is append-only and later entries revise readings through folds. Describe a past reading by the position it folds to.",
     "Keep the source's terms and define each at first use.",
@@ -46,9 +46,9 @@
     "After the owner decides, edit the section; update reviewed, commit, sources and basis; add a dated change note. Only the owner changes a version or a state."
   ],
   "versions": {
-    "v1": [
-      "In v1",
-      "Part of version 1. Shown as v1 ⟶ once a later version is current and this still holds."
+    "v0a": [
+      "v0a",
+      "A letter names an alternative to what exists. Shown as v0a ⟶ once a later version is current and this still holds."
     ],
     "adopted": [
       "Adopted draft",

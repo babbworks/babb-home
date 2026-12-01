@@ -109,7 +109,7 @@ Beyond form, an entry is valid only if its recorder's authority traces to a root
 {: #validity data-kind="logic" data-name="Validity and reading position" data-from="canonical"}
 
 ### Where the page and version 1 differ
-{: data-version="v1"}
+{: data-version="v0a"}
 
 The descriptor is the normative text, and building a reader from it surfaced choices the page does not spell out. Those differences are findings about the design. The Rust parser was run on the lines below at repository commit `3fd0deb` on 28 November 2026, with the hash function stubbed out because hashing was not under test.
 

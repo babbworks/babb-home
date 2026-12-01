@@ -26,7 +26,7 @@ $$
 Text saves space by leaving things out, through layered context. Binary fields take only the bits they need and can share a byte, as the type byte does with a 2-bit phase and a 6-bit verb. One printable character can hold a verb but not a verb and a phase together, so the readable form spells what binary packs into one byte.
 
 ### The run form
-{: data-version="v1"}
+{: data-version="v0a"}
 
 A run states shared context in a header, the first form below, then each row, the second, carries only what changes.
 

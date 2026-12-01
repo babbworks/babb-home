@@ -67,7 +67,7 @@ A rule judges only entries submitted after it is adopted. Earlier entries may be
 The draft shows a working screen from the repository, about 600 lines of JavaScript, expressed in about 30 lines, because forms, dry-run checks, receipts, retries and sequence numbers come from the kernel. That is a design estimate: the compiler does not exist.
 
 ### Where this stands against version 1
-{: data-version="v1"}
+{: data-version="v0a"}
 
 A pack today holds declarations of units, profiles and views. Rules, acts and screens could be carried as declarations, but nothing enforces them, because the log does not yet act on those kinds or run rules at submission.
 

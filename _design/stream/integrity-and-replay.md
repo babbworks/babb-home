@@ -32,7 +32,7 @@ Changing any earlier byte changes that segment's digest and every chain value af
 {: #tamper data-kind="logic" data-name="What the chain detects" data-from="chain"}
 
 ### Receipts and retries
-{: data-version="v1"}
+{: data-version="v0a"}
 
 Each submission gets one of three receipts:
 
@@ -75,7 +75,7 @@ Every implementation of the kernel runs these cases. Two that pass the same case
 {: #conformance data-kind="logic" data-name="Agreement by conformance logs" data-from="chain,entry-grammar-canonical"}
 
 ### Limits of version 1
-{: data-version="v1"}
+{: data-version="v0a"}
 
 There is one writer per log directory. The full Register and index are held in memory. Closes are verified by recomputing from the start of the log.
 
