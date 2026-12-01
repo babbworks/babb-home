@@ -619,6 +619,7 @@ def catalogue_row(site) -> dict:
             "exhibits": len(site.exhibits),
             "materials": len(site.materials) + len(site.related_links),
             "runs": len(evidence_runs(site.lab_dir)),
+            "pages": len(list((site.lab_dir / "artifacts").glob("*.html"))),
         },
         "footprint": site.footprint.cells,
         "footprint_proposed": site.footprint.proposed,

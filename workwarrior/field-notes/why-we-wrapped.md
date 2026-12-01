@@ -4,6 +4,10 @@ title: "Why We Wrapped Instead of Built · Workwarrior Field Note"
 date: 2026-04-28
 permalink: /workwarrior/field-notes/why-we-wrapped.html
 catalog_id: workwarrior
+note_title: "Why We Wrapped Instead of Built"
+excerpt: "Workwarrior connects mature tools instead of replacing them."
+category: editorial
+section: workwarrior
 ---
 <div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-28</p><h1>Why We Wrapped Instead of Built</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-28-why-we-wrapped-instead-of-built.md">original source</a>.</p>
 

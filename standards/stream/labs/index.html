@@ -11,6 +11,7 @@ catalog_section: labs
   <section class="stream-visual-group"><h2>Lab records</h2>
     <p class="lab-legend">Each strip is the design's sections in order. <span><i class="lab-cell is-changes"></i>changes</span> <span><i class="lab-cell is-tests"></i>tests</span> <span><i class="lab-cell is-uses"></i>uses</span> Hatched marks are proposed, not yet recorded.</p>
     {% assign formal = site.data.stream_labs | sort: 'created' | reverse %}
+    <div class="lab-filters" data-lab-filters hidden></div>
     <div class="lab-card-list">
       {% for lab in formal %}{% include stream-lab-card.html lab=lab %}{% endfor %}
     </div>
@@ -22,3 +23,4 @@ catalog_section: labs
     </div></section>
 </div>
 {% include stream-visual-modal.html %}
+<script src="{{ '/assets/js/stream-lab-filters.js' | relative_url }}" defer></script>

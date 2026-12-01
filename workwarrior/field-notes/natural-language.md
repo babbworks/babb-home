@@ -4,6 +4,10 @@ title: "627 Rules and the Case Against Always Needing AI · Workwarrior Field No
 date: 2026-04-21
 permalink: /workwarrior/field-notes/natural-language.html
 catalog_id: workwarrior
+note_title: "627 Rules and the Case Against Always Needing AI"
+excerpt: "A heuristic-first command layer makes routine interactions work without a model call."
+category: making
+section: workwarrior
 ---
 <div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-21</p><h1>627 Rules and the Case Against Always Needing AI</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-21-627-rules-and-the-case-against-always-needing-ai.md">original source</a>.</p>
 

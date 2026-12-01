@@ -1,0 +1,49 @@
+{% comment %}The one site footer. Latest notes follow the section being read; the columns follow the catalogue.{% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/footer.css' | relative_url }}">
+{% assign foot_here = page.catalog_id | default: page.product_id %}
+{% assign foot_notes = site.data.notes_index | where: "section", foot_here %}
+{% assign foot_notes_url = '/notes/' %}
+{% if foot_here and foot_notes.size > 0 %}
+  {% assign foot_title = "Latest from " | append: foot_notes.first.section_name %}
+  {% assign foot_notes_url = '/notes/?section=' | append: foot_here %}
+{% else %}
+  {% assign foot_notes = site.data.notes_latest %}
+  {% assign foot_title = "Latest notes" %}
+{% endif %}
+<footer class="site-foot">
+  {% unless page.url == '/notes/' or page.catalog_section == 'notes' %}{% if foot_notes.size > 0 %}
+  <div class="foot-latest">
+    <div class="foot-wrap">
+      <div class="foot-latest-head"><h2>{{ foot_title | escape }}</h2><a href="{{ foot_notes_url | relative_url }}">All {% if foot_notes_url != '/notes/' %}{{ foot_notes.first.section_name | escape }} {% endif %}notes</a></div>
+      <ul>
+        {% for note in foot_notes limit: 3 %}
+        <li class="foot-note"><a href="{{ note.url | relative_url | escape }}"><strong>{{ note.title | escape }}</strong><span><span class="foot-from is-{{ note.family }}">{{ note.section_name | escape }}</span><time datetime="{{ note.date }}">{{ note.long_date }}</time></span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}{% endunless %}
+  <div class="foot-scene">
+  <div class="foot-photo"><img src="{{ '/assets/images/babb/mktgspace-steel-mill-hamilton.webp' | relative_url }}" alt="Hamilton steel mill beneath a wide open sky"></div>
+  <div class="foot-main foot-wrap">
+    <div class="foot-brand">
+      <a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a>
+      <p>Building solutions for the entrepreneurs, operators and teams who produce things everyday.</p>
+      <p class="foot-key"><span><i class="foot-dot is-building"></i>In development</span><span><i class="foot-dot is-draft"></i>Draft or research</span></p>
+    </div>
+    <nav class="foot-columns" aria-label="Site">
+      <section data-column="focus" class="foot-focus"><h2>Focus</h2><ul>{% for item in site.data.footer.focus %}<li><a href="{{ item.path | relative_url }}">{{ item.name | escape }}</a></li>{% endfor %}</ul></section>
+      {% include footer-column.html id="products" title="Products" families="product" %}
+      {% include footer-column.html id="standards" title="Standards" families="standard protocol" %}
+      <section data-column="babb"><h2>Babb</h2><ul>
+        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        <li><a href="{{ '/notes/' | relative_url }}">Notes</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+        <li><a href="https://github.com/babbworks">GitHub</a></li>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      </ul></section>
+    </nav>
+  </div>
+  <div class="foot-base"><div class="foot-wrap"><span>© {{ 'now' | date: '%Y' }} Babb Works</span><span>Hamilton, Ontario. Working everywhere.</span></div></div>
+  </div>
+</footer>

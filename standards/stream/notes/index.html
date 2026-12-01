@@ -4,29 +4,4 @@ title: Stream · Notes
 catalog_id: stream
 catalog_section: notes
 ---
-<div class="shell stream-notes" data-stream-notes data-index="{{ site.data.telegraph.index.stream | escape }}">
-  <div class="stream-loading" aria-live="polite" hidden><pre data-stream-loading></pre></div>
-  <div data-stream-index>
-  <section class="ptitle"><div><div class="kicker">{% include catalog-kicker.html catalog_id="stream" %}</div><h1>Notes</h1><input id="stream-notes-search" class="stream-search" type="search" aria-label="Search notes" placeholder="Search notes" autocomplete="off"></div></section>
-  <div class="stream-search-results" data-search-results hidden><p data-search-count aria-live="polite"></p><ul class="stream-search-results-list"></ul></div>
-  {% assign notes = site.data.telegraph.posts | where: 'section', 'stream' | where: 'status', 'live' | sort: 'date' | reverse %}
-  {% assign taxonomy = site.data.telegraph.taxonomy %}
-  <script type="application/json" id="stream-notes-fallback">{{ notes | jsonify | replace: "</", "<\/" }}</script>
-  <script type="application/json" id="stream-notes-relations">{{ site.data.telegraph.relations | jsonify | replace: "</", "<\/" }}</script>
-  <script type="application/json" id="stream-notes-taxonomy">{{ taxonomy | jsonify | replace: "</", "<\/" }}</script>
-  {% assign stream_series = taxonomy.series | where_exp: "s", "s.sections contains 'stream'" %}
-  <section class="stream-series" aria-labelledby="stream-series-title"><h2 id="stream-series-title">Series</h2><div class="stream-series-grid">{% for s in stream_series %}{% assign sc = taxonomy.categories | where: 'id', s.category | first %}<a class="stream-series-card" href="?series={{ s.id }}"><span class="stream-series-type">{{ sc.name | default: s.category }}</span><strong>{{ s.name }}</strong><span>{{ s.description }}</span></a>{% endfor %}</div></section>
-  <section aria-labelledby="recent-notes"><h2 id="recent-notes">Recent notes</h2>
-    <ul class="stream-notes-grid">{% for note in notes limit: 6 %}{% include stream-note-card.html note=note %}{% else %}<li>No notes published yet.</li>{% endfor %}</ul>
-  </section>
-  {% assign section_categories = taxonomy.sections.stream.categories %}
-  {% for category in section_categories %}{% assign group = notes | where: 'category', category %}
-  {% assign cat = taxonomy.categories | where: 'id', category | first %}
-  {% assign category_label = cat.name | default: category %}
-  <section class="stream-notes-category" id="{{ category }}"><h2><a class="stream-category-link" href="?category={{ category }}">{{ category_label }} <span aria-hidden="true">→</span></a></h2>
-    <ul class="stream-notes-grid">{% for note in group limit: 6 %}{% include stream-note-card.html note=note %}{% else %}<li>No {{ category_label | downcase }} notes yet.</li>{% endfor %}</ul>
-  </section>{% endfor %}
-  </div><article data-stream-article class="stream-article" hidden></article>
-</div>
-<script src="{{ '/assets/js/note-annotations.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/stream-notes.js' | relative_url }}" defer></script>
+{% include notes-section.html section="stream" %}

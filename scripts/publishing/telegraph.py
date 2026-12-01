@@ -30,6 +30,10 @@ def token():
             return line.split('=', 1)[1].strip()
     raise SystemExit('Telegraph token missing')
 
+def hosted(rows):
+    """Rows with a Telegraph page. Native rows live on the site (docs/publishing/native-posts.md)."""
+    return [r for r in rows if r.get('source') != 'native']
+
 def register():
     p = DATA / 'posts.json'
     return json.loads(p.read_text()) if p.exists() else []
@@ -195,7 +199,7 @@ def nodes(source, source_url=None, post_id=None, skip_relative_images=False):
 
 def index_nodes(rows, section='stream'):
     entries = []
-    for row in sorted((r for r in rows if r.get('status') == 'live' and r.get('section') == section), key=lambda r: (r.get('date', ''), r.get('series_order', 0)), reverse=True):
+    for row in sorted((r for r in hosted(rows) if r.get('status') == 'live' and r.get('section') == section), key=lambda r: (r.get('date', ''), r.get('series_order', 0)), reverse=True):
         tags = [row['category']] + list(row.get('tags', []))
         # Series information is explicit and compatible with Telepatch's tag list.
         if row.get('series'): tags += ['series-' + row['series'], 'part-' + str(row['series_order']).zfill(2)]
@@ -285,13 +289,14 @@ def main():
         if not row: raise SystemExit('No matching post')
         update_index(row); print('Index updated:', row['id']); return
     if args.command == 'snapshot':
-        selected = [r for r in rows if not args.id or r['id'] == args.id]
+        selected = [r for r in hosted(rows) if not args.id or r['id'] == args.id]
         if not selected: raise SystemExit('No matching posts')
         for row in selected: snapshot(row)
         save(rows); print('Snapshots refreshed:', len(selected)); return
     if args.command == 'edit':
         row = next((r for r in rows if r['id'] == args.id), None)
         if not row: raise SystemExit('No matching post')
+        if row.get('source') == 'native': raise SystemExit(f"{args.id} lives on the site: edit {row.get('source_path')}, then run scripts/babb-home note register")
         source = Path(args.file).read_text(); content = nodes(source, row.get('source_url'), post_id=row['id'])
         if row.get('sources'):
             content[0:0] = source_nodes(validate_sources(row['sources']))

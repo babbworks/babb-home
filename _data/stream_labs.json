@@ -14,7 +14,8 @@
     "counts": {
       "exhibits": 4,
       "materials": 34,
-      "runs": 2
+      "runs": 2,
+      "pages": 0
     },
     "footprint": [
       {
@@ -113,7 +114,8 @@
     "counts": {
       "exhibits": 8,
       "materials": 12,
-      "runs": 1
+      "runs": 1,
+      "pages": 12
     },
     "footprint": [
       {

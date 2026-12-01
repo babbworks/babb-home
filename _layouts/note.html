@@ -1,0 +1,11 @@
+---
+layout: babb-narrative
+---
+<div class="bn-wrap ww-site">
+  <article class="ww-essay">
+    <p><a href="{{ '/notes/' | relative_url }}{% if page.section %}?section={{ page.section | url_encode }}{% endif %}">All notes</a></p>
+    <h1>{{ page.note_title | default: page.title | escape }}</h1>
+    <p class="ww-source"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+    {{ content }}
+  </article>
+</div>

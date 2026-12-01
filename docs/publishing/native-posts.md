@@ -23,6 +23,39 @@ Rejected alternatives:
   lists to merge and dedup everywhere instead of one.
 - The old `_data/notes.yml` system: deleted; do not use it.
 
+## Adding one
+
+Write the page with this front matter, then record it. The command fills in the
+register row; run it again after any change to the page.
+
+```yaml
+---
+layout: note
+title: "A short name"
+date: 2026-12-01
+excerpt: "One line shown in the list."
+category: making          # research, making or editorial
+permalink: /notes/a-short-name/
+# section: stream         # a catalogue id. Leave it out for a company note.
+---
+```
+
+```sh
+scripts/babb-home note register notes/a-short-name.md
+scripts/babb-home note check
+```
+
+If the browser title should differ from the note's name, set `note_title` to the
+name.
+
+## Company notes
+
+A note that belongs to no product or standard uses the section `company`. Keep
+company pages in `notes/`. They appear on the Notes page, in the footer and in
+`/feed.xml` like any other note. The Telegraph publisher does not publish
+to `company`: it has no company index, and a post without `--section` goes to
+Stream.
+
 ## Row format
 
 A native row carries the same fields as a Telegraph row (`id`, `title`,
@@ -41,7 +74,8 @@ A native row carries the same fields as a Telegraph row (`id`, `title`,
 ## Content location
 
 The post itself is a Jekyll page at `standards/<section>/notes/<slug>.md`
-with `layout: post`, rendered at the `local_url` above. The page is the
+with `layout: note`, rendered at the `local_url` above. Company notes live at
+`notes/<slug>.md`. Pages published before this standard keep their addresses. The page is the
 content; the register row is the listing entry. Keep the two in sync: the
 row's `title`, `excerpt`, `date`, `category`, and `tags` must match the
 page's front matter.
@@ -72,12 +106,16 @@ becomes a redirect to the Notes reader
 working. The post is never two live rows at once, and the link runs both
 ways: row → `local_url` (where it lived), old native URL → reader.
 
-## Follow-ups (not part of this standard)
+## The feed
 
-- The Notes listing and reader cards must resolve `source: "native"` rows
-  to `local_url` instead of `#<telegraph_path>` (small change in
-  `standards/stream/notes/index.html` and `assets/js/stream-notes.js`).
-- The publisher (`scripts/publishing/telegraph.py`) needs a way to
-  register a native post, or rows are added by hand and validated.
-- Native posts use the same taxonomy as Telegraph posts; no taxonomy
-  change is needed for the first native post.
+`/feed.xml` is built from the same list, plus any Jekyll post dated after June
+2026. It changes when the site is deployed, so commit and deploy a Telegraph
+post's snapshot for it to reach subscribers.
+
+## Where notes appear
+
+`_plugins/notes_index.rb` lists Telegraph and native rows together. `/notes/` and
+every section's Notes page are drawn from that list by one template,
+`_includes/notes-hub.html`. A section with an entry in
+`_data/telegraph/index.json` also reads its Telegraph notes in place. A native row
+always opens at its `local_url`.

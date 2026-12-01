@@ -1,0 +1,14 @@
+{% comment %}A footer column of catalogue entries. `families` is a space-separated list. Dots follow the header's status rule.{% endcomment %}
+{% assign focus_ids = site.data.footer.focus | map: "id" %}
+{% assign families = include.families | split: " " %}
+<section data-column="{{ include.id }}">
+  <h2>{{ include.title }}</h2>
+  <ul>
+    {% for entry in site.data.catalog.items %}
+    {% unless families contains entry.family %}{% continue %}{% endunless %}
+    {% if focus_ids contains entry.id %}{% continue %}{% endif %}
+    {% assign state = entry.status | downcase %}
+    <li><a href="{{ entry.path | relative_url }}"{% if page.catalog_id == entry.id %} aria-current="true"{% endif %}>{{ entry.name | escape }}{% if state contains "unreleased" or state contains "research" or state contains "draft" %}<i class="foot-dot is-draft" title="{{ entry.status | escape }}"></i><span class="foot-sr"> (draft or research)</span>{% elsif state contains "development" or state contains "in progress" or state contains "working" %}<i class="foot-dot is-building" title="{{ entry.status | escape }}"></i><span class="foot-sr"> (in development)</span>{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</section>

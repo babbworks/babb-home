@@ -1,0 +1,22 @@
+{% comment %}Notes grouped by month, newest first. `section` limits the list to one section.{% endcomment %}
+{% assign listed = site.data.notes_index %}
+{% if include.section %}{% assign listed = listed | where: "section", include.section %}{% endif %}
+{% assign months = listed | group_by: "month" %}
+<div class="notes-months">
+  {% for month in months %}
+  <section class="notes-month">
+    <h2>{{ month.name }}</h2>
+    <ul>
+      {% for note in month.items %}
+      <li class="note-row" data-section="{{ note.section | escape }}" data-category="{{ note.category_id | escape }}" data-series="{{ note.series | escape }}" data-order="{{ note.order }}" data-date="{{ note.date }}" data-path="{{ note.path | escape }}" data-tags="{{ note.tags | join: '|' | downcase | escape }}" data-search="{{ note.title | append: ' ' | append: note.excerpt | append: ' ' | append: note.section_name | append: ' ' | append: note.category | append: ' ' | append: note.date | downcase | escape }}">
+        <a href="{{ note.url | relative_url | escape }}">
+          <time datetime="{{ note.date }}">{{ note.day }}</time>
+          <span class="note-text"><strong>{{ note.title | escape }}</strong><span>{{ note.excerpt | escape }}</span></span>
+          {% if include.section %}<span class="note-kind">{{ note.category | escape }}</span>{% else %}<span class="note-from is-{{ note.family }}">{{ note.section_name | escape }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

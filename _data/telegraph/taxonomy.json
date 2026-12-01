@@ -107,6 +107,22 @@
         "making",
         "editorial"
       ]
+    },
+    "workwarrior": {
+      "name": "Workwarrior",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
+    },
+    "company": {
+      "name": "Company",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
     }
   },
   "_meta": {
