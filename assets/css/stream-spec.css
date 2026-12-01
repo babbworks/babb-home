@@ -1,0 +1,42 @@
+.spec-page{max-width:1440px;margin:0 auto;padding:clamp(28px,4vw,64px) clamp(18px,4vw,60px) 100px;color:#202823}
+.spec-page [hidden]{display:none!important}
+.spec-eyebrow,.spec-contents>p{font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:#66766c;margin:0}
+.spec-hero h1{margin:14px 0;font-size:clamp(42px,6vw,78px);letter-spacing:-.045em;line-height:1.03;font-weight:600}
+.spec-hero h1 span{color:#ad6b35}
+.spec-intro{max-width:680px;font-size:clamp(16px,1.6vw,20px);line-height:1.55;color:#596960}
+.spec-versions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 44px}
+.spec-versions a{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #d7ded9;border-radius:8px;background:#fff;text-decoration:none;color:inherit}
+.spec-versions a strong{font-size:18px}.spec-versions a small{color:#78877d;font-size:12px}
+.spec-versions a[aria-current]{border-color:#315a40;box-shadow:inset 0 0 0 1px #315a40}
+.spec-chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.04em;background:#eef1ee;color:#4d5d53}
+.spec-status-draft{background:#f6ecd4;color:#7b5a14}.spec-status-under-consideration{background:#e3ebf6;color:#2c4a78}
+.spec-status-adopted{background:#e0efe4;color:#26573a}.spec-status-released{background:#315a40;color:#fff}.spec-status-superseded{background:#ece8e4;color:#6b5f55}
+.spec-panel-head h2{margin:10px 0 8px;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.03em;line-height:1.12}
+.spec-summary{max-width:760px;font-size:17px;line-height:1.55;color:#596960;margin:0}
+.spec-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:28px 0;border:1px solid #d7ded9;border-radius:8px;overflow:hidden;background:#fff}
+.spec-fact{padding:14px 18px;border-right:1px solid #e3e8e4;border-bottom:1px solid #e3e8e4;font-size:14px;line-height:1.5}
+.spec-fact dt{font-size:11px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:#66766c;margin-bottom:6px}
+.spec-fact dd{margin:0}.spec-fact a{color:#315a40}.spec-fact small{color:#78877d}
+.spec-breakdown{margin:0 0 40px;border:1px solid #d7ded9;border-radius:8px;background:#f8faf8}
+.spec-breakdown>summary{cursor:pointer;padding:14px 18px;font-weight:600}
+.spec-parts{list-style:none;margin:0;padding:0 18px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.spec-parts a{display:flex;flex-direction:column;gap:5px;height:100%;padding:14px;border:1px solid #d7ded9;border-radius:6px;background:#fff;text-decoration:none;color:inherit}
+.spec-parts a:hover{border-color:#315a40}.spec-num{font-size:12px;font-weight:700;color:#ad6b35}
+.spec-parts small{color:#68786c;line-height:1.45}.spec-parts em{font-style:normal;font-size:11px;color:#78877d}
+.spec-columns{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.spec-contents{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;font-size:13px}
+.spec-contents ol,.spec-contents ul{list-style:none;margin:10px 0 22px;padding:0}.spec-contents ol ol{margin:4px 0 6px 14px}
+.spec-contents li{margin:5px 0;line-height:1.35}.spec-contents a{color:#3d4d43;text-decoration:none}.spec-contents a:hover{color:#315a40;text-decoration:underline}
+.spec-contents li>a>span{display:inline-block;min-width:2.4em;color:#ad6b35;font-weight:700}
+.spec-body{max-width:900px;min-width:0;line-height:1.65;font-size:16px}
+.spec-body h2{margin:56px 0 14px;padding-top:28px;border-top:1px solid #d7ded9;font-size:28px;letter-spacing:-.02em}
+.spec-body h3{margin:36px 0 10px;font-size:21px}.spec-body h4{margin:26px 0 8px;font-size:17px}
+.spec-body :target{scroll-margin-top:24px;background:#fbf4e2}
+.spec-body code{font-size:.9em;background:#f0f3f0;padding:1px 5px;border-radius:3px}
+.spec-body pre{overflow:auto;padding:14px 16px;background:#f5f7f4;border:1px solid #d9dfd9;border-radius:7px}.spec-body pre code{background:none;padding:0}
+.spec-body table{border-collapse:collapse;display:block;overflow-x:auto;margin:18px 0;font-size:14px}
+.spec-body th,.spec-body td{border:1px solid #d7ded9;padding:7px 11px;vertical-align:top;text-align:left}.spec-body th{background:#f2f5f2}
+.spec-text{font-size:13px;line-height:1.55}.spec-text-part{font-weight:700;color:#315a40}
+.spec-revision{margin-top:56px;font-size:12px;color:#78877d}
+.spec-page :is(a,button,summary):focus-visible{outline:2px solid #315a40;outline-offset:3px}
+@media(max-width:860px){.spec-columns{grid-template-columns:1fr}.spec-contents{position:static;max-height:none}}

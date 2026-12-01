@@ -30,7 +30,8 @@
     ],
     "builders": [
       "scripts/publishing/build-stream-visuals.py",
-      "scripts/publishing/build-lab-pages.py"
+      "scripts/publishing/build-lab-pages.py",
+      "scripts/publishing/build-stream-spec.py"
     ],
     "reviewed_scripts": {
       "docs/overview/interface/now-agent-operator.dc.html": "05444322fd12e51cbac9582bac86d547c7bb47a2de07d8c4948142593d907a07",
