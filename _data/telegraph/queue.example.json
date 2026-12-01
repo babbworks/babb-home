@@ -1,0 +1,29 @@
+{
+  "_note": "Example only — not a real queue row. Copy the row shape into queue.json when queueing a post. Never seed queue.json from inventory files without an owner decision. The zeroed revision and SHA-256 below are placeholders, not real values.",
+  "items": [
+    {
+      "approved_at": null,
+      "approver": null,
+      "category": "research",
+      "created_at": "2026-11-29",
+      "creator": "unknown",
+      "excerpt": "Example queue row — do not publish; shows the required fields.",
+      "id": "q-example-01",
+      "post_id": null,
+      "published_at": null,
+      "section": "stream",
+      "series": "creation",
+      "series_order": 2,
+      "source_path": "docs/creation/analysis/02-example.md",
+      "source_revision": "0000000000000000000000000000000000000000",
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "queued",
+      "tags": [
+        "example",
+        "foundations"
+      ],
+      "title": "Example queued post"
+    }
+  ],
+  "version": 1
+}

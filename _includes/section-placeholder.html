@@ -14,5 +14,4 @@
       {% if page.catalog_section == "docs" and entry.docs_url and entry.docs_url != entry.path %}<p class="bn-actions"><a class="bn-button bn-button-primary" href="{{ entry.docs_url }}">Open current documentation</a></p>{% endif %}
     </div>
   </section>
-  {% if page.catalog_section == "notes" %}{% include catalog-notes.html catalog_id=entry_id %}{% endif %}
 </div>
