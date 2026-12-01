@@ -13,7 +13,8 @@ each Lab folder in the Stream checkout and writes a small site per Lab under
   evidence report and CSV table, plus the related prior-exploration files
   listed under "related" in `_data/sources.json`.
 - `record/` — the complete record (the technical rundown).
-- `artifacts/` — the Lab's artifacts, copied verbatim.
+- `artifacts/` — the Lab's artifacts, copied verbatim, and only once each file
+  a browser could run has been read (`scripts/babb-home review stream`).
 
 Plus a catalogue (`_data/stream_labs.json`) the Labs tab's cards read.
 The work is split across `lab_markdown.py`, `lab_model.py` (what the Lab
@@ -39,6 +40,7 @@ from pathlib import Path
 import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab_model  # noqa: E402
+import lab_review  # noqa: E402
 import lab_site  # noqa: E402
 import sources  # noqa: E402
 from lab_markdown import LabPageError, drop_title, md_to_html  # noqa: E402
@@ -594,12 +596,9 @@ def write_site(site, root, written):
         site.lab_dir, out_dir / "record", artifacts_dir, site_layout=True))
     for name, text in pages.items():
         _emit(out_dir / name, text, written, root)
-    # Artifacts, copied verbatim.
-    artifacts = site.lab_dir / "artifacts"
-    if artifacts.is_dir():
-        for artifact in sorted(artifacts.iterdir()):
-            if artifact.is_file() and artifact.name != ".gitkeep":
-                _emit(artifacts_dir / artifact.name, artifact.read_bytes(), written, root)
+    # Artifacts, copied verbatim: the same list that publishing review covers.
+    for artifact in lab_review.artifact_files(site.lab_dir):
+        _emit(artifacts_dir / artifact.name, artifact.read_bytes(), written, root)
 
 
 def catalogue_row(site) -> dict:
@@ -635,7 +634,11 @@ def build_labs(stream, root, source_entry):
     elements = load_elements(stream)
     sections = lab_model.load_sections(stream)
     written, rows = [], []
-    for lab_id in source_entry.get("labs", []):
+    lab_ids = source_entry.get("labs", [])
+    # Before anything is read or written: no links, and every artifact reviewed.
+    lab_review.require([sources.source_file(stream, f"labs/{lab_id}") for lab_id in lab_ids],
+                       source_entry.get(lab_review.RECORD, {}))
+    for lab_id in lab_ids:
         try:
             lab_dir = sources.source_file(stream, f"labs/{lab_id}")
             if load_lab(lab_dir)["id"] != lab_id:

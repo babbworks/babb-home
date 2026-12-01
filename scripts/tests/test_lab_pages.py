@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the generated STREAM Lab mini-sites (scripts/publishing/build-lab-pages.py)."""
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -17,6 +18,8 @@ spec = importlib.util.spec_from_file_location(
     "build_lab_pages", ROOT / "scripts" / "publishing" / "build-lab-pages.py")
 labs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(labs)
+import lab_review  # noqa: E402
+import sources  # noqa: E402
 
 LAB_ID = "2026-01-02-sample-muse"
 SECTIONS = [("alpha", "Alpha section"), ("beta", "Beta section"), ("gamma", "Gamma section")]
@@ -97,10 +100,16 @@ class Fixture(unittest.TestCase):
         write(self.stream / "design" / "stream.json", json.dumps(
             {"sections": [{"id": i, "title": t} for i, t in SECTIONS]}))
 
-    def build(self):
-        entry = {"repository": "babbworks/stream", "labs": [LAB_ID]}
+    def entry(self, **extra):
+        """The site's configuration, with every artifact reviewed as it is now."""
+        reviewed = {p.relative_to(self.stream).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in sorted((self.lab / "artifacts").glob("*")) if p.is_file()}
+        return {"repository": "babbworks/stream", "labs": [LAB_ID],
+                "reviewed_artifacts": reviewed, **extra}
+
+    def build(self, entry=None):
         with contextlib.redirect_stderr(io.StringIO()):
-            return labs.build_labs(self.stream, self.site, entry)
+            return labs.build_labs(self.stream, self.site, entry or self.entry())
 
     def text(self, relative=""):
         path = self.site / "standards" / "stream" / "labs" / LAB_ID / relative / "index.html"
@@ -298,10 +307,7 @@ class MaterialAndRecordTests(Fixture):
                 self.assertIn("gone", scope.get_text())
 
     def test_the_site_config_can_retitle_a_material(self):
-        entry = {"repository": "babbworks/stream", "labs": [LAB_ID],
-                 "titles": {LAB_ID: {"notes-thoughts": "Later thoughts"}}}
-        with contextlib.redirect_stderr(io.StringIO()):
-            labs.build_labs(self.stream, self.site, entry)
+        self.build(self.entry(titles={LAB_ID: {"notes-thoughts": "Later thoughts"}}))
         self.assertEqual(self.soup("materials/notes-thoughts").h1.get_text(), "Later thoughts")
         self.assertIn("Later thoughts", self.soup("materials").get_text())
         self.assertNotIn(">Thoughts<", self.text("materials/evidence-REPORT"))
@@ -313,9 +319,114 @@ class MaterialAndRecordTests(Fixture):
 
     def test_a_second_build_is_identical(self):
         self.build()
-        entry = {"repository": "babbworks/stream", "labs": [LAB_ID]}
         with contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(labs.drift(self.stream, self.site, entry), [])
+            self.assertEqual(labs.drift(self.stream, self.site, self.entry()), [])
+    def test_a_file_name_cannot_add_markup(self):
+        write(self.lab / "notes" / 'a"><img src=x onerror=y>.md', "# Odd\n\nText.\n")
+        self.build()
+        for relative in ("materials", "materials/notes-thoughts", "materials/notes-2026-01-02-prep-01-start"):
+            with self.subTest(page=relative):
+                self.assertEqual(self.soup(relative).find_all("img"), [])
+
+
+class ReviewTests(Fixture):
+    """A file a browser could run is published only after someone has read it."""
+
+    def name(self, file):
+        return f"labs/{LAB_ID}/artifacts/{file}"
+
+    def refusal(self, entry):
+        with self.assertRaises(sources.Refused) as caught:
+            self.build(entry)
+        self.assertFalse(self.site.exists(), "nothing may be written")
+        return str(caught.exception)
+
+    def test_unreviewed_pages_stop_the_build_and_are_all_named(self):
+        message = self.refusal({"repository": "babbworks/stream", "labs": [LAB_ID]})
+        for file in ("widget.html", "plan.html", "spare.html"):
+            self.assertIn(self.name(file), message)
+        self.assertIn("scripts/babb-home review stream", message)
+
+    def test_a_page_changed_after_review_is_refused(self):
+        entry = self.entry()
+        write(self.lab / "artifacts" / "widget.html", "<script>changed()</script>")
+        message = self.refusal(entry)
+        self.assertIn(self.name("widget.html"), message)
+        self.assertNotIn(self.name("plan.html"), message)
+
+    def test_plain_data_needs_no_review(self):
+        entry = self.entry()
+        write(self.lab / "artifacts" / "artifacts.md", "# Index\n")
+        write(self.lab / "artifacts" / "table.csv", "a,b\n")
+        self.build(entry)
+
+    def test_anything_else_needs_review(self):
+        for file, text in (("a.js", "x()"), ("a.svg", "<svg/>"), ("A.HTM", "<p>"), ("noext", "x"),
+                           ("a.txt", "---\npermalink: /x.html\n---\n<script></script>"),
+                           ("b.md", "\ufeff---\n---\n<script></script>")):
+            with self.subTest(file=file):
+                entry = self.entry()
+                write(self.lab / "artifacts" / file, text)
+                self.assertIn(self.name(file), self.refusal(entry))
+                (self.lab / "artifacts" / file).unlink()
+
+    def test_a_link_anywhere_in_a_lab_is_refused(self):
+        write(self.stream.parent / "private.txt", "private")
+        for place in ("artifacts/leak.txt", "notes/leak.md", "evidence/deep/leak.csv"):
+            with self.subTest(place=place):
+                link = self.lab / place
+                link.symlink_to(self.stream.parent / "private.txt")
+                self.assertIn("symbolic link", self.refusal(self.entry()))
+                link.unlink()
+
+
+class ReviewCommandTests(Fixture):
+    def setUp(self):
+        super().setUp()
+        write(self.lab / "artifacts" / "widget.html",
+              '<button onclick="go()">x</button><script>fetch("https://x.example/a")</script>')
+        self.config = self.site / "_data" / "sources.json"
+        write(self.config, json.dumps({"stream": {
+            "repository": "babbworks/stream", "branch": "main", "checkout_env": "UNSET_REPO",
+            "checkout": str(self.stream), "files": [], "labs": [LAB_ID]}}))
+
+    def review(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = lab_review.main(["stream", *args], root=self.site)
+        return code, out.getvalue()
+
+    def reviewed(self):
+        return json.loads(self.config.read_text())["stream"].get("reviewed_artifacts", {})
+
+    def test_pending_pages_are_listed_with_what_to_look_for(self):
+        code, out = self.review()
+        self.assertEqual(code, 1)
+        lines = out.splitlines()
+        line = lines[next(i for i, l in enumerate(lines) if "widget.html" in l) + 1]
+        self.assertIn("1 script", line)
+        self.assertIn("1 inline handler", line)
+        self.assertIn("https://x.example", out)
+        self.assertEqual(self.reviewed(), {})
+
+    def test_approving_records_only_the_named_page(self):
+        code, out = self.review("--approve", f"labs/{LAB_ID}/artifacts/widget.html")
+        self.assertEqual(list(self.reviewed()), [f"labs/{LAB_ID}/artifacts/widget.html"], out)
+        self.assertEqual(code, 1, "others are still waiting")
+
+    def test_nothing_waiting_after_all_are_approved(self):
+        paths = [f"labs/{LAB_ID}/artifacts/{p.name}" for p in (self.lab / "artifacts").glob("*.html")]
+        code, out = self.review("--approve", *paths)
+        self.assertEqual(code, 0, out)
+        self.assertIn("nothing waiting", self.review()[1])
+        entry = json.loads(self.config.read_text())["stream"]
+        self.build(entry)
+
+    def test_an_unknown_path_records_nothing(self):
+        code, out = self.review("--approve", f"labs/{LAB_ID}/artifacts/widget.html", "labs/none.html")
+        self.assertEqual(code, 2)
+        self.assertIn("labs/none.html", out)
+        self.assertEqual(self.reviewed(), {})
 
 
 if __name__ == "__main__":

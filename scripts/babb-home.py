@@ -658,9 +658,14 @@ def main():
     show_links = elsewhere_commands.add_parser("show"); show_links.add_argument("catalog_id")
     sync = commands.add_parser("sync", add_help=False, help="Pull content from the repository that owns it (see _data/sources.json)")
     sync.add_argument("sync_args", nargs=argparse.REMAINDER)
+    review = commands.add_parser("review", add_help=False, help="Read Lab artifacts before they are published")
+    review.add_argument("review_args", nargs=argparse.REMAINDER)
     args, extra = parser.parse_known_args()
     if args.command == "sync":
         raise SystemExit(sources.main(args.sync_args + extra, root=ROOT))
+    if args.command == "review":
+        import lab_review  # needs BeautifulSoup, which the other commands do not
+        raise SystemExit(lab_review.main(args.review_args + extra, root=ROOT))
     if extra:
         parser.error(f"unrecognized arguments: {' '.join(extra)}")
     if not args.quiet and args.command not in ("brief", "guide"):

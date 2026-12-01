@@ -98,6 +98,20 @@
           "path": "docs/labs/v0.2-exploration.md"
         }
       ]
+    },
+    "reviewed_artifacts": {
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/logic-giving-shape-to-the-128-diagram.html": "64fdbe2bd7952ef5c8143b231c4677dc0159febb5f2bf237043d1f24e3215361",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/logic-giving-shape-to-the-128.html": "4e05810e70a21bba92cb981df9c019043021426821b26baaf01b41df0e79e96c",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/relation-rule-action-activate-invoke-fresh-emit-retire.html": "6082ee9f8ce757cc9be392f8d02c2f1cc4fff38724e156d1e7784cd7ff678c3d",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-coordinate.html": "2e46cbd3213338256a72b4fcf5efe90728149d883b9b9d288be3ab164d11d295",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-derivation-diagram.html": "bd6d516d15d8944d423243fada8ba1ae18fcb783c37d0ee0f50b187eeb7b6141",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-genesis-math-runs.html": "d6b51f74cf3f911866b4dad5a2e154049531e0a6259cb803f6318cfdbc1edd3e",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-in-clay-bullae-unicode.html": "ff27d6577a8122fea70fb6644458cfef441d314582fa8ea371d7bf4bbaa8980c",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-in-clay-v2-complete-record-grammar.html": "807ed367daf33e9542a314be033d7e4080c3787da4b9bcab776740fc53d63c5c",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-lineage.html": "e62847713a621a261f9f72145063a164c20103c97f0bdc820846d39df5f26fdd",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html": "5d37379c234f01fd6ad3d4136396242f1fd462c1bd51052a0d3afcc3a4fb001f",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-63.html": "08ae6460ab8dc3055da556fb2f2a23657ef72ca9cfece583c5707c6874016088",
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-64-127.html": "a9483eea82204064209e0e2fb35c41c7f0cc0c7857d6270a6b6b4e40a2cccf72"
     }
   }
 }

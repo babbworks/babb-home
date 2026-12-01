@@ -363,7 +363,7 @@ def material_page(site: LabSite, number: int) -> str:
     side = []
     for name, items in _groups(site):
         listed = "".join(
-            f'<li><a href="{"../" + url if slug else esc(url)}"'
+            f'<li><a href="{esc("../" + url if slug else url)}"'
             f'{" aria-current=" + chr(34) + "page" + chr(34) if slug == current.slug else ""}>'
             f"{esc(title)}</a></li>" for title, url, _, slug in items)
         side.append(f"<p>{name}</p><ul>{listed}</ul>")
@@ -372,7 +372,7 @@ def material_page(site: LabSite, number: int) -> str:
     titles = {m.slug: m.title for m in site.materials}
     at = order.index(current.slug)
     steps = "".join(
-        f'<a class="is-{kind}" href="../{order[i]}/"><span>{label}</span>{esc(titles[order[i]])}</a>'
+        f'<a class="is-{kind}" href="../{esc(order[i])}/"><span>{label}</span>{esc(titles[order[i]])}</a>'
         for kind, label, i in (("previous", "Previous", at - 1), ("next", "Next", at + 1))
         if 0 <= i < len(order))
     article = (f'<article class="lab-prose lab-material"><h1>{esc(current.title)}</h1>'
