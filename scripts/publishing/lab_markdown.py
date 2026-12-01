@@ -9,6 +9,20 @@ class LabPageError(Exception):
 
 LIST_ITEM = re.compile(r"^(\s*)(?:[-*]|(\d+)[.)])\s+(.*)$")
 HEADING = re.compile(r"^(#{1,4})\s+(.*)$")
+LINK_SCHEMES = ("http", "https", "mailto")
+
+
+def _link(match) -> str:
+    """An anchor, or just the label when the address could run script.
+
+    Browsers ignore spaces and control characters inside a scheme, so they are
+    removed before it is read. An address with no scheme is a relative one.
+    """
+    label, href = match.group(1), match.group(2)
+    scheme = re.match(r"([^/?#]*?):", re.sub(r"[\x00-\x20]", "", html.unescape(href)))
+    if scheme and scheme.group(1).lower() not in LINK_SCHEMES:
+        return label
+    return f'<a href="{href}">{label}</a>'
 
 
 def _inline(text: str) -> str:
@@ -26,7 +40,7 @@ def _inline(text: str) -> str:
     seg = html.escape(re.sub(r"`([^`]+)`", stash, text.replace("\x00", "")))
     seg = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", seg)
     seg = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", seg)
-    seg = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', seg)
+    seg = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, seg)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], seg)
 
 

@@ -131,6 +131,21 @@ class MarkdownTests(unittest.TestCase):
         out = BeautifulSoup(labs.md_to_html("> one\n> two\n"), "html.parser")
         self.assertEqual(len(out.find_all("blockquote")), 1)
 
+    def test_a_link_that_could_run_script_becomes_plain_text(self):
+        for href in ("javascript:alert`1`", "JavaScript:alert", " javascript:alert", "java\tscript:alert",
+                     "data:text/html,x", "vbscript:x", "file:///etc/hosts"):
+            with self.subTest(href=href):
+                out = BeautifulSoup(labs.md_to_html(f"see [here]({href}) now"), "html.parser")
+                self.assertIsNone(out.a)
+                self.assertIn("see here", out.get_text())
+
+    def test_web_mail_and_relative_links_are_kept(self):
+        for href in ("https://example.com/a", "HTTP://example.com", "mailto:a@example.com",
+                     "#part", "/standards/", "../notes/a.md", "./a:b.md", "a.md#x:y"):
+            with self.subTest(href=href):
+                out = BeautifulSoup(labs.md_to_html(f"[here]({href})"), "html.parser")
+                self.assertEqual(out.a["href"], href)
+
 
 class CatalogueTests(Fixture):
     def test_the_row_carries_the_card_details(self):
