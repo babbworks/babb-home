@@ -134,3 +134,16 @@ python3 -m unittest scripts/tests/test_sources.py  # source sync, CLI paths and 
 ```
 
 Maths uses KaTeX, vendored in `assets/katex/` (version and package hash in `assets/katex/VERSION`) and loaded only by the Design page and the viewer.
+
+## Handbook pages
+
+A Handbook provides practical, source-linked instructions and distinguishes current behavior from proposals. The Stream page uses site-authored structured content in `_data/handbook/stream.json`, rendered by `standards/stream/handbook/index.html`; the cited implementation and design sources remain owned by the Stream repository. Sections contain paragraphs, notices, code, lists or links, plus source references. Stable section IDs are the anchors used by the contents and starting paths.
+
+```sh
+scripts/babb-home brief stream handbook   # content location, authoring rules and section IDs
+scripts/babb-home handbook check stream   # validate structure, anchors and declared sources
+scripts/babb-home handbook sources stream # compare cited files against the recorded revision
+scripts/babb-home handbook open stream    # edit the JSON in $EDITOR
+```
+
+Fetch the source repository before comparing it. `sources` checks the declared paths against the recorded source revision and detects local uncommitted changes; it reports only what is present in the local checkout. Review the differences and verify examples before updating `source_revision`. Copy buttons appear on code examples when the browser's clipboard API is available.

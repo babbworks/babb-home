@@ -208,7 +208,7 @@ class BriefTests(unittest.TestCase):
     def test_brief_alone_lists_the_sources_and_how_to_ask_for_more(self):
         out = self.brief()
         self.assertIn("babbworks/stream", out)
-        self.assertIn("brief <id> [start|design]", out)
+        self.assertIn("brief <id> [start|design|handbook]", out)
 
     def test_brief_of_a_section_says_what_it_is_and_where_its_content_comes_from(self):
         out = self.brief("stream")
