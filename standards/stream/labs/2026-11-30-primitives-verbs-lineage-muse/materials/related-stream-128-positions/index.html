@@ -1,17 +1,20 @@
 ---
 layout: catalog-section
-title: "The 128 positions table — Lab 2026-11-30-primitives-verbs-lineage-muse"
+title: "The 128 positions table: Primitives, verbs and lineage"
 catalog_id: stream
 catalog_section: labs
+render_with_liquid: false
 ---
 <link rel="stylesheet" href="/assets/css/stream-labs.css">
-<div class="lab-material">
-<p><a href="../..">← Back to the Lab</a></p><h1>The 128 positions table</h1><p class="meta">From <code>stream-128-positions.md</code> · <a href="https://github.com/babbworks/stream/blob/main/docs/labs/stream-128-positions.md">view the source file</a></p><h2>STREAM — The 128 Positions: A Fresh Table</h2>
-<p>Source: <code>docs/kernel-model/DIGEST.md</code> §2 and <code>design/stream/relations-and-matrix.md</code>, read at babbworks/stream main 525c084.</p>
+<script src="/assets/js/stream-labs.js" defer></script>
+<div class="lab-site lab-page-materials">
+<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/standards/stream/labs/">All labs</a></p><div class="lab-heading"><p class="lab-name"><a href="../../">Primitives, verbs and lineage</a></p><span class="lab-status is-open">Open</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../../">Overview</a><a href="../../exhibits/">Exhibits <span class="lab-count">8</span></a><a href="../../standard/">In the standard</a><a href="../../materials/" aria-current="page">Materials <span class="lab-count">12</span></a><a href="../../record/">Record</a></nav></div></header>
+<div class="lab-shell lab-body">
+<div class="lab-columns is-reversed"><details class="lab-side" open><summary>All materials</summary><nav aria-label="Materials"><p>Tables</p><ul><li><a href="../data-lineage/">Lineage</a></li></ul><p>Notes</p><ul><li><a href="../notes-CHARTER/">Lineage of Core Concepts — Charter</a></li><li><a href="../notes-lineage-assessment/">Lineage Assessment — STREAM&#x27;s Foundational Action Logic</a></li><li><a href="../notes-primitives-and-first-four/">Primitives, restated — and the first four positions, asked afresh</a></li><li><a href="../notes-provenance-log/">Provenance Log — Lineage of Core Concepts</a></li><li><a href="../notes-purview-timeline/">Purview Timeline — what was in the picture, and when</a></li><li><a href="../notes-stream-lab-page-routine/">One page per Lab: resolving the Notes-vs-Labs conflict, and the routine that builds it</a></li><li><a href="../notes-verb-batch-12-63/">The verb question, afresh — batch of 52: positions 12–63</a></li><li><a href="../notes-verb-batch-4-11/">The verb question, afresh — batch of 8: positions 4–11</a></li><li><a href="../notes-verb-batch-64-127/">The verb question, afresh — batch of 64: positions 64–127 (the world half)</a></li></ul><p>Before the Lab</p><ul><li><a href="../related-stream-128-positions/" aria-current="page">The 128 positions table</a></li><li><a href="../related-v0-2-exploration/">v0.2 exploration</a></li></ul></nav></details><article class="lab-prose lab-material"><h1>The 128 positions table</h1><p class="lab-meta"><code>stream-128-positions.md</code> <a href="https://github.com/babbworks/stream/blob/main/docs/labs/stream-128-positions.md">View the source file</a></p><p>Source: <code>docs/kernel-model/DIGEST.md</code> §2 and <code>design/stream/relations-and-matrix.md</code>, read at babbworks/stream main 525c084.</p>
 <p>Coordinate: <code>c = 64F + 32S + 16M + 8O + 2R + D</code>, where F = frame(0)/world(1), S = sign(0)/substance(1), M = fact(0)/possible(1), O = self(0)/other(1), R = relation (0 in, 1 is, 2 may, 3 to), D = direction (0 into, 1 out of). The bit assignments for F/S/M/O/R/D and the relation names are the naming map, applied <em>after</em> the relations are built — see the note at the end. They are stipulated conventions, not derived from the numbers.</p>
 <p>Identity: each position&#x27;s identity is its 7-bit coordinate <code>c</code> (0–127), i.e. the history of the seven binary choices that produced it. It is <strong>not</strong> a byte. In v1 the type byte is different: <code>phase &lt;&lt; 6 | code</code>, 6 bits of verb + 2 bits of phase. In the unfolding model the proposed stored fact type is 6 bits — relation 2 | direction 1 | modality 1 | phase 2 — with frame, sign and self/other recovered as 3 derived context bits. That context derivation is <strong>untested</strong>.</p>
 <h3>Groups — how the count grows</h3>
-<table><thead><tr><th>Step</th><th>Operation</th><th>Group</th><th>Count</th><th>Cumulative</th></tr></thead><tbody>
+<div class="tscroll"><table><thead><tr><th>Step</th><th>Operation</th><th>Group</th><th>Count</th><th>Cumulative</th></tr></thead><tbody>
 <tr><td>0</td><td>—</td><td>unmarked state</td><td>1</td><td>1</td></tr>
 <tr><td>1</td><td>given</td><td>marked / unmarked</td><td>2</td><td>2</td></tr>
 <tr><td>2</td><td>cross</td><td>direction: into / out of</td><td>2</td><td>2</td></tr>
@@ -26,10 +29,10 @@ catalog_section: labs
 <tr><td>11</td><td>cross</td><td>crossings between rows: sensing, actuating, realising, anticipating, recording</td><td>+5 kinds</td><td>—</td></tr>
 <tr><td>12</td><td>combine inside a fact</td><td>roles: subject / object / kind / measure</td><td>4 per fact</td><td>—</td></tr>
 <tr><td>13</td><td>call, repeated</td><td>kind trees</td><td>as deep as needed</td><td>—</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Grading (DIGEST): steps 1–5 and 10 forced; 6–8, 11, 12 strong; 9 promising but newest; the step-4 naming interpretive.</p>
 <h3>The 128 positions</h3>
-<table><thead><tr><th>c (decimal)</th><th>c (7-bit)</th><th>F</th><th>S</th><th>M</th><th>O</th><th>R</th><th>D</th><th>Position</th></tr></thead><tbody>
+<div class="tscroll"><table><thead><tr><th>c (decimal)</th><th>c (7-bit)</th><th>F</th><th>S</th><th>M</th><th>O</th><th>R</th><th>D</th><th>Position</th></tr></thead><tbody>
 <tr><td>0</td><td>0000000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>in</td><td>into</td><td>frame · sign · fact · self · in · into</td></tr>
 <tr><td>1</td><td>0000001</td><td>0</td><td>0</td><td>0</td><td>0</td><td>in</td><td>out</td><td>frame · sign · fact · self · in · out of</td></tr>
 <tr><td>2</td><td>0000010</td><td>0</td><td>0</td><td>0</td><td>0</td><td>is</td><td>into</td><td>frame · sign · fact · self · is · into</td></tr>
@@ -158,7 +161,7 @@ catalog_section: labs
 <tr><td>125</td><td>1111101</td><td>1</td><td>1</td><td>1</td><td>1</td><td>may</td><td>out</td><td>world · substance · possible · other · may · out of</td></tr>
 <tr><td>126</td><td>1111110</td><td>1</td><td>1</td><td>1</td><td>1</td><td>to</td><td>into</td><td>world · substance · possible · other · to · into</td></tr>
 <tr><td>127</td><td>1111111</td><td>1</td><td>1</td><td>1</td><td>1</td><td>to</td><td>out</td><td>world · substance · possible · other · to · out of</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Worked examples</h3>
 <ul><li>c = 0 (<code>0000000</code>): frame, sign, fact, self, in, into — the first position, containment entered by the self, as a fact, in the frame.</li><li>c = 1 (<code>0000001</code>): same, but direction out of — containment exited.</li><li>c = 2 (<code>0000010</code>): frame, sign, fact, self, is, into — identity entered.</li><li>c = 127 (<code>1111111</code>): world, substance, possible, other, to, out of — a directed quantity leaving, as a possibility, in the world, by the other.</li><li>Phase is not in <code>c</code>: each position × 4 phases (instant 0, begin 1, end 2, sample 3) = 512 fact-forms.</li></ul>
 <h3>The naming map — applied after, and why that is fine</h3>
@@ -167,5 +170,6 @@ catalog_section: labs
 <p>That is exactly reverse engineering down to primitives and building back up: the sequential actions in the log establish the <em>nature</em> of each relationship — in behaves like containment (transitive, part–whole), is like identity (one value per property), may like authority (traces to a root), to like a directed quantity (conserved, balances) — and the names are then applied to the slots those behaviours earned. The seed workbook&#x27;s probe confirms the boundary: the equations alone do not say that M means &#x27;is&#x27; in one operand position and &#x27;into&#x27; in another; the labels are interpretive conventions. What the log establishes, through sequential actions, is the behaviour; what the naming map adds, afterwards, is the word for that behaviour. That is legitimate so long as the two are never conflated — which is why every position above is labelled by its coordinate first, and its name second.</p>
 <h3>Why the math matters for lenses</h3>
 <p>Because a position <em>is</em> its coordinate, a lens is arithmetic, not a search. Filtering by one axis is masking one bit: all <code>to</code> facts are the positions where R = 3, i.e. c mod 8 in {6, 7}; all possible facts are M = 1, i.e. c in 16–31, 48–63, 80–95, 112–127; all world-frame facts are F = 1, i.e. c &gt;= 64. A fold over a log prefix is a sum over positions, so a balance, a board, a graph or a timeline is a fold with a different mask and a different grouping — same log, same arithmetic, different lens. Cumulative processes become cumulative sums over coordinates: a <code>to</code> leg leaving one boundary and entering another is a +1 at one coordinate and a −1 at its mirror, and the total must sum to zero per book and unit. That is why coding relationships this way makes rapid lens application possible: the lens does not re-read the payload, it reads the coordinate.</p>
-<p>Caveats, carried from the sources: 51 of the 128 positions hold ZAKO verbs, 35 have proposed names, 42 are open; 13 ZAKO verbs are not positions at all. The 6-bit stored form&#x27;s context derivation is untested. The direction-bit meaning is disputed across inherited specifications. The step-4 naming is interpretive, and there is a second candidate 2×2 explanation (thing/change × membership/evaluation) that yields the same four relations. &#x27;A unique address does not give a unique meaning. Meaning additionally needs typed operands, active definitions, a frame and evidence.&#x27; (relations-and-matrix.md)</p>
+<p>Caveats, carried from the sources: 51 of the 128 positions hold ZAKO verbs, 35 have proposed names, 42 are open; 13 ZAKO verbs are not positions at all. The 6-bit stored form&#x27;s context derivation is untested. The direction-bit meaning is disputed across inherited specifications. The step-4 naming is interpretive, and there is a second candidate 2×2 explanation (thing/change × membership/evaluation) that yields the same four relations. &#x27;A unique address does not give a unique meaning. Meaning additionally needs typed operands, active definitions, a frame and evidence.&#x27; (relations-and-matrix.md)</p><nav class="lab-steps" aria-label="Materials in order"><a class="is-previous" href="../notes-verb-batch-64-127/"><span>Previous</span>The verb question, afresh — batch of 64: positions 64–127 (the world half)</a><a class="is-next" href="../related-v0-2-exploration/"><span>Next</span>v0.2 exploration</a></nav></article></div>
+</div>
 </div>

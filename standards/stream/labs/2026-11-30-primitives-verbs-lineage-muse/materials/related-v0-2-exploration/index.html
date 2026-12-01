@@ -1,59 +1,34 @@
 ---
 layout: catalog-section
-title: "v0.2 exploration — Lab 2026-11-30-primitives-verbs-lineage-muse"
+title: "v0.2 exploration: Primitives, verbs and lineage"
 catalog_id: stream
 catalog_section: labs
+render_with_liquid: false
 ---
 <link rel="stylesheet" href="/assets/css/stream-labs.css">
-<div class="lab-material">
-<p><a href="../..">← Back to the Lab</a></p><h1>v0.2 exploration</h1><p class="meta">From <code>v0.2-exploration.md</code> · <a href="https://github.com/babbworks/stream/blob/main/docs/labs/v0.2-exploration.md">view the source file</a></p><h2>STREAM v0.2 exploration — caps vs parser grammar</h2>
-<p>Status: **exploration only. No v0.2 direction has been chosen, no v0.2 draft has been adopted, and Draft v0.1 stays the adopted working draft.**</p>
+<script src="/assets/js/stream-labs.js" defer></script>
+<div class="lab-site lab-page-materials">
+<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/standards/stream/labs/">All labs</a></p><div class="lab-heading"><p class="lab-name"><a href="../../">Primitives, verbs and lineage</a></p><span class="lab-status is-open">Open</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../../">Overview</a><a href="../../exhibits/">Exhibits <span class="lab-count">8</span></a><a href="../../standard/">In the standard</a><a href="../../materials/" aria-current="page">Materials <span class="lab-count">12</span></a><a href="../../record/">Record</a></nav></div></header>
+<div class="lab-shell lab-body">
+<div class="lab-columns is-reversed"><details class="lab-side" open><summary>All materials</summary><nav aria-label="Materials"><p>Tables</p><ul><li><a href="../data-lineage/">Lineage</a></li></ul><p>Notes</p><ul><li><a href="../notes-CHARTER/">Lineage of Core Concepts — Charter</a></li><li><a href="../notes-lineage-assessment/">Lineage Assessment — STREAM&#x27;s Foundational Action Logic</a></li><li><a href="../notes-primitives-and-first-four/">Primitives, restated — and the first four positions, asked afresh</a></li><li><a href="../notes-provenance-log/">Provenance Log — Lineage of Core Concepts</a></li><li><a href="../notes-purview-timeline/">Purview Timeline — what was in the picture, and when</a></li><li><a href="../notes-stream-lab-page-routine/">One page per Lab: resolving the Notes-vs-Labs conflict, and the routine that builds it</a></li><li><a href="../notes-verb-batch-12-63/">The verb question, afresh — batch of 52: positions 12–63</a></li><li><a href="../notes-verb-batch-4-11/">The verb question, afresh — batch of 8: positions 4–11</a></li><li><a href="../notes-verb-batch-64-127/">The verb question, afresh — batch of 64: positions 64–127 (the world half)</a></li></ul><p>Before the Lab</p><ul><li><a href="../related-stream-128-positions/">The 128 positions table</a></li><li><a href="../related-v0-2-exploration/" aria-current="page">v0.2 exploration</a></li></ul></nav></details><article class="lab-prose lab-material"><h1>v0.2 exploration</h1><p class="lab-meta"><code>v0.2-exploration.md</code> <a href="https://github.com/babbworks/stream/blob/main/docs/labs/v0.2-exploration.md">View the source file</a></p><p>Status: <strong>exploration only. No v0.2 direction has been chosen, no v0.2 draft has been adopted, and Draft v0.1 stays the adopted working draft.</strong></p>
 <p>This note exists so the two v0.2 candidates are recorded together, in one place, with their trade-offs stated — instead of living only inside their labs.</p>
 <h3>The two candidates</h3>
 <p>There are two different v0.2 candidates, pulling in different directions. They are not two halves of one design. They compete for the same scarce resources: the case bit, header length, and fixed width.</p>
 <h4>Candidate A — Caps (paired alphabet)</h4>
 <p>Lab: <code>labs/stream-caps-header-lab.html</code></p>
-<ul><li>Alphabet rebuilt as 31 pairs differing only by ASCII bit 5</li></ul>
-<p>(<code>A/a</code>–<code>Z/z</code>, plus <code>@/</code><code>, </code>[/{<code>, </code>\<code>/</code>|<code>, </code>]<code>/</code>}<code>, </code>^<code>/</code>~`). Digits are excluded — they have no uppercase form.</p>
-<ul><li>Each character carries 5 bits of pair identity + 1 case bit.</li></ul>
-<p>Still 30 bits in a 5-character header.</p>
-<ul><li>Each character&#x27;s case bit is assigned to exactly one named flag</li></ul>
-<p>(extended-follows, estimate, change, modality, direction).</p>
-<ul><li>The four caps meanings from the discussion are all implemented</li></ul>
-<p>and genuinely working in the lab: caps as a diff, caps as a shadow header, caps as presence, caps as provenance.</p>
-<ul><li>Presets re-encoded: <code>LOaOf</code>, <code>rKfNAXI@@D</code>, <code>gPcGKbCL@p</code></li></ul>
-<p>(v0.1: <code>QToB4</code>, <code>UpgALACAHT</code>, <code>I5wlhYAADe</code>).</p>
-<ul><li>Verified: presets round-trip; 500/500 short and 500/500 extended</li></ul>
-<p>round-trips; flipping any character&#x27;s case is rejected by the check bits.</p>
+<ul><li>Alphabet rebuilt as 31 pairs differing only by ASCII bit 5 (<code>A/a</code>–<code>Z/z</code>, plus <code>@/</code><code>, </code>[/{<code>, </code>\<code>/</code>|<code>, </code>]<code>/</code>}<code>, </code>^<code>/</code>~`). Digits are excluded — they have no uppercase form.</li><li>Each character carries 5 bits of pair identity + 1 case bit. Still 30 bits in a 5-character header.</li><li>Each character&#x27;s case bit is assigned to exactly one named flag (extended-follows, estimate, change, modality, direction).</li><li>The four caps meanings from the discussion are all implemented and genuinely working in the lab: caps as a diff, caps as a shadow header, caps as presence, caps as provenance.</li><li>Presets re-encoded: <code>LOaOf</code>, <code>rKfNAXI@@D</code>, <code>gPcGKbCL@p</code> (v0.1: <code>QToB4</code>, <code>UpgALACAHT</code>, <code>I5wlhYAADe</code>).</li><li>Verified: presets round-trip; 500/500 short and 500/500 extended round-trips; flipping any character&#x27;s case is rejected by the check bits.</li></ul>
 <p>What it spends: the case bit, and the digits. What it keeps: fixed width, 6 bits per character, filterability by header alone.</p>
 <h4>Candidate B — Parser grammar (G1)</h4>
 <p>Lab: <code>labs/stream-grammar-header-lab.html</code></p>
-<ul><li>The header becomes a small parser-driven grammar, read left to</li></ul>
-<p>right. Characters are not all the same kind of thing any more.</p>
-<ul><li><code>#</code>-marked header: 3 packed characters carrying the v0.1 fields</li></ul>
-<p>minus the delta, then a time-delta run chosen by a mode-switch character — a leading digit means a decimal run follows, <code>z</code> a base-36 run, <code>t</code> a factored <code>1d1h1m1s</code> run — with an optional <code>+</code> extension for absence kinds and an XOR-fold check character.</p>
-<ul><li>Numbers do bitpacking work through the parser: a digit run is a</li></ul>
-<p>plain decimal number, and fields can be factored back out of one big integer by mixed-radix division and remainder (a digit position contributes a factor of 10, a letter position a factor of 52).</p>
-<ul><li>Worked overflow case v0.1 cannot hold, delta 86,400 seconds:</li></ul>
-<p><code>#QTo86400</code>, <code>#QToz1UO0</code>, <code>#QTot1d</code>.</p>
-<ul><li>Verified: 600/600 round-trips, 60/60 single-character</li></ul>
-<p>corruptions rejected, 12/12 malformed headers rejected.</p>
+<ul><li>The header becomes a small parser-driven grammar, read left to right. Characters are not all the same kind of thing any more.</li><li><code>#</code>-marked header: 3 packed characters carrying the v0.1 fields minus the delta, then a time-delta run chosen by a mode-switch character — a leading digit means a decimal run follows, <code>z</code> a base-36 run, <code>t</code> a factored <code>1d1h1m1s</code> run — with an optional <code>+</code> extension for absence kinds and an XOR-fold check character.</li><li>Numbers do bitpacking work through the parser: a digit run is a plain decimal number, and fields can be factored back out of one big integer by mixed-radix division and remainder (a digit position contributes a factor of 10, a letter position a factor of 52).</li><li>Worked overflow case v0.1 cannot hold, delta 86,400 seconds: <code>#QTo86400</code>, <code>#QToz1UO0</code>, <code>#QTot1d</code>.</li><li>Verified: 600/600 round-trips, 60/60 single-character corruptions rejected, 12/12 malformed headers rejected.</li></ul>
 <p>What it spends: fixed width and length — variable length breaks fixed-width filtering, decimal is about 3.32 bits per character against 6 packed, and the grammar is longer than v0.1 for ordinary small deltas. What it gains: numbers readable as numbers, and deltas larger than 4095 seconds.</p>
 <h3>Why case needed a redesign</h3>
 <p>In the v0.1 alphabet (<code>A–Z a–z 0–9 -_</code>), case is alphabet position, not a free bit: <code>A</code> is value 0, <code>a</code> is value 26. Flipping case scrambles the value. Case can only mean a separate thing if the alphabet is rebuilt as pairs (Candidate A), or if the parser only looks at case where it is expecting a letter (Candidate B). There is no free case bit on top of the full 6-bit value.</p>
 <h3>Non-negotiables — both candidates must pass these</h3>
 <p>Confirmed 2026-11-27. Canonical (one fact, one header), filterable without decoding the payload, typed absence, versioned, corruption-detecting. A v0.2 design that fails any of these is not a candidate.</p>
 <h3>What is NOT decided</h3>
-<ul><li>Which candidate, if either, becomes v0.2 — or whether v0.2</li></ul>
-<p>combines them, or neither.</p>
-<ul><li>The delta-overflow rule (v0.1 freeze gate X06): reject, saturate,</li></ul>
-<p>wrap, or extend — still undecided.</p>
-<ul><li>Whether caps-as-diff is the one caps meaning to take forward,</li></ul>
-<p>if Candidate A is chosen at all.</p>
-<ul><li>Versioning and reserved bits for a v0.2 header, in writing.</li></ul>
+<ul><li>Which candidate, if either, becomes v0.2 — or whether v0.2 combines them, or neither.</li><li>The delta-overflow rule (v0.1 freeze gate X06): reject, saturate, wrap, or extend — still undecided.</li><li>Whether caps-as-diff is the one caps meaning to take forward, if Candidate A is chosen at all.</li><li>Versioning and reserved bits for a v0.2 header, in writing.</li></ul>
 <h3>History</h3>
-<ul><li>2026-11-27 morning: v0.2 opened as free imagination — caps and</li></ul>
-<p>numbers as bitpacking channels, on top of the adopted v0.1 foundation.</p>
-<ul><li>2026-11-27 afternoon: Caps Header Lab delivered (paired alphabet).</li><li>2026-11-27 evening: Grammar Header Lab delivered (G1).</li><li>2026-11-27 evening: Morgen corrected the framing — taking the</li></ul>
-<p>parser grammar into v0.2 would itself be the decision, not a follow-through on a settled direction — and chose to keep the grammar as a lab for now. No v0.2 draft, no repo write.</p>
+<ul><li>2026-11-27 morning: v0.2 opened as free imagination — caps and numbers as bitpacking channels, on top of the adopted v0.1 foundation.</li><li>2026-11-27 afternoon: Caps Header Lab delivered (paired alphabet).</li><li>2026-11-27 evening: Grammar Header Lab delivered (G1).</li><li>2026-11-27 evening: Morgen corrected the framing — taking the parser grammar into v0.2 would itself be the decision, not a follow-through on a settled direction — and chose to keep the grammar as a lab for now. No v0.2 draft, no repo write.</li></ul><nav class="lab-steps" aria-label="Materials in order"><a class="is-previous" href="../related-stream-128-positions/"><span>Previous</span>The 128 positions table</a></nav></article></div>
+</div>
 </div>
