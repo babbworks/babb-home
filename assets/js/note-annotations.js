@@ -29,7 +29,10 @@
     if (!list) return () => {};
 
     const tabs = document.createElement('nav'); tabs.className = 'note-annotation-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Page annotations');
-    const tabButtons = new Map(); let activeTab = 'highlights';
+    const tabButtons = new Map();
+    const routeParams = new URLSearchParams(location.search);
+    const focusedHighlightId = routeParams.get('annotation') || (location.hash && routeParams.get('reader') === 'highlights' ? routeParams.get('highlight') : '');
+    let activeTab = 'highlights';
     for (const [id, label] of [['highlights','Highlights'],['comments','Comments'],['discussion','Discussion']]) {
       const button = document.createElement('button'); button.type = 'button'; button.role = 'tab'; button.textContent = label; button.dataset.tab = id;
       button.setAttribute('aria-selected', String(id === activeTab)); button.addEventListener('click', () => { activeTab = id; renderTab(); });
@@ -47,16 +50,7 @@
     fab.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>';
     container.append(fab);
 
-    const openDb = () => new Promise((resolve, reject) => {
-      const request = indexedDB.open('babb-reader', 5);
-      request.onupgradeneeded = () => {
-        const db = request.result;
-        for (const [name, keyPath] of [['articles','path'],['highlights','id'],['comments','id'],['history','path'],['navigation','id']])
-          if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, {keyPath});
-      };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
+    const openDb = () => window.BabbReaderStorage.open();
     const all = async store => {
       const db = await openDb();
       return new Promise((resolve, reject) => {
@@ -80,7 +74,8 @@
 
     function highlightUrl(item) {
       const url = new URL(post.notes_url || location.pathname, location.origin);
-      url.searchParams.set('reader', 'highlights'); url.searchParams.set('highlight', item.id); url.hash = item.post.path;
+      url.searchParams.delete('reader'); url.searchParams.delete('highlight');
+      url.searchParams.set('annotation', item.id); url.hash = item.post.path;
       return url.href;
     }
     function textNodes(root) {
@@ -142,12 +137,15 @@
         const range = matchRange(body, item.text, item.anchorStart);
         if (!range || range.startContainer.parentElement?.closest('pre,code,a,mark') || range.endContainer.parentElement?.closest('pre,code,a,mark')) continue;
         const mark = document.createElement('mark'); mark.className = 'reader-saved-highlight';
+        mark.dataset.highlightId = item.id;
         const link = document.createElement('a'); link.className = 'stream-saved-highlight-link'; link.href = highlightUrl(item); link.title = 'Open this saved highlight in Highlights';
         mark.append(range.extractContents()); link.append(mark); range.insertNode(link);
       }
     }
     function addCard(kind, item) {
       const note = document.createElement('article'); note.className = `note-annotation-note note-annotation-${kind}`;
+      note.dataset.annotationId = item.id || '';
+      if (item.id && item.id === focusedHighlightId) note.classList.add('note-annotation-focused');
       const anchor = item.text || item.quote || ''; if (anchor) note.dataset.anchor = anchor;
       if (Number.isInteger(item.anchorStart)) note.dataset.anchorStart = String(item.anchorStart);
       const text = document.createElement('p'); text.className = 'note-annotation-comment'; text.textContent = kind === 'highlight' ? item.text : item.text;
@@ -244,7 +242,12 @@
     listen(document, 'selectionchange', onSelectionChange); listen(document, 'pointerdown', onPointerDown, true);
     listen(window, 'scroll', () => { removePrompt(); layoutNotes(); drawLines(); }, {passive: true}); listen(window, 'resize', () => { layoutNotes(); drawLines(); });
     listen(fab, 'click', () => showComposer('', null, {pageLevel:true}));
-    refresh().catch(() => { rail.querySelector('.note-annotation-hint').textContent = 'Highlights and comments are unavailable in this browser.'; });
+    refresh().catch(() => {
+      list.replaceChildren();
+      const error = document.createElement('p'); error.className = 'note-annotation-empty';
+      error.textContent = 'Highlights and comments are unavailable in this browser.';
+      list.append(error);
+    });
 
     activeDispose = () => {
       clearTimeout(selectionTimer); listeners.forEach(remove => remove());
