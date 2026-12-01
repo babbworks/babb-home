@@ -3,6 +3,8 @@ name: Deploy Jekyll site
 on:
   push:
     branches: ["master"]
+  pull_request:
+    branches: ["master"]
   workflow_dispatch:
 
 permissions:
@@ -31,15 +33,35 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Check Handbook data and authoring workflow
+        run: |
+          scripts/babb-home --quiet handbook check stream
+          python3 -m unittest discover -s scripts/tests -p 'test_handbook.py'
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
 
+      - name: Check rendered Handbook links
+        run: python3 scripts/tests/test_handbook_render.py _site
+
+      - name: Setup Handbook browser checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Check Handbook on desktop and mobile
+        run: node scripts/tests/test_handbook_browser.mjs _site
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

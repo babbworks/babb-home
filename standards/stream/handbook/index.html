@@ -10,7 +10,7 @@ catalog_section: handbook
 <div class="handbook-page">
   <header class="handbook-hero">
     <div class="handbook-hero-copy"><p class="handbook-eyebrow">Stream · Handbook</p><h1>{{ handbook.title | escape }}<span>.</span></h1><p class="handbook-intro">{{ handbook.intro | escape }}</p><p class="handbook-status"><span aria-hidden="true"></span>{{ handbook.status | escape }}</p></div>
-    <div class="handbook-hero-aside"><span>START HERE</span><p>Choose a path, then return to the reference as you work.</p><a href="#browser">Explore in your browser <span aria-hidden="true">↗</span></a><a href="#first-log">Create a local log <span aria-hidden="true">↗</span></a></div>
+    <div class="handbook-hero-aside"><span>START HERE</span><p>Choose a path, then return to the reference as you work.</p>{% for link in handbook.hero_links %}<a href="#{{ link.id | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
   </header>
   <nav class="handbook-paths" aria-label="Ways to start">
     {% for route in handbook.routes %}<a href="#{{ route.id | escape }}"><span>{{ route.eyebrow | escape }}</span><strong>{{ route.title | escape }}</strong><small>{{ route.description | escape }}</small><b aria-hidden="true">↗</b></a>{% endfor %}
@@ -24,7 +24,7 @@ catalog_section: handbook
           {% case block.type %}
           {% when 'paragraph' %}<p>{{ block.text | escape }}</p>
           {% when 'notice' %}<aside class="handbook-notice">{{ block.text | escape }}</aside>
-          {% when 'code' %}<div class="handbook-code"><div class="handbook-code-head"><span>{{ block.language | escape }}</span><button type="button" data-handbook-copy hidden>Copy</button></div><pre><code>{{ block.text | escape }}</code></pre></div>
+          {% when 'code' %}<div class="handbook-code"><div class="handbook-code-head"><span>{{ block.language | escape }} · {{ block.verification | capitalize | escape }}{% if block.verification_note %} <span title="{{ block.verification_note | escape }}">ⓘ</span>{% endif %}</span><button type="button" data-handbook-copy hidden>Copy</button></div><pre><code>{{ block.text | escape }}</code></pre>{% if block.verification_note %}<p class="handbook-verification-note">{{ block.verification_note | escape }}</p>{% endif %}</div>
           {% when 'list' %}<ul>{% for item in block.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
           {% when 'links' %}<div class="handbook-links">{% for item in block.items %}{% assign link_url = item.url %}{% unless link_url contains '://' %}{% assign link_url = link_url | relative_url %}{% endunless %}<a href="{{ link_url | escape }}">{{ item.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
           {% endcase %}

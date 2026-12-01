@@ -556,15 +556,23 @@ def command_guide(args):
         try:
             path, data = handbook_support.load(args.catalog_id)
             errors = handbook_support.validate(data)
+            contract = handbook_support.schema()
         except (ValueError, json.JSONDecodeError) as exc: raise SystemExit(str(exc))
-        print('HANDBOOK · practical, source-linked instructions')
+        print(f"HANDBOOK · contract v{contract['version']}: {contract['purpose']}")
         print(f'Content: {path.relative_to(ROOT)}')
-        print('Keep implementation behavior, proposed design, evidence and limits distinct.')
-        print('Each section names its source files; refresh the recorded revision only after reviewing changes.')
+        print('Contract: _data/handbook_schema.json')
+        for principle in contract['principles']: print('  · ' + principle)
+        print('Layout: ' + str(data.get('layout', '(missing)')))
+        print('Available blocks: ' + ', '.join(contract['blocks']))
+        print('Automated checks:')
+        for check in contract['checks']: print('  · ' + check)
         print(f"Source revision: {data.get('source_revision', '(missing)')}")
-        print('Sections: ' + ', '.join(s.get('id', '?') for s in data.get('sections', [])))
+        for section in data.get('sections', []):
+            print(f"  {section.get('id', '?')} · {section.get('standing', '?')} · {section.get('audience', '?')}: {section.get('task', '?')}")
+            print('    Sources: ' + ', '.join(ref.get('path', '?') for ref in section.get('sources', [])))
         print('Check: scripts/babb-home handbook check ' + args.catalog_id)
         print('Compare source: scripts/babb-home handbook sources ' + args.catalog_id)
+        print('Check external links: scripts/babb-home handbook links ' + args.catalog_id)
         if errors: raise SystemExit('\n'.join(errors))
         return
     if args.page == "design":
@@ -658,7 +666,7 @@ def main():
     design_scaffold = design_commands.add_parser("scaffold"); design_scaffold.add_argument("catalog_id")
     handbook = commands.add_parser("handbook", help="Check or edit structured Handbook content")
     handbook_commands = handbook.add_subparsers(dest="handbook_command", required=True)
-    for action in ("check", "sources", "open"):
+    for action in ("check", "sources", "links", "open"):
         handbook_commands.add_parser(action).add_argument("catalog_id")
     guide.add_argument("--block", help="Show detail for one block only, by id (e.g. hero, differentiation, overview, framing, builtness, reading)")
     start = commands.add_parser("start", help="Create a Start page from the block schema")
@@ -710,7 +718,12 @@ def main():
             path, data = handbook_support.load(args.catalog_id)
             errors = handbook_support.validate(data)
             if errors: raise ValueError('\n'.join(errors))
-            if args.handbook_command == 'sources':
+            if args.handbook_command == 'links':
+                results = [(url, *handbook_support.link_status(url)) for url in handbook_support.external_links(data)]
+                for url, state, detail in results: print(f'{state}: {url} ({detail})')
+                if any(state == 'broken' for _, state, _ in results): raise SystemExit('Some external links are broken')
+                if any(state == 'unverified' for _, state, _ in results): raise SystemExit('Some external links could not be verified')
+            elif args.handbook_command == 'sources':
                 source = sources.load(ROOT).get(args.catalog_id)
                 if not source: raise ValueError('No source repository configured for this Handbook')
                 checkout = sources.checkout_path(source)
