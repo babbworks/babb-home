@@ -67,6 +67,16 @@ class SpecBuilderTest(unittest.TestCase):
         with self.assertRaises(sources.Refused):
             self.compose([VERSION], {})
 
+    def test_unsafe_register_values_are_refused(self):
+        bad = [dict(VERSION, source="../../etc/passwd"), dict(VERSION, source="/etc/passwd"),
+               dict(VERSION, id='a"b'),
+               dict(VERSION, issues=[{"title": "x", "url": "javascript:alert(1)"}]),
+               dict(VERSION, discussions=[{"title": "x", "url": "https://example.com/1"}]),
+               dict(VERSION, related=[{"label": "x", "path": "../x"}])]
+        for version in bad:
+            with self.assertRaises(sources.Refused, msg=str(version)):
+                self.compose([version], {"spec/versions/v1.md": TEXT})
+
     def test_the_committed_data_matches_a_rebuild(self):
         entry = json.loads((ROOT / "_data/sources.json").read_text())["stream"]
         stream = sources.checkout_path(entry)
