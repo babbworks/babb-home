@@ -1,0 +1,52 @@
+---
+layout: catalog-section
+title: Stream · Spec | Babb
+description: Every version of the Stream specification, with where it came from and where it stands.
+catalog_id: stream
+catalog_section: specification
+---
+{% assign spec = site.data.spec[page.catalog_id] %}
+<link rel="stylesheet" href="{{ '/assets/css/stream-spec.css' | relative_url }}">
+<div class="spec-page" data-spec-default="{{ spec.default | escape }}">
+  <header class="spec-hero">
+    <p class="spec-eyebrow">Stream · Spec</p>
+    <h1>Specification<span>.</span></h1>
+    <p class="spec-intro">Each version of the standard, as written. Switch versions below; every one says first whether it came out of a lab, has been released, is under consideration, or has an issue or discussion.</p>
+    <nav class="spec-versions" aria-label="Spec versions">
+      {% for v in spec.versions reversed %}<a href="#{{ v.id | escape }}" data-spec-tab="{{ v.id | escape }}"><strong>{{ v.label | escape }}</strong><span class="spec-chip spec-status-{{ v.status | escape }}">{{ v.status_label | escape }}</span><small>{{ v.date | escape }}</small></a>{% endfor %}
+    </nav>
+  </header>
+  {% for v in spec.versions %}
+  <article class="spec-panel" id="{{ v.id | escape }}" data-spec-version="{{ v.id | escape }}" aria-labelledby="{{ v.id | escape }}-title">
+    <header class="spec-panel-head">
+      <p class="spec-eyebrow">Version {{ v.label | escape }} · {{ v.date | escape }}</p>
+      <h2 id="{{ v.id | escape }}-title">{{ v.title | escape }}</h2>
+      <p class="spec-summary">{{ v.summary | escape }}</p>
+    </header>
+    <dl class="spec-facts" aria-label="State of version {{ v.label | escape }}">
+      <div class="spec-fact spec-fact-status"><dt>Status</dt><dd><span class="spec-chip spec-status-{{ v.status | escape }}">{{ v.status_label | escape }}</span>{% if v.superseded_by %} Superseded by <a href="#{{ v.superseded_by | escape }}">{{ v.superseded_by | escape }}</a>.{% endif %}{% if v.supersedes %} Replaces <a href="#{{ v.supersedes | escape }}">{{ v.supersedes | escape }}</a>.{% endif %}</dd></div>
+      <div class="spec-fact"><dt>Lab</dt><dd>{% if v.labs.size > 0 %}<b>Yes.</b> {% for lab in v.labs %}<a href="{% if lab.url %}{{ lab.url | relative_url }}{% else %}{{ lab.source_url | escape }}{% endif %}">{{ lab.title | escape }}</a>{% if lab.status %} <small>({{ lab.status | escape }})</small>{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% else %}<b>No.</b> It predates the lab record.{% endif %}</dd></div>
+      <div class="spec-fact"><dt>Released</dt><dd>{% if v.release %}<b>Yes.</b> In release <code>{{ v.release | escape }}</code>.{% else %}<b>Not yet.</b> It is not part of a release.{% endif %}</dd></div>
+      <div class="spec-fact"><dt>Under consideration</dt><dd>{% if v.status == 'under-consideration' %}<b>Yes.</b> The owner is weighing it.{% elsif v.status == 'draft' %}<b>Not yet.</b> A working draft, open to change.{% elsif v.status == 'adopted' or v.status == 'released' %}<b>No.</b> It has been decided.{% else %}<b>No.</b>{% endif %}</dd></div>
+      <div class="spec-fact"><dt>Issues</dt><dd>{% if v.issues.size > 0 %}{% for link in v.issues %}<a href="{{ link.url | escape }}">{{ link.title | escape }} ↗</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% else %}None linked.{% endif %}</dd></div>
+      <div class="spec-fact"><dt>Discussions</dt><dd>{% if v.discussions.size > 0 %}{% for link in v.discussions %}<a href="{{ link.url | escape }}">{{ link.title | escape }} ↗</a>{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% else %}None linked.{% endif %}</dd></div>
+      <div class="spec-fact"><dt>Source</dt><dd><a href="{{ v.source_url | escape }}">{{ v.source_path | escape }} ↗</a><br><small>{{ v.lines }} lines · sha256 <code>{{ v.source_sha256 | slice: 0, 12 | escape }}</code></small></dd></div>
+    </dl>
+    <details class="spec-breakdown" open>
+      <summary>Breakdown of the {{ v.contents.size }} parts</summary>
+      <ol class="spec-parts">
+        {% for part in v.contents %}<li><a href="#{{ part.id | escape }}"><span class="spec-num">{% if part.number != '' %}{{ part.number | escape }}{% else %}{{ forloop.index }}{% endif %}</span><strong>{{ part.title | escape }}</strong>{% if part.summary != '' %}<small>{{ part.summary | escape }}</small>{% endif %}{% if part.children.size > 0 %}<em>{{ part.children.size }} sections</em>{% endif %}</a></li>{% endfor %}
+      </ol>
+    </details>
+    <div class="spec-columns">
+      <nav class="spec-contents" aria-label="Contents of version {{ v.label | escape }}"><p>CONTENTS</p>
+        <ol>{% for part in v.contents %}<li><a href="#{{ part.id | escape }}">{% if part.number != '' %}<span>{{ part.number | escape }}</span>{% endif %}{{ part.title | escape }}</a>{% if part.children.size > 0 %}<ol>{% for child in part.children %}<li><a href="#{{ child.id | escape }}">{% if child.number != '' %}<span>{{ child.number | escape }}</span>{% endif %}{{ child.title | escape }}</a></li>{% endfor %}</ol>{% endif %}</li>{% endfor %}</ol>
+        {% if v.related.size > 0 %}<p>RELATED</p><ul>{% for link in v.related %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }} ↗</a></li>{% endfor %}</ul>{% endif %}
+      </nav>
+      <div class="spec-body">{{ v.html }}</div>
+    </div>
+  </article>
+  {% endfor %}
+  <p class="spec-revision">Built from <a href="{{ spec.repository | escape }}/blob/HEAD/spec/versions/index.json">the version register</a> in the Stream repository. Source links open the current files.</p>
+</div>
+<script src="{{ '/assets/js/stream-spec.js' | relative_url }}" defer></script>
