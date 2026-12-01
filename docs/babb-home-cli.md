@@ -137,13 +137,16 @@ Maths uses KaTeX, vendored in `assets/katex/` (version and package hash in `asse
 
 ## Handbook pages
 
-A Handbook provides practical, source-linked instructions and distinguishes current behavior from proposals. The Stream page uses site-authored structured content in `_data/handbook/stream.json`, rendered by `standards/stream/handbook/index.html`; the cited implementation and design sources remain owned by the Stream repository. Sections contain paragraphs, notices, code, lists or links, plus source references. Stable section IDs are the anchors used by the contents and starting paths.
+A Handbook provides practical, source-linked instructions and distinguishes current behavior from proposals. `_data/handbook_schema.json` is the authoring contract printed by the brief: it defines the guided layout, supported blocks, evidence and review rules. The Stream page uses site-authored structured content in `_data/handbook/stream.json`, rendered by `standards/stream/handbook/index.html`; the cited implementation and design sources remain owned by the Stream repository. Each section records an audience, task, standing and sources. Code examples record `tested` or `untested`; tested examples include the scope and evidence of the test. Stable section IDs are the anchors used by the contents and starting paths.
 
 ```sh
 scripts/babb-home brief stream handbook   # content location, authoring rules and section IDs
 scripts/babb-home handbook check stream   # validate structure, anchors and declared sources
 scripts/babb-home handbook sources stream # compare cited files against the recorded revision
+scripts/babb-home handbook links stream   # optionally check external HTTPS links over the network
 scripts/babb-home handbook open stream    # edit the JSON in $EDITOR
 ```
 
-Fetch the source repository before comparing it. `sources` checks the declared paths against the recorded source revision and detects local uncommitted changes; it reports only what is present in the local checkout. Review the differences and verify examples before updating `source_revision`. Copy buttons appear on code examples when the browser's clipboard API is available.
+Fetch the source repository before comparing it. `sources` verifies declared files existed at the recorded revision and reports all changed paths with affected section IDs, including local uncommitted changes; it reports only what is present in the local checkout. Review the differences and verify examples before updating `source_revision`. The optional `links` command reports HTTP 404/410 as broken and access, rate-limit and network failures as unverified. A passing link check does not prove a claim. Copy buttons appear on code examples when the browser's clipboard API is available.
+
+The Pages workflow validates the contract, renders the site, checks local Handbook links and anchors, and exercises the page at desktop and mobile widths with Playwright. It checks focusability, code scrolling, copy controls and starting-path navigation. These checks do not judge whether an explanation is accurate or whether a visual layout is effective; an agent should still inspect source evidence and review the rendered page.

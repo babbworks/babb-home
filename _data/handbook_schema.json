@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "Help a reader complete a task with the current implementation and find deeper references.",
+  "principles": [
+    "Identify the intended audience and task for every section; order sections by the reader's path.",
+    "Distinguish implemented behavior, proposals, reference material, and limitations without changing project status.",
+    "Link every section to its supporting repository sources; avoid guessing relationships or unsupported claims.",
+    "Choose links by task: anchors for steps on this page, site paths for related sections, and source links for the maintained documents.",
+    "Label code examples tested or untested and preserve the basis and scope of any test.",
+    "Keep published section IDs stable; review affected sections and examples when their sources change.",
+    "Validate and inspect the rendered page at desktop and mobile widths, including keyboard focus, link targets and copy controls."
+  ],
+  "layouts": {"guided": "Hero and starting paths followed by contents and task-oriented sections."},
+  "standing": ["implemented", "proposed", "reference"],
+  "blocks": {"paragraph": "Explanatory text", "notice": "Limit or caution", "code": "Example with verification status", "list": "Sequence or related items", "links": "Related destinations"},
+  "verification": ["tested", "untested"],
+  "checks": ["Unique section IDs and valid internal starting paths", "A stated audience, task, standing and sources for each section", "Safe local and HTTPS link syntax", "Explicit verification and evidence for tested examples", "Source files at the recorded revision and affected-section reports", "Rendered local links and anchors in the built site"]
+}
