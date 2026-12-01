@@ -1,6 +1,6 @@
 {% comment %}A formal Lab's card. Every value comes from _data/stream_labs.json, which `sync stream` builds from the Lab folder.{% endcomment %}
 {% assign lab = include.lab %}
-<article class="lab-card">
+<article class="lab-card" data-status="{{ lab.status | downcase | escape }}" data-author="{{ lab.author | escape }}" data-pages="{{ lab.counts.pages }}" data-runs="{{ lab.counts.runs }}" data-opened="{{ lab.created | escape }}" data-updated="{{ lab.date | escape }}" data-touched="{{ lab.touched }}">
   <div class="lab-card-head">
     <h3><a href="{{ lab.url | relative_url }}">{{ lab.title | escape }}</a></h3>
     <span class="lab-status is-{{ lab.status | downcase | escape }}">{{ lab.status | capitalize | escape }}</span>
@@ -8,7 +8,7 @@
   <p class="lab-card-byline">Opened {{ lab.date_label | escape }}{% if lab.author != "" %} by {{ lab.author | escape }}{% endif %}</p>
   <p class="lab-card-question">{{ lab.question | escape }}</p>
   <div class="lab-mapping">
-    <div class="lab-footprint{% if lab.footprint_proposed %} is-proposed{% endif %}" role="img" aria-label="{{ lab.footprint_description | escape }}">{% for cell in lab.footprint %}<span class="lab-cell{% if cell.relation != "" %} is-{{ cell.relation }}{% endif %}" title="{{ cell.title | escape }}{% if cell.relation != "" %}: {{ cell.relation }}{% endif %}"></span>{% endfor %}</div>
+    <div class="lab-footprint{% if lab.footprint_proposed %} is-proposed{% endif %}" role="img" aria-label="{{ lab.footprint_description | escape }}">{% for cell in lab.footprint %}<span class="lab-cell{% if cell.relation != "" %} is-{{ cell.relation }}{% endif %}" data-section="{{ cell.id | escape }}" data-title="{{ cell.title | escape }}" data-relation="{{ cell.relation | escape }}" title="{{ cell.title | escape }}{% if cell.relation != "" %}: {{ cell.relation }}{% endif %}"></span>{% endfor %}</div>
     <p>{{ lab.footprint_label | escape }}</p>
   </div>
   <ul class="lab-card-counts">

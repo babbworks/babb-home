@@ -162,7 +162,7 @@ class CatalogueTests(Fixture):
         self.assertEqual(row["title"], "Sample lab")
         self.assertEqual(row["date_label"], "2 Jan 2026")
         self.assertEqual(row["author"], "Muse")
-        self.assertEqual(row["counts"], {"exhibits": 5, "materials": 4, "runs": 1})
+        self.assertEqual(row["counts"], {"exhibits": 5, "materials": 4, "runs": 1, "pages": 6})
         self.assertEqual(row["touched"], 2)
         self.assertEqual([(c["id"], c["relation"]) for c in row["footprint"]],
                          [("alpha", "tests"), ("beta", ""), ("gamma", "uses")])
@@ -241,6 +241,14 @@ class ExhibitTests(Fixture):
         page = self.tabs()
         self.assertTrue(page.find_all("iframe"))
         self.assertFalse([f for f in page.find_all("iframe") if f.get("src")])
+
+    def test_an_exhibit_page_may_save_files_and_ask_to_confirm(self):
+        # The verb tables export the reader's version and confirm before clearing it.
+        frames = self.tabs().find_all("iframe")
+        self.assertTrue(frames)
+        for frame in frames:
+            self.assertEqual(sorted(frame["sandbox"] if isinstance(frame["sandbox"], list) else frame["sandbox"].split()),
+                             ["allow-downloads", "allow-modals", "allow-same-origin", "allow-scripts"])
 
     def test_reports_are_shown_in_place_and_code_is_linked(self):
         panel = self.tabs().select_one("#panel-report-and-table")

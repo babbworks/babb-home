@@ -265,7 +265,8 @@ def _view(site: LabSite, view_id: str, shown) -> str:
         href = f"../artifacts/{esc(shown.source.name)}"
         link = f'<a href="{href}">Open full page</a>'
         content = (f'<iframe data-src="{href}" title="{esc(shown.title)}" '
-                   'sandbox="allow-scripts allow-same-origin"></iframe>')
+                   # Reviewed pages may also save files and ask before clearing what was typed.
+                   'sandbox="allow-scripts allow-same-origin allow-downloads allow-modals"></iframe>')
     else:
         link = f'<a href="../materials/{esc(shown.material.slug)}/">Open as a page</a>'
         content = f'<div class="lab-prose lab-report">{material_content(site, shown.source)}</div>'
