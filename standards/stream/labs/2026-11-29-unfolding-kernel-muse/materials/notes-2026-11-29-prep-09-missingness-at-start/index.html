@@ -1,0 +1,48 @@
+---
+layout: catalog-section
+title: "2026 11 29 prep 09 missingness at start — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>2026 11 29 prep 09 missingness at start</h1><p class="meta">From <code>2026-11-29-prep-09-missingness-at-start.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/2026-11-29-prep-09-missingness-at-start.md">view the source file</a></p><h2>09 — Missingness at the start: Heidegger&#x27;s absent-ness in the seed</h2>
+<p><strong>Morgen&#x27;s direction:</strong> &quot;Let&#x27;s include as our first exploration what it could mean to include at the start of the kernel more support for the &#x27;absent-ness&#x27; or missing-ness types that we gained from Heidegger, it may be the case they come later, open to ideas.&quot;</p>
+<h3>Where the idea comes from</h3>
+<p>Heidegger&#x27;s withdrawal (Entzug): what withdraws draws us toward it; thinking is toward that which has withdrawn. Morgen&#x27;s turn (2026-11-26): records at their atomic level should be able to carry <em>varying kinds of missing pieces</em>. The typed missingness that resulted:</p>
+<table><thead><tr><th>Kind</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>not-yet</td><td>will exist, does not yet</td></tr>
+<tr><td>unknown</td><td>no one knows (yet)</td></tr>
+<tr><td>withheld</td><td>known to someone, not shared</td></tr>
+<tr><td>not-applicable</td><td>the field cannot apply to this fact</td></tr>
+<tr><td>refused</td><td>someone refused to supply it</td></tr>
+<tr><td>estimated</td><td>present as an estimate (STREAM already has <code>~</code>)</td></tr>
+<tr><td>ambiguous</td><td>more than one reading, unresolved</td></tr>
+</tbody></table>
+<p>It landed in the adopted Draft v0.1 as absence kind per role in the extended header (3 bits per role, 12 bits). It is also in the v0.1 test vectors (V06 ATTEND begin with measure unknown; V07 FAIL sample with actor withheld).</p>
+<p><strong>The naming discipline (note 06):</strong> keep ∅ (empty collection), 0 (zero quantity), ⊥ (undefined), and unknown/not-observed distinct. &quot;If we store &#x27;Nothing&#x27; as a node, we have already marked it.&quot; A query about an enclosure before its birth returns undefined (⊥), &quot;not outside&quot; — its absent pre-birth state is never treated as zero (mark-boundary experiment).</p>
+<h3>Option M-A: Absence kinds in the seed from line one (first-class)</h3>
+<p><strong>What it means:</strong> the seed&#x27;s fact shape carries a per-role absence code from the first line. A fact is <code>subject, object, kind, measure</code> — and each role carries either a value or an absence kind (3 bits per role, as in the v0.1 extended header, or the equivalent in the seed&#x27;s canonical text). A partial fact is still a fact, from the first entry of segment 0.</p>
+<p><strong>What it would look like in the seed text (draft):</strong></p>
+<pre><code>§5  The fact shape: subject, object, kind, measure.
+    Each role holds a value, or an absence code:
+      0 present | 1 not-yet | 2 unknown | 3 withheld |
+      4 not-applicable | 5 refused | 6 ambiguous | 7 reserved.
+    A fact with any role absent is a partial fact. It is still a fact.
+    The fold must propagate the missingness (weakest-wins: a derived
+    fact is only as complete as its least complete premise).</code></pre>
+<p><strong>What it costs:</strong></p>
+<ul><li>The fact shape is bigger from the start — every role needs its absence code, even when present. (In the compact form this is the extended header&#x27;s 12 bits; in the canonical text it is explicit tokens, which must hash differently — &quot;field absent&quot;, &quot;field unknown&quot; and &quot;field withheld&quot; must hash differently, so absence needs an explicit token in the canonical line.)</li><li>The fold&#x27;s propagation rule must be written now (weakest-wins as a lattice meet — see the master overview&#x27;s Math &amp; Logic tab), not later.</li><li>Filling a missing piece must be an append-only <em>completing</em> entry referring back by address (never an edit) — that rule must be in the seed, not added later.</li><li>The operator workbook (Stage A) must cover absence for every cell: what does it mean for a <code>to</code> leg&#x27;s measure to be withheld? For a <code>may</code> fact&#x27;s subject to be refused? Some combinations may be invalid — and &quot;invalid&quot; must be a stated verdict, not a silent gap.</li></ul>
+<p><strong>What it gains:</strong></p>
+<ul><li>Missingness is not a bolt-on. A record can be honest about what it does not know from the first line, and the honesty is <em>in the record</em>, not in a comment about it.</li><li>The Genesis narrative&#x27;s Stage 9 — &quot;absence returning inside the record, distinguished into kinds&quot; — becomes a property of the kernel, not a story about it.</li><li>The v0.1 header&#x27;s extended absence codes and the seed&#x27;s absence codes are the <em>same</em> system, not two systems that happen to agree.</li></ul>
+<h3>Option M-B: Absence kinds as a later extension</h3>
+<p><strong>What it means:</strong> the seed starts with complete facts only (every role present, or the fact is refused). Absence kinds arrive as a later, activated definition — a <code>relation</code>/<code>rule</code> pair proposed, checked, and activated under the activation dialogue, after the core vocabulary is established. Segment 0 does not know about absence; a later segment does.</p>
+<p><strong>What it costs:</strong></p>
+<ul><li>Less in the seed. The fact shape stays small; the fold stays simple; Stage A is smaller.</li><li>But: every fact written before the extension cannot express absence, and cannot be retroactively given it (later rules never authorize earlier acts; a fact&#x27;s meaning is fixed at its position). Early logs would be systematically less honest than later ones — and the <em>difference</em> would itself need recording.</li><li>The extension must define migration: do old facts get re-read under the new rule? (No — rule 3: an entry is read under the declarations in force at its position.) So old facts stay absence-blind, forever.</li><li>The v0.1 header already <em>has</em> absence kinds — so the extension would be catching the seed up to the header, not inventing something new. That is backwards: the header is a spelling of the seed, not the other way round.</li></ul>
+<p><strong>What it gains:</strong></p>
+<ul><li>A smaller seed, faster to Stage C and Stage D. The absence system can be designed with the benefit of seeing the core vocabulary work first.</li><li>If the absence kinds turn out to need revision (a new kind, a merged kind), revising an extension is cheaper than revising the seed.</li></ul>
+<h3>Recommendation (for Morgen, not a decision)</h3>
+<p><strong>M-A, absence from line one — but with a narrow scope.</strong> The seed should carry the absence <em>code</em> per role from the first line, and the fold&#x27;s propagation rule, and the completing-entry rule — because those three are cheap to state and expensive to retrofit, and because the header already assumes them. What should <em>not</em> be in the seed from line one is the full per-cell absence semantics (what &quot;withheld measure on a <code>to</code> leg&quot; means for the Books) — that belongs in the operator workbook, cell by cell, and some cells may legitimately be marked invalid. In other words: the <em>shape</em> of absence is in the seed; the <em>meaning</em> of absence per cell is in the workbook.</p>
+<p><strong>Open questions:</strong></p>
+<ul><li>Is 7 kinds the right set, or should <code>estimated</code> (already <code>~</code>) and <code>ambiguous</code> be handled differently from the other five?</li><li>Reserved code 7: what is it for? (In v0.1 it is rejected — X05. In the seed, is it &quot;reserved for future kinds&quot;, and does using it refuse?)</li><li>Does a refused <em>subject</em> (who did it, refused) break the authority trace? A <code>may</code> fact whose subject is refused cannot be traced to a root — is that fact invalid, or merely incomplete?</li></ul>
+</div>

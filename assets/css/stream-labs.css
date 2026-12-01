@@ -1,0 +1,110 @@
+/* STREAM Lab pages: landing, record and materials.
+   Generated Lab pages sit inside layout catalog-section (site top nav
+   via sysbar + the section subnav); this file carries the Lab-specific
+   components plus the record-page rules the standalone generator keeps
+   in its own <style> block. Everything is scoped under .lab-landing,
+   .lab-record, .lab-material or .lab-elements-page, so site CSS wins
+   everywhere else. */
+
+.lab-landing .lab-question,
+.lab-record .lab-question {
+  font-size: 1.35em;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0.5em 0 1em;
+}
+
+.lab-landing h2,
+.lab-record h2 {
+  border-top: 2px solid #b45309;
+  padding-top: 12px;
+  margin-top: 36px;
+}
+
+.lab-landing .banner,
+.lab-record .banner {
+  border: 2px solid #b45309;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #fff7ed;
+  margin: 16px 0;
+}
+
+.lab-landing .banner p,
+.lab-record .banner p { margin: 4px 0; }
+
+.lab-landing .status-open,
+.lab-record .status-open,
+.lab-landing .status-accepted,
+.lab-record .status-accepted { color: #166534; font-weight: 700; }
+
+.lab-landing .status-rejected,
+.lab-record .status-rejected,
+.lab-landing .status-withdrawn,
+.lab-record .status-withdrawn,
+.lab-landing .status-superseded,
+.lab-record .status-superseded { color: #991b1b; font-weight: 700; }
+
+.lab-landing .status-deferred,
+.lab-record .status-deferred { color: #92400e; font-weight: 700; }
+
+.lab-landing .meta,
+.lab-record .meta,
+.lab-material .meta { color: #57534e; font-size: 0.92em; }
+
+/* Exhibits: the artifact embedded in the narrative, with an open link. */
+.lab-landing .lab-exhibit { margin: 20px 0; }
+.lab-landing .lab-exhibit figcaption { margin-bottom: 8px; }
+.lab-landing .lab-exhibit iframe {
+  width: 100%;
+  height: 640px;
+  border: 1px solid #d6cfc2;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* Record-page tables scroll in place instead of widening the page. */
+.lab-record .tscroll,
+.lab-landing .tscroll,
+.lab-material .tscroll { overflow-x: auto; max-width: 100%; }
+.lab-record table,
+.lab-landing table,
+.lab-material table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+.lab-record th, .lab-record td,
+.lab-landing th, .lab-landing td,
+.lab-material th, .lab-material td {
+  border: 1px solid #d6cfc2; padding: 6px 8px; text-align: left; vertical-align: top;
+}
+.lab-record th, .lab-landing th, .lab-material th { background: #efe9df; }
+.lab-record td.num, .lab-landing td.num, .lab-material td.num {
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+.lab-record details, .lab-landing details {
+  border: 1px solid #d6cfc2; border-radius: 6px; padding: 8px 12px; margin: 10px 0;
+}
+.lab-record summary, .lab-landing summary { cursor: pointer; font-weight: 600; }
+.lab-record code, .lab-landing code, .lab-material code { overflow-wrap: anywhere; }
+.lab-record footer, .lab-landing footer {
+  margin-top: 48px; border-top: 1px solid #d6cfc2; padding-top: 12px;
+}
+
+/* Elements index: kind badges and the per-section groups. */
+.lab-elements-page .lab-elements-group { margin-top: 32px; }
+.lab-elements-page .lab-elements-list { list-style: none; padding-left: 0; }
+.lab-elements-page .lab-elements-list li { margin: 6px 0; line-height: 1.5; }
+.lab-kind {
+  display: inline-block; font-size: 0.8em; font-weight: 600;
+  border: 1px solid #d6cfc2; border-radius: 999px; padding: 0 8px; margin: 0 4px;
+}
+.lab-kind-math { background: #eff6ff; border-color: #93c5fd; }
+.lab-kind-logic { background: #f0fdf4; border-color: #86efac; }
+.lab-kind-grammar { background: #fff7ed; border-color: #fdba74; }
+.lab-kind-question { background: #fdf4ff; border-color: #d8b4fe; }
+.lab-kind-definition { background: #f5f5f4; border-color: #d6d3d1; }
+
+@media (prefers-color-scheme: dark) {
+  .lab-landing .banner, .lab-record .banner { background: #2a2118; }
+  .lab-landing .meta, .lab-record .meta, .lab-material .meta { color: #a8a29e; }
+  .lab-landing .lab-exhibit iframe { background: #1c1917; }
+  .lab-record th, .lab-landing th, .lab-material th { background: #2a2521; }
+}

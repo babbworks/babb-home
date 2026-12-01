@@ -1,0 +1,58 @@
+---
+layout: catalog-section
+title: "Reply 04: 128 positions table — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>Reply 04: 128 positions table</h1><p class="meta">From <code>04-128-positions-table.md</code> · <a href="https://github.com/babbworks/stream/blob/main/docs/labs/unfolding-replies/04-128-positions-table.md">view the source file</a></p><h2>The 128 positions — naming map after relations, byte identity, lenses</h2>
+<p><strong>Date:</strong> Sun 2026-11-29, 02:30 EST (approx.)</p>
+<p><strong>User question:</strong> &quot;it shoudl be fine that names are derived so long as the nature of the relatinoships is established through the sequential actions ie logging. generate a fresh table of each group of generated elements up to 128 with labels and I suppose each would have a byte identity or am i misunderstanding how each of those gets an identity? this is where math approach becomes crucial because i faintly conceive that by coding relationships this way we are going to enable very efficient calculations about the cumulative processes of things in order to facilitate rapid applicaiton of lenses wihch yield us different kinds of visuals like graphs etc. confirming that yes a naming map gets applied after all the relations are built whic is okay, we are erverse engineering a system down to primitives and then building it back up.&quot; [verbatim, Morgen&#x27;s spelling]</p>
+<p><strong>Source:</strong> Same chat as above. Assistant reply reproduced in full and verbatim from the chat transcript. The reply was delivered in two messages in the transcript (seq 9768 and 9770); they are joined here, with one missing link line marked in brackets. The full 128-row table it introduces is included in this push as <code>docs/labs/stream-128-positions.md</code>. Sources cited are at babbworks/stream main 525c084.</p>
+<p><strong>Status:</strong> Lab/prose record of a discussion. Not adopted, not frozen, no kernel code, no status relabelling.</p>
+<hr>
+<p>Yes — and you&#x27;ve put your finger on exactly the right principle. The names <em>are</em> derived, in the sense that matters, so long as the <em>nature</em> of each relationship is established first, through the sequential actions in the log. And yes, that is reverse engineering down to primitives and building back up — and the sources say so explicitly.</p>
+<h3>The confirmation, in the sources&#x27; own terms</h3>
+<p>Note 05 gives three statuses, and the whole method hangs on keeping them apart:</p>
+<ul><li><strong>Primitive / stipulated</strong> — accepted at the base, e.g. &quot;there is a distinction operation.&quot;</li><li><strong>Derived</strong> — follows by proof, e.g. two binary choices give four combinations.</li><li><strong>Interpreted / assigned</strong> — a mathematical object given a domain meaning, e.g. one relation family designated as permission.</li></ul>
+<p>&quot;Calling an assignment a derivation makes the system sound more inevitable than it is and makes hidden policy hard to find.&quot;</p>
+<p>And: &quot;Mathematically, <em>n</em> independent binary choices yield 2ⁿ leaves… This is a valid combinatorial derivation <strong>after</strong> the axes have been defined. The numbers do not determine the meanings. Four cells do not intrinsically mean <code>in/is/may/to</code>; six bits do not intrinsically encode relation/direction/modality/phase; 128 leaves do not intrinsically mean frame/world, sign/substance, or self/other. Those are design mappings.&quot;</p>
+<p>So the sequence is: the log&#x27;s sequential actions establish the <em>behaviour</em> — <code>in</code> behaves like containment (transitive, part–whole), <code>is</code> like identity (one value per property), <code>may</code> like authority (traces to a root), <code>to</code> like a directed quantity (conserved, balances) — and the naming map is then applied to the slots those behaviours earned. The seed workbook&#x27;s probe confirms the boundary: the equations alone do not say that M means &quot;is&quot; in one operand position and &quot;into&quot; in another; the labels are interpretive conventions. What the log establishes is the behaviour; what the naming map adds, afterwards, is the word for that behaviour. That is legitimate — and it&#x27;s the only honest way to do it — so long as the two are never conflated. Which is why in the table below every position is labelled by its coordinate first, and its name second.</p>
+<h3>The identity question — you&#x27;re almost right, with one correction</h3>
+<p>Each of the 128 does have an identity, but it is <strong>not a byte</strong>. It is a <strong>7-bit coordinate</strong>:</p>
+<pre><code>c = 64F + 32S + 16M + 8O + 2R + D</code></pre>
+<p>where F = frame(0)/world(1), S = sign(0)/substance(1), M = fact(0)/possible(1), O = self(0)/other(1), R = relation (0 in, 1 is, 2 may, 3 to), D = direction (0 into, 1 out of). So <code>c</code> runs 0–127, and the position <em>is</em> the history of the seven binary choices that produced it.</p>
+<p>The byte is a different thing, in two different systems:</p>
+<ul><li><strong>In v1</strong>, the type byte is <code>phase &lt;&lt; 6 | code</code> — 6 bits of verb + 2 bits of phase. The 64 verbs live there, not the 128 positions.</li><li><strong>In the unfolding model</strong>, the proposed stored fact type is 6 bits — relation 2 | direction 1 | modality 1 | phase 2 — with frame, sign and self/other recovered as 3 <em>derived context bits</em>. That context derivation is <strong>untested</strong> — it&#x27;s the open question &quot;Can the stored bits recover the context?&quot;</li></ul>
+<p>So a position&#x27;s identity is its coordinate; a byte is a spelling of that coordinate (plus phase) for transport. Don&#x27;t conflate them — the coordinate is the meaning, the byte is the wire form.</p>
+<h3>The fresh table — each group up to 128</h3>
+<table><thead><tr><th>Step</th><th>Operation</th><th>Group generated</th><th>Count</th><th>Cumulative</th></tr></thead><tbody>
+<tr><td>0</td><td>—</td><td>unmarked state</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>given</td><td>marked / unmarked</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>cross</td><td>direction: into / out of</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>call</td><td>assertion: is / is not</td><td>2</td><td>2</td></tr>
+<tr><td>4</td><td>combine</td><td>relations: in / is / may / to</td><td>4</td><td>4</td></tr>
+<tr><td>5</td><td>cross</td><td>acts: each relation into or out of</td><td>8</td><td>8</td></tr>
+<tr><td>6</td><td>call</td><td>modality: fact / possible</td><td>16</td><td>16</td></tr>
+<tr><td>7</td><td>re-enter</td><td>frame / world</td><td>32</td><td>32</td></tr>
+<tr><td>8</td><td>call</td><td>sign / substance</td><td>64</td><td>64</td></tr>
+<tr><td>9</td><td>call <code>same</code></td><td>self / other</td><td>128</td><td>128</td></tr>
+<tr><td>10</td><td>re-enter</td><td>phase: instant / begin / end / sample</td><td>×4</td><td>512 fact-forms</td></tr>
+<tr><td>11</td><td>cross</td><td>crossings between rows: sensing, actuating, realising, anticipating, recording</td><td>+5 kinds</td><td>—</td></tr>
+<tr><td>12</td><td>combine inside a fact</td><td>roles: subject / object / kind / measure</td><td>4 per fact</td><td>—</td></tr>
+<tr><td>13</td><td>call, repeated</td><td>kind trees</td><td>as deep as needed</td><td>—</td></tr>
+</tbody></table>
+<p>Grading (DIGEST): steps 1–5 and 10 forced; 6–8, 11, 12 strong; 9 promising but newest; the step-4 naming interpretive.</p>
+<p>The groups in detail:</p>
+<ul><li><strong>The 4 relations</strong> (R = 0–3): 0 <code>in</code> — part–whole, containment, transitive; 1 <code>is</code> — identity/property, one value per property; 2 <code>may</code> — modal/deontic, authority, traces to root; 3 <code>to</code> — directed, conserved, balances. There is a second candidate 2×2 explanation that yields the same four (thing/change × membership/evaluation) — the design section offers it as a candidate, not an established replacement.</li><li><strong>The 8 acts</strong> (R × D): <code>in·into, in·out of, is·into, is·out of, may·into, may·out of, to·into, to·out of</code> — each relation crossed in either direction.</li><li><strong>The 16</strong> (M bit): each act as fact (M=0) or possible (M=1).</li><li><strong>The 32</strong> (F bit): each as frame (F=0) or world (F=1).</li><li><strong>The 64</strong> (S bit): each as sign (S=0) or substance (S=1) — this is the step that gives you the 64 v1 verbs.</li><li><strong>The 128</strong> (O bit): each as self (O=0) or other (O=1).</li></ul>
+<p>The full 128-row table — every <code>c</code> from 0 to 127, its 7-bit binary, its F/S/M/O/R/D bits, and its coordinate label — is in this file:</p>
+<p>[Link line to the full 128-row table omitted in the transcript record; the table itself is included in this push as docs/labs/stream-128-positions.md.]</p>
+<p>Worked examples from it: <code>c = 0</code> (<code>0000000</code>) is frame, sign, fact, self, in, into. <code>c = 2</code> (<code>0000010</code>) is frame, sign, fact, self, is, into. <code>c = 127</code> (<code>1111111</code>) is world, substance, possible, other, to, out of. Phase is not in <code>c</code>: each position × 4 phases = 512 fact-forms.</p>
+<h3>Why the math makes lenses fast — your faint conception is right</h3>
+<p>Because a position <em>is</em> its coordinate, a lens is arithmetic, not a search. Filtering by one axis is masking one bit:</p>
+<ul><li>All <code>to</code> facts are the positions where R = 3, i.e. <code>c mod 8</code> in {6, 7}.</li><li>All possible facts are M = 1, i.e. <code>c</code> in 16–31, 48–63, 80–95, 112–127.</li><li>All world-frame facts are F = 1, i.e. <code>c</code> ≥ 64.</li></ul>
+<p>A fold over a log prefix is a sum over positions, so a balance, a board, a graph or a timeline is a fold with a different mask and a different grouping — same log, same arithmetic, different lens. The lens doesn&#x27;t re-read the payload; it reads the coordinate. And cumulative processes become cumulative sums over coordinates: a <code>to</code> leg leaving one boundary and entering another is a +1 at one coordinate and a −1 at its mirror, and the total must sum to zero per book and unit. That&#x27;s the conservation law, and it&#x27;s why the same log can yield a ledger, a graph, a timeline and a board without re-interpreting anything — each lens is just a different grouping of the same coordinates.</p>
+<p>Caveats, carried from the sources, because the table is a map of the derivation, not a claim that all 128 are inhabited: <strong>51 of the 128 positions hold ZAKO verbs, 35 have proposed names, 42 are open; 13 ZAKO verbs are not positions at all.</strong> The 6-bit stored form&#x27;s context derivation is untested. The direction-bit meaning is disputed. And, as relations-and-matrix puts it: &quot;A unique address does not give a unique meaning. Meaning additionally needs typed operands, active definitions, a frame and evidence.&quot;</p>
+<p>So: names after relations is not a fudge — it&#x27;s the method. Primitives first, sequential actions establishing behaviour, coordinates encoding that behaviour, names applied to the coordinates afterwards. The table is the map of that build.</p>
+</div>

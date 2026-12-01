@@ -1,0 +1,104 @@
+---
+layout: catalog-section
+title: "STAGE C REPORT — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>STAGE C REPORT</h1><p class="meta">From <code>STAGE-C-REPORT.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/evidence/STAGE-C-REPORT.md">view the source file</a></p><h2>Stage C Audit — the 75-entry kernel-model corpus</h2>
+<p><strong>Run:</strong> 2026-11-29, Python, local only (<code>~/workspace/stream-stage-c/</code>). **Sources, all read at babbworks/stream main <code>7761b9a</code>** (HEAD verified first via the GitHub connector; note: main has moved since the earlier <code>525c084</code> — PR #7 was merged at <code>5d18970</code> and PR #8, the labs spec, at <code>7761b9a</code>):</p>
+<ul><li><code>docs/kernel-model/test/corpus.json</code> (75 entries), <code>model.py</code>, <code>test_roundtrip.py</code>,</li></ul>
+<p><code>test_books.py</code>, <code>demo.json</code>, <code>gen.mjs</code></p>
+<ul><li><code>docs/kernel-model/DIGEST.md</code> (§8 test results), <code>OVERVIEW.md</code></li><li><code>design/stream/relations-and-matrix.md</code></li><li><code>docs/creation/review/19-generative-world-model-and-matrix.md</code> (note 19)</li><li><code>docs/creation/review/12-codeable-unfolding-kernel-plan.md</code> (note 12)</li></ul>
+<p><strong>No repo writes were made.</strong> The corpus and harness were copied locally for the audit; the originals are untouched. Reproduce with <code>python3 test_roundtrip.py</code>, <code>python3 test_books.py</code>, <code>python3 stage_c.py</code> in this directory.</p>
+<h3>The claim under test</h3>
+<p>Note 12 §2 (provisional): the stored fact type is six bits — <code>relation 2 | direction 1 | modality 1 | phase 2</code> — and the three context bits F (frame/world), S (sign/substance), O (self/other) are <em>derived</em> by a total, deterministic function:</p>
+<pre><code>derive_context(kind_definition, role_values, log_frame) -&gt; Context | Ambiguous | Invalid</code></pre>
+<p>Constraints (note 12): <strong>no label lookup, no wall-clock heuristic.</strong> Each valid fact must either derive one context or produce a specified refusal/unknown result. Gate (note 12 §8 / Stage C): &quot;the 6-bit/context derivation is total and unambiguous for the corpus, or the format retains explicit context bits / revises its claim.&quot;</p>
+<h3>The three numbers — kept separate, as specified</h3>
+<table><thead><tr><th>#</th><th>Column</th><th>Result</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Full-position recovery</strong> — <code>encode(line)</code> gives code <code>c</code> (7 bits) + phase, and <code>decode</code> recovers the verb name</td><td><strong>75 / 75</strong></td></tr>
+<tr><td>2a</td><td><strong>Context-bit derivation, as specified</strong> — run the sources&#x27; <code>derive_context</code></td><td><strong>NOT RUNNABLE — no such function exists in the sources</strong></td></tr>
+<tr><td>2b</td><td><strong>Context-bit derivation, audit candidates</strong> (see below)</td><td>Best candidate: <strong>4 / 75</strong> all-three-bits correct; 31 ambiguous, 40 wrong</td></tr>
+<tr><td>3</td><td><strong>Round-trip</strong> — <code>decode(encode(line)) == line</code>, byte for byte</td><td><strong>74 / 75</strong></td></tr>
+<tr><td>—</td><td><strong>Verb-name recovery</strong> (a <em>fourth</em>, distinct metric — do not conflate with round-trip)</td><td><strong>75 / 75</strong></td></tr>
+</tbody></table>
+<p>The repo&#x27;s own harness reproduces the published figures exactly when run here: <code>test_roundtrip.py</code> prints &quot;round trip: 74 identical, 1 not, of 75&quot; and <code>test_books.py</code> prints &quot;identical : True&quot;.</p>
+<p><strong>74/75 vs 75/75 is two different metrics.</strong> Round-trip (74/75) fails on one entry; verb-name recovery (75/75) succeeds on all 75, including that entry. They must never be collapsed into one score.</p>
+<h3>Column 3 — the one round-trip failure</h3>
+<p>Entry [40], conformance, <code>NOTE</code>:</p>
+<pre><code>in  1752300001 NOTE x {&quot;text&quot;:&quot;hi&quot;,&quot;rec&quot;:&quot;actor:root&quot;}
+out 1752300001 NOTE x {&quot;rec&quot;:&quot;actor:root&quot;,&quot;text&quot;:&quot;hi&quot;}</code></pre>
+<p>This is <strong>conformance case 04, non-canonical by design</strong> — the input keys are not in sorted order, so canonical re-serialisation changes the byte order. The verb, the position (<code>0x4a</code>, instant) and every fact survive; only the byte order differs. It is a failure of the <em>input</em> to be canonical, not of the model. All other 74 entries round-trip byte-for-byte.</p>
+<h3>Column 1 — full-position recovery, 75/75</h3>
+<p>Every entry encodes to a code <code>c</code> and phase, and <code>decode</code> returns the original verb name with no label needed (<code>test_roundtrip.py</code>: &quot;labels needed to recover a verb name: {}&quot;). Placement: 65 entries as positions, 10 as &quot;sensing&quot; (all <code>MEASURE</code>, a sample of the power-flow position <code>0x26</code>).</p>
+<p>Coverage warning: the corpus uses only **13 distinct verbs and 13 of the 128 positions<strong>, in 15 distinct (code, phase) pairs, and only </strong>8 of the 16 (F,S,M,O) combinations**. The corpus is a narrow slice of the grid. Even a perfect score here would be evidence about these 13 positions, not a proof about all 128.</p>
+<h3>Column 2a — the specified derivation: NOT RUNNABLE</h3>
+<p>**There is no <code>derive_context</code> function in the sources.** Note 12 defines the signature and the constraints and says &quot;Define a total, deterministic function&quot; — as an open task. Note 19 §7 states per-split <em>obligations</em> (what each bit would have to rest on) but gives no function. Relations-and-matrix lists &quot;Can the stored bits recover the context?&quot; as an <strong>open question</strong>: &quot;Deriving frame, sign and self or other from six stored bits needs a stated function over a defined domain, with counterexamples and an ambiguity policy. Success on a corpus is evidence and not a proof.&quot;</p>
+<p>This is the single most important Stage C finding: **the gate cannot pass, because the thing being gated does not exist yet.** The audit below (2b) does not substitute for it — it tests whether <em>any</em> plausible function of the allowed inputs could work, to show what the function would have to overcome.</p>
+<h3>Column 2b — candidate functions (audit constructions, NOT source functions)</h3>
+<p>Three candidates were constructed by this audit and run with a per-entry trace (full traces in <code>stage-c-table.csv</code>). They are labelled CAND-A/B/C throughout; a pass by a candidate would not prove the claim.</p>
+<h4>CAND-A — recorder-relative self/other, quantity-based sign/substance, log-internal frame/world</h4>
+<ul><li><strong>O:</strong> self iff the fact&#x27;s subject == recorder (<code>rec</code>); other iff different;</li></ul>
+<p>ambiguous if no subject is determinable.</p>
+<ul><li><strong>S:</strong> substance iff the entry carries a conserved quantity (<code>q</code> with a</li></ul>
+<p>conserved unit, <code>legs</code>, or <code>use</code>); sign otherwise.</p>
+<ul><li><strong>F:</strong> frame iff the entry concerns the log itself (kind in</li></ul>
+<p>{genesis, segment, seal}, verb in {OPEN, COMMIT, BIND}, object <code>log:*</code> / <code>seg-*</code>). **This is a kind/verb label lookup, explicitly forbidden by note 12** — flagged wherever it fires.</p>
+<p><strong>Result: 4 / 75 correct, 31 ambiguous, 40 wrong.</strong></p>
+<p>Per-bit, where determined:</p>
+<table><thead><tr><th>Bit</th><th>Correct</th><th>Ambiguous</th></tr></thead><tbody>
+<tr><td>F (frame/world)</td><td>33 / 75</td><td>0</td></tr>
+<tr><td>S (sign/substance)</td><td>67 / 75</td><td>0</td></tr>
+<tr><td>O (self/other)</td><td>9 / 44</td><td>31</td></tr>
+</tbody></table>
+<p>The 4 &quot;correct&quot; entries are all the same context (F=1, S=0, O=1) — <code>QUERY</code> begin and <code>NOTE</code> instant with no quantity carried. The candidate only works where the true context happens to be the default.</p>
+<h4>Why CAND-A fails — the pattern, bit by bit</h4>
+<p><strong>F fails on all 42 frame entries that are not OPEN/COMMIT/BIND.</strong> In the corpus, F=0 (frame) is a property of the verb&#x27;s assigned position — <code>CREATE</code>, <code>GRANT</code>, <code>AMEND</code>, <code>ACK</code> and <code>MEASURE</code> are all frame positions — not of the payload. No kind or role field distinguishes a frame <code>CREATE</code> from a world <code>ACT</code>: both have an actor, a recorder, and no conserved quantity. The log-internal lookup catches only the three log verbs and misses the other 42 frame entries. **F cannot be derived from kind/roles as the corpus stands; it is currently carried by the verb&#x27;s table assignment.**</p>
+<p>**O fails wherever it can be determined (9/44) and is undeterminable in 31 entries.** 31 entries have no subject determinable at all — <code>OPEN</code>, <code>COMMIT</code>, <code>MEASURE</code>, <code>PAY</code>, <code>ACK</code> carry no subject in the main fact — so the recorder-relative rule has nothing to compare. Where a subject exists, the rule is mostly wrong: every <code>CREATE</code> in the corpus is O=0 (self) in the position table regardless of whether the created subject equals the recorder (e.g. [4] <code>CREATE human:op-07</code>, recorded by <code>human:ops-lead</code>, is self). **O, like F, is currently a property of the verb&#x27;s assigned position, not of the subject/recorder relationship.** Note 19 §7 already warns: &quot;Multiple owners or unknown membership may make the bit ambiguous.&quot;</p>
+<p><strong>S is the best bit (67/75) and still fails in both directions.</strong> Carrying a quantity does not determine S:</p>
+<ul><li><code>ACT</code> without <code>use</code> is substance (true S=1, candidate says sign) — [12],</li></ul>
+<p>[16], [67], [70]. The act expends a resource the entry does not itemise.</p>
+<ul><li><code>QUERY</code> with <code>use</code>, <code>ESTIMATE</code> with a USD quantity, <code>AMEND</code> with <code>legs</code></li></ul>
+<p>are sign (true S=0, candidate says substance) — [14], [21], [23], [68]. A query that consumes tokens is still a message; an amended payment is still a claim about a claim. Note 19 §7: &quot;All records are signs; this bit concerns their described act, not their bytes.&quot; **S depends on the described act — i.e. on the verb&#x27;s assigned meaning — not on whether a quantity is present.**</p>
+<h4>CAND-B — kind-definition only</h4>
+<p>Derive all three bits from <code>kind_definition</code> alone. **Result: 75/75 ambiguous.** Most entries have no <code>kind</code> field at all, and no kind-definition table exists in the corpus (or in the repo) to derive from. There is nothing for the function to read.</p>
+<h4>CAND-C — log_frame only</h4>
+<p><code>log_frame</code> is constant per log (demo / conformance / pack / your log), so it can at most supply a constant F per log and nothing for S or O. **Result: 75/75 ambiguous.** A single log mixes frame and world facts (the demo log contains <code>OPEN</code>/<code>BIND</code> and <code>PAY</code>/<code>ACT</code>), so a constant per log cannot match both.</p>
+<h3>The Books — rebuilt from flow facts alone: IDENTICAL</h3>
+<p><code>test_books.py</code> over <code>demo.json</code>: today&#x27;s rules vs flow facts alone produce the identical balance table (host:build-01 −419 J, −14,300 ti, −786 to, −51.6 xs, ops-lead −89 USD; task-83 and vendor:model-api the mirror image), with 3 samples not posted (&quot;samples are looking, possibles are not yet&quot;). <strong>Books: identical, as published.</strong> This is the strongest result in the audit — the <code>to</code>-fact fold reproduces the ledger without the v1 rules — but it is a result about the 13 positions in the corpus, and about <code>to</code> facts only.</p>
+<h3>What Stage C does and does not prove</h3>
+<p><strong>It proves:</strong></p>
+<ul><li>The 75-entry corpus <strong>is in the repo</strong> (<code>docs/kernel-model/test/corpus.json</code>)</li></ul>
+<p>with a working harness (<code>model.py</code>, <code>test_roundtrip.py</code>, <code>test_books.py</code>) — the earlier &quot;not in the repo&quot; report (2026-11-26) is now out of date.</p>
+<ul><li>Full-position recovery works on the corpus: <strong>75/75</strong> verb names recovered,</li></ul>
+<p>no labels needed.</p>
+<ul><li>Round-trip works except the designed non-canonical case: <strong>74/75</strong>.</li><li>Books rebuild identically from flow facts alone.</li><li>**The context-derivation gate cannot pass as specified, because the</li></ul>
+<p><code>derive_context</code> function does not exist.** No candidate function of the allowed inputs (kind definition, role values, log frame) recovers the context on this corpus: best 4/75, with the F and O bits systematically carried by the verb&#x27;s table assignment rather than by any payload field, and the S bit not determined by carrying a quantity.</p>
+<p><strong>It does not prove:</strong></p>
+<ul><li>That the 6-bit scheme is impossible. It proves the function is <em>missing</em>,</li></ul>
+<p>not that no function could exist. A function would have to draw on something the corpus does not currently carry — e.g. an explicit kind-definition table, a declared owner boundary, or a frame anchor per fact — and note 12&#x27;s constraints (no label lookup) may themselves need revisiting: if context is recoverable only via the verb, then the stored form is really &quot;6 bits + a verb table&quot;, and that should be said plainly.</p>
+<ul><li>Anything about the other 115 positions, the 42 open slots, or domains</li></ul>
+<p>outside this corpus. Only 13 positions are exercised.</p>
+<ul><li>That the direction bit is settled. D is one of the six stored bits and was</li></ul>
+<p>taken as given here (from the position table); the direction-bit dispute across inherited specifications is a separate open question and was not tested.</p>
+<h3>Consequences for the next steps</h3>
+<ul><li><strong>Do not freeze the 6-bit wire form.</strong> Note 12&#x27;s own rule: &quot;Until this is</li></ul>
+<p>proven on the corpus and edge cases, retain the full context in the reference AST and do not freeze the 6-bit wire form.&quot; Stage C confirms that condition is not met.</p>
+<ul><li>**The next work is to <em>write</em> <code>derive_context</code>, not to test it again.**</li></ul>
+<p>The function needs a defined domain: a kind-definition table, a declared owner/responsibility boundary (for O), a frame anchor per fact (for F), and a rule for S that refers to the described act rather than to the presence of a quantity. Until those inputs exist in the seed, no derivation can be total.</p>
+<ul><li><strong>Or revise the claim.</strong> If context is in practice recovered from the</li></ul>
+<p>verb&#x27;s position, say so: the stored form is 6 bits plus the position table, and the &quot;derivation&quot; is a table lookup. That is a legitimate design — it is just not the derivation note 12 describes, and the label-lookup ban would have to be lifted for it.</p>
+<ul><li><strong>Reader A / Reader B can proceed independently.</strong> The reader comparison</li></ul>
+<p>does not depend on the 6-bit scheme: both readers can carry the full 7-bit position + phase in the reference AST, as note 12 requires.</p>
+<ul><li><strong>Stage C is now done and reproducible.</strong> <code>stage_c.py</code> + <code>stage-c-table.csv</code></li></ul>
+<p>in this directory; the three numbers are 75/75, NOT RUNNABLE (best candidate 4/75), 74/75.</p>
+<h3>Files in this directory</h3>
+<ul><li><code>STAGE-C-REPORT.md</code> — this report.</li><li><code>stage-c-table.csv</code> — one row per corpus entry (i, src, verb, code, phase,</li></ul>
+<p>F/S/M/O, rel, D, stored 6 bits, col-1 and col-3 verdicts, CAND-A/B/C scores and traces, full line).</p>
+<ul><li><code>stage_c.py</code> — the audit script.</li><li><code>stage-c-run.log</code> — the run output.</li><li><code>corpus.json</code>, <code>model.py</code>, <code>test_roundtrip.py</code>, <code>test_books.py</code>, <code>demo.json</code>,</li></ul>
+<p><code>gen.mjs</code> — copies of the repo files at main <code>7761b9a</code> (SHA-256 of corpus.json: <code>4d1dc36e388222af3e0b4cf1985bc189e83662f4d3c4206d6fb31d55eb2827ec</code>).</p>
+<ul><li><code>src-*</code> — the source files as fetched, with the raw connector output</li></ul>
+<p>alongside.</p>
+</div>

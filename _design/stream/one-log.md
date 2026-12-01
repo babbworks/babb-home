@@ -77,11 +77,11 @@ The overview goes further. When packs declare views as well as definitions, a ge
 ### Open questions
 
 #### How is a view declared so that it can be checked?
-{: data-state="open" data-from="pure-view"}
+{: #how-is-a-view-declared-so-that-it-can-be-checked data-state="open" data-from="pure-view"}
 
 Most views sum, pair begins with ends, or group and count. A declarative language can be checked and ported but will not cover every case; code covers everything and is harder to verify.
 
 #### How does state beyond one log work?
-{: data-state="open" data-from="log"}
+{: #how-does-state-beyond-one-log-work data-state="open" data-from="log"}
 
 Independent organisations may govern separate logs. Causality between logs, partial views, receipts, reservations and conflicting claims need explicit contracts. The design vision calls the single-log fold a foundation within a scope and not a finished federation design.

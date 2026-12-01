@@ -1,0 +1,39 @@
+---
+layout: catalog-section
+title: "2026 11 29 prep 02 direction bit test — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>2026 11 29 prep 02 direction bit test</h1><p class="meta">From <code>2026-11-29-prep-02-direction-bit-test.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/2026-11-29-prep-02-direction-bit-test.md">view the source file</a></p><h2>02 — Direction bit: help Morgen choose, by testing outcomes</h2>
+<p><strong>Morgen&#x27;s direction:</strong> &quot;For the direction bit — help me choose or suggest how we test for outcomes.&quot;</p>
+<h3>The disagreement, as it stands</h3>
+<p>The inherited specifications disagree about what the direction bit means (analysis 01; <code>design/stream/starting-inquiry.md</code> open question). The v0.1 compact-header direction field sits on top of this unresolved disagreement. The sources do not enumerate the candidate meanings in one place, so the first job is to name them. The candidates that can be recovered from the sources:</p>
+<table><thead><tr><th>#</th><th>Candidate meaning of D</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td>D1</td><td><strong>Crossing direction:</strong> into (0) vs out of (1) a boundary — entry vs exit</td><td>DIGEST steps 2–4; mark-boundary entry/exit fixture <code>*() → (*) → *()</code></td></tr>
+<tr><td>D2</td><td><strong>Assertion polarity:</strong> the direction of the <em>claim</em> — into = asserting membership, out of = withdrawing it</td><td>The assertion/direction product (Candidate A in relations-and-matrix); note 19 §7: &quot;Entry/exit; claim/withdrawal; grant/revocation; inflow/outflow&quot; as the distinguishing cases for direction</td></tr>
+<tr><td>D3</td><td><strong>Flow direction:</strong> inflow (0) vs outflow (1) of a conserved quantity — the <code>to</code> leg&#x27;s direction</td><td>Note 19 §3: TO as directed effect; the Books&#x27; paired delta</td></tr>
+<tr><td>D4</td><td><strong>Operand direction:</strong> into = the operand is a referent entering a region; out of = a transition leaving it</td><td>Note 19&#x27;s candidate 2×2 (referent/transition × membership/evaluation)</td></tr>
+</tbody></table>
+<p>Note 19 §7&#x27;s warning applies to all of them: &quot;Inverse cannot be assumed; label-specific refinements&quot; — i.e. flipping D must not be assumed to give the inverse act. And: &quot;Witness pairs must share all other declared coordinates to establish an independent split. Merely finding two different verbs is insufficient.&quot;</p>
+<h3>The test design — one transcript, each convention, compare the observables</h3>
+<p>Run the <strong>same</strong> transcript and corpus under <strong>each</strong> candidate convention, and compare. The transcript: note 16b L:1–L:16 (foundation bundle, principal rule, one-use grant, move A from B into C, refused retry). The corpus: the 75-entry kernel-model corpus. The mark-boundary fixture: entry/exit <code>*() → (*) → *()</code>.</p>
+<h4>Observable 1 — Do <code>to</code> legs conserve?</h4>
+<p>For each convention, fold the corpus&#x27;s <code>to</code> facts into Books and check: does every leg pair sum to zero per book and unit? A convention that makes a <code>to</code> leg read as inflow at one end and outflow at the other, with matching quantities, conserves. A convention under which the same entry reads as two inflows (or two outflows) breaks conservation — and that convention is wrong for <code>to</code>, whatever it does elsewhere.</p>
+<ul><li><strong>Decides:</strong> D3 (flow) vs D1/D2 for <code>to</code> facts specifically. If D1 and D3 disagree on a <code>to</code> fact, the Books say which one is right.</li></ul>
+<h4>Observable 2 — Are entry/exit signs consistent with the mark-boundary fixture?</h4>
+<p>Run the mark-boundary construction under each convention. The fixture produces <code>*()</code> then <code>(*)</code> then <code>*()</code>: an entry, then an exit. Under D1, the first crossing must read D=into and the second D=out of, and a query about an enclosure before its birth must return undefined (⊥), never &quot;outside&quot; and never zero. Any convention that reads the entry as out-of, or that treats a pre-birth state as zero, fails this observable outright.</p>
+<ul><li><strong>Decides:</strong> D1 is the only candidate that even speaks to this fixture; D2–D4 must at least not contradict it. If a convention contradicts the fixture, it is not a candidate for the <em>same</em> bit — it would need a different bit.</li></ul>
+<h4>Observable 3 — Does grant/revocation invert cleanly?</h4>
+<p>GRANT (0C) and REVOKE are the permission pair. Under each convention, check: does REVOKE of a GRANT return the authority state to exactly what it was before the GRANT (for that grant), and does a grant created by an action satisfy that action&#x27;s own check? (Note 16b: it must not — a grant cannot satisfy its own action&#x27;s check.) A convention under which GRANT and REVOKE are not inverses, or under which a self-grant passes, fails.</p>
+<ul><li><strong>Decides:</strong> whether D carries the grant/revocation polarity (D2) or whether that polarity lives elsewhere (in the verb, not the bit).</li></ul>
+<h4>Observable 4 — Do the 75 corpus entries keep their verb names?</h4>
+<p>For each convention, run the Stage C derivation and count verb-name recovery. Baseline is 75/75 under the current (unspecified) convention. A convention that drops recovery below 75/75 — i.e. that makes two different verbs collapse onto one coordinate, or one verb split across two — has broken the naming map, and the breakage names the entries where the convention is wrong.</p>
+<h4>Observable 5 — Does the corpus&#x27;s direction bit agree with the v0.1 header&#x27;s?</h4>
+<p>The compact-header draft v0.1 already has a direction field (bit 19, 0 into / 1 out of). Check each convention against the three header presets (ACT end steel <code>QToB4</code>, ATTEND begin <code>UpgALACAHT</code>, FAIL sample <code>I5wlhYAADe</code>): does the preset&#x27;s direction bit read correctly under this convention? A convention that contradicts the adopted draft&#x27;s presets forces a choice: change the convention, or change the draft (which is adopted, not frozen — so it <em>can</em> change, but only by a decision, not silently).</p>
+<h3>The decision procedure</h3>
+<ul><li>Run observables 1–5 for D1–D4. Record the results per convention in a table — pass/fail per observable, with the failing entries named.</li><li>The winner is the convention that passes all five. If none passes all five, the honest outcome is: <strong>the direction bit is not one bit</strong> — different families need different polarity axes, and the bit must be split or moved into the verb/role. That is a real possible outcome, and the test is designed to be able to say it.</li><li>If two conventions pass all five, they are equivalent on this evidence — record that, and pick the simpler one (fewest new rules), noting the equivalence.</li><li>Morgen decides. The test does not decide for him; it gives him the table.</li></ul>
+<h3>What this does not do</h3>
+<p>It does not resolve the step-4 naming (interpretive), the 42 open positions, or the three type encodings. It settles one bit. That is the point — one bit, five observables, a table, a decision.</p>
+</div>

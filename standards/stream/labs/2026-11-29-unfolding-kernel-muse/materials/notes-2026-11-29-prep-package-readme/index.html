@@ -1,0 +1,33 @@
+---
+layout: catalog-section
+title: "2026 11 29 prep package readme — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>2026 11 29 prep package readme</h1><p class="meta">From <code>2026-11-29-prep-package-readme.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/2026-11-29-prep-package-readme.md">view the source file</a></p><h2>STREAM Unfolding Kernel — Lab Prep Package</h2>
+<p><strong>Prepared:</strong> Sun 2026-11-29, for Morgen, at his direction after the blockers list (reply 05-issues-before-coding.md). <strong>Status:</strong> Prep only. Nothing here is adopted, frozen, built, or pushed. No repo writes, no PRs, no merges. <strong>Lab framework:</strong> <code>design/specs/2026-11-29-labs-and-releases-design.md</code> + <code>design/plans/2026-11-29-stream-labs.md</code>, merged into main as PR #8 at <code>7761b9a</code> (2026-11-29 03:09 EST); main has since moved to <code>5d18970</code> (PR #7 merged). See <code>10-lab-framework.md</code>. <strong>Proposed Lab:</strong> <code>labs/2026-11-29-unfolding-kernel-muse/</code> — base <code>5d18970</code> (full <code>5d18970655d14a4bf67394345e377c7a763c73f0</code>; main after PR #7 merged). Kind: <code>changes</code>. Author: <code>muse</code>. <strong>Sources:</strong> deep dive <code>~/workspace/stream-unfolding-deep-dive/README.md</code>; Genesis dossier <code>~/workspace/stream-genesis-materials/</code>; the five replies in <code>~/workspace/stream-recent-replies/</code>; repo at main <code>5d18970</code>.</p>
+<h3>What Morgen decided (his words, paraphrased only for brevity — see the log)</h3>
+<ul><li>Blocker #1: just run the tests — Stage C on the 75-entry corpus. Code BOTH Reader A and Reader B and compare them; do not silently exchange them.</li><li>Direction bit: help him choose — design a test for outcomes.</li><li>Three type encodings: this work will be a named Lab, initiated once the remote changes are fetched. His foggy sense: the 3rd encoding (six stored bits + 3 derived context bits) is the relevant one — a leaning, not a decision.</li><li>Trusted root: devise a simple solution with normal command-line dev practices — a name, or a supplied key.</li><li>Genesis enforcement: YES — the new reader enforces genesis-first/only when loading a new kernel.</li><li>Seed minimality: re-examine the options already on the table; do not decide yet.</li><li>Seed text for mapping, plus Books: minimal vs generous book set, and how books could autogenerate from the creation of things (objects, subjects, kinds).</li><li>Naming all 128 slots: start from the corpus (51 ZAKO / 35 proposed / 42 open) and do back-and-forth analysis for human and agentic primitives.</li><li>First exploration: what it would mean to include Heidegger absent-ness / missing-ness types at the START of the kernel, vs later.</li><li>Keep a detailed running log so it can be backfilled into the Lab folder once the framework is pulled from remote.</li></ul>
+<h3>Files in this package</h3>
+<table><thead><tr><th>File</th><th>Covers</th></tr></thead><tbody>
+<tr><td><code>README.md</code></td><td>This file</td></tr>
+<tr><td><code>01-stage-c-and-readers.md</code></td><td>Stage C audit plan + Reader A vs B comparison plan</td></tr>
+<tr><td><code>02-direction-bit-test.md</code></td><td>Direction-bit experiments — the observables that decide it</td></tr>
+<tr><td><code>03-type-encodings-lab.md</code></td><td>The three encodings; what choosing the 3rd commits to</td></tr>
+<tr><td><code>04-trusted-root-cli.md</code></td><td>Trusted-root CLI draft + genesis entry it produces</td></tr>
+<tr><td><code>05-genesis-enforcement.md</code></td><td>Genesis-first/only rule and rejection behaviour</td></tr>
+<tr><td><code>06-seed-minimality.md</code></td><td>Cost metrics for each minimality option</td></tr>
+<tr><td><code>07-seed-text-and-books.md</code></td><td>Seed text for mapping + Books autogeneration rule</td></tr>
+<tr><td><code>08-slot-naming-candidates.md</code></td><td>Candidate names for the 42 open slots, by family</td></tr>
+<tr><td><code>09-missingness-at-start.md</code></td><td>Absence kinds in the seed from line one, vs as an extension</td></tr>
+<tr><td><code>10-lab-framework.md</code></td><td>What the Lab framework actually is on remote (PR #8, merged)</td></tr>
+<tr><td><code>labs/2026-11-29-unfolding-kernel-muse/</code></td><td>Skeleton of the proposed Lab folder (spec §7 shape), ready to backfill</td></tr>
+<tr><td><code>../stream-unfolding-prep-log.md</code></td><td>The running log Morgen asked for (dated entries, decisions, open questions, files produced)</td></tr>
+</tbody></table>
+<h3>Order of work (recommended, from the dive: E → A → B → (C in parallel) → D)</h3>
+<ul><li><strong>E</strong> — publish seed text v0.1 + transcript as Open design prose (not in this package; needs Morgen&#x27;s approval as a design document).</li><li><strong>A</strong> — Stage C audit + operator workbook (file 01 here).</li><li><strong>B</strong> — Toy reader v2 / Reader A + Reader B in Python (file 01 here).</li><li><strong>C in parallel</strong> — MOV seed comparison (optional; see deep dive §5 option C).</li><li><strong>D</strong> — full Rust unfolding kernel, only after A–C gates pass.</li></ul>
+<h3>The do-not list (still binding, from the PR #2 analysis)</h3>
+<ul><li>Do not rebuild the Rust kernel until Stages A–C pass.</li><li>Do not freeze the glyph/head layout until context derivation is proven.</li><li>Do not present the synthesis as a v2 kernel until gates A–C pass.</li><li>Do not let a published draft be read as ratified.</li><li>Do not add a domain assertion to make a derivation pass.</li><li>Do not conflate evidence classes.</li></ul>
+</div>
