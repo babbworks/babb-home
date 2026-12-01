@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Logic Giving Shape to the 128 — Claude's Update, 2026-11-30</title>
+<style>
+  :root{
+    --ink:#1c2333; --muted:#5a6376; --line:#d8dde6; --bg:#f6f7f9; --card:#ffffff;
+    --navy:#1f2a44; --teal:#0e7c7b; --amber:#8a5a00; --amberbg:#fff4d6;
+    --violet:#5b3fa8; --violetbg:#efe9fb; --red:#a3271f; --redbg:#fdecea;
+    --greybg:#eceff3; --green:#1e6b34; --greenbg:#e6f4ea;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 48px}
+  header.hero{background:var(--navy);color:#fff;padding:34px 18px 28px}
+  header.hero .inner{max-width:1060px;margin:0 auto}
+  header.hero h1{margin:0 0 8px;font-size:clamp(26px,4.4vw,40px);line-height:1.15;letter-spacing:-.01em}
+  header.hero p.sub{margin:0;font-size:clamp(15px,2.4vw,18px);color:#cdd6e6;max-width:70ch}
+  .statusbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .chip.proposed{background:#ffd34d;color:#4d3600}
+  .chip.decide{background:var(--violetbg);color:var(--violet);border:1px solid #c9b8ec}
+  .chip.untested{background:var(--redbg);color:var(--red);border:1px solid #f0b6b0}
+  .chip.dangling{background:var(--greybg);color:#3d4657;border:1px dashed #9aa3b2}
+  .chip.crosscheck{background:var(--greenbg);color:var(--green);border:1px solid #a8d5b5}
+  .chip.sourcelbl{background:#e8eef7;color:var(--navy);border:1px solid #b9c7dd}
+  .notice{margin:18px 0 0;background:var(--amberbg);border:1px solid #e3c26a;border-left:6px solid #c98f00;
+    border-radius:8px;padding:14px 16px;font-size:15px}
+  .notice strong{color:#5c3d00}
+  h2{font-size:clamp(21px,3.4vw,27px);line-height:1.25;margin:38px 0 4px;letter-spacing:-.01em}
+  h2 .num{color:var(--teal)}
+  .lede{color:var(--muted);margin:6px 0 18px;max-width:75ch}
+  h3{font-size:18px;margin:26px 0 8px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;margin:0 0 18px}
+  section.card > p, section.card li{max-width:78ch}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .source{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+  .source h3{margin:0 0 2px;font-size:16.5px}
+  .source .tag{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+  .source p{margin:0 0 10px;font-size:14.5px}
+  .source p:last-child{margin-bottom:2px}
+  .flow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;
+    background:#eef2f7;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    overflow-x:auto;white-space:nowrap;margin:10px 0}
+  .flow .arr{color:var(--teal);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 14px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{background:#eef1f6;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#3d4657}
+  td.bit{font-weight:800;font-size:18px;text-align:center;width:44px}
+  td.side{font-weight:700;white-space:nowrap}
+  td.meaning{font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .flag{margin:10px 0 16px;padding:12px 14px;border-radius:8px;font-size:14.5px}
+  .flag.decide{background:var(--violetbg);border:1px solid #c9b8ec}
+  .flag.untested{background:var(--redbg);border:1px solid #f0b6b0}
+  .flag.dangling{background:var(--greybg);border:1px dashed #9aa3b2}
+  .flag.crosscheck{background:var(--greenbg);border:1px solid #a8d5b5}
+  .flag p{margin:4px 0}
+  .arith{background:#0f1b2d;color:#e8eef7;border-radius:12px;padding:18px 20px;margin:12px 0 16px}
+  .arith h3{color:#fff;margin:0 0 10px}
+  .arith .eq{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:clamp(15px,2.6vw,19px);line-height:1.7;overflow-x:auto;white-space:nowrap}
+  .arith .eq b{color:#ffd34d}
+  .arith .eq .ok{color:#7fe0a8}
+  .arith p{color:#c3cede;margin:10px 0 0;font-size:14.5px}
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .box{border-radius:10px;padding:16px 18px}
+  .box.would{background:var(--violetbg);border:1px solid #c9b8ec}
+  .box.not{background:var(--greybg);border:1px solid #c3cad6}
+  .box h3{margin:0 0 8px}
+  .box ul{margin:0;padding-left:20px}
+  .box li{margin:0 0 8px;font-size:14.5px}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13.5px}
+  footer p{margin:0 0 8px;max-width:80ch}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  @media (max-width:700px){
+    .grid,.cols{grid-template-columns:1fr}
+    section.card{padding:16px 14px 6px}
+    table.axis,table.axis tbody,table.axis tr,table.axis td{display:block;width:100%}
+    table.axis thead{display:none}
+    table.axis tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 0}
+    table.axis td{border-bottom:0;padding:6px 14px}
+    table.axis td.bit{text-align:left;font-size:20px;padding-bottom:0}
+    table.axis td[data-label]::before{content:attr(data-label) ": ";
+      font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+    table.axis td.bit::before{content:"Bit "}
+    .flow{white-space:normal;overflow-x:visible}
+    .arith .eq{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <h1>The Logic Giving Shape to the 128</h1>
+    <p class="sub">Claude&rsquo;s update, 2026-11-30 — what outside research adds to the master verb table, one meaning per axis, and two structural results.</p>
+    <div class="statusbar">
+      <span class="chip proposed">PROPOSED — NOT ADOPTED</span>
+      <span class="chip sourcelbl">Sole source: Claude&rsquo;s pasted update, 2026-11-30</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <strong>Claude&rsquo;s proposal, 2026-11-30 — not adopted; Morgen has not decided on it.</strong>
+    Everything below is Claude&rsquo;s update as pasted by Morgen on 2026-11-30. Where it would settle an open item, that is flagged in place with a status chip — it is <em>not</em> presented as decided. Background files (the 128 table, the verb batches, the derive_context v2 report) were used only to cross-check, and cross-checks are labelled as such.
+  </div>
+
+  <p class="lede">Orientation: each position is its 7-bit coordinate,
+    <code>c = 64F + 32S + 16M + 8O + 2R + D</code> — F frame/world, S sign/substance, M fact/possible,
+    O self/other, R relation (in / is / may / to), D direction (into / out of). Phase (instant / begin / end / sample) is not in <code>c</code>: 128 positions × 4 phases = 512 fact-forms.</p>
+
+  <!-- ============ 1 ============ -->
+  <h2><span class="num">1.</span> What the research added</h2>
+  <p class="lede">Ten outside sources, and what each one gives this table — in the update&rsquo;s words, condensed faithfully.</p>
+
+  <div class="grid">
+    <div class="source">
+      <h3>TigerBeetle transfers</h3>
+      <p class="tag">Two-phase transfers, transfer ref</p>
+      <p>One transfer = one record with <code>debit_account</code> + <code>credit_account</code>. The ledger posts both legs from that single record.</p>
+      <p><strong>Two-phase template:</strong> pending reserves on both accounts, then a follow-up record posts or voids it by <code>pending_id</code>, or a timeout expires it. The original record is never edited.</p>
+      <p>That is the template for a trim to family. <span class="chip dangling">DANGLING REFERENCE</span></p>
+      <p><em>&ldquo;Trim to family&rdquo; is named in the paste but its section is not included in it — its content is not stated here.</em></p>
+    </div>
+
+    <div class="source">
+      <h3>REA — McCarthy</h3>
+      <p class="tag">Resources, events, agents (overview)</p>
+      <p>Duality: an exchange is a pair of events (give + take) of different resources, which must balance.</p>
+      <p>So an exchange is <strong>two transfers linked together, not a verb of its own</strong>.</p>
+    </div>
+
+    <div class="source">
+      <h3>DEMO transaction pattern — Dietz</h3>
+      <p class="tag">Overview</p>
+      <div class="flow">request <span class="arr">&rarr;</span> promise <span class="arr">&rarr;</span> execute <span class="arr">&rarr;</span> state <span class="arr">&rarr;</span> accept</div>
+      <p>Plus decline, reject and revoke paths. Coordination acts (pending) are separate from production acts (committed).</p>
+      <p>That is the <strong>fact / possible split</strong>.</p>
+    </div>
+
+    <div class="source">
+      <h3>Hohfeld</h3>
+      <p class="tag">Relations</p>
+      <p>Positions come in correlative pairs (right&harr; duty, power&harr; liability). The same relation looks different from each party&rsquo;s side.</p>
+      <p>That is why O must be recorder-relative (&sect;3 below — that section <em>is</em> in the paste).</p>
+    </div>
+
+    <div class="source">
+      <h3>FIPA ACL performatives</h3>
+      <p class="tag">Library</p>
+      <p><code>inform</code> / <code>request</code> / <code>propose</code> / <code>accept-proposal</code> / <code>cfp</code> / <code>refuse</code> / <code>cancel</code> — a tested set of machine speech acts.</p>
+      <p><strong>Refuse and cancel have the same state effect</strong> (a pending item closes), so they need one cell, not two.</p>
+    </div>
+
+    <div class="source">
+      <h3>ODRL 2.2</h3>
+      <p class="tag">Model</p>
+      <p>Permission, prohibition, duty. The matrix has <strong>may</strong> for permission.</p>
+      <p><strong>Duty has no cell:</strong> it is a pending act owed by the duty-holder (possible row), and the matching fact discharges it.</p>
+      <p><strong>Prohibition is a guard</strong> (absence of may, plus policy), not a verb.</p>
+    </div>
+
+    <div class="source">
+      <h3>W3C SOSA / SSN (2023)</h3>
+      <p class="tag">Spec</p>
+      <p>Observation, actuation, sampling.</p>
+      <p>This is what <strong>world</strong> means: entries that report what a sensor or outside source saw, as opposed to entries that enact.</p>
+    </div>
+
+    <div class="source">
+      <h3>W3C PROV-O</h3>
+      <p class="tag">Spec</p>
+      <p>Entity / activity / agent, plus <code>actedOnBehalfOf</code>.</p>
+      <p>Delegation is an attribute of an agent relation — which supports <strong>&ldquo;DELEGATE is GRANT with an attenuation guard, not a separate cell.&rdquo;</strong></p>
+    </div>
+
+    <div class="source">
+      <h3>Object capabilities (ocap)</h3>
+      <p class="tag">Authority model</p>
+      <p>Authority can be attenuated but never amplified. Revocation works through a caretaker.</p>
+      <p>This gives the guard for <strong>GRANT-from-a-grant</strong> and the meaning of <strong>REVOKE</strong>.</p>
+    </div>
+
+    <div class="source">
+      <h3>Kubernetes spec / status</h3>
+      <p class="tag">Controller pattern</p>
+      <p><code>spec</code> = desired (authoritative), <code>status</code> = observed, and a controller reconciles the two.</p>
+      <p>In this table that is <strong>frame&middot;is vs world&middot;is on the same property</strong>. Drift between them is a lens, not a verb.</p>
+    </div>
+  </div>
+
+  <!-- ============ 2 ============ -->
+  <h2><span class="num">2.</span> One meaning per axis</h2>
+  <p class="lede">Fixed before naming: each axis gets exactly one meaning. R is two bits (in / is / may / to); the other five axes are one bit each.</p>
+
+  <section class="card">
+    <table class="axis">
+      <thead>
+        <tr><th>Bit</th><th>0-side</th><th>1-side</th><th>Single meaning</th><th>What it changes in practice</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bit">F</td>
+          <td class="side" data-label="0">frame</td>
+          <td class="side" data-label="1">world</td>
+          <td class="meaning" data-label="Meaning">Enact vs observe</td>
+          <td data-label="Changes">Frame: the entry <em>is</em> the act, and the system is authoritative over it. World: the entry reports something whose truth lies outside, so it needs a source (sensor, external ledger, registry).<br><br><strong>World facts can be contradicted</strong> by a later observation and are reconciled against frame facts. <strong>Frame facts are never &ldquo;wrong&rdquo;, only undone.</strong></td>
+        </tr>
+        <tr>
+          <td class="bit">S</td>
+          <td class="side" data-label="0">sign</td>
+          <td class="side" data-label="1">substance</td>
+          <td class="meaning" data-label="Meaning">Record vs resource</td>
+          <td data-label="Changes">Sign: information (identities, claims, rights, ledger units such as money, credits, quotas). Substance: a runtime or physical resource (process, device, capacity, storage, energy, material).<br><br>Substance has capacity and location and cannot be copied. <strong>Substance books default to must-not-go-negative. Sign books may be issuer books that run negative</strong> (the TigerBeetle operator-account pattern).</td>
+        </tr>
+        <tr>
+          <td class="bit">M</td>
+          <td class="side" data-label="0">fact</td>
+          <td class="side" data-label="1">possible</td>
+          <td class="meaning" data-label="Meaning">Committed vs pending</td>
+          <td data-label="Changes">Possible = recorded but not committed: requests, offers, holds, plans, forecasts. It has no effect on committed state. It is discharged by a fact that cites it.<br><br><strong>Cancel, decline, void and expire all retire the pending item</strong> (a seed operation; see &sect;5). <strong>None of them needs a cell.</strong> <span class="chip dangling">DANGLING REFERENCE — &sect;5 NOT IN PASTE</span></td>
+        </tr>
+        <tr>
+          <td class="bit">O</td>
+          <td class="side" data-label="0">self</td>
+          <td class="side" data-label="1">other</td>
+          <td class="meaning" data-label="Meaning">Is the affected party the recorder or another principal?</td>
+          <td data-label="Changes">Affected party per relation: <strong>in</strong> &rarr; the member; <strong>is</strong> &rarr; the bearer of the property; <strong>may</strong> &rarr; the holder of the permission; <strong>to</strong> &rarr; the source (debited) book.<br><br><strong>other always needs a path through another party&rsquo;s authority</strong>: a grant, a mandate, or evidence for a claim. self needs only ownership.</td>
+        </tr>
+        <tr>
+          <td class="bit">R</td>
+          <td class="side" data-label="0–3">in / is / may / to</td>
+          <td class="side" data-label="—">—</td>
+          <td class="meaning" data-label="Meaning">Membership · standing of a property · a permission interval · a quantity flow</td>
+          <td data-label="Changes">Two bits; the relation family the entry belongs to. (The step-4 naming of these four cells is interpretive — carried unchanged into all 128 positions.)</td>
+        </tr>
+        <tr>
+          <td class="bit">D</td>
+          <td class="side" data-label="0">into</td>
+          <td class="side" data-label="1">out of</td>
+          <td class="meaning" data-label="Meaning">Establish vs undo — the same for every relation</td>
+          <td data-label="Changes">Enter / exit, assert / withdraw, confer / withdraw, post / reverse. <strong>An undo cites what it undoes.</strong><br><br><strong>Mirror cell = c XOR 1.</strong> Pending items land on their fact twin at <strong>c &minus; 16</strong> when the same recorder records the outcome.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="flag decide">
+      <span class="chip decide">WOULD DECIDE — D-03 / F-S-O — NEEDS MORGEN&rsquo;S CALL</span>
+      <p>One meaning per axis would settle F/S/O as <strong>architecture&nbsp;B with semantics</strong> — F, S and O derived from the entry, not stored per verb. But Morgen decided <strong>2026-11-29, 13:43&nbsp;EST</strong> to keep <strong>both</strong> readings (operand relation vs verb class) until the corpus is re-read. This update proposes one of them; it does not decide it.</p>
+    </div>
+    <div class="flag dangling">
+      <span class="chip dangling">DANGLING REFERENCE</span>
+      <p>The M row&rsquo;s &ldquo;seed operation; see &sect;5&rdquo; points to &sect;5 of Claude&rsquo;s own document, which is <strong>not included in the paste</strong> — its content is not stated here. The same applies to &ldquo;trim to family&rdquo; in &sect;1. The Hohfeld row&rsquo;s &ldquo;&sect;3&rdquo; is <em>not</em> dangling: &sect;3 is in the paste, below.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3a ============ -->
+  <h2><span class="num">3a.</span> O is relative to the recorder</h2>
+  <p class="lede">Cross-party outcomes flip O. This is Hohfeld&rsquo;s correlative rule written as arithmetic.</p>
+
+  <section class="card">
+    <h3>The REQUEST / GRANT example, worked through</h3>
+    <p>When I <strong>REQUEST</strong> a permission for myself, the holder is me, so O = self (<strong>c&nbsp;20</strong> — frame&middot;sign&middot;possible&middot;self&middot;may&middot;into). When you <strong>GRANT</strong> it, the holder is someone else from your side, so O = other (<strong>c&nbsp;12</strong> — frame&middot;sign&middot;fact&middot;other&middot;may&middot;into).</p>
+    <div class="arith">
+      <h3>Lands-as arithmetic</h3>
+      <div class="eq">same principal records the outcome: &nbsp;<b>lands-as = c &minus; 16</b></div>
+      <div class="eq">counterparty records it: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>lands-as = (c &minus; 16) XOR 8</b></div>
+      <div class="eq"><br>20 &minus; 16 = <b>4</b> &nbsp;<span class="ok">&rarr; c&nbsp;4, AUTHORISE — same principal</span></div>
+      <div class="eq">(20 &minus; 16) XOR 8 = 4 XOR 8 = <b>12</b> &nbsp;<span class="ok">&rarr; c&nbsp;12, GRANT — counterparty &check;</span></div>
+      <p>In binary: 4 = 00100, 8 = 01000, XOR = 01100 = 12. The XOR&nbsp;8 flips exactly the O bit (worth 8) — self becomes other, and the pending item lands one row down (M: 16 &rarr; 0) as a fact.</p>
+    </div>
+    <h3>Why the mirror is c XOR 1</h3>
+    <p>D is the lowest bit (worth 1), so flipping direction alone is <code>c XOR 1</code>: GRANT c&nbsp;12 &harr; REVOKE c&nbsp;13; REQUEST c&nbsp;20 &harr; EXPIRE c&nbsp;21; OPEN c&nbsp;0 &harr; SEAL c&nbsp;1. <span class="chip crosscheck">CROSS-CHECK</span> Verb names at those coordinates are from the fresh-verb batches (GRANT/REVOKE, REQUEST/EXPIRE, OPEN/SEAL), not from the paste — the arithmetic itself is the paste&rsquo;s.</p>
+    <p>More landings on the same rule (same recorder): DELEGATE c&nbsp;28 &rarr; 28&nbsp;&minus;&nbsp;16&nbsp;=&nbsp;12, GRANT; RESERVE c&nbsp;22 &rarr; 22&nbsp;&minus;&nbsp;16&nbsp;=&nbsp;6, ACCEPT; NEST c&nbsp;16 &rarr; 16&nbsp;&minus;&nbsp;16&nbsp;=&nbsp;0, OPEN.</p>
+    <h3>It also explains lemma L2 from the corpus</h3>
+    <p>The same actor is &ldquo;self&rdquo; for one verb and &ldquo;other&rdquo; for another <strong>because O was never a property of the verb</strong>. <span class="chip crosscheck">CROSS-CHECK</span> derive_context v2 found exactly this: actor <code>agent:claude-07</code> is O&nbsp;=&nbsp;0 for ACT and O&nbsp;=&nbsp;1 for QUERY — no owner-boundary rule over the actor can get both right.</p>
+    <div class="flag untested">
+      <span class="chip untested">FLAGGED CONNECTION — ACT END UNDECIDED</span>
+      <p>The mirror rule (c&nbsp;XOR&nbsp;1) and the lands-as arithmetic touch the undecided ACT end: the direction-bit work found the two ACT-end entries fail under D1, D1b and D2 alike, and the corpus has D&nbsp;=&nbsp;0 against preset direction&nbsp;1. This update does not settle which D reading ACT-end takes.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3b ============ -->
+  <h2><span class="num">3b.</span> F, S and O can be derived from the entry</h2>
+  <p class="lede">Under the meanings in &sect;2, the three context bits are recoverable from three inputs — exactly the three inputs derive_context v2 was given.</p>
+
+  <section class="card">
+    <table>
+      <thead><tr><th>Bit</th><th>Derived from</th><th>Rule (per the update)</th></tr></thead>
+      <tbody>
+        <tr><td class="bit">O</td><td>Owner boundary + roles</td><td>O = (affected role&rsquo;s owner == recorder). The affected role is the one named in &sect;2: member / property-bearer / permission-holder / source book.</td></tr>
+        <tr><td class="bit">S</td><td>The kind table</td><td>S = whether the kind is a record or a resource.</td></tr>
+        <tr><td class="bit">F</td><td>The frame anchor</td><td>F = whether the entry carries a source (observed) or not (enacted).</td></tr>
+      </tbody>
+    </table>
+    <p><strong>The update&rsquo;s claim:</strong> v2 scored 6/75 because the ZAKO corpus fixed F/S/O per verb. With the meanings above, the derivation is <strong>&ldquo;total by construction.&rdquo;</strong> The stored 6-bit form (R, D, M, phase) becomes honest, and storing the 7-bit coordinate becomes a cheap consistency check: <strong>stored bits must equal derived bits</strong>. This is architecture&nbsp;B from the earlier review, now with semantics that make it work.</p>
+    <div class="flag untested">
+      <span class="chip untested">UNTESTED CLAIM — NEEDS A RE-RUN</span>
+      <p>&ldquo;Total by construction&rdquo; has not been run. derive_context v2 (2026-11-29, 75-entry corpus) recovered all three bits on <strong>6 of 75</strong> entries — all six CREATEs at context 000 — refused on 69, and was wrong on 0 as an entry (4 wrong bits, all the O bit of QUERY). No world fact, no substance fact and no <code>other</code> fact was ever fully recovered. The only construction that passed was the verb-keyed control, 75/75 by lookup — so the honest statement of the stored form, before any re-run, remains <strong>&ldquo;6 bits + a verb table.&rdquo;</strong> The v2 test would need re-running under the new meanings before &ldquo;total by construction&rdquo; can be claimed as a result rather than a proposal.</p>
+      <p>Also from v2: stored bits alone cannot determine context (two stored-6 groups carry mixed FSO), and FSO is constant per verb on 13/13 verbs in the corpus — which is why a re-run needs counterexample entries that break verb-proxy tables, not just the existing corpus.</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOSE ============ -->
+  <h2>Close: what it would — and would not — decide</h2>
+  <div class="cols">
+    <div class="box would">
+      <h3>What this would decide, if adopted</h3>
+      <ul>
+        <li><strong>D-03 / E1-vs-E2</strong> — the 6-bit claim: stored form becomes 6 bits (R, D, M, phase) with F/S/O derived; the 7-bit coordinate kept only as a consistency check. (D-03 remains undecided in the background record; the construction-order test notes a pass would reframe it as &ldquo;6 bits + the seed package&rdquo; vs E2.)</li>
+        <li><strong>F/S/O undecided</strong> — settled as architecture&nbsp;B with semantics: one meaning per axis, operand-relation reading.</li>
+        <li><strong>The 6-bit claim</strong> — made honest by the derivation rules in &sect;3b, pending the re-run flagged above.</li>
+        <li><strong>Possible-row retire rule</strong> — cancel / decline / void / expire all retire the pending item; none needs a cell.</li>
+        <li><strong>DELEGATE as GRANT-with-attenuation</strong> — a grant with an attenuation guard, not a separate cell (PROV-O + ocap).</li>
+        <li><strong>Duty / prohibition placement</strong> — duty is a pending act owed by the duty-holder (possible row), discharged by the matching fact; prohibition is a guard, not a verb.</li>
+      </ul>
+    </div>
+    <div class="box not">
+      <h3>What it does not decide</h3>
+      <ul>
+        <li><strong>ACT end</strong> — corpus D&nbsp;=&nbsp;0 vs preset direction&nbsp;1; ACT-end entries fail under every direction reading tested.</li>
+        <li><strong>Direction approach, D1b vs Option&nbsp;9</strong> — the per-relation D meaning vs the alternative tested in the direction-bit work.</li>
+        <li><strong>The 11&rarr;12 gap</strong> — whether the four roles (subject / object / kind / measure) follow from the five crossings; the four conditions for closing it are unmet.</li>
+        <li><strong>Homonym decisions — ADMIT / ACCEPT / RELEASE</strong> — the fresh-verb verdicts at c&nbsp;8 (ADMIT vs JOIN), c&nbsp;6 (ACCEPT vs BIND) and c&nbsp;9 (RELEASE vs REMOVE) are still open, as are the six forced re-asks of frame twins.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Sources.</strong> Sole source for claims: Claude&rsquo;s update as pasted by Morgen, 2026-11-30 (&sect;&sect;1–3 above). Cross-checks only: <code>stream-128-positions.md</code> (coordinate, naming map), <code>primitives-and-first-four.md</code> (F/S/O both-readings decision, 2026-11-29 13:43 EST; ACT end undecided; step-4 naming interpretive), <code>verb-batch-4-11.md</code> and <code>verb-batch-12-63.md</code> (SEAL c&nbsp;1, SURRENDER c&nbsp;5, DISBURSE c&nbsp;15, REQUEST c&nbsp;20, GRANT c&nbsp;12), <code>DERIVE-CONTEXT-V2-REPORT.md</code> (v2: 6/75; stored form &ldquo;6 bits + a verb table&rdquo;), <code>src-design_stream_relations-and-matrix.md</code> and the direction-bit reports (D1b / Option&nbsp;9; ACT-end failures). All background files were present and read.</p>
+    <p><strong>Arithmetic checked twice:</strong> (20&nbsp;&minus;&nbsp;16)&nbsp;XOR&nbsp;8&nbsp;=&nbsp;4&nbsp;XOR&nbsp;8&nbsp;=&nbsp;12 &check;; mirror c&nbsp;XOR&nbsp;1 (12&harr;13, 20&harr;21, 0&harr;1) &check;; c&nbsp;&minus;&nbsp;16 landings (20&rarr;4, 28&rarr;12, 22&rarr;6, 16&rarr;0) &check;.</p>
+    <p>Local-only artifact; no pushes, no repo writes. Built 2026-11-30.</p>
+  </footer>
+</div>
+</body>
+</html>

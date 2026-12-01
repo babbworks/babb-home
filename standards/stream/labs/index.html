@@ -11,5 +11,8 @@ catalog_section: labs
   <section class="stream-visual-group"><h2>Interactive experiments</h2><div class="stream-visual-list">
     {% for visual in labs %}{% include stream-visual-card.html visual=visual %}{% endfor %}
   </div></section>
+  <section class="stream-visual-group"><h2>Lab records</h2><div class="stream-visual-list">
+    {% for lab in site.data.stream_labs %}<article class="stream-visual-card"><a href="{{ lab.url | relative_url }}">{{ lab.title | escape }}</a><p>{{ lab.question | escape }}</p><small>{{ lab.status | escape }} · {{ lab.date | escape }} · by {{ lab.by | escape }}</small></article>{% endfor %}
+  </div></section>
 </div>
 {% include stream-visual-modal.html %}

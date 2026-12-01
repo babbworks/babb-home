@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Logic Giving Shape to the 128 — A Diagram</title>
+<style>
+  :root{
+    --ink:#1c2333; --muted:#5a6376; --line:#d8dde6; --bg:#f6f7f9; --card:#ffffff;
+    --navy:#1f2a44; --teal:#0e7c7b; --amber:#8a5a00; --amberbg:#fff4d6;
+    --violet:#5b3fa8; --violetbg:#efe9fb; --red:#a3271f; --redbg:#fdecea;
+    --greybg:#eceff3; --green:#1e6b34; --greenbg:#e6f4ea;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 18px 48px}
+  header.hero{background:var(--navy);color:#fff;padding:34px 18px 28px}
+  header.hero .inner{max-width:1240px;margin:0 auto}
+  header.hero h1{margin:0 0 8px;font-size:clamp(26px,4.4vw,40px);line-height:1.15;letter-spacing:-.01em}
+  header.hero p.sub{margin:0;font-size:clamp(15px,2.4vw,18px);color:#cdd6e6;max-width:72ch}
+  .statusbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .chip.proposed{background:#ffd34d;color:#4d3600}
+  .chip.decide{background:var(--violetbg);color:var(--violet);border:1px solid #c9b8ec}
+  .chip.untested{background:var(--redbg);color:var(--red);border:1px solid #f0b6b0}
+  .chip.dangling{background:var(--greybg);color:#3d4657;border:1px dashed #9aa3b2}
+  .chip.crosscheck{background:var(--greenbg);color:var(--green);border:1px solid #a8d5b5}
+  .chip.sourcelbl{background:#e8eef7;color:var(--navy);border:1px solid #b9c7dd}
+  .notice{margin:18px 0 0;background:var(--amberbg);border:1px solid #e3c26a;border-left:6px solid #c98f00;
+    border-radius:8px;padding:14px 16px;font-size:15px}
+  .notice strong{color:#5c3d00}
+  .lede{color:var(--muted);margin:14px 0 18px;max-width:78ch}
+  figure.diagram{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 14px 8px}
+  figure.diagram svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 4px 14px;font-size:13.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:26px;height:0;border-top:3px solid var(--teal)}
+  .sw.dash{border-top-style:dashed;border-top-color:var(--amber)}
+  .sw.thin{border-top-width:2px;border-top-color:#5a6376}
+  .sw.dot{border-top-style:dotted;border-top-color:var(--violet)}
+  .caps{margin:4px 4px 10px}
+  .caps h2{font-size:19px;margin:20px 0 4px}
+  .caps p{margin:0 0 10px;color:var(--muted);max-width:80ch}
+  .caps p b{color:var(--ink)}
+  .flag{margin:10px 0 16px;padding:12px 14px;border-radius:8px;font-size:14.5px}
+  .flag.decide{background:var(--violetbg);border:1px solid #c9b8ec}
+  .flag.untested{background:var(--redbg);border:1px solid #f0b6b0}
+  .flag.dangling{background:var(--greybg);border:1px dashed #9aa3b2}
+  .flag p{margin:4px 0}
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13.5px}
+  footer p{margin:0 0 8px;max-width:82ch}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  @media (max-width:700px){
+    figure.diagram{padding:10px 6px 4px}
+    .legend{gap:6px 12px}
+    .chip.sourcelbl{white-space:normal;line-height:1.45}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <h1>The Logic Giving Shape to the 128 — A Diagram</h1>
+    <p class="sub">Ten sources feed one axis core; the core yields two structural results, held in place by four guards. One connected picture of Claude&rsquo;s update, 2026-11-30.</p>
+    <div class="statusbar">
+      <span class="chip proposed">PROPOSED — NOT ADOPTED</span>
+      <span class="chip sourcelbl">Sole source: Claude&rsquo;s pasted update, 2026-11-30 (via the earlier table page)</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <strong>Claude&rsquo;s proposal, 2026-11-30 — not adopted; Morgen has not decided on it.</strong>
+    Everything in this diagram is Claude&rsquo;s update as pasted by Morgen on 2026-11-30. Where it would settle an open item, that is flagged in place — it is <em>not</em> presented as decided. The companion table page (<code>logic-giving-shape-to-the-128.html</code>) carries the same content in table form; this page is the diagram-led version of it.
+  </div>
+
+  <p class="lede">How to read it: read left to right, then top to bottom. <b>Sources</b> (left) each hand one idea to the <b>axis core</b> (centre). The core&rsquo;s coordinate formula opens out into the <b>128-position band</b>, where the mirror and landing rules are drawn on real cells. Below, the two <b>structural results</b> — the recorder-relative O flip, and the derivation of F, S, O from the entry — and along the bottom edge, the four <b>guards</b> that keep the system honest.</p>
+
+  <div class="legend" aria-label="Legend">
+    <span><i class="sw"></i> feeds into / derives</span>
+    <span><i class="sw dash"></i> lands as (pending &rarr; fact)</span>
+    <span><i class="sw thin"></i> mirror pair (c XOR 1)</span>
+    <span><i class="sw dot"></i> consistency check</span>
+    <span><b style="color:#0e7c7b">■</b> fact cell (M&nbsp;=&nbsp;0)</span>
+    <span><b style="color:#c98f00">■</b> possible cell (M&nbsp;=&nbsp;1)</span>
+  </div>
+
+  <figure class="diagram">
+  <svg viewBox="0 0 1200 1962" role="img" aria-label="Diagram: ten sources feed a six-bit axis core; the core gives the 128 positions, two structural results, and four guards.">
+    <defs>
+      <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0e7c7b"/>
+      </marker>
+      <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8a5a00"/>
+      </marker>
+      <marker id="arr-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#5a6376"/>
+      </marker>
+      <marker id="arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#5b3fa8"/>
+      </marker>
+    </defs>
+
+    <!-- ================= REGION A: SOURCES ================= -->
+    <text x="24" y="42" font-size="19" font-weight="800" fill="#1f2a44">A · THE SOURCES FEEDING IN</text>
+    <text x="24" y="60" font-size="12.5" fill="#5a6376">Ten outside sources; each arrow carries what that source contributes.</text>
+
+    <!-- Source nodes: two columns x five rows. Node: x, y, w 222, h 88. -->
+    <!-- Row 1 -->
+    <g font-family="inherit">
+      <rect x="24" y="72" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="36" y="98" font-size="15" font-weight="800" fill="#1f2a44">TigerBeetle</text>
+      <text x="36" y="118" font-size="12" fill="#1c2333">One record, two legs;</text>
+      <text x="36" y="135" font-size="12" fill="#1c2333">pending &rarr; post / void</text>
+      <text x="36" y="152" font-size="11" fill="#8a5a00">† trim to family — § not in paste</text>
+      <path d="M246,116 L528,140" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="24" y="172" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="36" y="198" font-size="15" font-weight="800" fill="#1f2a44">REA — McCarthy</text>
+      <text x="36" y="218" font-size="12" fill="#1c2333">Exchange = two linked</text>
+      <text x="36" y="235" font-size="12" fill="#1c2333">transfers, not a verb</text>
+      <path d="M246,216 L528,200" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="24" y="272" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="36" y="298" font-size="15" font-weight="800" fill="#1f2a44">DEMO — Dietz</text>
+      <text x="36" y="318" font-size="12" fill="#1c2333">Coordination vs production</text>
+      <text x="36" y="335" font-size="12" fill="#1c2333">= fact / possible</text>
+      <path d="M246,316 L528,260" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="24" y="372" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="36" y="398" font-size="15" font-weight="800" fill="#1f2a44">Hohfeld</text>
+      <text x="36" y="418" font-size="12" fill="#1c2333">O is correlative,</text>
+      <text x="36" y="435" font-size="12" fill="#1c2333">recorder-relative</text>
+      <path d="M246,416 L528,330" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="24" y="472" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="36" y="498" font-size="15" font-weight="800" fill="#1f2a44">FIPA ACL</text>
+      <text x="36" y="518" font-size="12" fill="#1c2333">Refuse / cancel share</text>
+      <text x="36" y="535" font-size="12" fill="#1c2333">one cell</text>
+      <path d="M246,516 L528,400" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+
+      <rect x="258" y="72" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="270" y="98" font-size="15" font-weight="800" fill="#1f2a44">ODRL 2.2</text>
+      <text x="270" y="118" font-size="12" fill="#1c2333">Duty = pending owed;</text>
+      <text x="270" y="135" font-size="12" fill="#1c2333">prohibition = guard</text>
+      <path d="M480,116 L528,160" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="258" y="172" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="270" y="198" font-size="15" font-weight="800" fill="#1f2a44">SOSA / SSN</text>
+      <text x="270" y="218" font-size="12" fill="#1c2333">World = observed,</text>
+      <text x="270" y="235" font-size="12" fill="#1c2333">needs a source</text>
+      <path d="M480,216 L528,220" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="258" y="272" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="270" y="298" font-size="15" font-weight="800" fill="#1f2a44">PROV-O</text>
+      <text x="270" y="318" font-size="12" fill="#1c2333">Delegation is an agent</text>
+      <text x="270" y="335" font-size="12" fill="#1c2333">attribute</text>
+      <path d="M480,316 L528,280" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="258" y="372" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="270" y="398" font-size="15" font-weight="800" fill="#1f2a44">Object capabilities</text>
+      <text x="270" y="418" font-size="12" fill="#1c2333">Authority attenuates,</text>
+      <text x="270" y="435" font-size="12" fill="#1c2333">never amplifies</text>
+      <path d="M480,416 L528,340" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+      <rect x="258" y="472" width="222" height="88" rx="9" fill="#fff" stroke="#d8dde6"/>
+      <text x="270" y="498" font-size="15" font-weight="800" fill="#1f2a44">Kubernetes</text>
+      <text x="270" y="518" font-size="12" fill="#1c2333">spec vs status =</text>
+      <text x="270" y="535" font-size="12" fill="#1c2333">frame·is vs world·is</text>
+      <path d="M480,516 L528,400" stroke="#0e7c7b" stroke-width="2" fill="none" marker-end="url(#arr-teal)"/>
+    </g>
+    <text x="24" y="584" font-size="12.5" font-style="italic" fill="#5a6376">Caption A — the research: each source hands the core</text>
+    <text x="24" y="602" font-size="12.5" font-style="italic" fill="#5a6376">exactly one load-bearing idea; nothing else from these sources is used.</text>
+
+    <!-- ================= REGION B: AXIS CORE ================= -->
+    <text x="540" y="42" font-size="19" font-weight="800" fill="#1f2a44">B · THE AXIS CORE</text>
+    <text x="540" y="60" font-size="12.5" fill="#5a6376">Six bits, one meaning each — fixed before naming.</text>
+
+    <!-- Ladder rungs: x 540–896, h 58, gap 8, start y 72 -->
+    <g font-family="inherit">
+      <!-- F -->
+      <rect x="540" y="72" width="356" height="58" rx="9" fill="#eef2f7" stroke="#d8dde6"/>
+      <text x="556" y="98" font-size="20" font-weight="800" fill="#1f2a44">F</text>
+      <text x="584" y="94" font-size="13" font-weight="700" fill="#1c2333">frame · world</text>
+      <text x="584" y="114" font-size="12.5" fill="#1c2333">Enact vs observe</text>
+      <text x="800" y="94" font-size="12" fill="#5a6376">0 = frame</text>
+      <text x="800" y="114" font-size="12" fill="#5a6376">1 = world</text>
+      <!-- S -->
+      <rect x="540" y="138" width="356" height="58" rx="9" fill="#eef2f7" stroke="#d8dde6"/>
+      <text x="556" y="164" font-size="20" font-weight="800" fill="#1f2a44">S</text>
+      <text x="584" y="160" font-size="13" font-weight="700" fill="#1c2333">sign · substance</text>
+      <text x="584" y="180" font-size="12.5" fill="#1c2333">Record vs resource</text>
+      <text x="800" y="160" font-size="12" fill="#5a6376">0 = sign</text>
+      <text x="800" y="180" font-size="12" fill="#5a6376">1 = substance</text>
+      <!-- M -->
+      <rect x="540" y="204" width="356" height="58" rx="9" fill="#fff4d6" stroke="#e3c26a"/>
+      <text x="556" y="230" font-size="20" font-weight="800" fill="#1f2a44">M</text>
+      <text x="584" y="226" font-size="13" font-weight="700" fill="#1c2333">fact · possible</text>
+      <text x="584" y="246" font-size="12.5" fill="#1c2333">Committed vs pending</text>
+      <text x="800" y="226" font-size="12" fill="#5a6376">0 = fact</text>
+      <text x="800" y="246" font-size="12" fill="#5a6376">1 = possible</text>
+      <!-- O -->
+      <rect x="540" y="270" width="356" height="58" rx="9" fill="#eef2f7" stroke="#d8dde6"/>
+      <text x="556" y="296" font-size="20" font-weight="800" fill="#1f2a44">O</text>
+      <text x="584" y="292" font-size="13" font-weight="700" fill="#1c2333">self · other</text>
+      <text x="584" y="312" font-size="12.5" fill="#1c2333">Recorder-relative</text>
+      <text x="800" y="292" font-size="12" fill="#5a6376">0 = self</text>
+      <text x="800" y="312" font-size="12" fill="#5a6376">1 = other</text>
+      <!-- R -->
+      <rect x="540" y="336" width="356" height="58" rx="9" fill="#eef2f7" stroke="#d8dde6"/>
+      <text x="556" y="362" font-size="20" font-weight="800" fill="#1f2a44">R</text>
+      <text x="584" y="358" font-size="13" font-weight="700" fill="#1c2333">in · is · may · to</text>
+      <text x="584" y="378" font-size="12.5" fill="#1c2333">Two bits: the relation family</text>
+      <text x="800" y="358" font-size="12" fill="#5a6376">0–3</text>
+      <text x="800" y="378" font-size="12" fill="#5a6376">two bits</text>
+      <!-- D -->
+      <rect x="540" y="402" width="356" height="58" rx="9" fill="#eef2f7" stroke="#d8dde6"/>
+      <text x="556" y="428" font-size="20" font-weight="800" fill="#1f2a44">D</text>
+      <text x="584" y="424" font-size="13" font-weight="700" fill="#1c2333">into · out of</text>
+      <text x="584" y="444" font-size="12.5" fill="#1c2333">Establish vs undo</text>
+      <text x="800" y="424" font-size="12" fill="#5a6376">0 = into</text>
+      <text x="800" y="444" font-size="12" fill="#5a6376">1 = out of</text>
+      <!-- ladder spine -->
+      <line x1="528" y1="80" x2="528" y2="452" stroke="#0e7c7b" stroke-width="3"/>
+      <circle cx="528" cy="80" r="4" fill="#0e7c7b"/>
+      <circle cx="528" cy="452" r="4" fill="#0e7c7b"/>
+
+      <!-- Formula box -->
+      <rect x="540" y="472" width="356" height="88" rx="9" fill="#0f1b2d"/>
+      <text x="556" y="498" font-size="12.5" font-weight="700" fill="#c3cede">COORDINATE FORMULA</text>
+      <text x="556" y="526" font-size="19" font-weight="800" fill="#ffd34d" font-family="ui-monospace,Menlo,Consolas,monospace">c = 64F + 32S + 16M</text>
+      <text x="556" y="550" font-size="19" font-weight="800" fill="#ffd34d" font-family="ui-monospace,Menlo,Consolas,monospace">+ 8O + 2R + D</text>
+    </g>
+
+    <!-- Decode panel: x 920–1176 -->
+    <g font-family="inherit">
+      <rect x="920" y="72" width="256" height="238" rx="9" fill="#fff" stroke="#0e7c7b" stroke-width="2"/>
+      <text x="936" y="100" font-size="14" font-weight="800" fill="#0e7c7b">WORKED: c = 20</text>
+      <text x="936" y="126" font-size="16" font-weight="800" fill="#1f2a44">REQUEST</text>
+      <text x="936" y="150" font-size="12.5" fill="#1c2333">20 = 16 + 4</text>
+      <text x="936" y="170" font-size="12.5" fill="#1c2333">M = possible, R = 2 (may)</text>
+      <text x="936" y="190" font-size="12.5" fill="#1c2333">F = S = O = D = 0</text>
+      <text x="936" y="216" font-size="12.5" font-weight="700" fill="#1c2333">frame · sign · possible</text>
+      <text x="936" y="236" font-size="12.5" font-weight="700" fill="#1c2333">· self · may · into</text>
+      <text x="936" y="266" font-size="12" fill="#5a6376">mirror: 20 XOR 1 = 21</text>
+      <text x="936" y="286" font-size="12" fill="#5a6376">(EXPIRE)</text>
+
+      <rect x="920" y="322" width="256" height="238" rx="9" fill="#fff" stroke="#0e7c7b" stroke-width="2"/>
+      <text x="936" y="350" font-size="14" font-weight="800" fill="#0e7c7b">WORKED: c = 12</text>
+      <text x="936" y="376" font-size="16" font-weight="800" fill="#1f2a44">GRANT</text>
+      <text x="936" y="400" font-size="12.5" fill="#1c2333">12 = 8 + 4</text>
+      <text x="936" y="420" font-size="12.5" fill="#1c2333">O = other, R = 2 (may)</text>
+      <text x="936" y="440" font-size="12.5" fill="#1c2333">M = 0 (fact)</text>
+      <text x="936" y="466" font-size="12.5" font-weight="700" fill="#1c2333">frame · sign · fact</text>
+      <text x="936" y="486" font-size="12.5" font-weight="700" fill="#1c2333">· other · may · into</text>
+      <text x="936" y="516" font-size="12" fill="#5a6376">mirror: 12 XOR 1 = 13</text>
+      <text x="936" y="536" font-size="12" fill="#5a6376">(REVOKE)</text>
+    </g>
+    <text x="540" y="584" font-size="12.5" font-style="italic" fill="#5a6376">Caption B — the core: six bits, one meaning each; the formula turns</text>
+    <text x="540" y="602" font-size="12.5" font-style="italic" fill="#5a6376">any entry into one coordinate c (0–127). Phase (instant / begin / end /</text>
+    <text x="540" y="620" font-size="12.5" font-style="italic" fill="#5a6376">sample) is not in c: 128 × 4 = 512 fact-forms.</text>
+
+    <!-- ================= 128-POSITION BAND ================= -->
+    <text x="24" y="632" font-size="19" font-weight="800" fill="#1f2a44">THE 128 POSITIONS — ONE BAND, FOUR ROWS OF 32</text>
+    <text x="24" y="650" font-size="12.5" fill="#5a6376">Row 1: c 0–31 · Row 2: c 32–63 · Row 3: c 64–95 · Row 4: c 96–127. Amber = possible (M = 1); pale = fact (M = 0). Verb names on highlighted cells are from the fresh-verb batches, not the paste.</text>
+        <g font-family="inherit">
+      <rect x="24" y="660" width="34" height="30" rx="3" fill="#d7efec" stroke="#0e7c7b" stroke-width="2"/>
+      <text x="41" y="680" font-size="10" font-weight="800" fill="#1f2a44" text-anchor="middle">0</text>
+      <rect x="60" y="660" width="34" height="30" rx="3" fill="#d7efec" stroke="#0e7c7b" stroke-width="2"/>
+      <text x="77" y="680" font-size="10" font-weight="800" fill="#1f2a44" text-anchor="middle">1</text>
+      <rect x="96" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="113" y="680" font-size="9" fill="#5a6376" text-anchor="middle">2</text>
+      <rect x="132" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="149" y="680" font-size="9" fill="#5a6376" text-anchor="middle">3</text>
+      <rect x="168" y="660" width="34" height="30" rx="3" fill="#cdeeda" stroke="#1e6b34" stroke-width="2"/>
+      <text x="185" y="680" font-size="10" font-weight="800" fill="#1f2a44" text-anchor="middle">4</text>
+      <rect x="204" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="221" y="680" font-size="9" fill="#5a6376" text-anchor="middle">5</text>
+      <rect x="240" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="257" y="680" font-size="9" fill="#5a6376" text-anchor="middle">6</text>
+      <rect x="276" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="293" y="680" font-size="9" fill="#5a6376" text-anchor="middle">7</text>
+      <rect x="312" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="329" y="680" font-size="9" fill="#5a6376" text-anchor="middle">8</text>
+      <rect x="348" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="365" y="680" font-size="9" fill="#5a6376" text-anchor="middle">9</text>
+      <rect x="384" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="401" y="680" font-size="9" fill="#5a6376" text-anchor="middle">10</text>
+      <rect x="420" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="437" y="680" font-size="9" fill="#5a6376" text-anchor="middle">11</text>
+      <rect x="456" y="660" width="34" height="30" rx="3" fill="#cdeeda" stroke="#1e6b34" stroke-width="2"/>
+      <text x="473" y="680" font-size="10" font-weight="800" fill="#1f2a44" text-anchor="middle">12</text>
+      <rect x="492" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="509" y="680" font-size="9" fill="#5a6376" text-anchor="middle">13</text>
+      <rect x="528" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="545" y="680" font-size="9" fill="#5a6376" text-anchor="middle">14</text>
+      <rect x="564" y="660" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="581" y="680" font-size="9" fill="#5a6376" text-anchor="middle">15</text>
+      <rect x="600" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="617" y="680" font-size="9" fill="#5a6376" text-anchor="middle">16</text>
+      <rect x="636" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="653" y="680" font-size="9" fill="#5a6376" text-anchor="middle">17</text>
+      <rect x="672" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="689" y="680" font-size="9" fill="#5a6376" text-anchor="middle">18</text>
+      <rect x="708" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="725" y="680" font-size="9" fill="#5a6376" text-anchor="middle">19</text>
+      <rect x="744" y="660" width="34" height="30" rx="3" fill="#ffd34d" stroke="#8a5a00" stroke-width="2"/>
+      <text x="761" y="680" font-size="10" font-weight="800" fill="#1f2a44" text-anchor="middle">20</text>
+      <rect x="780" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#8a5a00" stroke-width="2"/>
+      <text x="797" y="680" font-size="10" font-weight="800" fill="#1f2a44" text-anchor="middle">21</text>
+      <rect x="816" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="833" y="680" font-size="9" fill="#5a6376" text-anchor="middle">22</text>
+      <rect x="852" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="869" y="680" font-size="9" fill="#5a6376" text-anchor="middle">23</text>
+      <rect x="888" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="905" y="680" font-size="9" fill="#5a6376" text-anchor="middle">24</text>
+      <rect x="924" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="941" y="680" font-size="9" fill="#5a6376" text-anchor="middle">25</text>
+      <rect x="960" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="977" y="680" font-size="9" fill="#5a6376" text-anchor="middle">26</text>
+      <rect x="996" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1013" y="680" font-size="9" fill="#5a6376" text-anchor="middle">27</text>
+      <rect x="1032" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1049" y="680" font-size="9" fill="#5a6376" text-anchor="middle">28</text>
+      <rect x="1068" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1085" y="680" font-size="9" fill="#5a6376" text-anchor="middle">29</text>
+      <rect x="1104" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1121" y="680" font-size="9" fill="#5a6376" text-anchor="middle">30</text>
+      <rect x="1140" y="660" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1157" y="680" font-size="9" fill="#5a6376" text-anchor="middle">31</text>
+      <rect x="24" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="41" y="714" font-size="9" fill="#5a6376" text-anchor="middle">32</text>
+      <rect x="60" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="77" y="714" font-size="9" fill="#5a6376" text-anchor="middle">33</text>
+      <rect x="96" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="113" y="714" font-size="9" fill="#5a6376" text-anchor="middle">34</text>
+      <rect x="132" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="149" y="714" font-size="9" fill="#5a6376" text-anchor="middle">35</text>
+      <rect x="168" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="185" y="714" font-size="9" fill="#5a6376" text-anchor="middle">36</text>
+      <rect x="204" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="221" y="714" font-size="9" fill="#5a6376" text-anchor="middle">37</text>
+      <rect x="240" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="257" y="714" font-size="9" fill="#5a6376" text-anchor="middle">38</text>
+      <rect x="276" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="293" y="714" font-size="9" fill="#5a6376" text-anchor="middle">39</text>
+      <rect x="312" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="329" y="714" font-size="9" fill="#5a6376" text-anchor="middle">40</text>
+      <rect x="348" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="365" y="714" font-size="9" fill="#5a6376" text-anchor="middle">41</text>
+      <rect x="384" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="401" y="714" font-size="9" fill="#5a6376" text-anchor="middle">42</text>
+      <rect x="420" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="437" y="714" font-size="9" fill="#5a6376" text-anchor="middle">43</text>
+      <rect x="456" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="473" y="714" font-size="9" fill="#5a6376" text-anchor="middle">44</text>
+      <rect x="492" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="509" y="714" font-size="9" fill="#5a6376" text-anchor="middle">45</text>
+      <rect x="528" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="545" y="714" font-size="9" fill="#5a6376" text-anchor="middle">46</text>
+      <rect x="564" y="694" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="581" y="714" font-size="9" fill="#5a6376" text-anchor="middle">47</text>
+      <rect x="600" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="617" y="714" font-size="9" fill="#5a6376" text-anchor="middle">48</text>
+      <rect x="636" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="653" y="714" font-size="9" fill="#5a6376" text-anchor="middle">49</text>
+      <rect x="672" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="689" y="714" font-size="9" fill="#5a6376" text-anchor="middle">50</text>
+      <rect x="708" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="725" y="714" font-size="9" fill="#5a6376" text-anchor="middle">51</text>
+      <rect x="744" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="761" y="714" font-size="9" fill="#5a6376" text-anchor="middle">52</text>
+      <rect x="780" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="797" y="714" font-size="9" fill="#5a6376" text-anchor="middle">53</text>
+      <rect x="816" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="833" y="714" font-size="9" fill="#5a6376" text-anchor="middle">54</text>
+      <rect x="852" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="869" y="714" font-size="9" fill="#5a6376" text-anchor="middle">55</text>
+      <rect x="888" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="905" y="714" font-size="9" fill="#5a6376" text-anchor="middle">56</text>
+      <rect x="924" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="941" y="714" font-size="9" fill="#5a6376" text-anchor="middle">57</text>
+      <rect x="960" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="977" y="714" font-size="9" fill="#5a6376" text-anchor="middle">58</text>
+      <rect x="996" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1013" y="714" font-size="9" fill="#5a6376" text-anchor="middle">59</text>
+      <rect x="1032" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1049" y="714" font-size="9" fill="#5a6376" text-anchor="middle">60</text>
+      <rect x="1068" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1085" y="714" font-size="9" fill="#5a6376" text-anchor="middle">61</text>
+      <rect x="1104" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1121" y="714" font-size="9" fill="#5a6376" text-anchor="middle">62</text>
+      <rect x="1140" y="694" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1157" y="714" font-size="9" fill="#5a6376" text-anchor="middle">63</text>
+      <rect x="24" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="41" y="748" font-size="9" fill="#5a6376" text-anchor="middle">64</text>
+      <rect x="60" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="77" y="748" font-size="9" fill="#5a6376" text-anchor="middle">65</text>
+      <rect x="96" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="113" y="748" font-size="9" fill="#5a6376" text-anchor="middle">66</text>
+      <rect x="132" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="149" y="748" font-size="9" fill="#5a6376" text-anchor="middle">67</text>
+      <rect x="168" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="185" y="748" font-size="9" fill="#5a6376" text-anchor="middle">68</text>
+      <rect x="204" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="221" y="748" font-size="9" fill="#5a6376" text-anchor="middle">69</text>
+      <rect x="240" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="257" y="748" font-size="9" fill="#5a6376" text-anchor="middle">70</text>
+      <rect x="276" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="293" y="748" font-size="9" fill="#5a6376" text-anchor="middle">71</text>
+      <rect x="312" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="329" y="748" font-size="9" fill="#5a6376" text-anchor="middle">72</text>
+      <rect x="348" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="365" y="748" font-size="9" fill="#5a6376" text-anchor="middle">73</text>
+      <rect x="384" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="401" y="748" font-size="9" fill="#5a6376" text-anchor="middle">74</text>
+      <rect x="420" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="437" y="748" font-size="9" fill="#5a6376" text-anchor="middle">75</text>
+      <rect x="456" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="473" y="748" font-size="9" fill="#5a6376" text-anchor="middle">76</text>
+      <rect x="492" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="509" y="748" font-size="9" fill="#5a6376" text-anchor="middle">77</text>
+      <rect x="528" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="545" y="748" font-size="9" fill="#5a6376" text-anchor="middle">78</text>
+      <rect x="564" y="728" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="581" y="748" font-size="9" fill="#5a6376" text-anchor="middle">79</text>
+      <rect x="600" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="617" y="748" font-size="9" fill="#5a6376" text-anchor="middle">80</text>
+      <rect x="636" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="653" y="748" font-size="9" fill="#5a6376" text-anchor="middle">81</text>
+      <rect x="672" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="689" y="748" font-size="9" fill="#5a6376" text-anchor="middle">82</text>
+      <rect x="708" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="725" y="748" font-size="9" fill="#5a6376" text-anchor="middle">83</text>
+      <rect x="744" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="761" y="748" font-size="9" fill="#5a6376" text-anchor="middle">84</text>
+      <rect x="780" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="797" y="748" font-size="9" fill="#5a6376" text-anchor="middle">85</text>
+      <rect x="816" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="833" y="748" font-size="9" fill="#5a6376" text-anchor="middle">86</text>
+      <rect x="852" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="869" y="748" font-size="9" fill="#5a6376" text-anchor="middle">87</text>
+      <rect x="888" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="905" y="748" font-size="9" fill="#5a6376" text-anchor="middle">88</text>
+      <rect x="924" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="941" y="748" font-size="9" fill="#5a6376" text-anchor="middle">89</text>
+      <rect x="960" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="977" y="748" font-size="9" fill="#5a6376" text-anchor="middle">90</text>
+      <rect x="996" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1013" y="748" font-size="9" fill="#5a6376" text-anchor="middle">91</text>
+      <rect x="1032" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1049" y="748" font-size="9" fill="#5a6376" text-anchor="middle">92</text>
+      <rect x="1068" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1085" y="748" font-size="9" fill="#5a6376" text-anchor="middle">93</text>
+      <rect x="1104" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1121" y="748" font-size="9" fill="#5a6376" text-anchor="middle">94</text>
+      <rect x="1140" y="728" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1157" y="748" font-size="9" fill="#5a6376" text-anchor="middle">95</text>
+      <rect x="24" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="41" y="782" font-size="9" fill="#5a6376" text-anchor="middle">96</text>
+      <rect x="60" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="77" y="782" font-size="9" fill="#5a6376" text-anchor="middle">97</text>
+      <rect x="96" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="113" y="782" font-size="9" fill="#5a6376" text-anchor="middle">98</text>
+      <rect x="132" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="149" y="782" font-size="9" fill="#5a6376" text-anchor="middle">99</text>
+      <rect x="168" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="185" y="782" font-size="9" fill="#5a6376" text-anchor="middle">100</text>
+      <rect x="204" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="221" y="782" font-size="9" fill="#5a6376" text-anchor="middle">101</text>
+      <rect x="240" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="257" y="782" font-size="9" fill="#5a6376" text-anchor="middle">102</text>
+      <rect x="276" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="293" y="782" font-size="9" fill="#5a6376" text-anchor="middle">103</text>
+      <rect x="312" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="329" y="782" font-size="9" fill="#5a6376" text-anchor="middle">104</text>
+      <rect x="348" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="365" y="782" font-size="9" fill="#5a6376" text-anchor="middle">105</text>
+      <rect x="384" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="401" y="782" font-size="9" fill="#5a6376" text-anchor="middle">106</text>
+      <rect x="420" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="437" y="782" font-size="9" fill="#5a6376" text-anchor="middle">107</text>
+      <rect x="456" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="473" y="782" font-size="9" fill="#5a6376" text-anchor="middle">108</text>
+      <rect x="492" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="509" y="782" font-size="9" fill="#5a6376" text-anchor="middle">109</text>
+      <rect x="528" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="545" y="782" font-size="9" fill="#5a6376" text-anchor="middle">110</text>
+      <rect x="564" y="762" width="34" height="30" rx="3" fill="#f7f8fa" stroke="#d8dde6"/>
+      <text x="581" y="782" font-size="9" fill="#5a6376" text-anchor="middle">111</text>
+      <rect x="600" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="617" y="782" font-size="9" fill="#5a6376" text-anchor="middle">112</text>
+      <rect x="636" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="653" y="782" font-size="9" fill="#5a6376" text-anchor="middle">113</text>
+      <rect x="672" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="689" y="782" font-size="9" fill="#5a6376" text-anchor="middle">114</text>
+      <rect x="708" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="725" y="782" font-size="9" fill="#5a6376" text-anchor="middle">115</text>
+      <rect x="744" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="761" y="782" font-size="9" fill="#5a6376" text-anchor="middle">116</text>
+      <rect x="780" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="797" y="782" font-size="9" fill="#5a6376" text-anchor="middle">117</text>
+      <rect x="816" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="833" y="782" font-size="9" fill="#5a6376" text-anchor="middle">118</text>
+      <rect x="852" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="869" y="782" font-size="9" fill="#5a6376" text-anchor="middle">119</text>
+      <rect x="888" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="905" y="782" font-size="9" fill="#5a6376" text-anchor="middle">120</text>
+      <rect x="924" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="941" y="782" font-size="9" fill="#5a6376" text-anchor="middle">121</text>
+      <rect x="960" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="977" y="782" font-size="9" fill="#5a6376" text-anchor="middle">122</text>
+      <rect x="996" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1013" y="782" font-size="9" fill="#5a6376" text-anchor="middle">123</text>
+      <rect x="1032" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1049" y="782" font-size="9" fill="#5a6376" text-anchor="middle">124</text>
+      <rect x="1068" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1085" y="782" font-size="9" fill="#5a6376" text-anchor="middle">125</text>
+      <rect x="1104" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1121" y="782" font-size="9" fill="#5a6376" text-anchor="middle">126</text>
+      <rect x="1140" y="762" width="34" height="30" rx="3" fill="#fdf0c8" stroke="#d8dde6"/>
+      <text x="1157" y="782" font-size="9" fill="#5a6376" text-anchor="middle">127</text>
+    </g>
+    <!-- mirror + landing rules drawn as arrows on example cells (strip below the grid) -->
+    <g font-family="inherit">
+      <text x="24" y="808" font-size="11.5" font-weight="700" fill="#5a6376">mirror · c XOR 1</text>
+      <rect x="24" y="812" width="66" height="20" rx="4" fill="#d7efec" stroke="#0e7c7b" stroke-width="1.5"/>
+      <text x="57" y="826" font-size="11" font-weight="700" fill="#1f2a44" text-anchor="middle">0 OPEN</text>
+      <text x="102" y="827" font-size="13" font-weight="700" fill="#5a6376">↔</text>
+      <rect x="118" y="812" width="62" height="20" rx="4" fill="#d7efec" stroke="#0e7c7b" stroke-width="1.5"/>
+      <text x="149" y="826" font-size="11" font-weight="700" fill="#1f2a44" text-anchor="middle">1 SEAL</text>
+
+      <text x="250" y="808" font-size="11.5" font-weight="700" fill="#8a5a00">same recorder · 20 − 16 = 4</text>
+      <rect x="250" y="812" width="86" height="20" rx="4" fill="#ffd34d" stroke="#8a5a00" stroke-width="1.5"/>
+      <text x="293" y="826" font-size="11" font-weight="700" fill="#1f2a44" text-anchor="middle">20 REQUEST</text>
+      <text x="348" y="827" font-size="13" font-weight="700" fill="#8a5a00">→</text>
+      <rect x="364" y="812" width="96" height="20" rx="4" fill="#cdeeda" stroke="#1e6b34" stroke-width="1.5"/>
+      <text x="412" y="826" font-size="11" font-weight="700" fill="#1f2a44" text-anchor="middle">4 AUTHORISE</text>
+
+      <text x="530" y="808" font-size="11.5" font-weight="700" fill="#0e7c7b">counterparty · (20 − 16) XOR 8 = 12</text>
+      <rect x="530" y="812" width="86" height="20" rx="4" fill="#ffd34d" stroke="#8a5a00" stroke-width="1.5"/>
+      <text x="573" y="826" font-size="11" font-weight="700" fill="#1f2a44" text-anchor="middle">20 REQUEST</text>
+      <text x="628" y="827" font-size="13" font-weight="700" fill="#0e7c7b">→</text>
+      <rect x="644" y="812" width="80" height="20" rx="4" fill="#cdeeda" stroke="#1e6b34" stroke-width="1.5"/>
+      <text x="684" y="826" font-size="11" font-weight="700" fill="#1f2a44" text-anchor="middle">12 GRANT</text>
+    </g>
+    <g font-family="inherit" font-size="12.5">
+      <text x="24" y="848" fill="#1c2333"><tspan font-weight="800">0 OPEN ↔ 1 SEAL</tspan> — the mirror example (c XOR 1 flips D, the lowest bit).</text>
+      <text x="24" y="870" fill="#1c2333"><tspan font-weight="800">20 REQUEST → 4 AUTHORISE</tspan> (same recorder, c − 16) and <tspan font-weight="800">20 → 12 GRANT</tspan> (counterparty, (c − 16) XOR 8) — the same pending item lands on a different fact twin depending on who records the outcome.</text>
+      <text x="24" y="892" font-size="12.5" font-style="italic" fill="#5a6376">Caption — the band: every position is one coordinate; the mirror and landing rules are arrows on real cells, not abstract claims.</text>
+    </g>
+
+    <!-- ================= REGION C: STRUCTURAL RESULTS ================= -->
+    <text x="24" y="928" font-size="19" font-weight="800" fill="#1f2a44">C · THE TWO STRUCTURAL RESULTS</text>
+
+    <!-- 3a panel -->
+    <rect x="24" y="942" width="566" height="488" rx="12" fill="#fff" stroke="#d8dde6"/>
+    <text x="44" y="974" font-size="16" font-weight="800" fill="#1f2a44">3a · O is relative to the recorder</text>
+    <text x="44" y="994" font-size="12.5" fill="#5a6376">Hohfeld&rsquo;s correlative rule, written as arithmetic.</text>
+    <g font-family="inherit">
+      <!-- REQUEST node -->
+      <rect x="44" y="1010" width="240" height="76" rx="9" fill="#fff4d6" stroke="#e3c26a" stroke-width="2"/>
+      <text x="60" y="1038" font-size="15" font-weight="800" fill="#1f2a44">REQUEST · c = 20</text>
+      <text x="60" y="1060" font-size="12.5" fill="#1c2333">frame · sign · possible</text>
+      <text x="60" y="1078" font-size="12.5" fill="#1c2333">· self · may · into</text>
+      <text x="300" y="1040" font-size="12.5" fill="#5a6376">recorded</text>
+      <text x="300" y="1058" font-size="12.5" font-weight="700" fill="#1c2333">by me</text>
+      <!-- same-recorder branch -->
+      <path d="M164,1086 L164,1130 L120,1130 L120,1160" stroke="#8a5a00" stroke-width="2.5" fill="none" stroke-dasharray="6 3" marker-end="url(#arr-amber)"/>
+      <text x="180" y="1114" font-size="12.5" font-weight="700" fill="#8a5a00">same recorder:</text>
+      <text x="180" y="1130" font-size="12.5" font-weight="700" fill="#8a5a00">c − 16</text>
+      <rect x="44" y="1160" width="240" height="76" rx="9" fill="#e6f4ea" stroke="#1e6b34" stroke-width="2"/>
+      <text x="60" y="1188" font-size="15" font-weight="800" fill="#1f2a44">AUTHORISE · c = 4</text>
+      <text x="60" y="1210" font-size="12.5" fill="#1c2333">20 − 16 = 4 — the fact twin,</text>
+      <text x="60" y="1228" font-size="12.5" fill="#1c2333">same principal, O stays self</text>
+      <!-- counterparty branch -->
+      <path d="M284,1086 L284,1130 L440,1130 L440,1160" stroke="#0e7c7b" stroke-width="2.5" fill="none" marker-end="url(#arr-teal)"/>
+      <text x="300" y="1122" font-size="12.5" font-weight="700" fill="#0e7c7b">counterparty: (c − 16) XOR 8</text>
+      <rect x="330" y="1160" width="240" height="76" rx="9" fill="#e6f4ea" stroke="#1e6b34" stroke-width="2"/>
+      <text x="346" y="1188" font-size="15" font-weight="800" fill="#1f2a44">GRANT · c = 12</text>
+      <text x="346" y="1210" font-size="12.5" fill="#1c2333">(20 − 16) XOR 8 = 4 XOR 8 = 12</text>
+      <text x="346" y="1228" font-size="12.5" fill="#1c2333">recorded by you — O flips to other</text>
+      <text x="44" y="1262" font-size="12.5" fill="#1c2333">The XOR 8 flips exactly the O bit (worth 8): self becomes other, and the pending item</text>
+      <text x="44" y="1280" font-size="12.5" fill="#1c2333">lands one row down (M: 16 → 0) as a fact. In binary: 4 = 00100, 8 = 01000, XOR = 01100 = 12.</text>
+      <text x="44" y="1306" font-size="12.5" fill="#1c2333">Same rule, same recorder: DELEGATE 28 → 12 GRANT · RESERVE 22 → 6 ACCEPT ·</text>
+      <text x="44" y="1324" font-size="12.5" fill="#1c2333">NEST 16 → 0 OPEN.</text>
+      <!-- retire funnel -->
+      <rect x="44" y="1340" width="526" height="72" rx="9" fill="#eceff3" stroke="#9aa3b2" stroke-dasharray="5 3"/>
+      <text x="60" y="1366" font-size="13" font-weight="800" fill="#1f2a44">RETIRE FUNNEL — no cell needed</text>
+      <text x="60" y="1388" font-size="12.5" fill="#1c2333">cancel / decline / void / expire &nbsp;→&nbsp; one retire operation on the pending item.</text>
+      <text x="60" y="1406" font-size="11.5" fill="#8a5a00">† “seed operation; see §5” — §5 is not in the paste (dangling reference).</text>
+    </g>
+    <text x="24" y="1454" font-size="12.5" font-style="italic" fill="#5a6376">Caption 3a — who records the outcome decides where a pending item lands:</text>
+    <text x="24" y="1472" font-size="12.5" font-style="italic" fill="#5a6376">same recorder, c − 16; counterparty, (c − 16) XOR 8.</text>
+
+    <!-- 3b panel -->
+    <rect x="610" y="942" width="566" height="470" rx="12" fill="#fff" stroke="#d8dde6"/>
+    <text x="630" y="974" font-size="16" font-weight="800" fill="#1f2a44">3b · F, S and O can be derived from the entry</text>
+    <text x="630" y="994" font-size="12.5" fill="#5a6376">Three inputs in, three bits out — architecture B with semantics.</text>
+    <g font-family="inherit">
+      <!-- three input boxes -->
+      <rect x="630" y="1010" width="166" height="86" rx="9" fill="#efe9fb" stroke="#c9b8ec"/>
+      <text x="642" y="1036" font-size="12.5" font-weight="800" fill="#5b3fa8">OWNER BOUNDARY</text>
+      <text x="642" y="1054" font-size="12.5" fill="#1c2333">+ roles</text>
+      <text x="642" y="1076" font-size="13" font-weight="800" fill="#1f2a44">→ O</text>
+      <rect x="812" y="1010" width="166" height="86" rx="9" fill="#efe9fb" stroke="#c9b8ec"/>
+      <text x="824" y="1036" font-size="12.5" font-weight="800" fill="#5b3fa8">KIND TABLE</text>
+      <text x="824" y="1054" font-size="12.5" fill="#1c2333">record or resource</text>
+      <text x="824" y="1076" font-size="13" font-weight="800" fill="#1f2a44">→ S</text>
+      <rect x="994" y="1010" width="166" height="86" rx="9" fill="#efe9fb" stroke="#c9b8ec"/>
+      <text x="1006" y="1036" font-size="12.5" font-weight="800" fill="#5b3fa8">FRAME ANCHOR</text>
+      <text x="1006" y="1054" font-size="12.5" fill="#1c2333">source present?</text>
+      <text x="1006" y="1076" font-size="13" font-weight="800" fill="#1f2a44">→ F</text>
+      <!-- arrows down -->
+      <path d="M713,1096 L713,1124" stroke="#5b3fa8" stroke-width="2" marker-end="url(#arr-violet)"/>
+      <path d="M895,1096 L895,1124" stroke="#5b3fa8" stroke-width="2" marker-end="url(#arr-violet)"/>
+      <path d="M1077,1096 L1077,1124" stroke="#5b3fa8" stroke-width="2" marker-end="url(#arr-violet)"/>
+      <!-- stored form -->
+      <rect x="630" y="1124" width="530" height="68" rx="9" fill="#0f1b2d"/>
+      <text x="646" y="1152" font-size="13" font-weight="800" fill="#ffd34d">STORED 6-BIT FORM</text>
+      <text x="646" y="1176" font-size="13.5" fill="#e8eef7">R · D · M · phase — honest, because F / S / O are derived, not stored per verb</text>
+      <!-- check -->
+      <path d="M895,1192 L895,1216" stroke="#5b3fa8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-violet)"/>
+      <rect x="630" y="1216" width="530" height="68" rx="9" fill="#fff" stroke="#5b3fa8" stroke-width="2" stroke-dasharray="6 3"/>
+      <text x="646" y="1244" font-size="13" font-weight="800" fill="#5b3fa8">7-BIT COORDINATE = CONSISTENCY CHECK</text>
+      <text x="646" y="1268" font-size="13.5" fill="#1c2333">Stored bits must equal derived bits. Cheap to check; nothing new to store.</text>
+      <!-- flags -->
+      <rect x="630" y="1296" width="530" height="52" rx="9" fill="#efe9fb" stroke="#c9b8ec"/>
+      <text x="646" y="1318" font-size="12.5" font-weight="800" fill="#5b3fa8">WOULD DECIDE — D-03 / F-S-O — NEEDS MORGEN&rsquo;S CALL</text>
+      <text x="646" y="1338" font-size="12.5" fill="#1c2333">One meaning per axis would settle F/S/O as architecture B with semantics.</text>
+      <rect x="630" y="1360" width="530" height="46" rx="9" fill="#fdecea" stroke="#f0b6b0"/>
+      <text x="646" y="1380" font-size="12.5" font-weight="800" fill="#a3271f">UNTESTED — “TOTAL BY CONSTRUCTION” NOT RUN</text>
+      <text x="646" y="1398" font-size="12.5" fill="#1c2333">v2: 6/75. A re-run under the new meanings is needed before this is a result.</text>
+    </g>
+    <text x="610" y="1454" font-size="12.5" font-style="italic" fill="#5a6376">Caption 3b — derive F, S, O from the entry; store only R, D, M, phase;</text>
+    <text x="610" y="1472" font-size="12.5" font-style="italic" fill="#5a6376">let the 7-bit coordinate check the work.</text>
+
+    <!-- ================= REGION D: GUARDS ================= -->
+    <text x="24" y="1502" font-size="19" font-weight="800" fill="#1f2a44">D · THE GUARDS — BOTTOM EDGE</text>
+    <g font-family="inherit">
+      <rect x="24" y="1516" width="282" height="150" rx="10" fill="#fff" stroke="#1e6b34" stroke-width="2"/>
+      <text x="40" y="1544" font-size="14" font-weight="800" fill="#1e6b34">1 · BOOKS</text>
+      <text x="40" y="1568" font-size="12.5" fill="#1c2333">Substance books must-not-</text>
+      <text x="40" y="1586" font-size="12.5" fill="#1c2333">go-negative.</text>
+      <text x="40" y="1610" font-size="12.5" fill="#1c2333">Sign issuer books may run</text>
+      <text x="40" y="1628" font-size="12.5" fill="#1c2333">negative — TigerBeetle</text>
+      <text x="40" y="1646" font-size="12.5" fill="#1c2333">operator-account pattern.</text>
+      <rect x="318" y="1516" width="282" height="150" rx="10" fill="#fff" stroke="#1e6b34" stroke-width="2"/>
+      <text x="334" y="1544" font-size="14" font-weight="800" fill="#1e6b34">2 · OTHER NEEDS A PATH</text>
+      <text x="334" y="1568" font-size="12.5" fill="#1c2333">Other always needs a path</text>
+      <text x="334" y="1586" font-size="12.5" fill="#1c2333">through another party&rsquo;s</text>
+      <text x="334" y="1604" font-size="12.5" fill="#1c2333">authority: a grant, a</text>
+      <text x="334" y="1622" font-size="12.5" fill="#1c2333">mandate, or evidence for</text>
+      <text x="334" y="1640" font-size="12.5" fill="#1c2333">a claim. Self needs only</text>
+      <text x="334" y="1658" font-size="12.5" fill="#1c2333">ownership.</text>
+      <rect x="612" y="1516" width="282" height="150" rx="10" fill="#fff" stroke="#1e6b34" stroke-width="2"/>
+      <text x="628" y="1544" font-size="14" font-weight="800" fill="#1e6b34">3 · DELEGATE</text>
+      <text x="628" y="1568" font-size="12.5" fill="#1c2333">DELEGATE is GRANT with</text>
+      <text x="628" y="1586" font-size="12.5" fill="#1c2333">an attenuation guard —</text>
+      <text x="628" y="1604" font-size="12.5" fill="#1c2333">not a separate cell.</text>
+      <text x="628" y="1628" font-size="12.5" fill="#1c2333">(PROV-O + object</text>
+      <text x="628" y="1646" font-size="12.5" fill="#1c2333">capabilities.)</text>
+      <rect x="906" y="1516" width="270" height="150" rx="10" fill="#fff" stroke="#1e6b34" stroke-width="2"/>
+      <text x="922" y="1544" font-size="14" font-weight="800" fill="#1e6b34">4 · DUTY</text>
+      <text x="922" y="1568" font-size="12.5" fill="#1c2333">Duty is a pending act</text>
+      <text x="922" y="1586" font-size="12.5" fill="#1c2333">owed by the duty-holder;</text>
+      <text x="922" y="1604" font-size="12.5" fill="#1c2333">the matching fact</text>
+      <text x="922" y="1622" font-size="12.5" fill="#1c2333">discharges it. Prohibition</text>
+      <text x="922" y="1640" font-size="12.5" fill="#1c2333">is a guard, not a verb.</text>
+    </g>
+    <text x="24" y="1690" font-size="12.5" font-style="italic" fill="#5a6376">Caption D — the guards: what the system refuses to let happen, even when the coordinates allow it.</text>
+
+    <!-- ================= FOOTER STRIP ================= -->
+    <g font-family="inherit">
+      <rect x="24" y="1708" width="1152" height="224" rx="10" fill="#eef1f6" stroke="#d8dde6"/>
+      <text x="44" y="1738" font-size="14" font-weight="800" fill="#1f2a44">STATUS FLAGS — CARRIED ON THE DIAGRAM, NOT BURIED</text>
+      <text x="44" y="1764" font-size="13" fill="#1c2333">• WOULD DECIDE (D-03 / F-S-O, 6-bit claim): one meaning per axis would settle F/S/O as architecture B with semantics —</text>
+      <text x="44" y="1786" font-size="13" fill="#1c2333">but Morgen decided 2026-11-29, 13:43 EST to keep both readings until the corpus is re-read.</text>
+      <text x="44" y="1808" font-size="13" fill="#1c2333">• UNTESTED: “total by construction” has not been run. derive_context v2 recovered all three bits on 6 of 75 entries (all six CREATEs at context 000);</text>
+      <text x="44" y="1830" font-size="13" fill="#1c2333">the honest stored form before any re-run remains “6 bits + a verb table.”</text>
+      <text x="44" y="1852" font-size="13" fill="#1c2333">• DANGLING REFERENCE: “trim to family” (§1) and “seed operation” / §5 (§2, M row) point to sections not included in the paste — their content is not stated here.</text>
+      <text x="44" y="1874" font-size="13" fill="#1c2333">• NOT DECIDED BY THIS UPDATE: the ACT end (corpus D = 0 vs preset direction 1); direction approach D1b vs Option 9; the 11→12 gap; homonym decisions ADMIT / ACCEPT / RELEASE.</text>
+      <text x="44" y="1906" font-size="12.5" fill="#5a6376">Arithmetic checked: (20 − 16) XOR 8 = 4 XOR 8 = 12 ✓ · mirror c XOR 1 (12↔13, 20↔21, 0↔1) ✓ · c − 16 landings (20→4, 28→12, 22→6, 16→0) ✓</text>
+    </g>
+  </svg>
+  </figure>
+
+  <div class="caps">
+    <h2>Region captions</h2>
+    <p><b>A — Sources.</b> Ten outside sources feed the core; each arrow is labelled with the one idea that source contributes. TigerBeetle&rsquo;s &ldquo;trim to family&rdquo; is flagged dangling: the section it points to is not in the paste.</p>
+    <p><b>B — Axis core.</b> Six bits as a ladder — F, S, M, O, R, D — with the coordinate formula <code>c = 64F + 32S + 16M + 8O + 2R + D</code> and the c&nbsp;=&nbsp;20 (REQUEST) and c&nbsp;=&nbsp;12 (GRANT) decodes worked out beside it.</p>
+    <p><b>The 128 band.</b> All 128 positions in four rows of 32. The mirror rule (c XOR 1) is drawn on 0↔1 and 20↔21; the two landing rules are drawn as arrows from cell 20 to cells 4 and 12.</p>
+    <p><b>3a — O is recorder-relative.</b> REQUEST c&nbsp;=&nbsp;20, recorded by me, lands as AUTHORISE c&nbsp;=&nbsp;4 when the same principal records the outcome, and as GRANT c&nbsp;=&nbsp;12 when the counterparty records it. The retire funnel sits below: cancel, decline, void and expire are one retire operation, not four cells.</p>
+    <p><b>3b — Derivation.</b> Owner boundary + roles → O; kind table → S; frame anchor → F. The three derived bits feed the stored 6-bit form (R, D, M, phase); the 7-bit coordinate is kept only as a consistency check. Flagged: WOULD DECIDE (D-03 / F-S-O) and UNTESTED (&ldquo;total by construction&rdquo;).</p>
+    <p><b>D — Guards.</b> Substance books must-not-go-negative while sign issuer books may run negative; other needs a path through another party&rsquo;s authority; DELEGATE is GRANT with an attenuation guard; duty is discharged by its fact.</p>
+  </div>
+
+  <div class="flag untested">
+    <span class="chip untested">UNTESTED CLAIM — NEEDS A RE-RUN</span>
+    <p>&ldquo;Total by construction&rdquo; has not been run. derive_context v2 (2026-11-29, 75-entry corpus) recovered all three bits on <strong>6 of 75</strong> entries — all six CREATEs at context 000 — refused on 69, and was wrong on 0 as an entry. No world fact, no substance fact and no <code>other</code> fact was ever fully recovered. The v2 test would need re-running under the new meanings before &ldquo;total by construction&rdquo; can be claimed as a result rather than a proposal.</p>
+  </div>
+  <div class="flag dangling">
+    <span class="chip dangling">DANGLING REFERENCE</span>
+    <p>&ldquo;Trim to family&rdquo; (&sect;1, TigerBeetle) and &ldquo;seed operation; see &sect;5&rdquo; (&sect;2, M row) point to sections of Claude&rsquo;s own document that are <strong>not included in the paste</strong> — their content is not stated here. The Hohfeld row&rsquo;s &ldquo;&sect;3&rdquo; is <em>not</em> dangling: &sect;3 is in the paste.</p>
+  </div>
+
+  <footer>
+    <p><strong>Sources.</strong> Sole source for claims: Claude&rsquo;s update as pasted by Morgen, 2026-11-30 (&sect;&sect;1–3), as carried in the companion table page <code>logic-giving-shape-to-the-128.html</code>. Cross-checks only: <code>stream-128-positions.md</code> (coordinate, naming map), <code>DERIVE-CONTEXT-V2-REPORT.md</code> (v2: 6/75; stored form &ldquo;6 bits + a verb table&rdquo;), verb batches (GRANT c&nbsp;12, REQUEST c&nbsp;20, OPEN c&nbsp;0, SEAL c&nbsp;1).</p>
+    <p><strong>Arithmetic checked:</strong> (20&nbsp;&minus;&nbsp;16)&nbsp;XOR&nbsp;8&nbsp;=&nbsp;4&nbsp;XOR&nbsp;8&nbsp;=&nbsp;12 &check;; mirror c&nbsp;XOR&nbsp;1 (12&harr;13, 20&harr;21, 0&harr;1) &check;; c&nbsp;&minus;&nbsp;16 landings (20&rarr;4, 28&rarr;12, 22&rarr;6, 16&rarr;0) &check;.</p>
+    <p>Diagram-led companion to the table page; no pushes, no repo writes. Built 2026-11-30.</p>
+  </footer>
+</div>
+</body>
+</html>

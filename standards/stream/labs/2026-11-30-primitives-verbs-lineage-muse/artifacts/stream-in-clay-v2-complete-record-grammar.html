@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREAM in Clay v2 — A Complete Record Grammar</title>
+<style>
+  :root{
+    --ink:#2b2118; --muted:#6b5a48; --line:#d9c8b2; --bg:#f7f1e6; --card:#fffdf7;
+    --terra:#a34d28; --terra-dk:#7c3719; --terra-bg:#fbeede; --sand:#e9dcc6;
+    --olive:#5c6b3c; --olive-bg:#eef0dd; --red:#9c2b1e; --red-bg:#fdecea;
+    --amber-bg:#fff3d0; --amber-line:#d9a83c; --green:#1e6b34; --green-bg:#e6f4ea;
+    --violet:#5b3fa8; --violet-bg:#efe9fb; --blue:#1d4e7a; --blue-bg:#e8f0f8;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 48px}
+  header.hero{background:linear-gradient(135deg,#7c3719,#a34d28 60%,#b96a35);color:#fff;padding:36px 18px 30px}
+  header.hero .inner{max-width:1020px;margin:0 auto}
+  header.hero h1{margin:0 0 8px;font-size:clamp(26px,4.6vw,42px);line-height:1.12;letter-spacing:-.01em}
+  header.hero p.sub{margin:0;font-size:clamp(15px,2.4vw,18px);color:#fbeede;max-width:72ch}
+  .hero-glyphs{margin-top:20px;font-size:clamp(30px,6vw,52px);letter-spacing:.14em;line-height:1.25}
+  .statusbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .chip.proposed{background:#ffd34d;color:#4d3600}
+  .chip.v2{background:#fbeede;color:var(--terra-dk);border:1px solid #e0b48e}
+  .chip.sourcelbl{background:#fbeede;color:var(--terra-dk);border:1px solid #e0b48e}
+  .notice{margin:18px 0 0;background:var(--amber-bg);border:1px solid var(--amber-line);border-left:6px solid #c98f00;
+    border-radius:8px;padding:14px 16px;font-size:15px}
+  .notice strong{color:#5c3d00}
+  h2{font-size:clamp(21px,3.4vw,27px);line-height:1.25;margin:38px 0 4px;letter-spacing:-.01em}
+  h2 .num{color:var(--terra)}
+  .lede{color:var(--muted);margin:6px 0 18px;max-width:78ch}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;margin:0 0 18px}
+  section.card > p, section.card li{max-width:78ch}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  .glyph{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",sans-serif}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;
+    border-radius:999px;padding:2px 9px;vertical-align:middle;white-space:nowrap}
+  .tag.new{background:var(--olive);color:#fff}
+  .tag.choice{background:var(--violet);color:#fff}
+  .tag.recon{background:#8a5a00;color:#fff}
+  .tag.v1{background:var(--sand);color:var(--terra-dk);border:1px solid #cbb493}
+  .tag.keep{background:var(--green-bg);color:var(--green);border:1px solid #a8d5b5}
+  /* slot rows */
+  .slot{border-bottom:1px solid var(--line);padding:16px 0}
+  .slot:last-child{border-bottom:0}
+  .slot h3{margin:0 0 4px;font-size:18px}
+  .slot h3 .n{color:var(--terra)}
+  .slot .mark{font-size:clamp(30px,5.5vw,44px);line-height:1.2;display:block;margin:6px 0 2px}
+  .slot p{margin:6px 0;font-size:14.5px}
+  .slot p.rule{font-size:14px;background:var(--terra-bg);border-radius:8px;padding:8px 12px}
+  .slot p.rule b{color:var(--terra-dk)}
+  .slot .src{font-size:13px;color:var(--muted)}
+  /* anatomy */
+  .anatomy{background:#2b2118;color:#f7f1e6;border-radius:12px;padding:18px 20px;margin:10px 0 16px}
+  .anatomy h3{color:#fff;margin:0 0 8px}
+  .anatomy .rec{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:clamp(13px,2.4vw,16.5px);line-height:1.9;overflow-x:auto;white-space:nowrap}
+  .anatomy .rec b{color:#ffd34d}
+  .anatomy .rec .g{font-size:1.35em}
+  .anatomy p{color:#e0d3c0;margin:10px 0 0;font-size:14.5px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 14px}
+  th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+  th{background:#f3e9d8;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#5c4632}
+  tr:last-child td{border-bottom:0}
+  td.g{font-size:22px;text-align:center;white-space:nowrap}
+  /* worked records */
+  .record{border:2px solid var(--terra);border-radius:12px;padding:18px 18px 12px;margin:0 0 16px;background:#fff}
+  .record h3{margin:0 0 2px;font-size:19px}
+  .record .sub{font-size:14px;color:var(--muted);margin:0 0 10px}
+  .record .full{font-size:clamp(24px,5vw,38px);line-height:1.35;letter-spacing:.04em;
+    background:var(--terra-bg);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap;margin:8px 0}
+  .record .full .verb{font-variant:small-caps;font-weight:800;letter-spacing:.06em;color:var(--terra-dk)}
+  .record .decode{font-size:15.5px;margin:6px 0}
+  .record .arith{font-size:14px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:4px 0 8px}
+  .linkrow{text-align:center;font-size:clamp(28px,6vw,44px);margin:2px 0 14px;line-height:1.1}
+  .linkrow small{display:block;font-size:14px;color:var(--muted);letter-spacing:0}
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .box{border-radius:10px;padding:16px 18px}
+  .box.why{background:var(--olive-bg);border:1px solid #b9c49a}
+  .box.open{background:var(--violet-bg);border:1px solid #c9b8ec}
+  .box.warn{background:var(--amber-bg);border:1px solid var(--amber-line)}
+  .box h3{margin:0 0 8px}
+  .box ul{margin:0;padding-left:20px}
+  .box li{margin:0 0 8px;font-size:14.5px}
+  .coverage{margin:14px 0 16px;padding:12px 14px;border-radius:8px;font-size:14.5px;
+    background:var(--amber-bg);border:1px solid var(--amber-line)}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13.5px}
+  footer p{margin:0 0 8px;max-width:80ch}
+  @media (max-width:700px){
+    .cols{grid-template-columns:1fr}
+    section.card{padding:16px 14px 6px}
+    .chip{white-space:normal;max-width:100%;min-width:0;line-height:1.45}
+    .record .full{white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow-x:visible}
+    .anatomy .rec{white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow-x:visible}
+    table.map,table.map tbody,table.map tr,table.map td{display:block;width:100%}
+    table.map thead{display:none}
+    table.map tr{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:6px 0}
+    table.map td{border-bottom:0;padding:6px 14px}
+    table.map td[data-label]::before{content:attr(data-label) ": ";
+      font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <h1>STREAM in Clay v2</h1>
+    <p class="sub">A complete record grammar — v1&rsquo;s glyphs extended to cover a whole record: phase, verb name, kind, roles, measure, crossings, typed absence, version, check bits, seal, time, authority, books, references, source, recorder, lifecycle.</p>
+    <div class="hero-glyphs glyph" aria-label="v2 record glyphs">⟦ ▷ · $ … ■ ⊛ →prev ⇄ ⟧</div>
+    <div class="statusbar">
+      <span class="chip proposed">v2 DESIGN PROPOSAL — PROPOSED, NOT DECIDED, NOT ADOPTED</span>
+      <span class="chip v2">Drafted by Muse, 2026-11-30</span>
+      <span class="chip sourcelbl">From the gaps named in this chat</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <strong>Proposed, not decided.</strong> This is a v2 <em>design proposal</em> drafted by Muse on 2026-11-30 from the gaps named in this chat. Nothing here is decided or adopted. It <strong>sets aside v1&rsquo;s own issues</strong> — the S-bit error is already corrected in v1 and is <strong>not</strong> re-litigated here. Every glyph or slot that is <strong>new in v2</strong> (not in the v1 paste) is tagged <span class="tag new">NEW</span>. Every place where the design makes a choice the sources do not settle is flagged <span class="tag choice">CHOICE</span>, not presented as derived. Names from the eight-names machinery are flagged <span class="tag recon">RECONSTRUCTION</span> — those names are not in the sources.
+  </div>
+
+  <p class="lede">v1 gave STREAM a way to <em>name a position</em>: four relation glyphs, five axis modifiers, a bulla enclosure, and a six-glyph coordinate string. But a position is not a record. A record also has a phase, a verb name, a kind, four role fillers, a measure, a crossing kind, a version, a seal, a place in the log, a grant chain, a book, a reference, a source, and a recorder — and it must be able to say, per role, not just that a piece is missing but <em>what kind of missing it is</em>. v2 keeps v1&rsquo;s core untouched and adds one slot for each omitted element, in a fixed order, so a complete record can be written on one line and decoded by eye.</p>
+
+  <!-- ============ 0 ============ -->
+  <h2><span class="num">§0.</span> What v1 kept, what v2 adds</h2>
+  <p class="lede">The v1 core is carried over whole. Nothing in v1 changes meaning in v2.</p>
+  <section class="card">
+    <p><span class="tag keep">KEPT FROM v1</span> &nbsp;Relation glyphs ◯ IN · ⊕ IS · △ MAY · ▷ TO; the five axis modifiers (F ⟦ ⟧ / ⎊, S ▱ / ⯀, M ● / ○, O ⊙ / ⊸, D ⤥ / ⤦); the bulla enclosure ⟦ ⟧; the six-glyph coordinate line <code>[ F S | M O | R D ]</code> with <code>c = 64F + 32S + 16M + 8O + 2R + D</code>.</p>
+    <p><span class="tag new">NEW IN v2</span> &nbsp;Seventeen slots, in fixed order, each with its own glyph or field — §1 phase through §17 lifecycle below. A v2 record reads left to right in that order: version, phase, coordinate, verb name, crossing kind, lifecycle, roles (with absence marks), kind, measure, book, balance, references, source, recorder, authority, sequence, clock, seal, check bits.</p>
+    <div class="anatomy">
+      <h3>The full v2 record, at a glance</h3>
+      <div class="rec"><b>v0.1</b> · <span class="g">⌜</span> <b>⟦ ▱ | ● ⊙ | ▷ ⤥ ⟧</b> <span class="g">ACCEPT</span> · <span class="g">✎</span> · S:acme O:■ K:$ M:250.00 · book:(acme,$) bal:−250.00 · →#— · src:— · rec:muse-vm · grant:root ⪯ — · #1042 t=2026-11-30T21:00Z ⊛<b>a3f9c1</b> →prev #1041 · <span class="g">⌁x7</span></div>
+      <p>Read it as: version 0.1, begin phase, c = 6 (frame · sign · fact · self · TO · into), verb ACCEPT, a recording crossing, subject acme, object withheld, kind $, measure 250.00, book (acme, $), balance −250.00, no reference, no source (frame), recorded by muse-vm, granted by root, sequence 1042, clock 2026-11-30T21:00Z, seal a3f9c1, previous entry 1041, check suffix x7. Every slot is explained in §§1–17; two complete records are worked end-to-end in §18.</p>
+    </div>
+    <p><strong>F/S/O — both readings kept.</strong> Morgen decided 2026-11-29 (13:43 EST) to keep both readings of F/S/O (operand relation vs verb class) until the corpus is re-read. v2 does not settle that: where a slot touches F/S/O — the source slot (§15, F), the kind slot (§3, S), the recorder slot (§16, O) — both readings are flagged in place. Claude&rsquo;s one-meaning-per-axis proposal (2026-11-30) is a source for the slot rules, not a decision.</p>
+  </section>
+
+  <!-- ============ 1–9 ============ -->
+  <h2><span class="num">§§1–9.</span> The record slots, first half</h2>
+  <p class="lede">Slots 1–9: phase, verb name, kind, roles, measure, crossing kinds, typed absence, version, check bits.</p>
+  <section class="card">
+
+    <div class="slot">
+      <h3><span class="n">1.</span> Phase — 2 bits, ×4 = 512 fact-forms <span class="tag new">NEW</span> <span class="tag choice">CHOICE</span></h3>
+      <span class="mark glyph">· &nbsp;⌜ &nbsp;⌟ &nbsp;∷</span>
+      <p><strong>Phase values are in the sources</strong> (128-positions table, step 10): instant 0, begin 1, end 2, sample 3. What is new is only the <em>glyph</em> per phase, proposed here: instant <b>·</b> (a point — no duration), begin <b>⌜</b> (an opening corner), end <b>⌟</b> (a closing corner), sample <b>∷</b> (a taken proportion). The phase marker is a small prefix glyph before the bulla. <span class="tag choice">CHOICE</span> — the four glyphs are our invention; the phase <em>names</em> are sourced, the marks are not derived.</p>
+      <p class="rule"><b>Rule:</b> a fact-form is a position × a phase. The coordinate <code>c</code> alone never names the phase; a record without a phase marker is incomplete in v2.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">2.</span> Verb name — the table speaks, the glyphs don&rsquo;t <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">▷… <span style="font-variant:small-caps;font-weight:800;color:var(--terra-dk)">ACCEPT</span></span>
+      <p>The coordinate determines the verb <em>only through the table</em> — the glyph string alone never names the act. v2 adds a name slot: the verb in small caps immediately after the glyph string, e.g. <code>▷… ACCEPT</code>. The name is a lookup, not a derivation: c = 6 is ACCEPT because the verb table says so (fresh-verb batch 4–11: ACCEPT, a rename of BIND), not because ▷ + ⤥ spells it.</p>
+      <p class="rule"><b>Rule:</b> a glyph string with no verb name is an address, not an act. If the table has no name at a position (42 positions are open), the slot reads <code>—open—</code>, never a guessed verb.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">3.</span> Kind — a fixed-width kind field <span class="tag new">NEW</span> <span class="tag choice">CHOICE</span></h3>
+      <span class="mark glyph">[ $ ] &nbsp;[ kg ] &nbsp;[ kWh ] &nbsp;[ h ]</span>
+      <p>A short kind token in a fixed-width field, e.g. <code>$</code>, <code>kg</code>, <code>kWh</code>, <code>h</code> — the kind&rsquo;s code from its kind tree (step 13), not a free-text label. The field width is fixed so the measure that follows always starts in the same column. <span class="tag choice">CHOICE</span> — the sources require kinds to be codes in a declared tree; the fixed-width display field is our proposal.</p>
+      <p class="rule"><b>Rule:</b> a TO leg without a kind is incomplete. A conserved quantity with no kind has no book to balance against (see §13), so the record is refused, not merely vague.</p>
+      <p class="src">S-reading flag: under the operand reading, S is derived from whether the kind is a record or a resource (§3b of the 128-logic page); under the verb-class reading it is fixed per verb. Both readings are kept — the kind slot does not decide between them.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">4.</span> Roles — subject, object, kind, measure <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">S:acme&nbsp; O:★babb&nbsp; K:$&nbsp; M:250.00</span>
+      <p>A compact role frame, in the step-12 order: <code>S:… O:… K:… M:…</code> — subject, object, kind, measure. The <strong>affected-party role</strong> is marked ★, per the O rule (one meaning per axis, §2 of the 128-logic page): in → the member, is → the bearer of the property, may → the holder of the permission, to → the source (debited) book. In the example above the object is the affected party (a TO leg: the source book), so the ★ sits on O.</p>
+      <p class="rule"><b>Rule:</b> O is read off the ★ role: if the ★ role&rsquo;s owner is the recorder, O = self; otherwise O = other. A role frame with no ★ is ambiguous about O and must not be read as self by default.</p>
+      <p class="src">Step-12 caveat, carried honestly: the four roles are the product of direction × assertion applied inside a fact, and the 11→12 gap (whether the roles follow from the five crossings) is unclosed — the four conditions for closing it are unmet. The frame displays the roles; it does not claim they are derived from the crossings.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">5.</span> Measure / amount — in the kind&rsquo;s canonical unit <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">250.00 <span style="font-size:.55em">$</span></span>
+      <p>A numeric amount field in the kind&rsquo;s canonical unit — the measure role (§4) written as a number, e.g. <code>250.00 $</code>, <code>5 kg</code>, <code>2 h</code>. The unit is the kind&rsquo;s declared canonical unit, not the unit the writer happened to use.</p>
+      <p class="rule"><b>Rule (approved):</b> the Books key is <code>(boundary, kind)</code> with the canonical-unit rule — a TO leg in a non-canonical unit is <em>refused</em>, not converted silently. A record that says <code>250.00 $</code> where the book&rsquo;s canonical unit is cents is refused until restated as <code>25000 ¢</code> (or the kind declares $ canonical). Conversion, if any, is a separate fact that cites this one.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">6.</span> Crossing kinds — one mark each <span class="tag new">NEW</span> <span class="tag choice">CHOICE</span></h3>
+      <span class="mark glyph">◉ &nbsp;➤ &nbsp;◆ &nbsp;◐ &nbsp;✎</span>
+      <p>Step 11&rsquo;s five crossings, one small glyph each, proposed here: sensing <b>◉</b> (an eye — what was observed), actuating <b>➤</b> (a push — what was done), realising <b>◆</b> (a solid diamond — possible made fact), anticipating <b>◐</b> (a half disc — the future, half seen), recording <b>✎</b> (a pencil — the entry itself). The crossing glyph sits between the verb name and the role frame. <span class="tag choice">CHOICE</span> — the five kinds are a <em>list</em> in the sources, not a derivation (nothing in &ldquo;cross&rdquo; yields exactly five), and these five marks are our inventions, not derived.</p>
+      <p class="rule"><b>Rule:</b> a record carries exactly one crossing glyph — the crossing it <em>is</em>, not all the crossings it could be. A record with no crossing glyph is a record that has not said what kind of act it is.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">7.</span> Typed absence — the big one <span class="tag new">NEW</span> <span class="tag choice">CHOICE</span></h3>
+      <span class="mark glyph">… &nbsp;? &nbsp;■ &nbsp;— &nbsp;✕ &nbsp;~ &nbsp;⊘</span>
+      <p>Seven distinguishable marks, one per absence code (bitpack draft v0.1, §6 — codes are sourced; the <em>glyphs</em> are proposed here): not-yet <b>…</b> (code 1, it will arrive), unknown <b>?</b> (code 2, it could be known and is not), withheld <b>■</b> (code 3, known and not shared), not-applicable <b>—</b> (code 4, this fact has no such piece by nature), refused <b>✕</b> (code 5, asked for and refused), ambiguous <b>~</b> (code 6, more than one candidate), reserved / rejected <b>⊘</b> (code 7, not used in v0.1 — a record carrying it is rejected). Each mark replaces the role&rsquo;s value in the role frame, e.g. <code>O:■</code>. <span class="tag choice">CHOICE</span> — the seven codes and their meanings are adopted from the bitpack draft; the seven display marks are our choice.</p>
+      <p class="rule"><b>Rule:</b> a withheld value, an unknown value and a refused value must <em>never</em> render alike — ■ vs ? vs ✕ are three different facts with different hashes and different folds. A balance with an unknown leg cannot close as if the leg were zero; a withheld actor is not an invitation to search harder; a not-applicable role is not a gap to fill at all. Absence is also distinct from possible (○): ○ says the <em>fact</em> is pending; … / ? / ■ say a <em>role</em> is missing, in a typed way.</p>
+      <p><strong>Worked example — a withheld role.</strong> A GRANT whose measure (the duration / extent of the permission) is known to the recorder but not shared: <code>S:babb-works O:★alice K:access M:■</code>. The ■ says &ldquo;the extent exists and is known; it is not in this record.&rdquo; A reader that needs it must ask the recorder through a grant, a mandate, or evidence — it must not guess it, and must not treat ■ as ? (unknown) or ✕ (refused). The full record using this appears in §18(b).</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">8.</span> Version — so strings from different versions are distinguishable <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">v0.1 &nbsp;·&nbsp; v0.2 &nbsp;·&nbsp; v1</span>
+      <p>A version marker as a prefix, e.g. <code>v0.1</code>, before the phase glyph. The bitpack draft (§9) names the missing version field as an open decision that must be answered in writing before anyone writes a long-lived log — v2 answers it for the <em>display</em> grammar: every v2 string carries its version up front.</p>
+      <p class="rule"><b>Rule:</b> a record with no version marker is not a v2 record and must not be parsed as one. Changing a field&rsquo;s size or position is a version change, not a tweak.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">9.</span> Check bits — a short integrity suffix <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">⌁x7 &nbsp;·&nbsp; ⌁k2</span>
+      <p>A short integrity suffix rendered as 1–2 glyphs from the 64-symbol alphabet, e.g. <code>⌁x7</code> — the XOR-fold check over the header (bitpack draft v0.1, §5: 6 check bits in the extended header), displayed at the end of the record string. A corrupted string looks different from a valid one: a single-character change in the record changes the suffix.</p>
+      <p class="rule"><b>Honest note:</b> a visual check suffix is a <em>display aid</em>, not the check itself. The real check is the XOR fold computed over the header bits (and, for a sealed log, the segment seal). Eyeballing ⌁x7 proves nothing; the reader must recompute. The XOR fold detects every single-character error but is not a CRC — multi-character errors can cancel.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10–17 ============ -->
+  <h2><span class="num">§§10–17.</span> The record slots, second half</h2>
+  <p class="lede">Slots 10–17: seal and hash chain, sequence and time, authority and register, books and balances, references, source, recorder identity, lifecycle.</p>
+  <section class="card">
+
+    <div class="slot">
+      <h3><span class="n">10.</span> Seal + hash chain — the entry&rsquo;s place in the log <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">⊛ a3f9c1 &nbsp;→prev #1041</span>
+      <p>A seal glyph carrying a short hash fragment — the first 6 hex of the entry seal, e.g. <code>⊛ a3f9c1</code> (⊛ is v1&rsquo;s &ldquo;activated registry seed&rdquo; precomposed token, reused here as the seal mark) — plus a prev-link marker, <code>→prev #1041</code>, naming the previous entry&rsquo;s sequence number. Together they show the entry&rsquo;s place in the log: this entry, sealed, chained to the one before it.</p>
+      <p class="rule"><b>Rule:</b> the seal fragment is a fingerprint, not the seal — 6 hex is 24 bits, enough to spot a mismatch at a glance and never enough to verify one. Verification recomputes the full SHA-256 seal and the chain; the display shows only the fragment.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">11.</span> Sequence + time — next plus a declared clock <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">#1042 &nbsp;t=2026-11-30T21:00Z</span>
+      <p>An index / sequence number (<code>#1042</code> — the <code>next</code> primitive, counting) and a clock reading (<code>t=2026-11-30T21:00Z</code> — the clock declared in GENESIS). The two are separate slots because they are separate things: sequence says <em>where</em> in the log, the clock says <em>when</em> in the world.</p>
+      <p class="rule"><b>Rule (sourced):</b> time comes from <code>next</code> plus a declared clock, not from the mark alone. A pure distinction does not supply physical time, and re-entry giving time is interpretive — a specific state transition and succession rule are still needed. A record with a sequence number but no declared clock has order without time; a record with a clock reading but no sequence number has time without a place in the log.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">12.</span> Authority + register — the grant chain <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">grant:root ⪯ babb-works &nbsp;† caretaker</span>
+      <p>A grant-chain slot: who granted the permission, through what chain — <code>grant:root ⪯ babb-works</code> reads &ldquo;granted by root, attenuated through babb-works&rdquo; (⪯ = attenuation: authority can be attenuated but never amplified, ocap). Revocation works through a caretaker, marked <code>†</code>. The slot also carries the recorder&rsquo;s authority to record — the grant under which this entry itself was written.</p>
+      <p class="rule"><b>Rule:</b> DELEGATE is shown as GRANT + an attenuation guard, not a separate cell (PROV-O <code>actedOnBehalfOf</code> + ocap): <code>GRANT ⪯ …</code> with the guard stated. A grant-from-a-grant that is not strictly smaller in depth, scope, or validity than its parent is refused.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">13.</span> Books + balances — the book key as a tag <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">book:(acme,$) &nbsp;bal: −250.00</span>
+      <p>The book key <code>(boundary, kind)</code> as a tag, e.g. <code>book:(acme,$)</code>, and a balance readout after the entry, e.g. <code>bal: −250.00</code> — the book&rsquo;s balance <em>after</em> this entry posts. The readout is a fold over the log prefix, shown on the record so a reader can check the arithmetic without re-folding.</p>
+      <p class="rule"><b>Rule (sourced):</b> substance books default to must-not-go-negative; sign books may be issuer books that run negative (the TigerBeetle operator-account pattern). A substance leg that would take its book below zero is refused; a sign leg that takes an issuer book negative is permitted and shown as a negative balance, not hidden.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">14.</span> References — so an undo cites what it undoes <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">→#req-1040 &nbsp;&nbsp;⟦…⟧ ⇄ ⟦…⟧</span>
+      <p>A reference slot — <code>→#&lt;id&gt;</code> — so an undo cites what it undoes, a fact cites the pending item it discharges, and a post / void cites its <code>pending_id</code> (TigerBeetle two-phase template: pending reserves, then a follow-up record posts or voids it by <code>pending_id</code>; the original record is never edited). Plus a link connector between two glyph strings for REA duality: an exchange is two linked transfers, e.g. <code>⟦…⟧ ⇄ ⟦…⟧</code> — give + take of different resources, which must balance. The exchange is the link, not a verb of its own.</p>
+      <p class="rule"><b>Rule:</b> a D = 1 (out of / undo) record with an empty reference slot is incomplete — an undo that cites nothing undoes nothing. A fact with M = 0 that discharges a pending item must cite it by <code>→#</code>; otherwise the pending item stays open.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">15.</span> Source / provenance — world entries need a source <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">src:sensor-7 &nbsp;·&nbsp; src:ledger-external &nbsp;·&nbsp; src:—</span>
+      <p>A source tag for world entries — which sensor, ledger, or registry the observation came from, e.g. <code>src:sensor-7</code>, <code>src:ledger-external</code>, <code>src:registry-land</code>. F = world means &ldquo;observed, needs a source&rdquo;; F = frame means &ldquo;enacted, the entry is the act&rdquo; and the source slot reads <code>src:—</code> (not-applicable, not unknown).</p>
+      <p class="rule"><b>Rule:</b> a world fact (F = 1) with an empty source slot is incomplete. World facts can be contradicted by a later observation and are reconciled against frame facts; frame facts are never &ldquo;wrong&rdquo;, only undone. Without a source, a world fact cannot be reconciled — it can only be believed.</p>
+      <p class="src">F-reading flag: under the operand reading, F is derived from whether the entry carries a source (observed) or not (enacted); under the verb-class reading it is fixed per verb. Both readings are kept — the source slot is the evidence either way.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">16.</span> Recorder identity — who recorded it <span class="tag new">NEW</span></h3>
+      <span class="mark glyph">rec:muse-vm &nbsp;·&nbsp; rec:agent:claude-07 &nbsp;·&nbsp; rec:deb</span>
+      <p>Who recorded the entry — an agent or machine id, e.g. <code>rec:muse-vm</code>, <code>rec:agent:claude-07</code>, <code>rec:deb</code>. O is recorder-relative (L2): &ldquo;self&rdquo; is meaningless without knowing who self is. The same actor is self for one verb and other for another precisely because O was never a property of the verb — it is a property of the entry, read against its recorder.</p>
+      <p class="rule"><b>Rule:</b> O = (affected role&rsquo;s owner == recorder). A record with no recorder id cannot settle O at all — its self/other bit is unreadable, and any lens that filters on O must skip it rather than assume self.</p>
+    </div>
+
+    <div class="slot">
+      <h3><span class="n">17.</span> Activation / invoke / fresh / emit / retire — the lifecycle marker <span class="tag new">NEW</span> <span class="tag recon">RECONSTRUCTION</span></h3>
+      <span class="mark glyph">▶ invoke &nbsp;✳ fresh &nbsp;⇪ emit &nbsp;⊗ retire</span>
+      <p>A lifecycle marker for the eight-names machinery: which of the eight forms this entry is, or which it performs — activate, invoke, fresh, emit, retire, and the rest. Proposed marks: invoke <b>▶</b>, fresh <b>✳</b>, emit <b>⇪</b>, retire <b>⊗</b> (v1&rsquo;s &ldquo;revoked / nullified state&rdquo; token, reused — retiring a pending item closes it, and cancel / decline / void / expire all retire the pending item; none of them needs a cell). <span class="tag recon">RECONSTRUCTION</span> — the eight names are not in the sources; this whole slot, its names, and its marks are reconstructed, and must be read as a proposal for a shape, not as a record of one.</p>
+      <p class="rule"><b>Rule:</b> retire is its own mark (⊗), never a verb. A retired pending item stays in the log, retired — never erased, never edited. A record that retires a pending item cites it by <code>→#</code> (§14).</p>
+    </div>
+  </section>
+
+  <!-- ============ 18 ============ -->
+  <h2><span class="num">§18.</span> Full-record worked examples — the centrepiece</h2>
+  <p class="lede">Two complete v2 records end-to-end, every slot filled, with a decode table beneath each. One honesty note up front: the <em>coordinates and XORs</em> below are verified in Python (twice); the <em>seal fragments and check suffixes</em> are illustrative placeholders, not computed SHA-256 outputs — a real record&rsquo;s seal and suffix are computed by the writer, never hand-written.</p>
+
+  <h3>(a) A TigerBeetle settled transfer — one record, two legs</h3>
+  <p>Transfer of $250.00 from the operator book <code>acme:ops</code> to the member book <code>acme:member</code>. One transfer = one record with a debit leg and a credit leg; the ledger posts both legs from that single record. The two legs sum to zero: −250.00 + 250.00 = 0.</p>
+
+  <div class="record">
+    <h3>Leg 1 — credit leg · c = 6 · ACCEPT</h3>
+    <p class="sub">Record #1042, leg A · instant phase · recording crossing · frame (source n/a) · emit</p>
+    <div class="full glyph">v0.1 · ⟦ ▱ | ● ⊙ | ▷ ⤥ ⟧ <span class="verb">ACCEPT</span> ✎ ⇪ · S:tb-operator O:★acme:member K:$ M:250.00 · book:(acme:member,$) bal:+250.00 · →#— · src:— · rec:tb-operator · grant:root · #1042 t=2026-11-30T21:00Z ⊛a3f9c1 →prev #1041 ⌁x7</div>
+    <p class="decode">Frame · <b>Sign</b> · Fact · Self · <b>TO</b> · Into — a settled quantity entering the member book.</p>
+    <p class="arith">c = 64·0 + 32·0 + 16·0 + 8·0 + 2·3 + 0 = 6 ✓ · book (acme:member,$) was 0.00, now +250.00 · ★ on O: the affected party for TO is the destination book, owned by the recorder&rsquo;s boundary → self ✓</p>
+  </div>
+
+  <div class="linkrow glyph">⟦…⟧ ⇄ ⟦…⟧<small>REA link — one exchange, two linked transfers; the legs must balance</small></div>
+
+  <div class="record">
+    <h3>Leg 2 — debit leg · c = 7 · SPEND <span class="tag choice">CHOICE</span></h3>
+    <p class="sub">Record #1042, leg B · instant phase · recording crossing · frame (source n/a) · emit</p>
+    <div class="full glyph">v0.1 · ⟦ ▱ | ● ⊙ | ▷ ⤦ ⟧ <span class="verb">SPEND</span> ✎ ⇪ · S:tb-operator O:★acme:ops K:$ M:250.00 · book:(acme:ops,$) bal:+750.00 · →#— · src:— · rec:tb-operator · grant:root · #1042 t=2026-11-30T21:00Z ⊛a3f9c1 →prev #1041 ⌁x7</div>
+    <p class="decode">Frame · <b>Sign</b> · Fact · Self · <b>TO</b> · Out of — the mirror of c = 6: the same settled quantity leaving the operator book.</p>
+    <p class="arith">c = 64·0 + 32·0 + 16·0 + 8·0 + 2·3 + 1 = 7 ✓ · 6 XOR 1 = 7 (the D bit flips into to out of) ✓ · book (acme:ops,$) was 1,000.00, now +750.00 · −250.00 + 250.00 = 0 ✓</p>
+    <p class="decode"><span class="tag choice">CHOICE</span> — the verb table&rsquo;s name at c = 7 is SPEND (fresh-verb batch 4–11). Here it functions as the <em>debit leg</em> of the ACCEPT transfer: the table name is kept, and the leg&rsquo;s role (debit) is stated beside it rather than renaming the position. Whether a transfer leg should carry its own leg-name instead of the table verb is an open decision.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Slot</th><th>Leg 1 (credit, c = 6)</th><th>Leg 2 (debit, c = 7)</th></tr></thead>
+    <tbody>
+      <tr><td>Coordinate</td><td>[ ⟦ ▱ | ● ⊙ | ▷ ⤥ ]</td><td>[ ⟦ ▱ | ● ⊙ | ▷ ⤦ ]</td></tr>
+      <tr><td>Phase (§1)</td><td>· instant</td><td>· instant</td></tr>
+      <tr><td>Kind / measure (§§3, 5)</td><td>$ / 250.00, canonical unit $</td><td>$ / 250.00, canonical unit $</td></tr>
+      <tr><td>Book / balance (§13)</td><td>(acme:member,$) → +250.00</td><td>(acme:ops,$) → +750.00</td></tr>
+      <tr><td>Source (§15)</td><td>src:— (frame, enacted)</td><td>src:— (frame, enacted)</td></tr>
+      <tr><td>Seal / prev (§10)</td><td>⊛a3f9c1 →prev #1041</td><td>⊛a3f9c1 →prev #1041 (same record)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>(b) A pending cross-party duty discharged — REQUEST → GRANT</h3>
+  <p>Alice requests a permission for herself; babb-works grants it. The pending item is cited by reference, the duty is marked owed-then-discharged, and one role is shown as withheld to demonstrate the absence system.</p>
+
+  <div class="record">
+    <h3>Step 1 — the pending item · c = 20 · REQUEST</h3>
+    <p class="sub">Record #1050 · begin phase · anticipating crossing · frame (source n/a) · fresh — a new pending item</p>
+    <div class="full glyph">v0.1 ⌜ ⟦ ▱ | ○ ⊙ | △ ⤥ ⟧ <span class="verb">REQUEST</span> ◐ ✳ · S:alice O:★alice K:access M:— · book:(babb-works,access) pending:1 · →#— · src:— · rec:alice · grant:— · #1050 t=2026-11-30T21:05Z ⊛b71e04 →prev #1049 ⌁k2</div>
+    <p class="decode">Frame · <b>Sign</b> · Possible · Self · <b>MAY</b> · Into — Alice requests a permission for herself; the holder is her, so O = self.</p>
+    <p class="arith">c = 64·0 + 32·0 + 16·1 + 8·0 + 2·2 + 0 = 20 ✓ · ★ on O: the affected party for MAY is the permission-holder (alice = recorder → self) ✓ · M:— is not-applicable: a permission request has no amount · duty: OWED by babb-works from this moment</p>
+  </div>
+
+  <div class="linkrow glyph">↓ lands-as ↓<small>same recorder would land at c = 4 (AUTHORISE) · counterparty lands at c = 12 (GRANT)</small></div>
+
+  <div class="record">
+    <h3>Step 2 — the discharge · c = 12 · GRANT</h3>
+    <p class="sub">Record #1051 · instant phase · realising crossing · frame (source n/a) · invoke — the pending item becomes fact</p>
+    <div class="full glyph">v0.1 · ⟦ ▱ | ● ⊸ | △ ⤥ ⟧ <span class="verb">GRANT</span> ◆ ▶ · S:babb-works O:★alice K:access M:■ · book:(babb-works,access) pending:0 · →#req-1050 · src:— · rec:babb-works · grant:root ⪯ babb-works · #1051 t=2026-11-30T21:12Z ⊛c904d7 →prev #1050 ⌁m9</div>
+    <p class="decode">Frame · <b>Sign</b> · Fact · Other · <b>MAY</b> · Into — babb-works grants it; the holder is someone else from the granter&rsquo;s side, so O = other.</p>
+    <p class="arith">20 − 16 = 4 (AUTHORISE, same recorder) ✓ · (20 − 16) XOR 8 = 4 XOR 8 = 12 (GRANT, counterparty) ✓ · c = 64·0 + 32·0 + 16·0 + 8·1 + 2·2 + 0 = 12 ✓ · 12 XOR 1 = 13 (REVOKE, the mirror) · 20 XOR 1 = 21 (EXPIRE, the mirror)</p>
+    <p class="decode"><strong>Duty: OWED → DISCHARGED.</strong> The REQUEST at #1050 created a duty owed by babb-works; this GRANT cites it (<code>→#req-1050</code>) and discharges it — pending: 1 → 0. <strong>Withheld role:</strong> <code>M:■</code> — the measure of the grant (its duration / extent) is known to the granter and not shared in this record. ■ is withheld, not ? (unknown) and not ✕ (refused): a reader that needs the duration must ask the granter through a grant, a mandate, or evidence — it must not guess it, and a fold must not treat the grant as if it had no extent.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Slot</th><th>REQUEST (c = 20)</th><th>GRANT (c = 12)</th></tr></thead>
+    <tbody>
+      <tr><td>Coordinate</td><td>[ ⟦ ▱ | ○ ⊙ | △ ⤥ ]</td><td>[ ⟦ ▱ | ● ⊸ | △ ⤥ ]</td></tr>
+      <tr><td>Phase / crossing</td><td>⌜ begin / ◐ anticipating</td><td>· instant / ◆ realising</td></tr>
+      <tr><td>Recorder / O</td><td>rec:alice → self (⊙)</td><td>rec:babb-works → other (⊸)</td></tr>
+      <tr><td>Reference (§14)</td><td>→#— (opens pending req-1050)</td><td>→#req-1050 (discharges it)</td></tr>
+      <tr><td>Absence (§7)</td><td>none — M:— is n/a, not missing</td><td>M:■ withheld (duration known, not shared)</td></tr>
+      <tr><td>Authority (§12)</td><td>grant:— (it asks for one)</td><td>grant:root ⪯ babb-works</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 19 ============ -->
+  <h2><span class="num">§19.</span> What v2 still does not do</h2>
+  <p class="lede">Honest limits, stated before anyone mistakes a display grammar for a format.</p>
+  <section class="card">
+    <div class="cols">
+      <div class="box warn">
+        <h3>Limits of the proposal</h3>
+        <ul>
+          <li><strong>Glyph coverage / font risk for the new marks.</strong> The v1 risk carries over and grows: the new marks (◉ ➤ ◆ ◐ ✎ … ■ ✕ ~ ⊘ ⌜ ⌟ ∷ ⌁ ⪯ † ⇪ ✳) are rarer than v1&rsquo;s. In a font that does not carry them they show as tofu (▯) — a log line that depends on them fails silently where the font does not carry them. Any adoption needs a fallback font stack and a test of the full set on the machines that will read the logs.</li>
+          <li><strong>The v2 slots are a display grammar, not a wire format.</strong> Nothing here changes how a record is stored. The 6-bit stored form + verb table question (D-03) is untouched by this: whether F/S/O are stored or derived, and whether the stored form is honest, is decided elsewhere — the &ldquo;total by construction&rdquo; claim is still untested and still needs its re-run.</li>
+          <li><strong>Phase names are undecided as <em>labels</em>, not as values.</strong> The values (instant / begin / end / sample) are in the sources; whether those are the right words for them, and whether the phase glyphs (§1) are the right marks, are both open.</li>
+          <li><strong>The crossing-kind glyphs and absence marks are our inventions, not derived.</strong> The five crossing kinds are a list, not a derivation; the seven absence codes are adopted from the bitpack draft, but their display marks are a choice. A different choice would be equally un-derived — which is why both are flagged <span class="tag choice">CHOICE</span> wherever they appear.</li>
+          <li><strong>Seal fragments and check suffixes in §18 are placeholders.</strong> No hash was computed for the worked examples; a real implementation must compute them.</li>
+        </ul>
+      </div>
+      <div class="box open">
+        <h3>What would need deciding</h3>
+        <ul>
+          <li><strong>Adopt v2 as the record grammar?</strong> — or keep v1 as the position grammar and v2 as a display convention only.</li>
+          <li><strong>Phase names?</strong> — instant / begin / end / sample as the words, and · ⌜ ⌟ ∷ as the marks.</li>
+          <li><strong>Absence marks?</strong> — … ? ■ — ✕ ~ ⊘, and the rule that withheld / unknown / refused never render alike.</li>
+          <li><strong>Reference syntax?</strong> — <code>→#&lt;id&gt;</code>, the <code>pending_id</code> convention, and the ⇄ REA link.</li>
+          <li><strong>The c = 7 leg name?</strong> — table verb SPEND vs a leg-name for the debit side of a transfer (§18a).</li>
+          <li><strong>The eight-names lifecycle slot?</strong> — whether the reconstructed names belong in the grammar at all (§17).</li>
+          <li><strong>F/S/O, both readings?</strong> — v2 keeps both, as decided 2026-11-29; adopting Claude&rsquo;s one-meaning-per-axis reading would change what the source, kind, and recorder slots mean.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="coverage"><strong>Glyph coverage — a real adoption risk, not a footnote.</strong> The common glyphs (◯ ⊕ △ ▷ ● ○ ⊙ ⟦ ⟧) are near-universal in modern fonts. The rarer ones (⯀ ⬢ ⎊ ⦾ ◬ and every v2 addition) may show as tofu (▯) in some fonts and terminals. Test the full set before adopting it as a log grammar.</div>
+  </section>
+
+  <!-- ============ 20 ============ -->
+  <h2><span class="num">§20.</span> v1 → v2 map</h2>
+  <p class="lede">One row per added element: its glyph or slot, and its status.</p>
+  <section class="card">
+    <table class="map">
+      <thead><tr><th>#</th><th>Added element</th><th>Glyph / slot</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Phase</td><td data-label="Glyph / slot">· ⌜ ⌟ ∷ prefix</td><td data-label="Status"><span class="tag new">NEW</span> <span class="tag choice">CHOICE</span> (names sourced, marks invented)</td></tr>
+        <tr><td>2</td><td>Verb name</td><td data-label="Glyph / slot">small caps after glyph string</td><td data-label="Status"><span class="tag new">NEW</span> (lookup, not derivation)</td></tr>
+        <tr><td>3</td><td>Kind</td><td data-label="Glyph / slot">[ $ ] [ kg ] [ kWh ] [ h ] fixed-width field</td><td data-label="Status"><span class="tag new">NEW</span> <span class="tag choice">CHOICE</span></td></tr>
+        <tr><td>4</td><td>Roles</td><td data-label="Glyph / slot">S:… O:… K:… M:… with ★ on the affected party</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>5</td><td>Measure / amount</td><td data-label="Glyph / slot">numeric field in canonical unit</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>6</td><td>Crossing kinds</td><td data-label="Glyph / slot">◉ ➤ ◆ ◐ ✎</td><td data-label="Status"><span class="tag new">NEW</span> <span class="tag choice">CHOICE</span></td></tr>
+        <tr><td>7</td><td>Typed absence</td><td data-label="Glyph / slot">… ? ■ — ✕ ~ ⊘</td><td data-label="Status"><span class="tag new">NEW</span> <span class="tag choice">CHOICE</span> (codes sourced from bitpack v0.1)</td></tr>
+        <tr><td>8</td><td>Version</td><td data-label="Glyph / slot">v0.1 prefix</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>9</td><td>Check bits</td><td data-label="Glyph / slot">⌁x7 suffix (XOR-fold display aid)</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>10</td><td>Seal + hash chain</td><td data-label="Glyph / slot">⊛a3f9c1 →prev #1041</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>11</td><td>Sequence + time</td><td data-label="Glyph / slot">#1042 t=2026-11-30T21:00Z</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>12</td><td>Authority + register</td><td data-label="Glyph / slot">grant:root ⪯ … · † caretaker</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>13</td><td>Books + balances</td><td data-label="Glyph / slot">book:(acme,$) bal:+250.00</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>14</td><td>References</td><td data-label="Glyph / slot">→#&lt;id&gt; · ⟦…⟧ ⇄ ⟦…⟧</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>15</td><td>Source / provenance</td><td data-label="Glyph / slot">src:sensor-7 · src:—</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>16</td><td>Recorder identity</td><td data-label="Glyph / slot">rec:muse-vm</td><td data-label="Status"><span class="tag new">NEW</span></td></tr>
+        <tr><td>17</td><td>Lifecycle</td><td data-label="Glyph / slot">▶ ✳ ⇪ ⊗ (activate / invoke / fresh / emit / retire)</td><td data-label="Status"><span class="tag new">NEW</span> <span class="tag recon">RECONSTRUCTION</span></td></tr>
+      </tbody>
+    </table>
+    <p>Kept from v1, unchanged: ◯ ⊕ △ ▷ · ⟦ ⟧ · [ F S | M O | R D ] · the axis modifiers · c = 64F + 32S + 16M + 8O + 2R + D.</p>
+  </section>
+
+  <footer>
+    <p><strong>Sources.</strong> <code>stream-in-clay-bullae-unicode.html</code> (v1 system and theme); <code>stream-128-positions.md</code> (coordinate; phase values instant/begin/end/sample; steps 0–13); <code>primitives-and-first-four.md</code> (steps 0–13, roles, crossings, F/S/O both-readings decision 2026-11-29, time from next + declared clock, 11→12 gap); <code>logic-giving-shape-to-the-128.html</code> (one meaning per axis, lands-as arithmetic, Books key (boundary, kind) + canonical-unit rule, DELEGATE as GRANT + attenuation, REA duality, TigerBeetle two-phase template); <code>stream-bitpack-header-draft-v01.md</code> (typed absence codes 0–7, XOR-fold check bits, version gap); verb batches 4–11 (ACCEPT c = 6, SPEND c = 7) and 12–63 (REQUEST c = 20, GRANT c = 12, AUTHORISE c = 4).</p>
+    <p><strong>Arithmetic checked twice in Python:</strong> c = 6 → F0 S0 M0 O0 R3(to) D0 ✓; c = 7 → F0 S0 M0 O0 R3(to) D1 ✓; c = 20 → F0 S0 M1 O0 R2(may) D0 ✓; c = 12 → F0 S0 M0 O1 R2(may) D0 ✓; 20 − 16 = 4 ✓; (20 − 16) XOR 8 = 12 ✓; 20 XOR 1 = 21 ✓; 12 XOR 1 = 13 ✓; 6 XOR 1 = 7 ✓; 22 − 16 = 6 ✓. Seal fragments and check suffixes in §18 are illustrative placeholders, not computed hashes.</p>
+    <p><strong>Status:</strong> v2 design proposal, drafted by Muse 2026-11-30 — PROPOSED, not decided, not adopted. Local-only artifact; no pushes, no repo writes.</p>
+  </footer>
+</div>
+</body>
+</html>
