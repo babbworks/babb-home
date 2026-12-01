@@ -30,6 +30,8 @@ STATUSES = {
     "released": "Released",
     "superseded": "Superseded",
 }
+ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9.\-]*$")
+LINK = re.compile(r"https://github\.com/[\w.\-]+/[\w.\-]+/(issues|discussions|pull)/\d+$")
 FIELDS = {"id", "label", "title", "date", "summary", "format", "source", "related", "status",
           "labs", "release", "issues", "discussions", "supersedes"}
 HEADING = re.compile(r"^(#{1,4})\s+(.*)$")
@@ -95,7 +97,7 @@ def markdown_version(text, prefix):
 
     def put_id(match):
         level, inner = match.group(1), match.group(2)
-        return f'<h{level} id="{next(ids)}">{inner}</h{level}>'
+        return f'<h{level} id="{html.escape(next(ids), quote=True)}">{inner}</h{level}>'
 
     return parts, RENDERED.sub(put_id, body)
 
@@ -119,7 +121,7 @@ def text_version(text, prefix):
     names = {part["title"].upper(): part["id"] for part in parts}
     for line in text.splitlines():
         if line in names:
-            marked.append(f'<span id="{names[line]}" class="spec-text-part">{html.escape(line)}</span>')
+            marked.append(f'<span id="{html.escape(names[line], quote=True)}" class="spec-text-part">{html.escape(line)}</span>')
         else:
             marked.append(html.escape(line))
     return parts, '<pre class="spec-text"><code>' + "\n".join(marked) + "</code></pre>"
@@ -148,8 +150,20 @@ def problems_in(register, checkout):
             found.append(f"{v.get('id', '?')}: fields differ from the register contract")
         elif v["status"] not in STATUSES or v["format"] not in ("markdown", "text"):
             found.append(f"{v['id']}: unknown status or format")
+        elif not isinstance(v["id"], str) or not ID.match(v["id"]):
+            found.append(f"{v['id']!r}: id may use letters, digits, dots and hyphens only")
         elif v["supersedes"] is not None and v["supersedes"] not in ids:
             found.append(f"{v['id']}: supersedes an unlisted version")
+        else:
+            for path in [v["source"], *[r.get("path", "") for r in v["related"]]]:
+                parts = str(path).rstrip("/").split("/")
+                if str(path).startswith("/") or ".." in parts or "" in parts:
+                    found.append(f"{v['id']}: {path!r} must be a relative path inside the repository")
+            for kind in ("issues", "discussions"):
+                for link in v[kind]:
+                    if not isinstance(link, dict) or set(link) != {"title", "url"} \
+                            or not isinstance(link["title"], str) or not LINK.match(str(link["url"])):
+                        found.append(f"{v['id']}: each {kind[:-1]} needs a title and a GitHub {kind[:-1]} url")
     return found
 
 
