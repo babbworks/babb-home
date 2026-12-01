@@ -69,7 +69,7 @@ The frame is layered, and each fact is stated once, at the widest scope where it
 | Entry | Time, type, object, amounts | Every entry |
 | Notes | Anything not yet foreseen | Only when needed, then promoted |
 
-In the reference trial, a meter reading costs about 110 bytes in canonical form, 4 in run form, and under 1 in packed binary over a thousand readings. The Rust version 1 run form is much less developed: it reaches about 3.2 times smaller than canonical, against about 28 times in the trial, and packed binary is not yet built.
+In the reference trial, a meter reading costs about 110 bytes in canonical form, 4 in run form, and under 1 in packed binary over a thousand readings. The run form in the 24 November Rust build is much less developed: it reaches about 3.2 times smaller than canonical, against about 28 times in the trial, and packed binary is not yet built.
 
 ### Conservation
 {: data-version="v0a"}
@@ -102,14 +102,14 @@ $$
 
 Quantities in different units are never added. Comparing them needs a price table, which belongs to a view and is not a conversion within the record.
 
-Version 1 implements balances from explicit legs and implied use, Close by hash, span pairing and attribution with remainders. It verifies a Close by recomputing from the start of the log, not from a checkpoint.
+The 24 November Rust build implements balances from explicit legs and implied use, Close by hash, span pairing and attribution with remainders. It verifies a Close by recomputing from the start of the log, not from a checkpoint.
 
 ### Later entries revise earlier ones
 {: data-version="v0a"}
 
-Nothing written is changed. A later entry may refer to an earlier one, and the fold takes that reference into account, so a reading changes while the record does not. An AMEND names its target by address and gives a reason. In version 1, an AMEND that carries legs replaces its target's postings, and one without legs reverses them. An entry already superseded cannot be amended again; the latest version is amended instead. OPEN, COMMIT and ACK entries cannot be amended.
+Nothing written is changed. A later entry may refer to an earlier one, and the fold takes that reference into account, so a reading changes while the record does not. An AMEND names its target by address and gives a reason. In the 24 November Rust build, an AMEND that carries legs replaces its target's postings, and one without legs reverses them. An entry already superseded cannot be amended again; the latest version is amended instead. OPEN, COMMIT and ACK entries cannot be amended.
 
-A fold can therefore be bounded by a position. Writing $$L_{\le p}$$ for the entries up to address $$p$$, version 1 computes balances as
+A fold can therefore be bounded by a position. Writing $$L_{\le p}$$ for the entries up to address $$p$$, the 24 November Rust build computes balances as
 
 $$
 B_p(a, u) = \sum_{e \in L_{\le p},\ e\ \text{not superseded within}\ L_{\le p}} q_e(a, u)

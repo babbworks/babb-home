@@ -1,6 +1,6 @@
 ---
 ---
-The current line of inquiry asks whether the reader could start very small and learn its own vocabulary from the record, checking and approving each new definition before it takes effect. This section sets out that idea, what it would still have to take as given, and what has and has not been shown. It matters because it could change where the boundary lies between fixed rules and recorded ones. None of it is part of the version 1 implementation.
+The current line of inquiry asks whether the reader could start very small and learn its own vocabulary from the record, checking and approving each new definition before it takes effect. This section sets out that idea, what it would still have to take as given, and what has and has not been shown. It matters because it could change where the boundary lies between fixed rules and recorded ones. None of it is part of the 24 November Rust build.
 {: .plain}
 
 ### What is being sought

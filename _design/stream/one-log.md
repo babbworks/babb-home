@@ -64,10 +64,10 @@ A pack is a bundle of declarations stored by its hash, adopted with one BIND ent
 
 Packs stack from a standard pack to domain packs to an organisation's own. Where two packs define a code differently, adoption is refused until one explicitly supersedes the other. An upgrade is a new version, and earlier entries are still read under the old one.
 
-### What version 1 holds
-{: data-version="v0a"}
+### What the 24 November Rust build holds
+{: #what-version-1-holds data-version="v0a"}
 
-Version 1 has the log with append-only segments, receipts, the Register, pack adoption, seals and verification, built-in views in the Books, and a command line and browser engine around them. The full Register and index are held in memory, there is one writer per log directory, and Closes are verified by recomputing from the start.
+The 24 November Rust build has the log with append-only segments, receipts, the Register, pack adoption, seals and verification, built-in views in the Books, and a command line and browser engine around them. The full Register and index are held in memory, there is one writer per log directory, and Closes are verified by recomputing from the start.
 
 ### Software as declared data
 {: data-version="none" data-state="proposed"}

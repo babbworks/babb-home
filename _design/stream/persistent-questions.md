@@ -5,7 +5,7 @@ Some questions outlast any one proposed answer. This section collects the larger
 
 ### Recommendations that have a default
 
-The overview records each open decision with a recommended default, so an implementer can proceed. Several are visible in version 1.
+The overview records each open decision with a recommended default, so an implementer can proceed. Several are visible in the 24 November Rust build.
 
 | Question | Recommendation |
 | --- | --- |
