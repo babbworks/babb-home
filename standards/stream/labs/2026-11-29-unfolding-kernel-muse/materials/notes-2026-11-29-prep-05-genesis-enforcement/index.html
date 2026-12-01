@@ -1,0 +1,29 @@
+---
+layout: catalog-section
+title: "2026 11 29 prep 05 genesis enforcement — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>2026 11 29 prep 05 genesis enforcement</h1><p class="meta">From <code>2026-11-29-prep-05-genesis-enforcement.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/2026-11-29-prep-05-genesis-enforcement.md">view the source file</a></p><h2>05 — Genesis enforcement: genesis-first/only in the new reader</h2>
+<p><strong>Morgen&#x27;s decision:</strong> &quot;Yes of course reader when loading a new kernel enforces genesis.&quot;</p>
+<h3>The rule (exact)</h3>
+<p>For any log opened under the new kernel (seed-identified; the unfolding kernel, not v1):</p>
+<ul><li><strong>The first entry MUST be GENESIS.</strong> It is the atomic constructor <code>GENESIS(log_id, roots, clock, timezone, seed_hash, policy_hashes)</code> (note 12 §3.3). It is accepted only as the first entry under the seed&#x27;s bootstrap rule. &quot;Genesis is not permitted in Segment 0 and may occur only as the first entry of a working log.&quot; (note 12 §3.2)</li><li><strong>No second GENESIS is permitted.</strong> Any GENESIS after the first entry is rejected. A second genesis mid-file must not silently replace the root — that is one of the two v1 holes (kernel-model OVERVIEW Arc II).</li><li><strong>The first recorder must be one of the stated roots.</strong> The <code>rec</code> of the GENESIS entry must be in the <code>root</code> list it names.</li><li><strong>The seed hash in GENESIS must match the kernel the reader was loaded with.</strong> A log naming a different seed is not read under this kernel — it is refused with &quot;not this seed&quot;, the same way v1 refuses a wrong kernel (<code>open: not this one</code>, conformance case 05).</li><li><strong>Genesis lowers deterministically</strong> into <code>in</code>, <code>is</code>, <code>may</code> projections (file 04). The lowering is part of the fold, not a separate step.</li></ul>
+<h3>Rejection behaviour</h3>
+<table><thead><tr><th>Violation</th><th>Reader behaviour</th></tr></thead><tbody>
+<tr><td>First entry is not GENESIS</td><td><code>open</code> refuses: <code>open: first entry is not GENESIS</code>. The log is not opened, not folded, not partially read.</td></tr>
+<tr><td>Second GENESIS anywhere later</td><td>Refused at the position it appears: <code>verify: seg N: second GENESIS</code>. Earlier entries remain as read; the log is not trusted past that point.</td></tr>
+<tr><td>First recorder not in <code>root</code></td><td><code>open: GENESIS recorder is not a stated root</code>.</td></tr>
+<tr><td>Seed hash mismatch</td><td><code>open: not this seed</code>.</td></tr>
+<tr><td>GENESIS in Segment 0</td><td>Refused: Segment 0 is the bootstrap (boundary → kinds → rules → seal); GENESIS belongs to a working log, not to the seed.</td></tr>
+<tr><td>Missing root / empty roots</td><td>Refused at init time (<code>stream init</code> refuses to create a log with no root) and at open time. (v1&#x27;s <code>Log::init</code> panics on empty genesis roots — the new reader must refuse cleanly, not panic.)</td></tr>
+</tbody></table>
+<p><strong>Key point:</strong> rejection happens at <code>open</code>, not only at explicit <code>verify()</code>. The v1 gap was exactly this: <code>open()</code> does not verify seals and does not call <code>Entry::check()</code>, so a tampered log opens fine and only explicit <code>verify()</code> catches it. The new reader must not repeat that shape — <code>open</code> enforces genesis, canonical form, and kernel/seed identity; <code>verify</code> additionally recomputes every seal and chain. A log that fails <code>open</code> is not a log the reader will fold.</p>
+<h3>What stays v1 (unchanged)</h3>
+<p>v1 logs are <strong>not</strong> retroactively subjected to this rule. v1&#x27;s genesis is a convention (<code>OPEN kind=genesis</code>, first entry by convention, not enforced), and v1 logs already in existence were created under that convention. The new rule applies to logs opened under the <strong>new kernel</strong> (new seed hash). Whether v1 logs migrate, import, or stay parallel is Stage H — not decided here, not decided by this rule.</p>
+<h3>Conformance vectors (to be written in the Lab)</h3>
+<p>Positive: a well-formed GENESIS first, with named root and key, opens and folds. Negative (each must be refused with the named error):</p>
+<ul><li>first entry is an ACT, not GENESIS;</li><li>a second GENESIS at position 10;</li><li>GENESIS whose recorder is not in <code>root</code>;</li><li>GENESIS naming a different seed hash;</li><li>GENESIS in Segment 0;</li><li>empty <code>root</code> list;</li><li>a log whose first entry is GENESIS but whose seal chain is broken (seal failure is separate from genesis failure — both must be reported, and the genesis check must not mask the seal check).</li></ul>
+</div>

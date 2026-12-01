@@ -3,13 +3,25 @@
 
 Run it with `scripts/babb-home sync stream`. The Lab ids to publish are listed
 under "labs" in the stream entry of `_data/sources.json`; the generator reads
-each Lab folder in the Stream checkout and writes its page under
-`standards/stream/labs/<lab-id>/`, with the Lab's artifacts copied verbatim
-beside it, plus a catalogue (`_data/stream_labs.json`) the Labs tab reads.
+each Lab folder in the Stream checkout and writes, per Lab:
+
+- `standards/stream/labs/<lab-id>/index.html` — the landing page (the
+  front door: question, what was found, a path, exhibits, where the Lab
+  touches the standard, all materials). Built from `notes/landing.md`
+  when the Lab has one, else auto-oriented from its README and record.
+- `standards/stream/labs/<lab-id>/record/index.html` — the complete
+  record (the technical rundown), inside the site layout.
+- `standards/stream/labs/<lab-id>/materials/<slug>/` — one readable
+  page per note, evidence report and CSV table in the Lab, plus related
+  prior-exploration files listed under "related" in `_data/sources.json`.
+- `standards/stream/labs/<lab-id>/artifacts/` — the Lab's artifacts,
+  copied verbatim; HTML artifacts are embedded on the landing page.
+
+Plus a catalogue (`_data/stream_labs.json`) the Labs tab reads.
 
 This is the workspace-side Lab-page generator (stdlib only, deterministic,
-read-only w.r.t. the Lab folder, re-runnable: new materials land in the Lab,
-run the sync again, the page updates in place), vendored here as the
+read-only w.r.t. the Lab folder, re-runnable: new materials land in the
+Lab, run the sync again, the pages update in place), vendored here as the
 publishing home the Lab-page routine proposed. It never writes into the
 Stream checkout. Formal Labs stay distinct from the interactive labs in the
 visuals catalogue: those are prototypes, these are Lab records.
@@ -27,7 +39,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sources  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 REQUIRED_LAB_JSON = ("id", "title", "question", "author", "created", "kind", "base")
 
 
@@ -299,7 +311,23 @@ SECTION_ORDER = ("header", "question", "readme", "files", "artifacts",
                  "evidence", "notes", "engages", "decisions", "data")
 
 
-def build_page(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None) -> str:
+def status_banner(status: dict) -> str:
+    """The status banner, shared by the record and landing pages."""
+    status_cls = "status-" + re.sub(r"[^a-z]", "", status["status"].lower())
+    return (
+        "<div class=\"banner\" role=\"status\">"
+        f"<p>Status: <span class=\"{status_cls}\">{html.escape(status['status'])}</span>"
+        f" · by {html.escape(status['by'])} · {html.escape(status['date'])}</p>"
+        + (f"<p>{html.escape(status['learned'])}</p>" if status["learned"] else "")
+        + "</div>")
+
+
+def record_parts(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None) -> list:
+    """Body parts of the record page, without the document wrapper.
+
+    `build_page` wraps these in a standalone document; the babb-home
+    builder wraps them in the site layout instead (fragment mode).
+    """
     lab = load_lab(lab_dir)
     lab_id = lab["id"]
     status = load_status(lab_dir, lab_id)
@@ -318,22 +346,12 @@ def build_page(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None)
         return f"<h2>{html.escape(title)}</h2>\n{body}"
 
     parts = []
-    parts.append("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-                 "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-                 f"<title>{html.escape(lab['title'])} — Lab {html.escape(lab_id)}</title>\n"
-                 f"<style>{CSS}</style>\n</head>\n<body>")
     parts.append(f"<h1>{html.escape(lab['title'])}</h1>")
     parts.append(f"<p class=\"meta\">Lab <code>{html.escape(lab_id)}</code> · "
                  f"{html.escape(lab['created'])} · author "
                  f"{html.escape(lab['author'])} · kind "
                  f"{html.escape(lab['kind'])}</p>")
-    status_cls = "status-" + re.sub(r"[^a-z]", "", status["status"].lower())
-    parts.append(
-        "<div class=\"banner\" role=\"status\">"
-        f"<p>Status: <span class=\"{status_cls}\">{html.escape(status['status'])}</span>"
-        f" · by {html.escape(status['by'])} · {html.escape(status['date'])}</p>"
-        + (f"<p>{html.escape(status['learned'])}</p>" if status["learned"] else "")
-        + "</div>")
+    parts.append(status_banner(status))
 
     # question
     parts.append(section("Question", f"<p>{html.escape(lab['question'])}</p>"))
@@ -492,14 +510,290 @@ def build_page(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None)
         + (" (from " + html.escape(str(lab["base"].get("from"))) + ")"
            if lab["base"].get("from") else " (base chosen directly)")
         + ". Status is the latest row in status.csv at generation time.</p></footer>")
-    parts.append("</body>\n</html>\n")
-    html_out = "".join(parts)
+    return parts
+
+
+def _scroll_tables(html_out: str) -> str:
     # Every table scrolls in place instead of widening the page (audit
     # 2026-12-01: mobile 390px overflow from wide tables).
     html_out = html_out.replace("<table>", "<div class=\"tscroll\"><table>")
     html_out = html_out.replace("</table>", "</table></div>")
     return html_out
 
+
+def build_page(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None) -> str:
+    """Standalone record page (the stream-repo form)."""
+    lab = load_lab(lab_dir)
+    doc = ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+           f"<title>{html.escape(lab['title'])} — Lab {html.escape(lab['id'])}</title>\n"
+           f"<style>{CSS}</style>\n</head>\n<body>")
+    return _scroll_tables(doc + "".join(record_parts(lab_dir, out_dir, artifacts_base))
+                          + "</body>\n</html>\n")
+
+
+def record_body(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None) -> str:
+    """Record-page body for the site layout (fragment mode, v1.2.0)."""
+    return _scroll_tables("".join(record_parts(lab_dir, out_dir, artifacts_base)))
+
+
+
+# ---------------------------------------------------------------- landing (v1.2.0)
+
+def split_h2_sections(md: str) -> list:
+    """Split markdown into (heading, body) by `## ` headings.
+
+    Text before the first `## ` heading is returned under heading None.
+    """
+    sections = []
+    current_title = None
+    current_lines = []
+    for line in md.splitlines():
+        m = re.match(r"^##\s+(.*)$", line)
+        if m:
+            sections.append((current_title, "\n".join(current_lines).strip()))
+            current_title = m.group(1).strip()
+            current_lines = []
+        else:
+            current_lines.append(line)
+    sections.append((current_title, "\n".join(current_lines).strip()))
+    return [(title, body) for title, body in sections if title is not None or body]
+
+
+def linkify_elements(html_text: str, elements: dict, design_url: str) -> str:
+    """Turn backticked element/section ids into links to the Design page.
+
+    `elements` maps element id -> section id. A code span naming an
+    element links to the element's anchor; one naming a section links to
+    the section's anchor. Anything else is left alone.
+    """
+    sections = set(elements.values())
+
+    def repl(m):
+        token = m.group(1)
+        if token in elements or token in sections:
+            href = f"{design_url}#{token}"
+            return f'<a href="{html.escape(href)}"><code>{html.escape(token)}</code></a>'
+        return m.group(0)
+    return re.sub(r"<code>([^<]+)</code>", repl, html_text)
+
+
+def _section(title: str, body: str) -> str:
+    return f"<h2>{html.escape(title)}</h2>\n{body}"
+
+
+def load_elements(checkout: Path) -> dict:
+    """Element id -> section id, from the stream register (may be empty)."""
+    path = Path(checkout) / "design" / "register" / "elements.csv"
+    if not path.is_file():
+        return {}
+    try:
+        rows = list(csv.DictReader(read_text(path).splitlines()))
+    except csv.Error:
+        return {}
+    return {r["id"]: r["section"] for r in rows if r.get("id") and r.get("section")}
+
+
+def material_pages(lab_dir: Path) -> list:
+    """Renderable materials: (source path, page slug, title).
+
+    Notes .md (except the landing and footprint notes, which the landing
+    page consumes, and the decisions note, which the record page shows)
+    plus evidence .md reports and .csv tables. Code, logs, transcripts
+    and xlsx stay linked from the record page, not rendered.
+    """
+    out = []
+    notes_dir = lab_dir / "notes"
+    if notes_dir.is_dir():
+        for nf in sorted(notes_dir.glob("*.md")):
+            if nf.name in ("landing.md", "standard-footprint.md"):
+                continue
+            if "decisions-from-chat" in nf.name:
+                continue
+            out.append((nf, "notes-" + nf.stem, nf.stem.replace("-", " ").replace("_", " ")))
+    ev_dir = lab_dir / "evidence"
+    if ev_dir.is_dir():
+        for md in sorted(ev_dir.rglob("*.md")):
+            if md.name in ("README.md",):
+                continue
+            out.append((md, "evidence-" + md.stem, md.stem.replace("-", " ").replace("_", " ")))
+        for csvf in sorted(ev_dir.rglob("*.csv")):
+            out.append((csvf, "evidence-" + csvf.stem, csvf.stem.replace("-", " ").replace("_", " ")))
+    data_dir = lab_dir / "data"
+    if data_dir.is_dir():
+        for csvf in sorted(data_dir.glob("*.csv")):
+            out.append((csvf, "data-" + csvf.stem, csvf.stem.replace("-", " ").replace("_", " ")))
+    return out
+
+
+def render_material_page(source: Path, title: str, back_url: str, source_url: str) -> str:
+    """Body HTML for one rendered material (a .md note/report or a .csv table)."""
+    if source.suffix == ".csv":
+        try:
+            rows = list(csv.reader(read_text(source).splitlines()))
+        except csv.Error as e:
+            raise LabPageError(f"cannot read CSV {source}: {e}")
+        if rows:
+            head = "".join(f"<th>{html.escape(c)}</th>" for c in rows[0])
+            body = "".join(
+                "<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>"
+                for r in rows[1:])
+            table = f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+        else:
+            table = "<p><em>Empty table.</em></p>"
+        content = f"<p class=\"meta\">{len(rows) - 1 if rows else 0} rows.</p>" + table
+    else:
+        content = md_to_html(read_text(source))
+    return (
+        f"<p><a href=\"{html.escape(back_url)}\">← Back to the Lab</a></p>"
+        f"<h1>{html.escape(title)}</h1>"
+        f"<p class=\"meta\">From <code>{html.escape(source.name)}</code> · "
+        f"<a href=\"{html.escape(source_url)}\">view the source file</a></p>"
+        + content)
+
+
+def build_landing(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None,
+                  elements: dict = None, design_url: str = "/standards/stream/design/",
+                  repo_url: str = "https://github.com/babbworks/stream",
+                  record_url: str = "record/", materials: list = None,
+                  related: list = None) -> str:
+    """Landing-page body for the site layout (fragment mode, v1.2.0).
+
+    `materials` is a list of (slug, title) for the rendered material
+    pages; `related` is a list of (title, url) for prior-exploration
+    files outside the Lab. Both are supplied by the builder.
+    """
+    lab = load_lab(lab_dir)
+    lab_id = lab["id"]
+    status = load_status(lab_dir, lab_id)
+    elements = elements or {}
+    materials = materials or []
+    related = related or []
+    import os
+    def artifact_href(path):
+        if artifacts_base is not None:
+            target = artifacts_base.resolve() / path
+        else:
+            target = lab_dir.resolve() / "artifacts" / path
+        base = out_dir.resolve() if out_dir is not None else Path("generated-lab-pages").resolve()
+        return os.path.relpath(target, base)
+
+    parts = []
+    parts.append("<p><a href=\"/standards/stream/labs/\">← All labs</a></p>")
+    parts.append("<p class=\"meta\">Formal lab record</p>")
+    parts.append(f"<h1>{html.escape(lab['title'])}</h1>")
+    parts.append(f"<p class=\"lab-question\">{html.escape(lab['question'])}</p>")
+    parts.append(f"<p class=\"meta\">Lab <code>{html.escape(lab_id)}</code> · "
+                 f"{html.escape(lab['created'])} · author "
+                 f"{html.escape(lab['author'])} · kind "
+                 f"{html.escape(lab['kind'])} · base "
+                 f"<a href=\"{repo_url}/commit/{lab['base']['commit']}\">"
+                 f"<code>{html.escape(lab['base']['commit'][:12])}</code></a></p>")
+    parts.append(status_banner(status))
+
+    landing_md = lab_dir / "notes" / "landing.md"
+    auto = not landing_md.is_file()
+    if auto:
+        parts.append("<p class=\"meta\">Auto-orientation: this Lab has no "
+                     "landing note yet, so this page is built from its README "
+                     "and record. Add <code>notes/landing.md</code> to the Lab "
+                     "to replace it with the Lab's own words.</p>")
+    sections = {}
+    if not auto:
+        for title, body in split_h2_sections(read_text(landing_md)):
+            sections[title] = body
+    # Start here
+    if "Start here" in sections:
+        parts.append(_section("Start here",
+                              linkify_elements(md_to_html(sections["Start here"]), elements, design_url)))
+    else:
+        readme = lab_dir / "README.md"
+        intro = ""
+        if readme.is_file():
+            text = read_text(readme)
+            paras = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
+            intro = "\n\n".join(paras[:2])
+        parts.append(_section("Start here",
+                              linkify_elements(md_to_html(intro), elements, design_url) if intro
+                              else "<p><em>No readable account yet.</em></p>"))
+    # What we found
+    if "What we found" in sections:
+        parts.append(_section("What we found",
+                              linkify_elements(md_to_html(sections["What we found"]), elements, design_url)))
+    elif status["learned"]:
+        parts.append(_section("What we found", f"<p>{html.escape(status['learned'])}</p>"))
+    # A path through the Lab
+    if "A path through the Lab" in sections:
+        parts.append(_section("A path through the Lab",
+                              linkify_elements(md_to_html(sections["A path through the Lab"]), elements, design_url)))
+    # Exhibits: HTML artifacts embedded, the rest linked
+    art_dir = lab_dir / "artifacts"
+    html_arts = []
+    other_arts = []
+    if art_dir.is_dir():
+        for path, size, h in inventory(art_dir):
+            (html_arts if path.endswith(".html") else other_arts).append((path, size, h))
+    if html_arts or other_arts:
+        blocks = []
+        for path, size, h in html_arts:
+            href = artifact_href(path)
+            blocks.append(
+                f"<figure class=\"lab-exhibit\"><figcaption><strong>{html.escape(path)}</strong> "
+                f"· {size:,} bytes · <a href=\"{html.escape(href)}\">Open full page ↗</a>"
+                f"</figcaption><iframe src=\"{html.escape(href)}\" loading=\"lazy\" "
+                f"sandbox=\"allow-scripts allow-same-origin\" title=\"{html.escape(path)}\">"
+                f"</iframe></figure>")
+        for path, size, h in other_arts:
+            href = artifact_href(path)
+            blocks.append(
+                f"<p><a href=\"{html.escape(href)}\">"
+                f"<code>{html.escape(path)}</code></a> · {size:,} bytes</p>")
+        parts.append(_section("Exhibits — open these first", "\n".join(blocks)))
+    # Where this touches the standard
+    footprint_md = lab_dir / "notes" / "standard-footprint.md"
+    if footprint_md.is_file():
+        parts.append(_section("Where this touches the standard",
+                              linkify_elements(md_to_html(read_text(footprint_md)), elements, design_url)))
+    else:
+        engages = lab.get("engages") or []
+        if engages:
+            rows = "".join(
+                f"<tr><td><code>{html.escape(str(e.get('ref', '')))}</code></td>"
+                f"<td>{html.escape(str(e.get('how', '')))}</td></tr>"
+                for e in engages)
+            parts.append(_section("Where this touches the standard",
+                                  "<table><thead><tr><th>Reference</th><th>How</th></tr></thead><tbody>"
+                                  + rows + "</tbody></table>"
+                                  + "<p class=\"meta\">From the Lab's recorded engages. "
+                                    "Add <code>notes/standard-footprint.md</code> to state "
+                                    "the exact elements.</p>"))
+    # Materials
+    if materials or related:
+        items = []
+        for slug, title in materials:
+            items.append(f"<li><a href=\"materials/{slug}/\">{html.escape(title)}</a></li>")
+        for title, url in related:
+            items.append(f"<li><a href=\"{html.escape(url)}\">"
+                         f"{html.escape(title)}</a> <span class=\"meta\">(from this "
+                         f"exploration, before it became a Lab)</span></li>")
+        parts.append(_section("All materials", "<ul>" + "".join(items) + "</ul>"
+                              + "<p class=\"meta\">Notes and evidence reports are rendered "
+                                "as readable pages; tables are rendered from their CSVs; "
+                                "data files and code stay linked from the record page.</p>"))
+    # Go deeper
+    parts.append(_section(
+        "Go deeper",
+        f"<ul><li><a href=\"{html.escape(record_url)}\">The complete record</a> — "
+        f"files changed, evidence runs, notes, engages, decisions, data.</li>"
+        f"<li><a href=\"{repo_url}/tree/main/labs/{html.escape(lab_id)}/\">"
+        f"The Lab folder on GitHub</a>.</li>"
+        f"<li><a href=\"{repo_url}/commit/{lab['base']['commit']}\">"
+        f"Base commit <code>{html.escape(lab['base']['commit'][:12])}</code></a>.</li></ul>"))
+    parts.append(
+        "<footer><p class=\"meta\">Generated by generate_lab_page.py v" + VERSION
+        + " from the Lab folder alone. The landing page is the front door; "
+        "the complete record is the second page.</p></footer>")
+    return _scroll_tables("".join(parts))
 
 def build_index(pages: list, out_dir: Path) -> str:
     rows = "".join(
@@ -587,6 +881,20 @@ if __name__ == "__main__":
 
 # ------------------------------------------------------------------- builder
 
+FRONT_MATTER = """---
+layout: catalog-section
+title: {title}
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+"""
+
+
+def _jekyll_page(title: str, body: str) -> str:
+    return FRONT_MATTER.format(title=json.dumps(title, ensure_ascii=False)) + body
+
+
 def _emit(path, data, written, root):
     """Write `data` at `path`, recording the path relative to `root`."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -594,9 +902,16 @@ def _emit(path, data, written, root):
     written.append(path.relative_to(root))
 
 
+def _slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "material"
+
+
 def build_labs(stream, root, source_entry):
     """(written paths, catalogue rows) for every Lab listed in the config."""
     stream, root = Path(stream).resolve(), Path(root)
+    repo_url = "https://github.com/" + source_entry["repository"]
+    design_url = "/standards/stream/design/"
+    elements = load_elements(stream)
     written, rows = [], []
     for lab_id in source_entry.get("labs", []):
         try:
@@ -609,8 +924,51 @@ def build_labs(stream, root, source_entry):
             raise sources.Refused(f"lab {lab_id}: folder holds {lab['id']}")
         out_dir = root / "standards" / "stream" / "labs" / lab_id
         artifacts_dir = out_dir / "artifacts"
+        # Materials: Lab notes/reports/tables, then related files.
+        materials = []
+        for source, slug, title in material_pages(lab_dir):
+            page = render_material_page(
+                source, title, back_url="../..",
+                source_url=f"{repo_url}/blob/main/labs/{lab_id}/{source.relative_to(lab_dir)}")
+            _emit(out_dir / "materials" / slug / "index.html",
+                  _jekyll_page(f"{title} — Lab {lab_id}",
+                               '<div class="lab-material">\n' + page + "\n</div>"),
+                  written, root)
+            materials.append((slug, title))
+        for rel in source_entry.get("related", {}).get(lab_id, []):
+            rel_path = rel["path"]
+            rel_source = sources.source_file(stream, rel_path)
+            slug = "related-" + _slugify(Path(rel_path).stem)
+            if rel_path.endswith(".md"):
+                page = render_material_page(
+                    rel_source, rel["title"], back_url="../..",
+                    source_url=f"{repo_url}/blob/main/{rel_path}")
+                _emit(out_dir / "materials" / slug / "index.html",
+                      _jekyll_page(f"{rel['title']} — Lab {lab_id}",
+                                   '<div class="lab-material">\n' + page + "\n</div>"),
+                      written, root)
+                materials.append((slug, rel["title"]))
+        related_links = []
+        for rel in source_entry.get("related", {}).get(lab_id, []):
+            if rel["path"].endswith(".md"):
+                continue
+            url = rel.get("site_url") or f"{repo_url}/blob/main/{rel['path']}"
+            related_links.append((rel["title"], url))
+        # Landing page (front door) and record page (second page).
+        landing = build_landing(
+            lab_dir, out_dir, artifacts_dir, elements=elements,
+            design_url=design_url, repo_url=repo_url, record_url="record/",
+            materials=materials, related=related_links)
         _emit(out_dir / "index.html",
-              build_page(lab_dir, out_dir, artifacts_dir), written, root)
+              _jekyll_page(f"{lab['title']} — Lab {lab_id}",
+                           '<div class="lab-landing">\n' + landing + "\n</div>"),
+              written, root)
+        record = record_body(lab_dir, out_dir / "record", artifacts_dir)
+        record = (f"<p><a href=\"../\">← Back to the Lab landing page</a></p>\n" + record)
+        record = '<div class="lab-record">\n' + record + "\n</div>"
+        _emit(out_dir / "record" / "index.html",
+              _jekyll_page(f"{lab['title']} — Lab record {lab_id}", record), written, root)
+        # Artifacts, copied verbatim.
         artifacts = lab_dir / "artifacts"
         if artifacts.is_dir():
             for artifact in sorted(artifacts.iterdir()):

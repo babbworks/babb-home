@@ -1,0 +1,65 @@
+---
+layout: catalog-section
+title: "type bits vs views — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>type bits vs views</h1><p class="meta">From <code>type-bits-vs-views.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/type-bits-vs-views.md">view the source file</a></p><h2>Type bits vs views: what the six stored bits can and cannot carry</h2>
+<p><strong>Status:</strong> DRAFT — UNDECIDED. A design note for Lab <code>2026-11-29-unfolding-kernel-muse</code>, written 2026-11-29 from Claude&#x27;s review of the work plan and the three design docs. Nothing here is decided. It records a fork that D-03 must resolve, and the open question that picks between the two branches.</p>
+<p><strong>Owner decision, 2026-11-29 13:43 EST:</strong> Morgen decided to keep both readings (operand relation / architecture B, and verb class / architecture A) until the corpus is re-read. Neither branch is adopted; the re-read is the next evidence.</p>
+<h3>The question</h3>
+<p>The unfolding kernel proposes six stored bits per fact — relation 2, direction 1, modality 1, phase 2 — with the three context bits (frame/world, sign/substance, self/other) <strong>derived</strong> from the kind, the roles, and the log frame by <code>derive_context(...)</code>. Can six stored bits recover the full 128-position context?</p>
+<h3>The information-content argument</h3>
+<p>The six stored bits are R(2) + D(1) + M(1) + phase(2). They leave 16 type cells. The corpus and the naming map together name <strong>86 positions</strong> (51 ZAKO verbs at positions + 35 proposed names). Telling 86 things apart needs ⌈log₂ 86⌉ = <strong>7 bits</strong> of type (2⁶ = 64 &lt; 86 ≤ 128 = 2⁷). The 3 missing bits cannot be free: they have to come from somewhere else in the record — the payload (roles plus the Register) — or they have to be stored.</p>
+<p>This is not a testing failure. It is a counting failure, and the tests are the witness to it.</p>
+<h3>The evidence (all computed by the harness, not asserted)</h3>
+<ul><li><strong>L1 — the pigeonhole witness.</strong> Two stored-6 groups carry mixed context:</li></ul>
+<p><code>(is,0,0,instant)</code> → <code>{000 CREATE, 101 NOTE}</code> and <code>(to,1,0,instant)</code> → <code>{001 ACK, 111 PAY}</code>. Identical stored bits, different context. Stored bits alone cannot determine context. (<code>derive_context</code> v2 report, §3.)</p>
+<ul><li><strong>L2 — the same actor, different O.</strong> Actor <code>agent:claude-07</code> is O=0</li></ul>
+<p>(self) for ACT and O=1 (other) for QUERY. No owner-boundary rule over the actor can get both right.</p>
+<ul><li><strong>L3 — the same object, different F.</strong> Object <code>task-83</code> is F=0 (frame) for</li></ul>
+<p>AMEND and F=1 (world) for ACT, QUERY, NOTE, ESTIMATE. No frame-anchor rule over the object can get both right.</p>
+<ul><li><strong>L4 — FSO is constant per verb, 13/13 verbs.</strong> The verb is the only input</li></ul>
+<p>that varies exactly as FSO varies.</p>
+<ul><li><strong>L5/L6 — the verb-proxy artefact.</strong> Kind-field presence implies F=0 and</li></ul>
+<p>S=0 in this corpus (42/42), because kind-carrying facts are all definitional/log verbs. The kind table has no demonstrated ability to say &quot;world&quot; or &quot;substance&quot;.</p>
+<p>And the sharpest instance: QUERY&#x27;s <code>other</code> is the intended respondent, who is <strong>not named in any role</strong> of the fact. The corpus does not carry the principal whose membership would decide O.</p>
+<p>The consequence of L2/L3 together: in the corpus as it stands, F/S/O behave as <strong>verb-class labels</strong>, while the naming map says they are **relations between the operands**. The data and the names disagree. Any architecture has to pick a side; pretending both is what produced the 6/75 score.</p>
+<h3>The two architectures</h3>
+<table><thead><tr><th></th><th>A: F/S/O are type bits</th><th>B: F/S/O are views</th></tr></thead><tbody>
+<tr><td>Stored type</td><td>Full 7-bit coordinate c + 2 phase bits (E2)</td><td>4-bit cell (R, D, M) + 2 phase bits: honestly 6 bits</td></tr>
+<tr><td>F/S/O</td><td>Stored, constant per verb</td><td>Computed at read time from roles: subject = recorder → self; object anchors the frame → frame; kind has a conserved unit → substance</td></tr>
+<tr><td>&quot;128 positions&quot;</td><td>128 types</td><td>16 types × 8 contextual readings</td></tr>
+<tr><td>Consequence</td><td>The 6-bit claim is dropped</td><td>The 6-bit claim becomes true, but the corpus verbs have to be re-read under the operand meanings, and some ZAKO verbs will split or merge</td></tr>
+</tbody></table>
+<ul><li><strong>A</strong> matches the data as it is. It is E2 as the stored form: the full</li></ul>
+<p>coordinate, no derivation needed, no ambiguity possible. What it gives up is the compactness claim — 7 bits + 2 phase bits = 9 bits on the wire (or a packed form), and the &quot;six stored bits&quot; sentence in the design docs is withdrawn.</p>
+<ul><li><strong>B</strong> is the mathematically elegant one. It keeps the 6-bit claim and makes</li></ul>
+<p><code>derive_context</code> a well-posed function of roles rather than of the type field. What it costs is a re-reading of the corpus: the verbs as currently coded do not behave the operand way (v2 scored 6/75 for exactly this reason), so entries must be re-read — and where the operand reading distinguishes two cases the corpus currently codes as one verb, the verb splits; where it merges two cases, the verb merges. B also needs corpus entries that name the respondent for QUERY-like facts, since no role currently carries that principal.</p>
+<h3>What discriminates them</h3>
+<p>The discriminating facts are the ones v2 already found:</p>
+<ul><li><strong>A verb whose O bit changes with the operand, not the verb.</strong> Under A,</li></ul>
+<p>O is constant per verb (L4 holds by construction); under B, the same verb with a different subject/object can flip O. The corpus has no such entry today — every verb in it is single-valued in FSO. Finding or constructing one is the test.</p>
+<ul><li><strong>A fact whose respondent is named.</strong> Under B, QUERY&#x27;s <code>other</code> must be</li></ul>
+<p>decidable from the roles; today the respondent is unnamed, so B cannot even be run on the existing QUERY entries without new data.</p>
+<ul><li><strong>A split/merge candidate.</strong> Under B, two ZAKO verbs that differ only in</li></ul>
+<p>a context bit and share all operand relations should merge; one verb whose operand relations differ across entries should split. The workbook (Stage A) is where those candidates are listed, one family at a time.</p>
+<p>Until at least (1) exists, B is an elegant hypothesis about a corpus that does not yet behave that way, and A is the description of the corpus that exists.</p>
+<h3>The open question (for Morgen)</h3>
+<p>The naming map says O is an operand relation. The corpus behaves as if O is a verb class. <strong>Which is the intended meaning?</strong></p>
+<p>That one answer picks between A and B — and with it most of D-03 (the stored form) and Q9 (the three type encodings). It is not a question the Lab can answer from the data, because the data is the thing in dispute.</p>
+<h3>A third way of seeing the fork: construction order — PROPOSED, NOT DECIDED</h3>
+<p>Morgen, 2026-11-29 ~13:44 EST: something simple is being missed. If the seed is the minimal needed to make the first mark and logs and build out according to established math, then we know what the resulting tables will be and their addresses (codings) — so it is just a procedural question of applying the verb table after the fact, since we know which sequence of established addresses belongs to which verb.</p>
+<p>Under this reading the fork is not A (&quot;F/S/O are type bits, stored&quot;) versus B (&quot;F/S/O are views, computed at read time&quot;). It is a third position: **the mapping is known because the construction is deterministic**. The seed&#x27;s construction — mark → cross → call → combine → … — produces the tables and their addresses by a fixed procedure, so the address→verb mapping is known by construction, and the verb table is applied after the fact rather than looked up per record.</p>
+<p>The caveat, stated precisely: this reframes Stage C rather than passing it as specified. The address is a function of <strong>construction history</strong>, not of the 6 stored bits alone — so it works only if the reader replays the same construction deterministically, and only for entries produced by the canonical construction. An entry that arrives from outside that construction (a foreign log, a hand-written entry, a migrated v1 entry) carries no construction history, and the mapping does not hold for it. And the verb table itself must still be part of the trusted, versioned seed package — agreed, not stored per record. The lookup is relocated, not eliminated; whether that rescues the 6-bit claim or just moves it is what the construction-order test must settle (see <code>~/workspace/stream-unfolding-work/construction-order-test.md</code>).</p>
+<p>Status: PROPOSED. D-03 remains undecided, and the 13:43 EST decision to keep both readings until the corpus is re-read stands. The corpus re-read — in particular the discriminating cases in the test doc — is the evidence that would discriminate this reading from A and B.</p>
+<h3>What is untested</h3>
+<ul><li>Architecture B&#x27;s read-time computation has never been run: no</li></ul>
+<p><code>derive_context</code> variant computes F/S/O from roles, and v2&#x27;s 6/75 is a score for the type-field derivation, not for B.</p>
+<ul><li>Architecture A&#x27;s cost is known only in the abstract: storing the full</li></ul>
+<p>coordinate is 9 bits per fact; no wire form, no migration story, and no measurement against the 5 MB Lab limit or the bitpack header exists yet.</p>
+<ul><li>The 42 open slots are untouched by this fork: under A they are 42 unfilled</li></ul>
+<p>types; under B they are 42 unfilled type×reading combinations. Either way, no slot is filled until its behaviour is demonstrated (note 19 §7).</p>
+</div>

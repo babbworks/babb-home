@@ -1,0 +1,51 @@
+---
+layout: catalog-section
+title: "2026 11 29 prep 04 trusted root cli — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>2026 11 29 prep 04 trusted root cli</h1><p class="meta">From <code>2026-11-29-prep-04-trusted-root-cli.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/2026-11-29-prep-04-trusted-root-cli.md">view the source file</a></p><h2>04 — Trusted root: a simple command-line solution</h2>
+<p><strong>Morgen&#x27;s direction:</strong> &quot;For trusted root let&#x27;s devise a simple solution like giving a name or supplying a key using normal dev practices from command line, help me out here.&quot;</p>
+<h3>The principle (from the sources, not invented)</h3>
+<ul><li>&quot;Root trust is a declared convention at the seed boundary, not a theorem of the distinction algebra.&quot; (note 12 §3.3)</li><li>&quot;A root&#x27;s assertion that it is root authenticates itself — False without an external trust/signature premise.&quot; (seed-boundary process log)</li><li>&quot;The root is passed to the toy reader out of band. This is deliberate: it tests the honest boundary around authority rather than letting genesis invent its own trust.&quot; (toy-reader probe)</li><li>C0 is &quot;an admitted starting authority. It is not derived from a later principal predicate.&quot; (note 16b §3)</li></ul>
+<p>So: the root is <strong>supplied out of band, named in genesis, and never derived</strong>. The CLI just makes that supply explicit and checkable.</p>
+<h3>The CLI shape (draft — for the Lab, not for v1)</h3>
+<pre><code># A named root — the simplest form, for a personal or demo log.
+# The name is an actor address, exactly as v1 already uses: actor:root.
+stream init my-log --root-name actor:root
+
+# A keyed root — the serious form. The operator supplies an ed25519 public key.
+# The private key never leaves the operator&#x27;s machine; only the public key is recorded.
+stream init my-log --root-key ./root.pub
+
+# Both: a human-readable name bound to a key.
+stream init my-log --root-name actor:morgen --root-key ./morgen.pub
+
+# A threshold root set (for later; the GENESIS constructor already allows
+# &quot;stated single-root or threshold policy&quot; — note 12 §3.3).
+stream init my-log --root-name actor:morgen --root-key ./morgen.pub \
+                   --root-name actor:deb --root-key ./deb.pub \
+                   --root-threshold 1
+
+# Verifying a log against the root it was created with:
+stream verify my-log --root-key ./morgen.pub
+# or, if the log&#x27;s genesis names a key, the reader checks the genesis
+# signature against the supplied public key and refuses on mismatch.</code></pre>
+<p><strong>Normal dev practices used, deliberately:</strong> a public-key file on disk (like <code>~/.ssh/id_ed25519.pub</code>); a <code>--root-key</code> flag (like <code>--identity</code> / <code>-i</code>); a human name as an address (like a git author); nothing new invented. Key generation is the operator&#x27;s job, with their own tooling:</p>
+<pre><code># Generate a root keypair (operator&#x27;s machine, once):
+ssh-keygen -t ed25519 -f ./root -C &quot;stream root for my-log&quot;
+# ./root.pub is supplied to `stream init`; ./root stays private, never in the log.</code></pre>
+<p><strong>What the reader does with it:</strong></p>
+<ul><li>At <code>init</code>, the root name(s) and/or public key(s) are written into the GENESIS entry (see below) and into the log&#x27;s preamble record. The private key is never recorded, never hashed into the log, never transmitted.</li><li>At <code>open</code>, the reader reads the root from genesis (not from a later entry, not from a config file it found lying around). If a <code>--root-key</code> is supplied at open/verify time, the reader checks it matches the genesis record and refuses on mismatch.</li><li>If no key was supplied at init (name only), the log is explicitly a <strong>named-trust log</strong>: the trust is the name, and the record says so. That is honest, and it is the right default for a personal log — but it must be labelled as such, not mistaken for cryptographic trust.</li></ul>
+<h3>The genesis entry it produces</h3>
+<p>GENESIS as an atomic constructor (note 12 §3.3): <code>GENESIS(log_id, roots, clock, timezone, seed_hash, policy_hashes)</code>, accepted only as the first entry. In v1&#x27;s canonical JSON spelling, extended with the root record:</p>
+<pre><code>{&quot;clock&quot;:&quot;ntp&quot;,&quot;kind&quot;:&quot;genesis&quot;,&quot;log&quot;:&quot;c1&quot;,&quot;rec&quot;:&quot;actor:morgen&quot;,&quot;root&quot;:[&quot;actor:morgen&quot;],&quot;root_key&quot;:[&quot;ed25519:SHA256:…&quot;],&quot;seed&quot;:&quot;sha256:&lt;seed hash&gt;&quot;,&quot;tz&quot;:&quot;UTC&quot;}</code></pre>
+<ul><li><code>root</code>: the named root actor(s), as in v1 (<code>&quot;root&quot;:[&quot;actor:root&quot;]</code>).</li><li><code>root_key</code>: the ed25519 public key(s), in <code>ed25519:SHA256:&lt;base64&gt;</code> form (the same form <code>ssh-keygen -l</code> prints). Optional — absent for a named-trust log.</li><li><code>seed</code>: the seed hash (the seed text + test vectors, both hashed — OVERVIEW Arc IV). The kernel identity is the seed&#x27;s hash for the new kernel.</li><li><code>clock</code> / <code>tz</code>: clock provenance and timezone, as in v1.</li></ul>
+<p>Lowering (note 12 §3.3): GENESIS lowers deterministically into ordinary <code>in</code>, <code>is</code>, <code>may</code> projections — the root becomes an <code>is</code> fact (this principal exists), a <code>may</code> fact (this principal may administer this log), and an <code>in</code> fact (this log is inside the root&#x27;s boundary). The lowering is recorded, not invented at read time.</p>
+<h3>What the reader enforces (with file 05)</h3>
+<ul><li>First entry must be GENESIS (genesis-first/only — see file 05).</li><li>The first recorder must be one of the stated roots.</li><li>No later GENESIS may replace them.</li><li>A proposed authority cannot approve itself; a grant created by an action cannot satisfy that action&#x27;s own check; activation is evaluated under prefix-effective knowledge.</li><li>A log whose genesis names a key, opened without that key, is readable but <strong>unverified as to root</strong> — the reader says so, rather than silently trusting it.</li></ul>
+<h3>What this does NOT do</h3>
+<ul><li>It does not derive trust from distinctions. It declares it, records it, and checks later entries against it.</li><li>It does not invent a PKI, a certificate authority, or a key-rotation protocol. Rotation is a later decision (note 17 #11, definition migration) — for now, a root is fixed at genesis, and changing it means a new log (or an explicit, owner-approved migration, recorded as such).</li><li>It does not put the private key anywhere near the log, the repo, or Syncthing. (Standing rule: no secrets in Syncthing.)</li></ul>
+</div>

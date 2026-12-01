@@ -1,0 +1,442 @@
+---
+layout: catalog-section
+title: "verb batch 12 63 — Lab 2026-11-30-primitives-verbs-lineage-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>verb batch 12 63</h1><p class="meta">From <code>verb-batch-12-63.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-30-primitives-verbs-lineage-muse/notes/verb-batch-12-63.md">view the source file</a></p><h2>The verb question, afresh — batch of 52: positions 12–63</h2>
+<p><strong>Status:</strong> Working document, 2026-11-29. Nothing here is decided. Claims are marked <strong>stipulated</strong> (a convention we chose), <strong>derived</strong> (forced by what came before), <strong>strong</strong> (well-supported but not forced), <strong>promising</strong> (newest, least tested), or <strong>interpretive</strong> (a naming choice, not a derivation). Every fresh proposal is marked <strong>CANDIDATE</strong> — none is adopted. Sources: <code>primitives-and-first-four.md</code> (the method and batch 0–3 verdicts), <code>verb-batch-4-11.md</code> (method, batch 4–11 verdicts, the M=16 correction, and the rehearsal prediction for the possible row), <code>workspace/your_files/stream-128-positions/stream-128-positions.md</code> (the full 128 table), <code>design/stream/relations-and-matrix.md</code>, the slot-naming candidates (<code>stream-unfolding-lab-prep/08</code>), and the 75-entry corpus (<code>docs/kernel-model/test/corpus.json</code>) with <code>model.py</code>&#x27;s ZAKO position map (<code>POS</code>).</p>
+<p>The earning rule, from note 19 §7, still applies to every proposal: *two cases alike in every other coordinate must differ in some calculable consequence. Finding two different verbs is not enough.* Each proposal states the behaviour that earns it. Each position carries a playful association line and, in §5(d), a draft orchestration rule.</p>
+<h3>Where the ZAKO table stands for this batch</h3>
+<p>From <code>model.py</code>&#x27;s <code>POS</code> map, the inhabited slots in 12–63 are: c=12 <strong>GRANT</strong>, c=13 <strong>REVOKE</strong>, c=15 <strong>ACK</strong>, c=21 <strong>EXPIRE</strong>, c=28 <strong>DELEGATE</strong>, c=32 <strong>RESUME</strong>, c=33 <strong>SUSPEND</strong>, c=34 <strong>MODE_CHANGE</strong>, c=35 <strong>CALIBRATE</strong>, c=36 <strong>RESTORE</strong>, c=37 <strong>GATE</strong>, c=38 <strong>POWER_CHANGE</strong>, c=39 <strong>ASSIGN_CLASS</strong>, c=50 <strong>AUTOMATE</strong> — 14 of 52. The other 38 slots are open. Two further names are cited in note 19 §8 but are **absent from <code>model.py</code>&#x27;s POS map** — a discrepancy, flagged where it matters: <strong>PROPOSE</strong> at 0x12 (= c=18) and <strong>DRAW</strong> at 0x2E (= c=46).</p>
+<p>Corpus backing in this batch is thin: only <strong>GRANT</strong> (2 entries, both <code>GRANT host:build-01 {&quot;for&quot;:&quot;agent:*&quot;,&quot;may&quot;:&quot;record&quot;,...}</code>) and <strong>ACK</strong> (1 entry) appear in the 75-entry corpus. The other twelve ZAKO names have zero corpus entries — they are names at positions, not inhabited slots. The single ACK entry matters: `ACK task-83 {&quot;digest&quot;:&quot;ce47…&quot;,&quot;ps&quot;:1,&quot;refused&quot;:&quot;human:op-07 may not record for agent:claude-07&quot;}` — an acknowledgement <em>of a refusal</em>, carrying a digest and a refused-permission note, with no quantity and no book delta.</p>
+<p>Coordinate reminder: <code>c = 64F + 32S + 16M + 8O + 2R + D</code>. All 52 positions here are frame (F=0). Positions 12–31 are sign (S=0), 32–63 substance (S=1). Positions 12–15, 32–47 are fact (M=0); 16–31, 48–63 are possible (M=1).</p>
+<hr>
+<h3>Batch 12–19 — frame · sign; fact·other (12–15), possible·self (16–19)</h3>
+<h4>Position 12 — c = 12 · frame · sign · fact · other · may · into</h4>
+<p><strong>In words:</strong> a fact, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a permission <em>coming into being for</em> another.</p>
+<p><strong>Fresh proposal: GRANT.</strong> The behaviour that earns it: a permission interval opens for another party, granted by a root, with scope, action and validity named — the granter and the grantee are different parties. Corpus-backed: both GRANT entries grant <code>host:build-01</code> the right to record for <code>agent:*</code>.</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds GRANT (ZAKO), and the fresh analysis lands on the same verb for the same reason. Its self-twin is AUTHORISE (c=4, the root authorising itself); its contingent twin is DELEGATE (c=28).</p>
+<p><strong>Scene:</strong> a lead handing a badge to a new hire — the badge names what it opens.</p>
+<h4>Position 13 — c = 13 · frame · sign · fact · other · may · out of</h4>
+<p><strong>In words:</strong> a fact, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a permission <em>leaving</em> another.</p>
+<p><strong>Fresh proposal: REVOKE.</strong> The behaviour that earns it: the granter closes another&#x27;s live grant interval, citing the grant&#x27;s address — the interval ends, and no act under it may be performed after the revocation is recorded.</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds REVOKE (ZAKO, 0 corpus entries). Its neighbours are distinct acts, not synonyms: REFUSE (file 08) refuses a <em>request</em> that never became a grant; SURRENDER (c=5) is the <em>holder</em> closing the interval. Three endings, three actors — granter, asker, holder.</p>
+<p><strong>Scene:</strong> a manager cancelling a key-card — the card stops working at once.</p>
+<h4>Position 14 — c = 14 · frame · sign · fact · other · to · into</h4>
+<p><strong>In words:</strong> a fact, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a conserved quantity <em>entering</em> another&#x27;s boundary.</p>
+<p><strong>Fresh proposal: CREDIT.</strong> The behaviour that earns it: a quantity is booked into another&#x27;s book (+q), with the source and amount as evidence and the paired −q in the giver&#x27;s book — the booking, not the physical movement.</p>
+<p><strong>Comparison:</strong> OPEN SLOT — no ZAKO verb. File 08&#x27;s PRODUCE (a quantity entering the system from an outside source) is the source-side twin, not this slot; ALLOCATE (internal assignment within one boundary) is the self-side twin. DELIVER is the movement; CREDIT is the booking, and this row is about the record.</p>
+<p><strong>Scene:</strong> a treasurer crediting a member&#x27;s account — the ledger moves first.</p>
+<h4>Position 15 — c = 15 · frame · sign · fact · other · to · out of</h4>
+<p><strong>In words:</strong> a fact, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a conserved quantity <em>leaving</em> another&#x27;s boundary.</p>
+<p><strong>Fresh proposal: DISBURSE.</strong> The behaviour that earns it: a quantity leaves another&#x27;s book (−q), with a named recipient and amount — a payment out of another&#x27;s account, booked at both ends.</p>
+<p><strong>Comparison:</strong> DIFFER — the slot holds <strong>ACK</strong> (ZAKO), and ACK does not earn a <code>to</code> position. The corpus ACK entry acknowledges a <em>refusal</em> (a MAY outcome), carries a digest, and moves no quantity: acknowledgement is a receipt act, not a conserved-quantity act. ACK belongs elsewhere — a receipt/acknowledgement slot in the is/in family, or a sample-phase record of a MAY act — and its proper home is an open question (§5c). DISBURSE earns this slot; the sign twin of DISBURSE is SPEND (c=7, one&#x27;s own book).</p>
+<p><strong>Scene:</strong> a cashier paying out from the till to a supplier — and, for ACK, the nod that says &quot;got it&quot; when told no.</p>
+<h4>Position 16 — c = 16 · frame · sign · possible · self · in · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a containment <em>proposed</em> for one&#x27;s own boundary.</p>
+<p><strong>Fresh proposal: NEST.</strong> The behaviour that earns it: a proposed containment — a plan to place X inside Y, not yet performed, changing no actual membership; if enacted it becomes OPEN (c=0) or ADMIT (c=8).</p>
+<p><strong>Comparison:</strong> AGREE — with the batch 4–11 prediction (§5b) and file 08. The prediction said the possible twins are rehearsal-register verbs; NEST confirms it at the first test. OPEN SLOT in the ZAKO map, filled by the candidate.</p>
+<p><strong>Scene:</strong> sketching an org chart on a napkin — nothing has moved yet.</p>
+<h4>Position 17 — c = 17 · frame · sign · possible · self · in · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a containment <em>proposed to end</em> for one&#x27;s own boundary.</p>
+<p><strong>Fresh proposal: UNNEST.</strong> The behaviour that earns it: a proposed removal of X from Y, not yet performed — a planned exit from containment, naming what leaves and where it goes; actual membership unchanged until enacted.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. The batch 4–11 prediction listed five names (NEST, DECLARE, REQUEST, CONDITION, RESERVE) for the four slots 16–19 — a loose mapping, corrected here: DECLARE belongs to 18, REQUEST/CONDITION/RESERVE to the MAY/TO possible slots (20, 28, 22). File 08&#x27;s SPLIT (a proposed <em>division</em> into two) is the other-row twin at c=25, not this slot: SPLIT names two resulting boundaries, UNNEST names one departure.</p>
+<p><strong>Scene:</strong> drawing a line through a name on a draft roster — in pencil.</p>
+<h4>Position 18 — c = 18 · frame · sign · possible · self · is · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a property <em>claimed for a future state</em> of one&#x27;s own.</p>
+<p><strong>Fresh proposal: DECLARE.</strong> The behaviour that earns it: a claim about a future state is stated as a possibility — a forecast, a bid, a promise about a future property — standing as stated until superseded, needing no acceptance to stand.</p>
+<p><strong>Comparison:</strong> SPLIT. Note 19 §8 cites <strong>PROPOSE</strong> at 0x12 (= c=18), but PROPOSE is absent from <code>model.py</code>&#x27;s POS map. DECLARE and PROPOSE split the slot by acceptance: a declaration stands on its own (a forecast needs no one to accept it); a proposal lapses if unaccepted (a bid needs a decider). DECLARE earns the forecast/claim reading; PROPOSE earns the bid/offer reading.</p>
+<p><strong>Scene:</strong> a weather forecast pinned to the board — nobody accepts a forecast.</p>
+<h4>Position 19 — c = 19 · frame · sign · possible · self · is · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a property of one&#x27;s own <em>flagged to leave</em> standing.</p>
+<p><strong>Fresh proposal: RETRACT.</strong> The behaviour that earns it: a named claim is marked as to-be-withdrawn, with reason — still current until the retraction lands as a fact (WITHDRAW/SUPERSEDE, c=3), and no downstream act may rely on it once flagged.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. WITHHOLD (file 08, is·out·fact) is the fact twin; RETRACT is its rehearsal. The self/other pair: RETRACT here, DISAVOW at c=27.</p>
+<p><strong>Scene:</strong> pencilling &quot;to be struck&quot; beside a ledger line — the ink stays for now.</p>
+<h4>Batch summary, 12–19</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>12</td><td>fact · other · may · into</td><td>GRANT (ZAKO)</td><td>GRANT</td><td>AGREE — corpus-backed</td></tr>
+<tr><td>13</td><td>fact · other · may · out</td><td>REVOKE (ZAKO)</td><td>REVOKE</td><td>AGREE</td></tr>
+<tr><td>14</td><td>fact · other · to · into</td><td>— (open)</td><td>CREDIT</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>15</td><td>fact · other · to · out</td><td>ACK (ZAKO)</td><td>DISBURSE</td><td>DIFFER — ACK misplaced, no quantity</td></tr>
+<tr><td>16</td><td>possible · self · in · into</td><td>— (open)</td><td>NEST</td><td>AGREE — prediction confirmed</td></tr>
+<tr><td>17</td><td>possible · self · in · out</td><td>— (open)</td><td>UNNEST</td><td>FILLS OPEN SLOT — prediction mapping corrected</td></tr>
+<tr><td>18</td><td>possible · self · is · into</td><td>PROPOSE (note 19 §8 only)</td><td>DECLARE</td><td>SPLIT — DECLARE vs PROPOSE by acceptance</td></tr>
+<tr><td>19</td><td>possible · self · is · out</td><td>— (open)</td><td>RETRACT</td><td>FILLS OPEN SLOT</td></tr>
+</tbody></table>
+<hr>
+<h3>Batch 20–27 — frame · sign · possible; self (20–23), other (24–27)</h3>
+<h4>Position 20 — c = 20 · frame · sign · possible · self · may · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a permission <em>asked for</em> by oneself.</p>
+<p><strong>Fresh proposal: REQUEST.</strong> The behaviour that earns it: a recorded ask for permission — asker, action and scope named — creating no interval and granting nothing; it waits for a GRANT, a REFUSE, or a lapse.</p>
+<p><strong>Comparison:</strong> AGREE with file 08 (REQUEST at may·into·possible). OPEN SLOT in the ZAKO map. The asker-side twin of CONDITION (c=28 is the granter&#x27;s conditional grant); the fact twin is AUTHORISE (c=4) for self, GRANT (c=12) for other.</p>
+<p><strong>Scene:</strong> filling in a permission-slip request form — the asking is the act.</p>
+<h4>Position 21 — c = 21 · frame · sign · possible · self · may · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a permission of one&#x27;s own <em>ending on its own</em>.</p>
+<p><strong>Fresh proposal: EXPIRE.</strong> The behaviour that earns it: a permission interval ends by its own clock — its validity window passes — with no actor closing it, no decision, and no surrender; after the expiry no act under it may be performed.</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds EXPIRE (ZAKO, 0 corpus entries). How it differs from SURRENDER (c=5, the landmark question): SURRENDER is the *holder&#x27;s act* closing the interval — the holder returns the keys; EXPIRE is the interval ending <em>with no actor at all</em> — the key-card dies at midnight. The modality placement is itself the pattern: the fact row holds the active ending (SURRENDER), the possible row holds the passive ending (EXPIRE). LAPSE is a synonym here, not a split — it reappears as the substance twin at c=53.</p>
+<p><strong>Scene:</strong> a key-card quietly dying at midnight — nobody took it, nobody gave it back.</p>
+<h4>Position 22 — c = 22 · frame · sign · possible · self · to · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a quantity <em>earmarked to enter</em> one&#x27;s own boundary.</p>
+<p><strong>Fresh proposal: RESERVE.</strong> The behaviour that earns it: a quantity is earmarked for a future transfer into the boundary — a hold recorded, books unchanged, no delta until the transfer lands as ACCEPT (c=6).</p>
+<p><strong>Comparison:</strong> AGREE with file 08 (RESERVE at to·into·possible). OPEN SLOT in the ZAKO map. Discriminator against ACCEPT: ACCEPT books +q; RESERVE books nothing, only a hold — a reservation that lapses if unused.</p>
+<p><strong>Scene:</strong> putting a hold on a library book — it is yours to collect, not yet yours.</p>
+<h4>Position 23 — c = 23 · frame · sign · possible · self · to · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about its own boundary — a quantity <em>planned to leave</em> one&#x27;s own boundary.</p>
+<p><strong>Fresh proposal: BUDGET.</strong> The behaviour that earns it: a planned outlay — an amount earmarked for a named purpose, not yet spent, books unchanged; the budget is the plan the later SPEND (c=7) is judged against.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. SPEND is the fact twin; CONSUME is the sink twin of SPEND, not of this slot. The substance twin is PROJECT (c=55).</p>
+<p><strong>Scene:</strong> writing a shopping list with prices before going to market.</p>
+<h4>Position 24 — c = 24 · frame · sign · possible · other · in · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a membership <em>proposed</em> for another.</p>
+<p><strong>Fresh proposal: INVITE.</strong> The behaviour that earns it: another is invited to enter a boundary — the invitation is issued by the boundary and recorded, but membership has not begun; it begins only on acceptance (ADMIT, c=8).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. ADMIT is the fact twin; NEST (c=16) is the self twin (a proposed containment of one&#x27;s own); TRIAL (c=56) is the substance twin.</p>
+<p><strong>Scene:</strong> sending an invitation to join the club — the door is not yet open.</p>
+<h4>Position 25 — c = 25 · frame · sign · possible · other · in · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a boundary <em>proposed to divide</em>, for another.</p>
+<p><strong>Fresh proposal: SPLIT.</strong> The behaviour that earns it: a proposed division of a boundary into two, with the membership of each part stated in advance — enacted, it becomes two ADMIT/RELEASE acts; un-enacted, nothing moves.</p>
+<p><strong>Comparison:</strong> AGREE with file 08 (SPLIT at in·out·possible/other). OPEN SLOT in the ZAKO map. UNNEST (c=17) is the self twin (one departure, no division): SPLIT names two resulting boundaries, UNNEST names one departure — a calculable difference in what the plan must state.</p>
+<p><strong>Scene:</strong> a proposed team split drawn on a whiteboard — two boxes where one was.</p>
+<h4>Position 26 — c = 26 · frame · sign · possible · other · is · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a property <em>claimed, unproven</em>, about another.</p>
+<p><strong>Fresh proposal: ALLEGE.</strong> The behaviour that earns it: a claim about another&#x27;s property is entered as unproven, attributed to the alleger — it has no standing and no downstream act may rely on it until it is ATTESTed (c=10) or DISPUTEd (c=11).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. DECLARE (c=18) is the self twin (a claim about one&#x27;s own future state); ATTEST is the fact twin. ALLEGE differs from DECLARE in calculable consequence: a declaration stands as stated, an allegation stands only as attributed-and-unproven.</p>
+<p><strong>Scene:</strong> a rumour written down with &quot;allegedly&quot; beside it — in pencil, with a name.</p>
+<h4>Position 27 — c = 27 · frame · sign · possible · other · is · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a claim about another <em>flagged to lose</em> standing.</p>
+<p><strong>Fresh proposal: DISAVOW.</strong> The behaviour that earns it: a claim about another is disavowed by its maker — support for it is withdrawn, the claim stays in the record marked disavowed, and no downstream act may rely on it.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. RETRACT (c=19) is the self twin (one&#x27;s own claim flagged for withdrawal); DISPUTE (c=11) is the fact twin — but DISPUTE is a <em>challenger</em> attacking another&#x27;s claim, while DISAVOW is the <em>maker</em> withdrawing support for their own claim about another. Different actor, different act.</p>
+<p><strong>Scene:</strong> crossing out a rumour you yourself wrote down — with your initials beside it.</p>
+<h4>Batch summary, 20–27</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>20</td><td>possible · self · may · into</td><td>— (open)</td><td>REQUEST</td><td>AGREE with file 08</td></tr>
+<tr><td>21</td><td>possible · self · may · out</td><td>EXPIRE (ZAKO)</td><td>EXPIRE</td><td>AGREE — passive ending, no actor</td></tr>
+<tr><td>22</td><td>possible · self · to · into</td><td>— (open)</td><td>RESERVE</td><td>AGREE with file 08</td></tr>
+<tr><td>23</td><td>possible · self · to · out</td><td>— (open)</td><td>BUDGET</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>24</td><td>possible · other · in · into</td><td>— (open)</td><td>INVITE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>25</td><td>possible · other · in · out</td><td>— (open)</td><td>SPLIT</td><td>AGREE with file 08</td></tr>
+<tr><td>26</td><td>possible · other · is · into</td><td>— (open)</td><td>ALLEGE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>27</td><td>possible · other · is · out</td><td>— (open)</td><td>DISAVOW</td><td>FILLS OPEN SLOT</td></tr>
+</tbody></table>
+<hr>
+<h3>Batch 28–35 — possible·other (28–31, sign), fact·self (32–35, substance)</h3>
+<h4>Position 28 — c = 28 · frame · sign · possible · other · may · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — authority <em>passed to</em> another, contingently.</p>
+<p><strong>Fresh proposal: DELEGATE.</strong> The behaviour that earns it: authority is passed to another with scope and depth — child grant ⪯ parent by action subset, nested scope, contained validity, strictly smaller delegation depth (BKL-03) — and the sub-grant lives only while the parent grant lives, which is why it sits in the possible row: a delegation is a <em>contingent</em> grant, not a freestanding fact.</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds DELEGATE (ZAKO, 0 corpus entries), and the fresh analysis lands on it — but for a reason the ZAKO name alone does not state: the possible-row placement is earned by contingency, not by accident. GRANT (c=12) is the freestanding twin. CONDITION (file 08, a grant with a condition) is the split candidate: if a corpus entry shows a conditional grant that is <em>not</em> a delegation, CONDITION splits this slot.</p>
+<p><strong>Scene:</strong> a lead handing a sub-task to a deputy — &quot;you may do this while I may.&quot;</p>
+<h4>Position 29 — c = 29 · frame · sign · possible · other · may · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — another&#x27;s permission <em>announced to end</em>.</p>
+<p><strong>Fresh proposal: RECALL.</strong> The behaviour that earns it: a granter signals intent to revoke another&#x27;s permission — the recall is recorded with notice and an end date, but the interval stays live until the recall lands as REVOKE (c=13).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. REVOKE is the fact twin; EXPIRE (c=21) is the passive twin (no actor, no notice). RECALL differs from both: it has an actor and a notice, but no immediate effect.</p>
+<p><strong>Scene:</strong> a manager telling someone &quot;your access ends Friday&quot; — the card works until then.</p>
+<h4>Position 30 — c = 30 · frame · sign · possible · other · to · into</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a quantity <em>promised to</em> another.</p>
+<p><strong>Fresh proposal: PLEDGE.</strong> The behaviour that earns it: a named quantity is committed to a future transfer to another — an obligation is recorded, books unchanged, no delta until the transfer lands as CREDIT (c=14).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. RESERVE (c=22) is the self twin (a hold for oneself); CREDIT is the fact twin. PLEDGE differs from RESERVE in calculable consequence: a pledge creates an obligation <em>to another</em> that the other can call on; a reserve creates a hold no one else can call on.</p>
+<p><strong>Scene:</strong> promising to pay a supplier next week — the promise is in the book.</p>
+<h4>Position 31 — c = 31 · frame · sign · possible · other · to · out of</h4>
+<p><strong>In words:</strong> a possibility, about the record, stated as a sign, by the recorder about another&#x27;s boundary — a quantity <em>set aside for</em> another&#x27;s future spending.</p>
+<p><strong>Fresh proposal: ALLOT.</strong> The behaviour that earns it: a quantity is allotted to another for a named future outlay — set aside in their book, no delta yet, lapsing if unused; the allotment is the plan the later DISBURSE (c=15) draws on.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. BUDGET (c=23) is the self twin; DISBURSE is the fact twin. ALLOT differs from PLEDGE (c=30): a pledge is a promise <em>to give</em>, an allotment is a quantity <em>already set aside</em> for another&#x27;s use — the allotment is earmarked funds, the pledge is a bare promise.</p>
+<p><strong>Scene:</strong> a parent giving a child a weekly allowance envelope — set aside, not yet spent.</p>
+<h4>Position 32 — c = 32 · frame · substance · fact · self · in · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — the work itself <em>re-entering</em> its own boundary.</p>
+<p><strong>Fresh proposal: RESUME.</strong> The behaviour that earns it: a suspended activity re-enters its working state — the work itself returns to its boundary, the suspension interval closes, and the work proceeds from where it stopped.</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds RESUME (ZAKO, 0 corpus entries). OPEN (c=0) is the sign twin — OPEN creates the <em>record</em> boundary with its first member, RESUME re-enters the <em>work</em> boundary. The sign/substance flip changes the verb from a record-act to a work-act, and this is the first of 32 such pairs (§5b).</p>
+<p><strong>Scene:</strong> a workshop reopening after lunch — the work itself walks back in.</p>
+<h4>Position 33 — c = 33 · frame · substance · fact · self · in · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — the work itself <em>leaving</em> its active boundary, paused.</p>
+<p><strong>Fresh proposal: SUSPEND.</strong> The behaviour that earns it: the work itself leaves its active boundary, paused not ended — the interval is preserved, the work untouched, and resumption (RESUME, c=32) remains possible.</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds SUSPEND (ZAKO, 0 corpus entries). SEAL (c=1) is the sign twin (the <em>record</em> closes, contents fixed); SUSPEND is the work twin (the <em>work</em> pauses, contents preserved). Discriminator: SEAL ends editability; SUSPEND preserves resumability.</p>
+<p><strong>Scene:</strong> pausing a machine mid-job — the work steps out, the job waits.</p>
+<h4>Position 34 — c = 34 · frame · substance · fact · self · is · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — a property <em>asserted into</em> the work&#x27;s own standing.</p>
+<p><strong>Fresh proposal: CONFIGURE.</strong> The behaviour that earns it: a property of the work itself is set to a new value — the setting stands as the thing&#x27;s current state, superseding the old value, which stays in the record.</p>
+<p><strong>Comparison:</strong> DIFFER IN NAME, NARROW. The slot holds <strong>MODE_CHANGE</strong> (ZAKO, 0 corpus entries) — a change of <em>mode</em>, which is one kind of property, not the act itself. MODE_CHANGE survives as a named kind under CONFIGURE (mode is one property among others: speed, temperature, tolerance). CREATE (c=2) is the sign twin (a new identity into the Register); CONFIGURE is the work twin (a new property into the thing).</p>
+<p><strong>Scene:</strong> flipping a machine from manual to automatic — or setting a thermostat.</p>
+<h4>Position 35 — c = 35 · frame · substance · fact · self · is · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — a property <em>leaving</em> the work&#x27;s own standing.</p>
+<p><strong>Fresh proposal: UNSET.</strong> The behaviour that earns it: a property of the work itself leaves current standing with no replacement — the thing no longer claims it, and the record keeps the superseded value.</p>
+<p><strong>Comparison:</strong> SPLIT — the slot holds <strong>CALIBRATE</strong> (ZAKO, 0 corpus entries), and calibrating is a <em>compound</em> act like AMEND at c=3: it withdraws the old (wrong) reading (this position) <em>and</em> asserts the true one (CONFIGURE, c=34). The pure out-of half is UNSET. What would settle it: a corpus CALIBRATE entry — if it cites an old reading and a new one, the compound reading is confirmed.</p>
+<p><strong>Scene:</strong> striking a wrong gauge reading — the needle no longer claims what it claimed.</p>
+<h4>Batch summary, 28–35</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>28</td><td>possible · other · may · into</td><td>DELEGATE (ZAKO)</td><td>DELEGATE</td><td>AGREE — contingency earns the possible row</td></tr>
+<tr><td>29</td><td>possible · other · may · out</td><td>— (open)</td><td>RECALL</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>30</td><td>possible · other · to · into</td><td>— (open)</td><td>PLEDGE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>31</td><td>possible · other · to · out</td><td>— (open)</td><td>ALLOT</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>32</td><td>substance · fact · self · in · into</td><td>RESUME (ZAKO)</td><td>RESUME</td><td>AGREE — work twin of OPEN</td></tr>
+<tr><td>33</td><td>substance · fact · self · in · out</td><td>SUSPEND (ZAKO)</td><td>SUSPEND</td><td>AGREE — work twin of SEAL</td></tr>
+<tr><td>34</td><td>substance · fact · self · is · into</td><td>MODE_CHANGE (ZAKO)</td><td>CONFIGURE</td><td>DIFFER — MODE_CHANGE is one kind under it</td></tr>
+<tr><td>35</td><td>substance · fact · self · is · out</td><td>CALIBRATE (ZAKO)</td><td>UNSET</td><td>SPLIT — CALIBRATE is a compound, like AMEND</td></tr>
+</tbody></table>
+<hr>
+<h3>Batch 36–43 — frame · substance · fact; self (36–39), other (40–43)</h3>
+<h4>Position 36 — c = 36 · frame · substance · fact · self · may · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — a permission <em>coming back into force</em> for the work itself.</p>
+<p><strong>Fresh proposal: REINSTATE.</strong> The behaviour that earns it: a permission of the work itself that was suspended is brought back into force, citing the original grant, with its original scope — the interval re-opens, not as a new grant.</p>
+<p><strong>Comparison:</strong> DIFFER IN NAME, AGREE IN BEHAVIOUR. The slot holds <strong>RESTORE</strong> (ZAKO, 0 corpus entries): restoring is the general act (restore a thing, a state, a file), and REINSTATE is the permission-specific act this <code>may</code> position earns. RESTORE survives as the broader verb; a restoration of a <em>work-state</em> belongs to the in/is family, not to <code>may</code>. AUTHORISE (c=4) is the sign twin.</p>
+<p><strong>Scene:</strong> a licence reinstated after a suspension — the same licence, live again.</p>
+<h4>Position 37 — c = 37 · frame · substance · fact · self · may · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — the work&#x27;s own permission to proceed <em>leaving</em>.</p>
+<p><strong>Fresh proposal: LOCK.</strong> The behaviour that earns it: the work&#x27;s permission to proceed is withdrawn by its own safety state — the lock engages, recorded with its cause, and no act may proceed until it is unlocked.</p>
+<p><strong>Comparison:</strong> DIFFER. The slot holds <strong>GATE</strong> (ZAKO, 0 corpus entries), which names the <em>checkpoint</em>, not the act: a gate can open or close, so gating has no single calculable effect. LOCK&#x27;s effect is one thing — the permission interval closes by the work&#x27;s own state. GATE survives as the noun (the place where permission is checked), not the verb. SURRENDER (c=5) is the sign twin (the holder gives the permission up); LOCK is the work twin (the work bars itself).</p>
+<p><strong>Scene:</strong> a machine locking its own door when the guard opens — the work stops itself.</p>
+<h4>Position 38 — c = 38 · frame · substance · fact · self · to · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — a conserved quantity <em>entering</em> the work&#x27;s own store.</p>
+<p><strong>Fresh proposal: CHARGE.</strong> The behaviour that earns it: energy (or another conserved quantity) is taken into the work&#x27;s own store, metered, booked +q — the thing itself takes the quantity in.</p>
+<p><strong>Comparison:</strong> DIFFER IN NAME. The slot holds <strong>POWER_CHANGE</strong> (ZAKO, 0 corpus entries), which names the <em>measurement</em> (the power level changed), not the act. The ZAKO map itself supports this: <code>model.py</code>&#x27;s <code>PHASE_NAME</code> makes MEASURE the sample phase of this very position (0x26) — the position is a measurement site, and the act it measures is the intake. ACCEPT (c=6) is the sign twin (the record books the intake); CHARGE is the work twin (the thing takes the energy).</p>
+<p><strong>Scene:</strong> plugging in a battery — the charge flows in, the meter moves.</p>
+<h4>Position 39 — c = 39 · frame · substance · fact · self · to · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about its own boundary — a conserved quantity <em>leaving</em> the work&#x27;s own store.</p>
+<p><strong>Fresh proposal: DISCHARGE.</strong> The behaviour that earns it: a quantity leaves the work&#x27;s own store, booked −q, with a recipient or sink named — the thing itself spends its store.</p>
+<p><strong>Comparison:</strong> DIFFER — the slot holds <strong>ASSIGN_CLASS</strong> (ZAKO, 0 corpus entries), which is an <code>is</code> act (assigning a class asserts a property) sitting at a <code>to</code> position: misplaced. Its natural home is the is family, near CONFIGURE (c=34) or GRADE (c=42). DISCHARGE earns this slot; SPEND (c=7) is the sign twin (the record books the spend), DISCHARGE the work twin.</p>
+<p><strong>Scene:</strong> a battery powering a tool — the charge flows out, the meter falls.</p>
+<h4>Position 40 — c = 40 · frame · substance · fact · other · in · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — another&#x27;s thing <em>entering</em> a boundary, in the work.</p>
+<p><strong>Fresh proposal: INTAKE.</strong> The behaviour that earns it: a thing of another&#x27;s is taken into the boundary — custody changes, the thing is now inside, the taking itself is the act (not the record of it).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. ADMIT (c=8) is the sign twin (the record admits a <em>member</em>); INTAKE is the work twin (the work takes a <em>thing</em> in). JOIN (c=72) is the world twin, seen from the joiner&#x27;s side.</p>
+<p><strong>Scene:</strong> a delivery van unloading crates into the workshop — the crates cross the threshold.</p>
+<h4>Position 41 — c = 41 · frame · substance · fact · other · in · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — another&#x27;s thing <em>leaving</em> a boundary, in the work.</p>
+<p><strong>Fresh proposal: RETURN.</strong> The behaviour that earns it: a thing of another&#x27;s is given back — it leaves the boundary, custody returns to the other, and the exit is the act.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. RELEASE (c=9) is the sign twin (the record closes the membership interval); RETURN is the work twin (the thing goes back). LEAVE (c=73) is the world twin.</p>
+<p><strong>Scene:</strong> handing a borrowed tool back over the counter — custody changes hands.</p>
+<h4>Position 42 — c = 42 · frame · substance · fact · other · is · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a property <em>asserted</em> about another&#x27;s thing.</p>
+<p><strong>Fresh proposal: GRADE.</strong> The behaviour that earns it: a property of another&#x27;s thing is asserted into standing with evidence (the measurement), attributed to the grader — the grade stands until superseded.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. ATTEST (c=10) is the sign twin (the record attests a claim about another); GRADE is the work twin (the thing itself is characterised). MEASURE survives as the sample-phase verb, not the position verb.</p>
+<p><strong>Scene:</strong> a grader stamping a steel beam with its grade — the stamp is the claim.</p>
+<h4>Position 43 — c = 43 · frame · substance · fact · other · is · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a property <em>leaving</em> another&#x27;s thing&#x27;s standing.</p>
+<p><strong>Fresh proposal: DEGRADE.</strong> The behaviour that earns it: a property of another&#x27;s thing leaves current standing — the grade is lowered or withdrawn, the old standing stays in the record, superseded.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. DISPUTE (c=11) is the sign twin (the record challenges a claim about another); DEGRADE is the work twin (the thing loses the property). The pair GRADE/DEGRADE mirrors ATTEST/DISPUTE exactly.</p>
+<p><strong>Scene:</strong> a beam failing inspection and losing its grade stamp — the stamp comes off.</p>
+<h4>Batch summary, 36–43</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>36</td><td>substance · fact · self · may · into</td><td>RESTORE (ZAKO)</td><td>REINSTATE</td><td>DIFFER IN NAME — RESTORE is the general verb</td></tr>
+<tr><td>37</td><td>substance · fact · self · may · out</td><td>GATE (ZAKO)</td><td>LOCK</td><td>DIFFER — GATE is the checkpoint, not the act</td></tr>
+<tr><td>38</td><td>substance · fact · self · to · into</td><td>POWER_CHANGE (ZAKO)</td><td>CHARGE</td><td>DIFFER IN NAME — POWER_CHANGE is a reading</td></tr>
+<tr><td>39</td><td>substance · fact · self · to · out</td><td>ASSIGN_CLASS (ZAKO)</td><td>DISCHARGE</td><td>DIFFER — ASSIGN_CLASS is an is-act, misplaced</td></tr>
+<tr><td>40</td><td>substance · fact · other · in · into</td><td>— (open)</td><td>INTAKE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>41</td><td>substance · fact · other · in · out</td><td>— (open)</td><td>RETURN</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>42</td><td>substance · fact · other · is · into</td><td>— (open)</td><td>GRADE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>43</td><td>substance · fact · other · is · out</td><td>— (open)</td><td>DEGRADE</td><td>FILLS OPEN SLOT</td></tr>
+</tbody></table>
+<hr>
+<h3>Batch 44–51 — substance·fact·other (44–47), substance·possible·self (48–51)</h3>
+<h4>Position 44 — c = 44 · frame · substance · fact · other · may · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — permission <em>coming into being for</em> another, over the work.</p>
+<p><strong>Fresh proposal: LICENCE.</strong> The behaviour that earns it: another is licensed to use the work (a machine, a process) — a licence interval opens, granted by the work&#x27;s owner, scope and validity named.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. GRANT (c=12) is the sign twin (the record grants a permission); LICENCE is the work twin (the work itself is licensed). DELEGATE (c=28) is the possible twin. OFFER (c=60) is the proposal of this act.</p>
+<p><strong>Scene:</strong> licensing a workshop&#x27;s press to another shop for a week — the press is theirs to run.</p>
+<h4>Position 45 — c = 45 · frame · substance · fact · other · may · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — another&#x27;s permission over the work <em>ending</em>.</p>
+<p><strong>Fresh proposal: FORBID.</strong> The behaviour that earns it: another&#x27;s licence over the work is withdrawn by the granter — the interval closes, and the work refuses them thereafter.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. REVOKE (c=13) is the sign twin (the record closes the grant); FORBID is the work twin (the work is closed to them). LOCK (c=37) is the self twin (the work bars itself); FORBID is the other twin (the work bars another).</p>
+<p><strong>Scene:</strong> a bouncer barring someone from the workshop floor — the door knows their name.</p>
+<h4>Position 46 — c = 46 · frame · substance · fact · other · to · into</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a conserved quantity <em>entering</em> another&#x27;s boundary, in the work.</p>
+<p><strong>Fresh proposal: DRAW.</strong> The behaviour that earns it: a quantity is drawn into another&#x27;s boundary from a named source, booked +q, the draw recorded against the source — the physical intake into another&#x27;s store.</p>
+<p><strong>Comparison:</strong> AGREE — with note 19 §8, which cites <strong>DRAW</strong> at 0x2E (= c=46), though DRAW is absent from <code>model.py</code>&#x27;s POS map (flagged discrepancy). One ambiguity stays open: whether the &quot;other&quot; is the destination (drawing <em>into</em> another&#x27;s tank, this reading) or the source (drawing <em>from</em> another&#x27;s store into one&#x27;s own — which would belong to the self row, near CHARGE at c=38). A typed signature would settle it. SUPPLY is the rejected twin: supplying is giving, and the position&#x27;s verb should name the intake as the record sees it.</p>
+<p><strong>Scene:</strong> drawing water from a well into a neighbour&#x27;s tank — the bucket goes one way.</p>
+<h4>Position 47 — c = 47 · frame · substance · fact · other · to · out of</h4>
+<p><strong>In words:</strong> a fact, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a conserved quantity <em>leaving</em> another&#x27;s boundary, in the work.</p>
+<p><strong>Fresh proposal: TAP.</strong> The behaviour that earns it: a quantity is tapped from another&#x27;s store through a controlled outlet — metered, booked −q, recipient named.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. DISBURSE (c=15) is the sign twin (the record pays out of another&#x27;s book); TAP is the work twin (the quantity physically leaves another&#x27;s store). DRAW (c=46) is the into-twin: what is drawn in can later be tapped out.</p>
+<p><strong>Scene:</strong> tapping a maple tree — the sap runs, the bucket fills, someone is counting.</p>
+<h4>Position 48 — c = 48 · frame · substance · possible · self · in · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — the work itself <em>tried</em> inside its boundary.</p>
+<p><strong>Fresh proposal: REHEARSE.</strong> The behaviour that earns it: the act of the work entering its boundary is performed in trial, with no effect on actual membership — a dress rehearsal, recorded as such; if it passes it becomes RESUME (c=32).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. NEST (c=16) is the sign twin (the record plans a containment); REHEARSE is the work twin (the work itself is tried in place). PROTOTYPE is the near neighbour — a trial <em>thing</em> rather than a trial <em>act</em> — and would split the slot only if a corpus entry shows a trial object with no act.</p>
+<p><strong>Scene:</strong> a dress rehearsal — the actors walk the stage, nothing counts yet.</p>
+<h4>Position 49 — c = 49 · frame · substance · possible · self · in · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — the work itself <em>planned to leave</em> its active boundary.</p>
+<p><strong>Fresh proposal: MOTHBALL.</strong> The behaviour that earns it: a planned withdrawal of the work from its active boundary, preserving it for later return — nothing moves yet; the plan names the work, the covering, and the conditions of return.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. UNNEST (c=17) is the sign twin (the record plans a removal); MOTHBALL is the work twin (the work itself is put aside). It differs from SUSPEND (c=33, the fact twin) in calculable consequence: a suspension is in force, a mothballing is only planned.</p>
+<p><strong>Scene:</strong> covering a machine with a tarp for the winter — planned, not yet done.</p>
+<h4>Position 50 — c = 50 · frame · substance · possible · self · is · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — a property the work itself <em>is to gain</em>.</p>
+<p><strong>Fresh proposal: AUTOMATE.</strong> The behaviour that earns it: the work is given the property &quot;automatic&quot; — stated in advance, as a property not yet in force; until the automation is built it is a stated intention, and when built it lands as CONFIGURE (c=34).</p>
+<p><strong>Comparison:</strong> AGREE. The slot holds AUTOMATE (ZAKO, 0 corpus entries), and the fresh analysis lands on it — with the reason the name alone does not state: the possible-row placement is earned because automation is a property asserted *in advance of its being true*. DECLARE (c=18) is the sign twin (the record declares a future property); AUTOMATE is the work twin (the work itself is to gain it).</p>
+<p><strong>Scene:</strong> sketching the robot that will one day run the press — the press is still manual.</p>
+<h4>Position 51 — c = 51 · frame · substance · possible · self · is · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — a property of the work itself <em>flagged to be withdrawn</em>.</p>
+<p><strong>Fresh proposal: DEPRECATE.</strong> The behaviour that earns it: a property of the work (a method, a mode, a feature) is marked as to-be-withdrawn, with reason and date — it stays current until the withdrawal lands as UNSET (c=35).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. RETRACT (c=19) is the sign twin (the record flags a claim for withdrawal); DEPRECATE is the work twin (the work&#x27;s own property is flagged). It differs from a mere plan: a deprecation is a public flag with a date, not a private intention.</p>
+<p><strong>Scene:</strong> stamping &quot;deprecated&quot; on an old procedure — still in use, already on its way out.</p>
+<h4>Batch summary, 44–51</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>44</td><td>substance · fact · other · may · into</td><td>— (open)</td><td>LICENCE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>45</td><td>substance · fact · other · may · out</td><td>— (open)</td><td>FORBID</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>46</td><td>substance · fact · other · to · into</td><td>DRAW (note 19 §8 only)</td><td>DRAW</td><td>AGREE — source/destination ambiguity flagged</td></tr>
+<tr><td>47</td><td>substance · fact · other · to · out</td><td>— (open)</td><td>TAP</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>48</td><td>substance · possible · self · in · into</td><td>— (open)</td><td>REHEARSE</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>49</td><td>substance · possible · self · in · out</td><td>— (open)</td><td>MOTHBALL</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>50</td><td>substance · possible · self · is · into</td><td>AUTOMATE (ZAKO)</td><td>AUTOMATE</td><td>AGREE — property asserted in advance</td></tr>
+<tr><td>51</td><td>substance · possible · self · is · out</td><td>— (open)</td><td>DEPRECATE</td><td>FILLS OPEN SLOT</td></tr>
+</tbody></table>
+<hr>
+<h3>Batch 52–59 — frame · substance · possible; self (52–55), other (56–59)</h3>
+<h4>Position 52 — c = 52 · frame · substance · possible · self · may · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — permission <em>sought for</em> the work itself.</p>
+<p><strong>Fresh proposal: APPLY.</strong> The behaviour that earns it: an application for the work&#x27;s own permission is recorded — asker, work, and scope named, no interval yet; it waits for a LICENCE (c=44) or a refusal.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. REQUEST (c=20) is the sign twin (the record asks for a permission); APPLY is the work twin (the work itself seeks its permit — a building permit, an operating licence).</p>
+<p><strong>Scene:</strong> applying for a building permit — the form is the act, the permit is not yet real.</p>
+<h4>Position 53 — c = 53 · frame · substance · possible · self · may · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — the work&#x27;s own permission <em>lapsing by time</em>.</p>
+<p><strong>Fresh proposal: LAPSE.</strong> The behaviour that earns it: the work&#x27;s permission interval ends by its own clock, with no actor — the work must stop until re-permitted (REINSTATE, c=36).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. EXPIRE (c=21) is the sign twin (the record&#x27;s date passes); LAPSE is the work twin (the work&#x27;s authority quietly goes). Merge question (§5c): LAPSE and EXPIRE may be one verb in two registers — the split earns itself only because sign/substance differ in what ends (a date vs an authority). If a future corpus entry uses either word across the flip, merge them.</p>
+<p><strong>Scene:</strong> a licence expiring on the wall of the workshop — the paper is still there, the authority is gone.</p>
+<h4>Position 54 — c = 54 · frame · substance · possible · self · to · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — a quantity <em>ordered for</em> the work&#x27;s own store.</p>
+<p><strong>Fresh proposal: ORDER.</strong> The behaviour that earns it: a named quantity is ordered for the work&#x27;s own store — supplier and amount named, books unchanged until delivery lands as CHARGE (c=38).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. RESERVE (c=22) is the sign twin (the record holds a quantity); ORDER is the work twin (the work awaits its supply). It differs from RESERVE in calculable consequence: an order names a supplier and creates an expectation of delivery; a reserve names only a hold.</p>
+<p><strong>Scene:</strong> ordering steel for next month&#x27;s jobs — the steel is not here, the order is.</p>
+<h4>Position 55 — c = 55 · frame · substance · possible · self · to · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about its own boundary — a quantity the work&#x27;s own store <em>may spend</em>.</p>
+<p><strong>Fresh proposal: PROJECT.</strong> The behaviour that earns it: a future outlay from the work&#x27;s own store is stated as a projection — amount and purpose named, no delta; the projection is what the later DISCHARGE (c=39) is judged against.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. BUDGET (c=23) is the sign twin (the record plans an outlay); PROJECT is the work twin (the work&#x27;s own future spending, forecast). It differs from BUDGET in calculable consequence: a budget is an <em>authorisation</em> to spend, a projection is a <em>forecast</em> of spending — one binds, the other predicts.</p>
+<p><strong>Scene:</strong> a foreman projecting next month&#x27;s fuel use — a guess with numbers, not a limit.</p>
+<h4>Position 56 — c = 56 · frame · substance · possible · other · in · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — another&#x27;s thing <em>tried</em> inside the boundary.</p>
+<p><strong>Fresh proposal: TRIAL.</strong> The behaviour that earns it: another&#x27;s thing is placed inside on trial, with terms — if it passes it stays (INTAKE, c=40), if not it leaves (RETURN, c=41); membership has not begun.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. INVITE (c=24) is the sign twin (the record invites a member); TRIAL is the work twin (the thing itself is tried). It differs from REHEARSE (c=48, the self twin) in calculable consequence: a trial judges <em>another&#x27;s</em> thing against terms, a rehearsal practices <em>one&#x27;s own</em> act.</p>
+<p><strong>Scene:</strong> a trial shift — a new worker tries the job for a day, and the day decides.</p>
+<h4>Position 57 — c = 57 · frame · substance · possible · other · in · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — another&#x27;s thing <em>to be taken back</em>.</p>
+<p><strong>Fresh proposal: RECLAIM.</strong> The behaviour that earns it: another states they will reclaim their thing — the claim is recorded, custody unchanged until the reclaim lands as RETURN (c=41).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. SPLIT (c=25) is the sign twin (a proposed division); RECLAIM is the work twin (a planned taking-back). Note RECALL (c=29) is a different verb: RECALL ends a <em>permission</em>, RECLAIM takes back a <em>thing</em> — different operands, no collision.</p>
+<p><strong>Scene:</strong> a lender asking for their ladder back next week — the ladder stays until then.</p>
+<h4>Position 58 — c = 58 · frame · substance · possible · other · is · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a property another&#x27;s thing <em>must have</em>, stated in advance.</p>
+<p><strong>Fresh proposal: SPECIFY.</strong> The behaviour that earns it: a required property of another&#x27;s thing is stated as a specification, with tolerance — the thing is judged against it when delivered (GRADE, c=42), and fails if it does not meet it.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. ALLEGE (c=26) is the sign twin (an unproven claim about another); SPECIFY is the work twin (a required property, not a claim about a present one). The difference is calculable: ALLEGE claims what <em>is</em>, SPECIFY states what <em>must be</em> — one is judged by evidence, the other by delivery.</p>
+<p><strong>Scene:</strong> writing a spec sheet for steel to be delivered — the numbers are the demand.</p>
+<h4>Position 59 — c = 59 · frame · substance · possible · other · is · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a required property of another&#x27;s thing <em>waived in advance</em>.</p>
+<p><strong>Fresh proposal: WAIVE.</strong> The behaviour that earns it: a property requirement on another&#x27;s thing is waived, with reason — recorded before the thing is judged, so the judgement (GRADE, c=42) does not apply it.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. DISAVOW (c=27) is the sign twin (the record withdraws support for a claim); WAIVE is the work twin (a requirement is lifted before judgement). It differs from DEPRECATE (c=51, the self twin) in actor: a waiver lifts a requirement <em>on another&#x27;s</em> thing, a deprecation flags <em>one&#x27;s own</em> property for withdrawal.</p>
+<p><strong>Scene:</strong> waiving the paint requirement on a rush order — the steel ships bare, by permission.</p>
+<h4>Batch summary, 52–59</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>52</td><td>possible · self · may · into</td><td>— (open)</td><td>APPLY</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>53</td><td>possible · self · may · out</td><td>— (open)</td><td>LAPSE</td><td>FILLS OPEN SLOT — merge question vs EXPIRE</td></tr>
+<tr><td>54</td><td>possible · self · to · into</td><td>— (open)</td><td>ORDER</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>55</td><td>possible · self · to · out</td><td>— (open)</td><td>PROJECT</td><td>FILLS OPEN SLOT — budget binds, projection predicts</td></tr>
+<tr><td>56</td><td>possible · other · in · into</td><td>— (open)</td><td>TRIAL</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>57</td><td>possible · other · in · out</td><td>— (open)</td><td>RECLAIM</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>58</td><td>possible · other · is · into</td><td>— (open)</td><td>SPECIFY</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>59</td><td>possible · other · is · out</td><td>— (open)</td><td>WAIVE</td><td>FILLS OPEN SLOT</td></tr>
+</tbody></table>
+<hr>
+<h3>Batch 60–63 — frame · substance · possible · other (may/to)</h3>
+<h4>Position 60 — c = 60 · frame · substance · possible · other · may · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — permission over the work <em>offered to</em> another.</p>
+<p><strong>Fresh proposal: OFFER.</strong> The behaviour that earns it: a licence over the work is offered to another — scope and terms named, no interval until accepted; on acceptance it becomes LICENCE (c=44).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. REQUEST (c=20) and APPLY (c=52) are the asker-side twins; OFFER is the granter-side proposal. LICENCE is the fact twin. It differs from PLEDGE (c=30, the sign twin) in operand: a pledge promises a <em>quantity</em>, an offer promises a <em>permission</em>.</p>
+<p><strong>Scene:</strong> offering a neighbouring shop the use of your press — the press is idle, the offer is open.</p>
+<h4>Position 61 — c = 61 · frame · substance · possible · other · may · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — another&#x27;s permission over the work <em>warned to end</em>.</p>
+<p><strong>Fresh proposal: WARN.</strong> The behaviour that earns it: another is warned their licence over the work ends on a date, with reason — the interval stays live until then; the warning is the notice, delivered to the other.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. RECALL (c=29) is the sign twin — but the pair is a live question: RECALL is the record of the withdrawal <em>decision</em>, WARN is the <em>notice delivered</em> to the other. Different calculable consequence (a decision changes the interval&#x27;s recorded end; a notice changes what the other knows), so both stand for now; if a corpus entry shows one act doing both, merge them.</p>
+<p><strong>Scene:</strong> a notice on the door — &quot;access ends Friday&quot; — the door still opens until then.</p>
+<h4>Position 62 — c = 62 · frame · substance · possible · other · to · into</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a quantity <em>tendered into</em> another&#x27;s store.</p>
+<p><strong>Fresh proposal: TENDER.</strong> The behaviour that earns it: a named quantity is tendered for delivery into another&#x27;s store at a stated price and terms — no delta until accepted and delivered as DRAW (c=46).</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. PLEDGE (c=30) is the sign twin (a promised quantity); TENDER is the work twin (a priced offer of supply). INVOICE (c=126, world twin) is the same act seen from the world side — a tender is the offer, an invoice is the claim that follows it.</p>
+<p><strong>Scene:</strong> tendering a bid to supply steel — the price is on the paper, the steel is not yet moving.</p>
+<h4>Position 63 — c = 63 · frame · substance · possible · other · to · out of</h4>
+<p><strong>In words:</strong> a possibility, about the work itself, as the thing, by the recorder about another&#x27;s boundary — a quantity <em>claimed from</em> another&#x27;s store.</p>
+<p><strong>Fresh proposal: BILL.</strong> The behaviour that earns it: a bill names a quantity owed by another, for a named cause — no delta until paid as TAP (c=47) or DISBURSE (c=15); the bill is the claim, and the claim is what the later payment discharges.</p>
+<p><strong>Comparison:</strong> FILLS OPEN SLOT. ALLOT (c=31) is the sign twin (a quantity set aside for another&#x27;s spending); BILL is the work twin (a claim on another&#x27;s store). QUOTE (c=127, world twin) is the same act seen from the world side — a quote states what a quantity <em>would</em> cost, a bill states what <em>is</em> owed.</p>
+<p><strong>Scene:</strong> sending a bill for work done — the money is not here, the claim is.</p>
+<h4>Batch summary, 60–63</h4>
+<table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>60</td><td>possible · other · may · into</td><td>— (open)</td><td>OFFER</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>61</td><td>possible · other · may · out</td><td>— (open)</td><td>WARN</td><td>FILLS OPEN SLOT — merge question vs RECALL</td></tr>
+<tr><td>62</td><td>possible · other · to · into</td><td>— (open)</td><td>TENDER</td><td>FILLS OPEN SLOT</td></tr>
+<tr><td>63</td><td>possible · other · to · out</td><td>— (open)</td><td>BILL</td><td>FILLS OPEN SLOT</td></tr>
+</tbody></table>
+<hr>
+<h3>5. Synthesis</h3>
+<h4>(a) The MAY/TO pattern as it continues</h4>
+<p>The pattern from batch 4–11 holds and sharpens across all 52. MAY splits three ways by actor: the <strong>asker</strong> (REQUEST c=20, APPLY c=52), the <strong>granter</strong> (GRANT c=12, REVOKE c=13, DELEGATE c=28, RECALL c=29, OFFER c=60, WARN c=61, LICENCE c=44, FORBID c=45), and the <strong>holder</strong> (AUTHORISE c=4, SURRENDER c=5, REINSTATE c=36, LOCK c=37). The fact row holds live intervals; the possible row holds asks, offers, notices, and contingent grants — nothing in the possible row creates or closes an interval, which is the rehearsal rule in MAY form. The one surprise is DELEGATE at c=28: a delegation <em>looks</em> like a fact (it creates a live sub-grant) but sits in the possible row, and the fresh analysis earns that placement — a delegation is contingent on its parent, so its standing is possible, not freestanding fact. GRANT is the root act; DELEGATE is the derived act.</p>
+<p>TO splits by <strong>booking vs movement vs plan</strong>. The sign row books the movement (CREDIT c=14, DISBURSE c=15, ACCEPT c=6, SPEND c=7); the substance row moves the thing (CHARGE c=38, DISCHARGE c=39, DRAW c=46, TAP c=47, SUPPLY&#x27;s twin); the possible row plans it (RESERVE c=22, BUDGET c=23, PLEDGE c=30, ALLOT c=31, ORDER c=54, PROJECT c=55, TENDER c=62, BILL c=63). Every TO position in the batch names its far end — recipient, sink, source, or supplier — and every possible-row TO verb creates an obligation or a plan, never a delta. That is the TO half of the rehearsal rule: a possible entry cannot move a book.</p>
+<h4>(b) What the sign (S) flip does to the verbs</h4>
+<p>Positions 32–63 are the substance twins of 0–31, and the flip is systematic — <strong>the same grid, with the work itself as the operand instead of the record</strong>. Every sign verb has a substance twin, and the twin is always the same act done to the thing rather than written about it:</p>
+<table><thead><tr><th>Sign (0–31)</th><th>Substance (32–63)</th><th>What changes</th></tr></thead><tbody>
+<tr><td>OPEN (0) — creates a record boundary</td><td>RESUME (32) — the work re-enters its boundary</td><td>record-act → work-act</td></tr>
+<tr><td>SEAL (1) — closes the record</td><td>SUSPEND (33) — the work pauses</td><td>closing a thing → pausing a thing</td></tr>
+<tr><td>CREATE (2) — new identity into the Register</td><td>CONFIGURE (34) — new property into the thing</td><td>identity → property</td></tr>
+<tr><td>SUPERSEDE (3) — claim leaves standing</td><td>UNSET (35) — property leaves the thing</td><td>claim → property</td></tr>
+<tr><td>AUTHORISE (4) — root authorises itself</td><td>REINSTATE (36) — permission back in force</td><td>granting → restoring</td></tr>
+<tr><td>SURRENDER (5) — holder gives permission up</td><td>LOCK (37) — the work bars itself</td><td>giving up → barring</td></tr>
+<tr><td>ACCEPT (6) — quantity booked in</td><td>CHARGE (38) — the thing takes energy in</td><td>booking → taking</td></tr>
+<tr><td>SPEND (7) — quantity booked out</td><td>DISCHARGE (39) — the thing spends its store</td><td>booking → spending</td></tr>
+<tr><td>ADMIT (8) — boundary admits a member</td><td>INTAKE (40) — the work takes a thing in</td><td>member → thing</td></tr>
+<tr><td>RELEASE (9) — membership interval closes</td><td>RETURN (41) — the thing goes back</td><td>interval → custody</td></tr>
+<tr><td>ATTEST (10) — claim about another, with evidence</td><td>GRADE (42) — the thing characterised, with evidence</td><td>claim → grade</td></tr>
+<tr><td>DISPUTE (11) — claim challenged</td><td>DEGRADE (43) — the thing loses its grade</td><td>challenging → downgrading</td></tr>
+<tr><td>GRANT (12) — permission granted to another</td><td>LICENCE (44) — the work licensed to another</td><td>permission → licence</td></tr>
+<tr><td>REVOKE (13) — grant closed by granter</td><td>FORBID (45) — the work closed to another</td><td>closing a grant → barring a person</td></tr>
+<tr><td>CREDIT (14) — quantity booked into another&#x27;s book</td><td>DRAW (46) — quantity drawn into another&#x27;s store</td><td>booking → drawing</td></tr>
+<tr><td>DISBURSE (15) — quantity paid out of another&#x27;s book</td><td>TAP (47) — quantity tapped from another&#x27;s store</td><td>booking → tapping</td></tr>
+<tr><td>NEST (16) — proposed containment</td><td>REHEARSE (48) — the work tried in place</td><td>plan → trial</td></tr>
+<tr><td>UNNEST (17) — proposed removal</td><td>MOTHBALL (49) — the work put aside</td><td>plan → preservation</td></tr>
+<tr><td>DECLARE (18) — future property declared</td><td>AUTOMATE (50) — the work to gain a property</td><td>declaration → intention</td></tr>
+<tr><td>RETRACT (19) — claim flagged for withdrawal</td><td>DEPRECATE (51) — property flagged for withdrawal</td><td>claim → property</td></tr>
+<tr><td>REQUEST (20) — permission asked for</td><td>APPLY (52) — the work&#x27;s permit sought</td><td>asking → applying</td></tr>
+<tr><td>EXPIRE (21) — permission ends by its clock</td><td>LAPSE (53) — the work&#x27;s authority lapses</td><td>date passing → authority going</td></tr>
+<tr><td>RESERVE (22) — quantity held</td><td>ORDER (54) — quantity ordered for the work</td><td>holding → ordering</td></tr>
+<tr><td>BUDGET (23) — outlay planned</td><td>PROJECT (55) — outlay forecast</td><td>authorising → predicting</td></tr>
+<tr><td>INVITE (24) — another invited in</td><td>TRIAL (56) — another&#x27;s thing tried inside</td><td>inviting → trying</td></tr>
+<tr><td>SPLIT (25) — boundary proposed to divide</td><td>RECLAIM (57) — another&#x27;s thing to be taken back</td><td>dividing → taking back</td></tr>
+<tr><td>ALLEGE (26) — unproven claim about another</td><td>SPECIFY (58) — required property of another&#x27;s thing</td><td>claiming what is → stating what must be</td></tr>
+<tr><td>DISAVOW (27) — claim disavowed by its maker</td><td>WAIVE (59) — requirement lifted before judgement</td><td>withdrawing support → lifting a requirement</td></tr>
+<tr><td>DELEGATE (28) — authority passed, contingently</td><td>OFFER (60) — licence offered to another</td><td>passing → offering</td></tr>
+<tr><td>RECALL (29) — revocation announced</td><td>WARN (61) — ending warned to the other</td><td>announcing → notifying</td></tr>
+<tr><td>PLEDGE (30) — quantity promised to another</td><td>TENDER (62) — quantity tendered at a price</td><td>promising → pricing</td></tr>
+<tr><td>ALLOT (31) — quantity set aside for another</td><td>BILL (63) — quantity claimed from another</td><td>setting aside → claiming</td></tr>
+</tbody></table>
+<p>The flip is uniform enough to be a rule for the remaining batches (64–127, the world row): **the world twins of these verbs should be the same acts seen from the work&#x27;s side rather than the record&#x27;s** — and the frame/world flip can now be predicted and tested the same way the sign/substance flip was. Two cautions: the twins are not synonyms — each differs in a calculable consequence (a booking vs a taking, an interval vs custody) — and four slots in the substance row carry ZAKO names that do <em>not</em> fit the twin pattern (MODE_CHANGE, CALIBRATE, GATE, POWER_CHANGE, ASSIGN_CLASS, RESTORE — six names, all reading as measurements, kinds, or general verbs rather than the work-act the position earns), which suggests the ZAKO substance names were placed by association rather than by the coordinate, and should be re-examined as a group.</p>
+<h4>(c) New split/merge questions this batch raises</h4>
+<ul><li><strong>Where does ACK live?</strong> (c=15) ACK&#x27;s behaviour — acknowledging receipt of a</li></ul>
+<p>decision, carrying a digest — has no quantity and no book delta, so it cannot sit at a <code>to</code> position. Candidates: an <code>is</code> position (an attributed claim of receipt, near ATTEST c=10), or a sample-phase record of a MAY act. Open.</p>
+<ul><li><strong>CALIBRATE is a compound.</strong> (c=35) Like AMEND at c=3: withdrawing the old</li></ul>
+<p>reading + asserting the true one. The pure out-of half is UNSET. A corpus CALIBRATE entry citing old and new readings would confirm the compound.</p>
+<ul><li><strong>LAPSE vs EXPIRE — one verb or two?</strong> (c=53 vs c=21) The split earns itself</li></ul>
+<p>only through the sign/substance flip (a date passing vs an authority going). If a corpus entry uses either word across the flip, merge them.</p>
+<ul><li><strong>RECALL vs WARN — decision vs notice.</strong> (c=29 vs c=61) RECALL records the</li></ul>
+<p>withdrawal decision; WARN delivers the notice. If one corpus entry does both, merge them.</p>
+<ul><li><strong>DRAW&#x27;s direction is ambiguous.</strong> (c=46) Note 19 §8 cites DRAW at 0x2E, but</li></ul>
+<p><code>model.py</code>&#x27;s POS map omits it — and &quot;draw&quot; can mean drawing <em>into</em> another&#x27;s boundary (this reading) or drawing <em>from</em> another&#x27;s store into one&#x27;s own (which would sit near CHARGE, c=38). Needs a typed signature. The PROPOSE/DRAW absence from <code>model.py</code> POS is itself a discrepancy to resolve: either the map is incomplete or note 19&#x27;s citations are stale.</p>
+<ul><li><strong>CONDITION vs DELEGATE.</strong> (c=28) A conditional grant that is not a delegation</li></ul>
+<p>would split the slot: CONDITION names the condition, DELEGATE names the passing. No corpus evidence either way.</p>
+<ul><li><strong>ASSIGN_CLASS is misplaced.</strong> (c=39) An <code>is</code> act at a <code>to</code> position. Its</li></ul>
+<p>natural home is the is family, near CONFIGURE (c=34) or GRADE (c=42) — it may be the substance twin of a classification act not yet named.</p>
+<ul><li><strong>MODE_CHANGE, GATE, POWER_CHANGE, RESTORE as a group.</strong> (c=34, 37, 38, 36)</li></ul>
+<p>Four ZAKO substance names that name a kind, a checkpoint, a reading, or a general verb rather than the work-act the position earns. Worth re-examining together in the next batch rather than one at a time.</p>
+<ul><li><strong>The rehearsal prediction is confirmed — with a nuance.</strong> Batch 4–11</li></ul>
+<p>predicted the possible row as &quot;the same verbs in a rehearsal register.&quot; All 32 possible positions in this batch (16–31, 48–63) confirm it: every possible twin is a plan, promise, trial, draft, ask, or notice of its fact twin, and none of them mutates actual membership, permission, or books. The nuance: the rehearsal register is not one register — IN/IS-possible verbs are proposals (NEST, DECLARE, ALLEGE, SPECIFY), MAY-possible verbs are asks and notices (REQUEST, RECALL, WARN, APPLY, OFFER), TO-possible verbs are plans and obligations (RESERVE, BUDGET, PLEDGE, ALLOT, ORDER, PROJECT, TENDER, BILL). And the 16–19 prediction&#x27;s <em>mapping</em> was loose: five names for four slots, with REQUEST/CONDITION/RESERVE belonging to 20/28/22, not 16–19 — corrected in this batch (17 is UNNEST, not DECLARE).</p>
+<ul><li><strong>The frame/world flip is now predictable.</strong> The sign/substance flip proved</li></ul>
+<p>uniform across 32 pairs. The same test should apply to the world row (64–127): each world verb should be the frame verb&#x27;s twin seen from the work&#x27;s side — e.g. the world twins of CREDIT/DISBURSE should already be visible in RECEIVE (c=78) and SEND (c=79).</p>
+<h4>(d) The emerging rule shape — one draft rule per position</h4>
+<ul><li><strong>c=12 GRANT:</strong> when another needs a permission, the root may grant it — and the grant must record granter, grantee, action, scope and validity before any act under it is performed.</li><li><strong>c=13 REVOKE:</strong> when a live grant must end, the granter may revoke it — citing the grant&#x27;s address, and no act under that grant may be performed after the revocation is recorded.</li><li><strong>c=14 CREDIT:</strong> when a conserved quantity is due to another, the system has to book +q in the other&#x27;s book with source and amount as evidence, and the paired −q in the giver&#x27;s book.</li><li><strong>c=15 DISBURSE:</strong> when a quantity is paid out of another&#x27;s book, the system has to book −q, name the recipient, and refuse the disbursement if the balance does not cover it.</li><li><strong>c=16 NEST:</strong> when a containment is proposed for one&#x27;s own boundary, the system may record the plan — and the plan must not change any actual membership until it is enacted as OPEN or ADMIT.</li><li><strong>c=17 UNNEST:</strong> when a removal from one&#x27;s own boundary is proposed, the system may record the plan — naming what leaves and where it goes — and actual membership is unchanged until enactment.</li><li><strong>c=18 DECLARE:</strong> when a future property of one&#x27;s own is claimed, the system may record the declaration — and the declaration stands as stated until superseded, needing no acceptance.</li><li><strong>c=19 RETRACT:</strong> when a claim of one&#x27;s own is flagged for withdrawal, the system has to mark it flagged with the reason — and no downstream act may rely on a flagged claim.</li><li><strong>c=20 REQUEST:</strong> when a permission is needed, the asker may record a request — naming asker, action and scope — and the request creates no interval until granted or refused.</li><li><strong>c=21 EXPIRE:</strong> when a permission&#x27;s validity window passes, the system has to mark it expired — with no actor and no decision — and no act under it may be performed after the expiry is recorded.</li><li><strong>c=22 RESERVE:</strong> when a quantity is earmarked for a future transfer into one&#x27;s own boundary, the system may record the hold — and the hold books no delta and lapses if unused.</li><li><strong>c=23 BUDGET:</strong> when a future outlay from one&#x27;s own boundary is planned, the system may record the budget — amount and purpose named — and the later SPEND is judged against it.</li><li><strong>c=24 INVITE:</strong> when another is invited into a boundary, the system may record the invitation — and membership begins only on acceptance as ADMIT.</li><li><strong>c=25 SPLIT:</strong> when a boundary is proposed to divide, the system may record the split — stating the membership of each resulting part — and nothing moves until enactment.</li><li><strong>c=26 ALLEGE:</strong> when an unproven claim about another is entered, the system has to mark it alleged with its attributor — and no downstream act may rely on an alleged claim until it is attested or disputed.</li><li><strong>c=27 DISAVOW:</strong> when a claim about another is disavowed by its maker, the system has to mark it disavowed with the reason — and no downstream act may rely on it.</li><li><strong>c=28 DELEGATE:</strong> when authority is passed to another, the granter may delegate it — with scope and depth within the parent grant — and the sub-grant lapses when the parent grant ends.</li><li><strong>c=29 RECALL:</strong> when another&#x27;s permission is to end, the granter may record a recall — with notice and an end date — and the interval stays live until the recall lands as REVOKE.</li><li><strong>c=30 PLEDGE:</strong> when a quantity is promised to another, the system may record the pledge — and the pledge creates an obligation the other can call on, but books no delta.</li><li><strong>c=31 ALLOT:</strong> when a quantity is set aside for another&#x27;s future spending, the system may record the allotment — and the allotment books no delta and lapses if unused.</li><li><strong>c=32 RESUME:</strong> when suspended work is to proceed again, the system may resume it — closing the suspension interval — and the work proceeds from where it stopped.</li><li><strong>c=33 SUSPEND:</strong> when work must pause, the system may suspend it — the interval is preserved, the work untouched — and no act may proceed under it until resumed.</li><li><strong>c=34 CONFIGURE:</strong> when a property of the work itself is set, the system has to record the new value as the thing&#x27;s current state — and the old value stays in the record, superseded.</li><li><strong>c=35 UNSET:</strong> when a property of the work itself leaves standing, the system has to record the unset with no replacement — and the superseded value stays in the record.</li><li><strong>c=36 REINSTATE:</strong> when a suspended permission of the work itself is to return, the system may reinstate it — citing the original grant and scope — and no new grant is created.</li><li><strong>c=37 LOCK:</strong> when the work&#x27;s own safety state withdraws its permission to proceed, the system has to record the lock with its cause — and no act may proceed until it is unlocked.</li><li><strong>c=38 CHARGE:</strong> when a conserved quantity enters the work&#x27;s own store, the system has to book +q with the meter reading as evidence — and the quantity is not treated as held until booked.</li><li><strong>c=39 DISCHARGE:</strong> when a conserved quantity leaves the work&#x27;s own store, the system has to book −q and name the far end — a recipient boundary or a sink — and refuse the discharge if the balance does not cover it.</li><li><strong>c=40 INTAKE:</strong> when another&#x27;s thing is taken into a boundary, the system has to record the intake with custody changing — and the thing is not treated as inside until the intake is recorded.</li><li><strong>c=41 RETURN:</strong> when another&#x27;s thing is given back, the system has to record the return with custody restored — and no act may be performed on the thing under the old custody after the return is recorded.</li><li><strong>c=42 GRADE:</strong> when a property of another&#x27;s thing is asserted, the system has to record the grade with the measurement as evidence and the grader named — and an unattributed grade is invalid.</li><li><strong>c=43 DEGRADE:</strong> when a property of another&#x27;s thing leaves standing, the system has to record the downgrade with the reason — and the old grade stays in the record, superseded.</li><li><strong>c=44 LICENCE:</strong> when another is to use the work, the owner may license them — scope and validity named — and use without a live licence is invalid.</li><li><strong>c=45 FORBID:</strong> when another&#x27;s licence over the work must end, the granter may forbid them — and the work must refuse them thereafter.</li><li><strong>c=46 DRAW:</strong> when a quantity is drawn into another&#x27;s boundary, the system has to book +q with the source named — and the draw is refused if the source cannot supply it.</li><li><strong>c=47 TAP:</strong> when a quantity is tapped from another&#x27;s store, the system has to book −q, name the recipient, and refuse the tap if the balance does not cover it.</li><li><strong>c=48 REHEARSE:</strong> when the work&#x27;s entry into its boundary is tried, the system may record the rehearsal — and the rehearsal must not change any actual membership.</li><li><strong>c=49 MOTHBALL:</strong> when the work is planned to be put aside, the system may record the mothballing — naming the work, the covering, and the conditions of return — and nothing moves until enactment.</li><li><strong>c=50 AUTOMATE:</strong> when the work is to gain the property &quot;automatic&quot;, the system may record the automation as intended — and the property is not treated as in force until the automation is built and lands as CONFIGURE.</li><li><strong>c=51 DEPRECATE:</strong> when a property of the work is to be withdrawn, the system has to mark it deprecated with reason and date — and the property stays current until the withdrawal lands as UNSET.</li><li><strong>c=52 APPLY:</strong> when the work itself needs a permission, the asker may record an application — naming asker, work and scope — and the application creates no interval until licensed or refused.</li><li><strong>c=53 LAPSE:</strong> when the work&#x27;s own permission lapses by time, the system has to mark it lapsed — with no actor — and the work must stop until re-permitted.</li><li><strong>c=54 ORDER:</strong> when a quantity is ordered for the work&#x27;s own store, the system may record the order — supplier and amount named — and the books are unchanged until delivery lands as CHARGE.</li><li><strong>c=55 PROJECT:</strong> when a future outlay from the work&#x27;s own store is forecast, the system may record the projection — amount and purpose named — and the projection binds nothing; only a BUDGET binds.</li><li><strong>c=56 TRIAL:</strong> when another&#x27;s thing is tried inside a boundary, the system may record the trial with its terms — and if it passes it becomes INTAKE, if not RETURN.</li><li><strong>c=57 RECLAIM:</strong> when another states they will take their thing back, the system may record the reclaim — and custody is unchanged until the reclaim lands as RETURN.</li><li><strong>c=58 SPECIFY:</strong> when a property is required of another&#x27;s thing, the system may record the specification with tolerance — and the thing is judged against it on delivery.</li><li><strong>c=59 WAIVE:</strong> when a required property of another&#x27;s thing is waived, the system has to record the waiver with reason before judgement — and the judgement must not apply the waived requirement.</li><li><strong>c=60 OFFER:</strong> when a licence over the work is offered to another, the system may record the offer — scope and terms named — and no interval opens until the offer is accepted as LICENCE.</li><li><strong>c=61 WARN:</strong> when another&#x27;s licence over the work is to end, the system has to warn them with the end date and reason — and the interval stays live until then.</li><li><strong>c=62 TENDER:</strong> when a quantity is tendered into another&#x27;s store, the system may record the tender — quantity, price and terms named — and no delta books until acceptance and delivery as DRAW.</li><li><strong>c=63 BILL:</strong> when a quantity is owed by another, the system may record the bill — amount and cause named — and the bill is the claim the later payment discharges.</li></ul>
+<hr>
+<h3>Open items carried forward</h3>
+<ul><li><strong>The ACK question (§5c.1).</strong> ACK has no home: a receipt act with no quantity</li></ul>
+<p>at a <code>to</code> position. Next batch should ask where acknowledgement lives — an <code>is</code> position, or a sample-phase record of a MAY act.</p>
+<ul><li><strong>The PROPOSE/DRAW discrepancy (§5c.5).</strong> Note 19 §8 cites PROPOSE (0x12) and</li></ul>
+<p>DRAW (0x2E); <code>model.py</code>&#x27;s POS map omits both. Either the map is incomplete or the citations are stale — resolve before the next batch leans on either name.</p>
+<ul><li><strong>The substance ZAKO group (§5c.8).</strong> MODE_CHANGE, CALIBRATE, GATE,</li></ul>
+<p>POWER_CHANGE, ASSIGN_CLASS, RESTORE — six names that read as measurements, kinds, or general verbs rather than the work-acts their positions earn. Re-examine as a group.</p>
+<ul><li><strong>The world row (64–127).</strong> The sign/substance flip proved uniform across 32</li></ul>
+<p>pairs; the frame/world flip is now predictable and testable — each world verb should be the frame verb&#x27;s twin seen from the work&#x27;s side. Next batch is naturally 64–71 (world · sign · fact · self), with RECEIVE (c=78) and SEND (c=79) as the first checkable twins of CREDIT/DISBURSE.</p>
+<ul><li><strong>Corpus thinness.</strong> Only GRANT (2) and ACK (1) of the 14 ZAKO names in this</li></ul>
+<p>batch appear in the corpus. Every other verdict here rests on the coordinate and the earning rule, not on observed behaviour — a corpus entry for any of the twelve (especially DELEGATE, EXPIRE, REVOKE, RESUME, SUSPEND, CALIBRATE) would test its slot directly.</p>
+<ul><li><strong>The three candidate columns</strong> (batch 4–11 §5c) — phase, crossing kinds,</li></ul>
+<p>roles — still named, none adopted. Nothing in this batch decides them; the substance row&#x27;s uniformity (work-acts vs record-acts) is, if anything, an argument that the roles column (who/what/kind/how-much) would carry the sign/substance distinction more cheaply than 32 new verbs.</p>
+</div>

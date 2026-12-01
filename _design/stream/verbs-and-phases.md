@@ -73,16 +73,16 @@ The Rust kernel implements the byte as `phase << 6 | code` and the type token as
 ### Open questions
 
 #### Do 64 verbs cover enough domains?
-{: data-state="open" data-from="type-space"}
+{: #do-64-verbs-cover-enough-domains data-state="open" data-from="type-space"}
 
 Whether the verbs cover domains beyond those tried is listed as unproven. Growing the verb list keeps acts comparable and changes a vocabulary the kernel names. Growing profiles keeps the kernel stable and risks dialects that no shared view can compare.
 
 #### Which further families deserve a letter?
-{: data-state="open" data-from="profile"}
+{: #which-further-families-deserve-a-letter data-state="open" data-from="profile"}
 
 Candidates raised include waiting, commitment, power, identity, hand-off, verification and output. A family needs a claim that views select as a group, a shared replay behaviour, and context the letter implies. Several candidates rediscover ZAKO's own blocks, which argues for a single namespace and exposes letter collisions with Workwarrior.
 
 #### Should case say how a value is known?
-{: data-state="open" data-from="type-space"}
+{: #should-case-say-how-a-value-is-known data-state="open" data-from="type-space"}
 
 One proposal used uppercase for observed and lowercase for derived at no cost in size. The kernel instead has distinct verbs such as MEASURE and ESTIMATE and a `~` marker on quantities, and its profiles are uppercase only.

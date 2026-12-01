@@ -1,0 +1,52 @@
+---
+layout: catalog-section
+title: "CHARTER — Lab 2026-11-30-primitives-verbs-lineage-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>CHARTER</h1><p class="meta">From <code>CHARTER.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-30-primitives-verbs-lineage-muse/notes/CHARTER.md">view the source file</a></p><h2>Lineage of Core Concepts — Charter</h2>
+<p><strong>Status:</strong> working record, local-only. Created 2026-11-30. <strong>Purpose:</strong> track, for every claimed connection between STREAM and an earlier tradition, <em>what kind of connection it is</em> and <em>when it entered the picture</em> — so the standard never claims an influence that did not happen.</p>
+<h3>The anti-projection rule</h3>
+<ul><li><strong>No connection is called lineage without evidence.</strong> A plausible resemblance</li></ul>
+<p>is not evidence. A shared word is not evidence.</p>
+<ul><li><strong>Everything starts as resonance until proven otherwise.</strong> A new connection</li></ul>
+<p>enters <code>lineage.csv</code> as RETROSPECTIVE RESONANCE (or RHYME ONLY, or NOT ASSESSED) by default. It moves up only on evidence, never on plausibility.</p>
+<ul><li><strong>Only Morgen can move a connection from resonance to in-purview.</strong></li></ul>
+<p>Only he knows what was in his purview when each STREAM element was made. No one else may assign DIRECT LINEAGE or IN PURVIEW.</p>
+<ul><li><strong>Dates decide what lineage cannot be.</strong> If the source postdates the STREAM</li></ul>
+<p>element, the connection cannot be lineage — the arithmetic forbids it, whatever the resemblance. <code>lineage.csv</code> carries both dates on every row so this check is mechanical.</p>
+<ul><li><strong>Retractions stay on the record.</strong> An unearned projection that was made</li></ul>
+<p>and withdrawn is logged in <code>provenance-log.md</code> and kept as a row with status <code>retracted</code>. It is never deleted, so it cannot quietly be re-made.</p>
+<h3>Relationship taxonomy</h3>
+<p>Every row in <code>lineage.csv</code> carries exactly one relationship:</p>
+<table><thead><tr><th>Relationship</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>DIRECT LINEAGE</td><td>Documented influence: cited in a repo/design doc at the time, or a dated note showing the source was read before the element was written. Evidence required.</td></tr>
+<tr><td>IN PURVIEW</td><td>Morgen knew the source at the time, but it is not demonstrably the source of the element. Plausible influence, marked as such. Assigned by Morgen only.</td></tr>
+<tr><td>RETROSPECTIVE RESONANCE</td><td>Discovered after the fact. The STREAM element was built independently; the earlier work clarifies or corroborates but did not cause it.</td></tr>
+<tr><td>INDEPENDENT REINVENTION</td><td>The same result reached independently, with the earlier statement noted and dated.</td></tr>
+<tr><td>RHYME ONLY</td><td>A shared word or shape with no substantive connection. Recorded precisely so it is not upgraded later.</td></tr>
+<tr><td>UNEARNED PROJECTION</td><td>A claim that was made and retracted. Kept, not erased.</td></tr>
+<tr><td>NOT ASSESSED</td><td>No verdict yet — origin unknown, or the source not yet checked.</td></tr>
+</tbody></table>
+<h3>Hard vs soft correlation to the living standard</h3>
+<ul><li><strong>Hard correlation</strong> — DIRECT LINEAGE or IN PURVIEW. It <em>constrains</em> what</li></ul>
+<p>the standard may claim about its own origins. A hard correlation is a fact about the standard&#x27;s history.</p>
+<ul><li><strong>Soft correlation</strong> — RETROSPECTIVE RESONANCE, INDEPENDENT REINVENTION, or</li></ul>
+<p>RHYME ONLY. It may <em>clarify</em> the standard (a better vocabulary, a sharper test, a prior-art warning) but it never justifies a claim about where the standard came from.</p>
+<p>Nothing in this folder changes the standard itself. A hard correlation may constrain a claim the standard makes; a soft correlation may inform a design decision; neither edits the standard without a separate decision.</p>
+<h3>Source of truth</h3>
+<p><code>lineage.csv</code> is the source of truth. The spreadsheet (<code>lineage.xlsx</code>) is a view of the same data, generated from the same rows. Any HTML lineage page is <em>generated from the CSV</em> — a page may never claim more than the CSV allows. If a page and the CSV disagree, the CSV wins and the page is wrong.</p>
+<h3>Location</h3>
+<p>This folder stays local in the workspace — **not in the <code>babbworks/stream</code> repo** — until the purview timeline is filled in and the rows are settled. It is about the standard&#x27;s own history, and it needs Morgen&#x27;s purview input before it is fit to sit next to the standard.</p>
+<h3>How to add or change a row</h3>
+<ul><li>New connection: add a row as RETROSPECTIVE RESONANCE (or RHYME ONLY /</li></ul>
+<p>NOT ASSESSED) with <code>status</code> open, <code>claim_date</code> today, and the evidence that supports even that much. Log it in <code>provenance-log.md</code>.</p>
+<ul><li>Upgrade (resonance → in-purview / direct lineage): only on evidence named</li></ul>
+<p>in the <code>evidence</code> column, and only by Morgen for IN PURVIEW. Log it.</p>
+<ul><li>Retraction: set <code>status</code> to <code>retracted</code>, keep the row, add a</li></ul>
+<p>provenance-log entry stating what was claimed, why it was withdrawn, and what replaces it. Never edit an old log entry — append a new one.</p>
+<h3>Dates in <code>stream_first_seen_date</code></h3>
+<p>That column means <em>first attested in the record available to Muse</em>, not necessarily the date the element was created. Elements that live in repo design docs predate the 2026-11-26 study that first read them; those rows are marked <code>c. 2026-11-26 (uncertain)</code> rather than given false precision.</p>
+</div>

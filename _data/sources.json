@@ -18,6 +18,14 @@
         "from": "design/schema.json",
         "to": "_data/design_schema.json",
         "optional": true
+      },
+      {
+        "from": "design/register/elements.csv",
+        "to": "_data/design/elements.csv"
+      },
+      {
+        "from": "design/register/index.csv",
+        "to": "_data/design/index.csv"
       }
     ],
     "builders": [
@@ -31,6 +39,60 @@
     "labs": [
       "2026-11-29-unfolding-kernel-muse",
       "2026-11-30-primitives-verbs-lineage-muse"
-    ]
+    ],
+    "related": {
+      "2026-11-29-unfolding-kernel-muse": [
+        {
+          "title": "Unfolding deep dive",
+          "path": "docs/labs/unfolding-replies/unfolding-deep-dive.md"
+        },
+        {
+          "title": "The 128 positions table",
+          "path": "docs/labs/stream-128-positions.md"
+        },
+        {
+          "title": "Reply 01: Kernel self-building",
+          "path": "docs/labs/unfolding-replies/01-kernel-self-building.md"
+        },
+        {
+          "title": "Reply 02: Unfolding deep dive options",
+          "path": "docs/labs/unfolding-replies/02-unfolding-deep-dive-options.md"
+        },
+        {
+          "title": "Reply 03: Cusp 13-step derivation",
+          "path": "docs/labs/unfolding-replies/03-cusp-13-step-derivation.md"
+        },
+        {
+          "title": "Reply 04: 128 positions table",
+          "path": "docs/labs/unfolding-replies/04-128-positions-table.md"
+        },
+        {
+          "title": "Reply 05: Issues before coding",
+          "path": "docs/labs/unfolding-replies/05-issues-before-coding.md"
+        },
+        {
+          "title": "Genesis: from nothing to something",
+          "path": "docs/labs/stream-genesis-from-nothing-to-something.html"
+        },
+        {
+          "title": "Kernel: how a log builds itself",
+          "path": "docs/labs/stream-kernel-how-a-log-builds-itself.html"
+        },
+        {
+          "title": "The 128 positions explorer",
+          "path": "docs/labs/stream-128-positions-explorer.html"
+        }
+      ],
+      "2026-11-30-primitives-verbs-lineage-muse": [
+        {
+          "title": "The 128 positions table",
+          "path": "docs/labs/stream-128-positions.md"
+        },
+        {
+          "title": "v0.2 exploration",
+          "path": "docs/labs/v0.2-exploration.md"
+        }
+      ]
+    }
   }
 }

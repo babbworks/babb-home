@@ -1,0 +1,30 @@
+---
+layout: catalog-section
+title: "2026 11 29 lab approval and open decisions — Lab 2026-11-29-unfolding-kernel-muse"
+catalog_id: stream
+catalog_section: labs
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<div class="lab-material">
+<p><a href="../..">← Back to the Lab</a></p><h1>2026 11 29 lab approval and open decisions</h1><p class="meta">From <code>2026-11-29-lab-approval-and-open-decisions.md</code> · <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-29-unfolding-kernel-muse/notes/2026-11-29-lab-approval-and-open-decisions.md">view the source file</a></p><h2>Lab approval and open decisions — 2026-11-29</h2>
+<h3>Approved</h3>
+<ul><li><strong>Lab approved by Morgen (peers8862), 2026-11-29 ~03:19 EST:</strong> Lab</li></ul>
+<p><code>2026-11-29-unfolding-kernel-muse</code>, base main <code>5d18970</code> (full <code>5d18970655d14a4bf67394345e377c7a763c73f0</code>), kind <code>changes</code>, author <code>muse</code>. Question: &quot;Can a small fixed reader learn its vocabulary from the record — proposal, check, activation — and can six stored bits recover the full 128-position context?&quot;</p>
+<ul><li><strong>Lab build staged locally</strong> (this folder), 2026-11-29. Not pushed, no PR,</li></ul>
+<p>not merged, not published. The push as a PR is a separate step Morgen approves; he merges.</p>
+<ul><li><strong>Stage C run</strong> (evidence/): the 75-entry corpus audit. Recorded honestly —</li></ul>
+<p>see &quot;What was learned&quot; in the Lab README.</p>
+<h3>Still open (not decided by the Lab approval)</h3>
+<ul><li><strong>Option E + Stage A</strong> (from the deep dive: publish seed text v0.1 +</li></ul>
+<p>transcript as Open design prose, then the operator-cell workbook). The Lab approval covers the Lab itself, not E/Stage A as a design-document decision.</p>
+<ul><li><strong>Book key:</strong> (boundary, unit) or (boundary, unit, kind)?</li><li>**Cross-boundary <code>to</code> legs:** refuse, or a provisional rule?</li><li><strong>Minimal-first or generous-first</strong> for the Books?</li><li><strong>Missingness M-A vs M-B:</strong> absence kinds first-class in the seed from</li></ul>
+<p>line one (M-A, recommended narrow scope in prep file 09) vs a later activated extension (M-B).</p>
+<ul><li><strong>Direction-bit decision:</strong> the five-observable test is designed (prep</li></ul>
+<p>file 02); it has not been run.</p>
+<ul><li><strong>Type encoding:</strong> Morgen&#x27;s leaning is E3 (six stored bits + 3 derived</li></ul>
+<p>context bits). A leaning, not a decision — and Stage C now shows the context derivation has no function to test, so E3 is gated on <em>writing</em> <code>derive_context</code>, not on re-testing it.</p>
+<ul><li>**&quot;New&quot;/relabelling decisions, the 15 draft GitHub issues, and the</li></ul>
+<p>Discussions proposal** — prepared in <code>~/workspace/stream-harmonization-round/</code>, still outstanding; separate from this Lab.</p>
+<ul><li><strong>Lab framework gaps (spec §14, plan Tasks 1–7):</strong> <code>record.py</code> + <code>recordlib/</code></li></ul>
+<p>do not exist on remote; the element index (<code>design/register/elements.csv</code>) does not exist; no <code>labs/</code> folder exists on main yet. This Lab was built by hand following the spec, not through the tool — see STAGING-NOTES.md.</p>
+</div>
