@@ -38,7 +38,9 @@
     },
     "labs": [
       "2026-11-29-unfolding-kernel-muse",
-      "2026-11-30-primitives-verbs-lineage-muse"
+      "2026-11-30-primitives-verbs-lineage-muse",
+      "2026-11-30-v0-1b-direction-claude",
+      "2026-12-01-v0-1b-reference-reader-claude"
     ],
     "titles": {
       "2026-11-29-unfolding-kernel-muse": {
@@ -111,7 +113,23 @@
       "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/stream-lineage.html": "e62847713a621a261f9f72145063a164c20103c97f0bdc820846d39df5f26fdd",
       "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html": "5d37379c234f01fd6ad3d4136396242f1fd462c1bd51052a0d3afcc3a4fb001f",
       "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-63.html": "08ae6460ab8dc3055da556fb2f2a23657ef72ca9cfece583c5707c6874016088",
-      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-64-127.html": "a9483eea82204064209e0e2fb35c41c7f0cc0c7857d6270a6b6b4e40a2cccf72"
+      "labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-64-127.html": "a9483eea82204064209e0e2fb35c41c7f0cc0c7857d6270a6b6b4e40a2cccf72",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/braille-splashsheet.html": "54bd96e70dd3647471f0b5bb22ee4b666335d23574086e8433ab012322513b6e",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/braille-splashsheet.pdf": "24f212625a8990449f76a486541b9452ec4005e41a65aa2050913751b37d6ef3",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-03.html": "e85a80e716a15af0014181583eb75877ff22b065e8495674ca0937e5a9abb4fd",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-04.html": "bbc8659c13ed74bb87de2129c4f6654ae347f8c5c196f4af2b85b445489c3638",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-05.html": "a879760ca8bd9ba155dc9608325d0b1285566f7802c24eedb80611a8ce848b94",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-06.html": "289a643eafa573f2968e2ec00df72a1712228aa6c60a9d1bd926f8dec242b8e5",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-07.html": "951a2f2801160d69272db6ab9f6c1424f8f7e7ebdcc72fdd12a5c8547630d8b1",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-08.html": "4a9e89b40365919b2c9c7d57111d4bc638c13c5c40a02e137c6b9838de4e37d7",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-09.html": "e46aa74b4fb66b0852fe6cd281fc97141c98cb20c9149a11480eb33ef386ae71",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-10.html": "9769729464ae5534e2246d7b71c0ca5d4439fd785a96bf30666af2a07291a22c",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/iteration-11.html": "6ebeb4c5c6291b47c1c617d177d4d9668138d1053fecfe1364289038236b59ed",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/line-types.html": "fd39b83c9cc12ceeb7c460704f6554a31515c9344ad7891b9c84c2ff43933f2e",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/supporting-documents.html": "0959ff1fc718ea3f89b6463e23fb7adacdb82d9b638d3e2b7f24b27838ebb836",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/symbol-layer-specimen.html": "675b73f284de61c44b68a9361de80a62b253089e6fa26adaf50361dd78442e2e",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/symbol-layer-specimen.pdf": "85b24b59a18985e51be80eccca2af2be9bf633b5c7d1e8925ca1cbd0faada9d3",
+      "labs/2026-11-30-v0-1b-direction-claude/artifacts/symbol-layer.html": "d215aabd7e6831ffa0976443b2f387874560bd8bf5a5d7481a7f02843142a4ee"
     }
   }
 }

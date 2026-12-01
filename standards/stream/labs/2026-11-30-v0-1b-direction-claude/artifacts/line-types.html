@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREAM v0.1b: line types</title>
+<style>
+/* STREAM supporting documents: the splashsheet style.
+   Guide: docs/style/supporting-documents.md. Drawing helpers: docs/style/impressions.js.
+   One sheet = one A3 landscape page. Plain paper, black ink, one accent. */
+
+@page { size: 420mm 297mm; margin: 0; }
+
+:root {
+  --ink: #000;          /* raised dots, text, heavy rules */
+  --muted: #6b6b6b;     /* secondary text, labels */
+  --ring: #bdbdbd;      /* an unmade impression: a 0 bit */
+  --rule: #d6d6d6;      /* light rules between rows */
+  --tintL: #f1f1f1;     /* left column of a cell: the verb (D, R, F) */
+  --tintR: #fafafa;     /* right column of a cell: the context (O, M, S) */
+  --move: #2438a6;      /* the one accent: what relates across places (moves, agreement, link cells) */
+  --sheet-w: 420mm;
+  --sheet-h: 297mm;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; color: var(--ink); }
+body {
+  font-family: "Linux Biolinum O", "Linux Biolinum", sans-serif;
+  font-size: 9pt; line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A sheet. Fixed size, so the screen shows what the printer prints. */
+.sheet {
+  width: var(--sheet-w); height: var(--sheet-h);
+  padding: 13mm 14mm 12mm 16mm;
+  overflow: hidden;
+  display: flex; flex-direction: column; gap: 6mm;
+  break-after: page; page-break-after: always;
+}
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+
+/* Symbols are text, set in DejaVu Sans: the coverage floor. */
+.sym, .braille { font-family: "DejaVu Sans", "Noto Sans Symbols2", "Noto Sans Math", sans-serif; }
+.mono { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; }
+
+h1 { font-size: 21pt; font-weight: normal; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 11pt; font-weight: bold; margin-bottom: 2.5mm; }
+.lede { font-size: 10pt; max-width: 175mm; }
+.note { color: var(--muted); font-size: 8.5pt; }
+.agree, .accent { color: var(--move); }
+
+/* Header band: title left, one plain paragraph right. */
+.sheet > header { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; align-items: end; }
+
+/* The seal strip: a rolled band of cells, like a cylinder seal across clay. Data, not ornament. */
+.seal-strip { display: flex; justify-content: space-between; align-items: center; }
+
+/* Registers: horizontal bands, ruled like the registers of a tablet. Heavy rule = a new register. */
+.register { display: grid; grid-template-columns: 62mm 1fr; column-gap: 8mm; border-top: 0.35mm solid var(--ink); padding-top: 2.4mm; }
+.register > .case h2 { margin-bottom: 1mm; }
+.register > .case p { font-size: 8.6pt; color: var(--muted); }
+
+/* Log rows. */
+table { border-collapse: collapse; }
+.log { width: 100%; }
+.log td { padding: 1.5mm 3mm 1.5mm 0; border-bottom: 0.15mm solid var(--rule); vertical-align: middle; white-space: nowrap; }
+.log tr:last-child td { border-bottom: none; }
+.log td.margin { width: 9mm; font-size: 10.5pt; }
+.log td.num, .log td.d { color: var(--muted); font-size: 8.6pt; width: 8mm; }
+.log td.b { font-size: 15pt; letter-spacing: 0.06em; width: 13mm; }
+.log td.g { font-size: 11pt; width: 22mm; }
+.log td.idiom { font-size: 9pt; letter-spacing: 0.02em; width: 24mm; }
+.log td.body { font-size: 10pt; white-space: normal; }
+.log td.seal { font-size: 8.6pt; color: var(--muted); width: 34mm; }
+.log td.state { font-size: 10.5pt; width: 10mm; }
+.log tr.refused td { color: var(--muted); }
+.log tr.refused td.margin { color: var(--ink); }
+.log tr.framing td.body { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+
+@media screen {
+  body { background: #e9e9e9; }
+  .sheet { background: #fff; margin: 10mm auto; box-shadow: 0 0 0 0.2mm #cfcfcf; }
+}
+@media print { body { background: #fff; } }
+
+</style>
+<script>
+// STREAM supporting documents: drawing and arithmetic helpers for splashsheets.
+// Guide: docs/style/supporting-documents.md. No dependencies; load with <script src>.
+// Everything a sheet shows about a position is computed here from c, never typed by hand.
+
+const Stream = (() => {
+  const OPS = ["∈", "≡", "⊢", "→"], STRUCK = ["∉", "≢", "⊬", "↛"], REL = ["in", "is", "may", "to"];
+  const bit = (c, k) => (c >> k) & 1;
+  const fields = c => ({ D: bit(c, 0), R: (c >> 1) & 3, O: bit(c, 3), M: bit(c, 4), S: bit(c, 5), F: bit(c, 6) });
+  const br = n => String.fromCodePoint(0x2800 + n);
+
+  // Set A: operator, struck for undo; one mark per 1 bit; phase as corners, sample as a ratio mark.
+  function setA(c, opens = 1, closes = 1) {
+    const f = fields(c);
+    let g = (f.D ? STRUCK : OPS)[f.R] + (f.O ? "†" : "");
+    if (f.M) g = "◇" + g;
+    if (f.S) g = "∎" + g;
+    if (f.F) g = "⟨" + g + "⟩";
+    if (!opens && !closes) return "∶" + g;
+    return (opens ? "⌜" : "") + g + (closes ? "⌟" : "");
+  }
+
+  // Byte 2: extended, opens, closes, roles s o k m, estimate.
+  function byte2({ ext = 0, opens = 1, closes = 1, roles = "sokm", est = 0 }) {
+    const r = k => (roles.includes(k) ? 1 : 0);
+    return (ext ? 1 : 0) << 7 | opens << 6 | closes << 5 | r("s") << 4 | r("o") << 3 | r("k") << 2 | r("m") << 1 | (est ? 1 : 0);
+  }
+
+  // Compact text (T4c).
+  function t4c({ c, opens = 1, closes = 1, roles = "sokm", est = 0, d = 0 }) {
+    const f = fields(c);
+    const s = REL[f.R] + (f.D ? "!" : "") + (f.F ? "+rep" : "") + (f.S ? "+res" : "") + (f.M ? "+pend" : "") + (f.O ? "+oth" : "");
+    const ph = opens && closes ? "i" : opens ? "b" : closes ? "e" : "s";
+    const rl = ["s", "o", "k", "m"].map(k => (roles.includes(k) ? k : "-")).join("");
+    return `${s} ${ph} ${rl}${est ? " ~" : ""} d${d}`;
+  }
+
+  // Link contracts (design note §3.7, spec §5.5). Returns { x, ok, code, rule }.
+  const ARROW = { cites: "↶", records: "⇜", actuates: "⇝", anticipates: "⇢", under: "⊣", retire: "⊗" };
+  function checkLink(from, to, kind) {
+    const x = from.c ^ to.c, fF = fields(from.c), fT = fields(to.c);
+    switch (kind) {
+      case "cites": {
+        if (x & ~(1 | 8 | 16)) return { x, ok: false, code: 601, rule: "only dots 1, 4, 5 may differ" };
+        if ((x & 16) && !(fT.M === 1 && fF.M === 0)) return { x, ok: false, code: 601, rule: "dot 5 may only be removed (pending → committed)" };
+        const pair = !(from.opens && from.closes) && from.closes && !from.opens;
+        if (pair && x !== 0) return { x, ok: false, code: 603, rule: "an end cites its begin with the same c" };
+        return { x, ok: true, rule: x === 0 ? "same position: an end citing its begin" : "only dots 1, 4, 5 differ" };
+      }
+      case "retire":      return { x, ok: x === 0 && (fT.M === 1 || (to.opens && !to.closes)), code: 601, rule: "same position as the open item it closes" };
+      case "records":     return { x, ok: fT.F === 1 && fF.F === 0 && fT.R === fF.R && fT.S === fF.S, code: 610, rule: "dot 7 flips reported → enacted; R and S stay" };
+      case "actuates":    return { x, ok: fT.F === 0 && fF.F === 1 && fT.R === fF.R && (fT.M === 1 || (to.opens && !to.closes)), code: 610, rule: "dot 7 flips enacted intent → reported outcome; R stays" };
+      case "anticipates": return { x, ok: fF.M === 1, code: 610, rule: "the forecast carries dot 5" };
+      case "under":       return { x, ok: fT.R === 2, code: 610, rule: "cites a may line; R may differ" };
+    }
+  }
+  const BITS = [["F", 64], ["S", 32], ["M", 16], ["O", 8], ["R", 6], ["D", 1]];
+  const maskWords = x => BITS.filter(([, w]) => x & w).map(([n]) => n).join(" + ") || "none";
+
+  // A drawn cell: raised dots in ink (or accent), unraised as faint rings, columns lightly tinted.
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const POS = { 1: [0, 0], 2: [0, 1], 3: [0, 2], 7: [0, 3], 4: [1, 0], 5: [1, 1], 6: [1, 2], 8: [1, 3] };
+  function cell(byte, o = {}) {
+    const p = o.pitch ?? 3, r = o.r ?? p * 0.32, pad = p * 0.55, w = pad * 2 + p, h = pad * 2 + p * 3;
+    const s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("width", w + "mm"); s.setAttribute("height", h + "mm"); s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    s.setAttribute("role", "img"); s.setAttribute("aria-label", `cell ${byte}: ${br(byte)}`);
+    if (o.tint !== false) [["var(--tintL)", 0], ["var(--tintR)", w / 2]].forEach(([fill, x]) => {
+      const rc = document.createElementNS(SVGNS, "rect");
+      rc.setAttribute("x", x); rc.setAttribute("y", 0); rc.setAttribute("width", w / 2); rc.setAttribute("height", h); rc.setAttribute("fill", fill); s.appendChild(rc);
+    });
+    for (let k = 1; k <= 8; k++) {
+      const [cx, cy] = POS[k], on = (byte >> (k - 1)) & 1, c = document.createElementNS(SVGNS, "circle");
+      c.setAttribute("cx", pad + cx * p); c.setAttribute("cy", pad + cy * p);
+      const hi = o.highlight?.includes(k);
+      if (on) { c.setAttribute("r", r); c.setAttribute("fill", (o.accent || hi) ? "var(--move)" : "var(--ink)"); }
+      else if (o.rings !== false) { c.setAttribute("r", r * 0.62); c.setAttribute("fill", "none"); c.setAttribute("stroke", "var(--ring)"); c.setAttribute("stroke-width", r * 0.24); }
+      s.appendChild(c);
+    }
+    return s;
+  }
+
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+  return { OPS, STRUCK, REL, fields, br, setA, byte2, t4c, ARROW, checkLink, maskWords, cell, el };
+})();
+
+</script>
+<style>
+.seal-strip { margin-top: -1mm; }
+.strip-caption { display: flex; justify-content: space-between; color: var(--muted); font-size: 8pt; margin-top: 1mm; }
+.registers { display: flex; flex-direction: column; gap: 3.2mm; }
+.log td.b { font-size: 14pt; }
+.log td.body .link { white-space: nowrap; }
+.log td { padding-top: 1.9mm; padding-bottom: 1.9mm; }
+.blank-root { display: inline-block; outline: 1px solid currentColor; border-radius: 2px; }
+.bc { font-family: "DejaVu Sans", sans-serif; font-size: 1.5em; line-height: 0; vertical-align: -0.08em; }
+</style>
+</head>
+<body>
+<div id="sheets"></div>
+
+<script>
+const { fields, br, setA, byte2, t4c, ARROW, checkLink, cell, el, STRUCK, OPS } = Stream;
+
+const IDIOMS = ["JOIN","LEAVE","DECLARE","WITHDRAW","ASSUME","RENOUNCE","SEND","REVERSE","ADMIT","EXPEL","ATTEST","DISPUTE","GRANT","REVOKE","COLLECT","REFUND","APPLY","NOTICE","PROPOSE","DEPRECATE","REQUEST","RESIGN","HOLD","RECALL","INVITE","WARN","ALLEGE","CHALLENGE","OFFER","SUNSET","PREAUTHORISE","CREDIT-MEMO","START","STOP","SET","UNSET","ACQUIRE","RELEASE","DISPATCH","RETRIEVE","ATTACH","DETACH","ASSIGN","UNASSIGN","LEASE","RECLAIM","DRAW","RETURN","SCHEDULE","DRAIN","STAGE","PHASE-OUT","ENQUEUE","YIELD","RESERVE","CALLBACK","BOOK","DETACH-NOTICE","SPECIFY","WAIVE","ADVERTISE","QUIT-NOTICE","REQUISITION","RETURN-AUTH","LISTED","DELISTED","ASSERTED","RETRACTED","ISSUED","CANCELLED","DEBITED","REVERSED","DISCOVERED","VANISHED","REPORTED","RESCINDED","RECOGNISED","INVALIDATED","RECEIVED","CHARGEBACK","WAITLISTED","LAPSING","PROVISIONAL","UNDER-REVIEW","SUBMITTED","EXPIRING","PAYABLE","REFUND-DUE","NOMINATED","DEPARTING","FORECAST","ON-WATCH","CREDENTIALING","SUNSETTING","RECEIVABLE","RETRIEVAL-REQUEST","ARRIVED","DEPARTED","OBSERVED","CLEARED","UNLOCKED","LOCKED","CONSUMED","BACKFLOW","DETECTED","LOST","MEASURED","DISCARDED","PERMITTED","BLOCKED","DELIVERED","REJECTED","INBOUND","OUTBOUND","PREDICTED","RECOVERING","ACCESS-PENDING","LOCKOUT-PENDING","PROJECTED","PROJECTED-RETURN","APPROACHING","LEAVING","ESTIMATED","REVISION-DUE","ACCESS-REQUESTED","ACCESS-ENDING","ADVISED","RETURN-ADVISED"];
+const RES = new Set(["kWh", "machine", "vehicle"]);   // kinds whose class is resource
+
+// One log, grouped into registers. Lines without c are framing lines (spec §2.1).
+const REGISTERS = [
+  { sheet: 1, title: "Framing lines", text: "Lines about the log, not entries in it. No position, so no cells.", lines: [
+    { frame: "STREAM/1 kernel=sha256:9f3c…e1a0" },
+    { frame: "STREAM/1 time t=1764583200" },
+    { frame: "STREAM/1 bind pack=sha256:4ab0…7731 rec=actor:owner" },
+  ]},
+  { sheet: 1, title: "GENESIS, the first mark", text: "c = 0, instant, no roles. The outline locates the zero-dot root cell.", lines: [
+    { n: 1, c: 0, roles: "", idiom: "GENESIS", rec: "actor:owner", genesis: "genesis: roots [actor:owner] · time-unit s · seed sha256:K · policy sha256:…" },
+  ]},
+  { sheet: 1, title: "The four relations, plain", text: "All other bits 0, so nothing but the operator. The ordinary line is the plain one.", lines: [
+    { n: 2, c: 0, d: 4,   roles: "so",   s: "actor:ana", o: "team:ops", rec: "actor:owner" },
+    { n: 3, c: 2, d: 9,   roles: "som",  s: "invoice:2041", o: "status", m: "“paid”", rec: "actor:owner" },
+    { n: 4, c: 4, d: 2,   roles: "sok",  s: "actor:owner", o: "book:ops", k: "record", rec: "actor:owner" },
+    { n: 5, c: 6, d: 30,  roles: "sokm", s: "book:ops", o: "book:acme", k: "EUR", m: "120.00", rec: "actor:owner" },
+  ]},
+  { sheet: 1, title: "Undo: dot 1", text: "The operator is struck; the link cell is ⠁. Undo twice returns.", lines: [
+    { n: 6, c: 1, d: 600, roles: "so",   s: "actor:ana", o: "team:ops", rec: "actor:owner", links: [["cites", 2]] },
+    { n: 7, c: 7, d: 15,  roles: "sokm", s: "book:ops", o: "book:acme", k: "EUR", m: "120.00", rec: "actor:owner", links: [["cites", 5]], reason: "wrong book" },
+  ]},
+  { sheet: 1, title: "The other side: dot 4", text: "A split tally. Acme’s own record of the same collection shows † on one half and not the other; the cell is ⠈.", lines: [
+    { n: 8, c: 14, d: 40, roles: "sokm", s: "book:acme", sOther: 1, o: "book:ops", k: "EUR", m: "80.00", rec: "actor:owner" },
+    { n: 9, c: 6,  d: 95, roles: "sokm", s: "book:acme", o: "book:ops", k: "EUR", m: "80.00", rec: "actor:acme", links: [["cites", 8]] },
+  ]},
+  { sheet: 1, title: "Pending, then settled: dot 5", text: "◇ is erased when the fact lands. Settled by the same party: ⠐. Settled by the other party (lands-as XOR 8): ⠘.", lines: [
+    { n: 10, c: 22, d: 300, roles: "sokm", s: "book:ops", o: "book:acme", k: "EUR", m: "300.00", rec: "actor:owner" },
+    { n: 11, c: 6,  d: 900, roles: "sokm", s: "book:ops", o: "book:acme", k: "EUR", m: "300.00", rec: "actor:owner", links: [["cites", 10]] },
+    { n: 12, c: 20, d: 5,   roles: "sok",  s: "actor:bot", o: "book:plant", k: "dispatch", rec: "actor:bot" },
+    { n: 13, c: 12, d: 60,  roles: "sok",  s: "actor:bot", sOther: 1, o: "book:plant", k: "dispatch", valid: "[12-01‥12-31)", uses: 2, rec: "actor:owner", links: [["cites", 12]] },
+  ]},
+  { sheet: 1, title: "Physical things: dot 6", text: "The kind’s class is resource, so the header and the kind both carry ∎.", lines: [
+    { n: 14, c: 32, d: 12, roles: "sok",  s: "press:4", o: "hall:b", k: "machine", rec: "actor:owner" },
+    { n: 15, c: 38, d: 7,  roles: "sokm", s: "book:plant", o: "site:b", k: "kWh", m: "40", rec: "actor:bot", links: [["under", 13]] },
+  ]},
+
+  { sheet: 2, title: "Reported, then recorded: dot 7", text: "A statement line carries its source in ⟨ ⟩. Accepting it into the books is a records link: cell ⡀, here adjusted.", lines: [
+    { n: 16, c: 70, d: 3600, roles: "sokm", s: "outside:EUR", o: "book:ops", k: "EUR", m: "500.00", src: "bank-feed", rec: "actor:owner" },
+    { n: 17, c: 6,  d: 40,   roles: "sokm", s: "outside:EUR", o: "book:ops", k: "EUR", m: "498.00", rec: "actor:owner", links: [["records", 16]], adjust: 1, reason: "fee 2.00" },
+  ]},
+  { sheet: 2, title: "Acting on the world", text: "An enacted act begins; the world reports the outcome (actuates, ⡀); the act ends, citing its begin with the blank cell.", lines: [
+    { n: 18, c: 38,  d: 20,  opens: 1, closes: 0, roles: "sokm", s: "book:plant", o: "site:c", k: "kWh", m: "60", rec: "actor:bot" },
+    { n: 19, c: 102, d: 540, roles: "sokm", s: "book:plant", o: "site:c", k: "kWh", m: "58.6", src: "meter:c", rec: "actor:bot", links: [["actuates", 18]] },
+    { n: 20, c: 38,  d: 2,   opens: 0, closes: 1, roles: "sokm", s: "book:plant", o: "site:c", k: "kWh", m: "58.6", rec: "actor:bot", links: [["cites", 18]], outcome: "✓" },
+  ]},
+  { sheet: 2, title: "Readings and estimates", text: "A sample opens and closes nothing: ∶ instead of corners. ≈ marks an estimate and raises dot 1 of byte 2.", lines: [
+    { n: 21, c: 96,  d: 30,  opens: 0, closes: 0, roles: "sok",  s: "truck:12", o: "dock:2", k: "vehicle", src: "gate-cam", rec: "actor:owner" },
+    { n: 22, c: 102, d: 900, opens: 0, closes: 0, roles: "sokm", s: "book:plant", o: "site:b", k: "kWh", m: "1 204.0", est: 1, src: "meter:b", rec: "actor:bot" },
+  ]},
+  { sheet: 2, title: "Forecasts", text: "A forecast is pending and cites the facts it was built from (anticipates).", lines: [
+    { n: 23, c: 18, d: 60, roles: "som", s: "book:ops", o: "spend.q1", m: "42 000 EUR", est: 1, rec: "actor:owner", links: [["anticipates", 17]], model: "model:linear h:90d" },
+  ]},
+  { sheet: 2, title: "Typed absence", text: "The value is replaced in its slot; the code lives in the extended header, so byte 2 raises dot 8.", lines: [
+    { n: 24, c: 6, d: 10, roles: "sok", ext: 1, s: "book:ops", o: "book:legal", k: "EUR", absent: { m: "…" }, rec: "actor:owner" },
+    { n: 25, c: 2, d: 3,  roles: "so",  ext: 1, s: "invoice:2052", o: "due", absent: { m: "▣" }, rec: "actor:owner" },
+    { n: 26, c: 0, d: 8,  roles: "s",   ext: 1, s: "actor:eve", absent: { o: "∨", k: "—" }, rec: "actor:owner" },
+    { n: 27, c: 4, d: 4,  roles: "sk",  ext: 1, s: "actor:owner", k: "record", absent: { o: "?" }, rec: "actor:owner" },
+  ]},
+  { sheet: 2, title: "Batches, on behalf, retired", text: "∷ groups lines; ▸ names who acted for the recorder; ⊗ closes a pending item with no fact (same position, blank cell).", lines: [
+    { n: 28, c: 38, d: 1,    roles: "sokm", s: "book:plant", o: "site:d", k: "kWh", m: "12", rec: "actor:owner", for: "actor:bot", batch: "b7" },
+    { n: 29, c: 38, d: 1,    roles: "sokm", s: "book:plant", o: "site:e", k: "kWh", m: "9",  rec: "actor:owner", for: "actor:bot", batch: "b7" },
+    { n: 30, c: 54, d: 20,   roles: "sokm", s: "book:plant", o: "site:f", k: "kWh", m: "30", rec: "actor:bot" },
+    { n: 31, c: 54, d: 7200, roles: "",     rec: "actor:bot", links: [["retire", 30]], reason: "timeout" },
+  ]},
+  { sheet: 2, title: "Refused", text: "The reader journals each with a code. Every refusal here is found by the same arithmetic the page draws.", lines: [
+    { n: 32, c: 6,  d: 3, roles: "sokm", s: "outside:EUR", o: "book:ops", k: "EUR", m: "500.00", src: "bank-feed", rec: "actor:owner" },
+    { n: 33, c: 7,  d: 3, roles: "sokm", s: "book:ops", o: "book:acme", k: "EUR", m: "120.00", rec: "actor:owner", links: [["cites", 5]] },
+    { n: 34, c: 38, d: 3, roles: "sokm", s: "book:ops", o: "book:acme", k: "kWh", m: "120", rec: "actor:owner", links: [["cites", 5]] },
+    { n: 35, c: 6,  d: 3, roles: "sokm", s: "book:ops", o: "book:acme", k: "EUR", m: "120.00", rec: "actor:owner", links: [["records", 5]] },
+  ]},
+];
+
+// ---------- evaluate the log in order ----------
+const ALL = REGISTERS.flatMap(r => r.lines).filter(L => L.c !== undefined);
+ALL.forEach(L => { L.opens ??= 1; L.closes ??= 1; L.d ??= 0; });
+const byN = Object.fromEntries(ALL.map(L => [L.n, L]));
+const consumed = new Map();            // n → { by, how }
+for (const L of ALL) {
+  L.verdict = { ok: true };
+  // Agreement (500): F from src, S from the kind's class, O from the subject's owner.
+  if (L.roles.length) {
+    const f = fields(L.c), dv = { F: L.src ? 1 : 0, S: RES.has(L.k) ? 1 : 0, O: L.sOther ? 1 : 0 };
+    const bad = ["F", "S", "O"].filter(b => dv[b] !== f[b]);
+    if (bad.length) L.verdict = { ok: false, code: 500, why: `Stored and derived bits disagree (${bad.join(", ")})` };
+  }
+  L.linkRes = (L.links ?? []).map(([kind, to]) => {
+    const T = byN[to], r = checkLink(L, T, kind);
+    if (kind === "cites" && r.ok && (r.x & 17) && consumed.has(to)) return { ...r, ok: false, code: 602, rule: `Evidence line ${to} already consumed by line ${consumed.get(to).by} (${consumed.get(to).how})` };
+    return r;
+  });
+  const badLink = L.linkRes.find(r => !r.ok);
+  if (L.verdict.ok && badLink) L.verdict = { ok: false, code: badLink.code, why: badLink.rule };
+  if (L.verdict.ok) (L.links ?? []).forEach(([kind, to], i) => {
+    const x = L.linkRes[i].x;
+    if (kind === "cites" && (x & 16)) consumed.set(to, { by: L.n, how: "settled" });
+    else if (kind === "cites" && (x & 1)) consumed.set(to, { by: L.n, how: "undone" });
+    else if (kind === "retire") consumed.set(to, { by: L.n, how: "retired" });
+    else if (kind === "cites" && x === 0) consumed.set(to, { by: L.n, how: "ended" });
+    else if (kind === "records") consumed.set(to, { by: L.n, how: "recorded" });
+  });
+}
+function stateNow(L) {
+  if (!L.verdict.ok || (L.links ?? []).some(([k]) => k === "retire")) return "";
+  const c = consumed.get(L.n);
+  if (c) return { settled: "◆", undone: "↶" + c.by, retired: "⊗", ended: "⌜⌟", recorded: "⇜" + c.by }[c.how];
+  if (L.opens && !L.closes) return "⌜";
+  return fields(L.c).M ? "◇" : "";
+}
+
+// ---------- rendering ----------
+const A = t => `<span class="agree">${t}</span>`;
+function setAHtml(L) {
+  const f = fields(L.c); let g = setA(L.c, L.opens, L.closes);
+  if (f.F) g = g.replace("⟨", A("⟨")).replace("⟩", A("⟩"));
+  if (f.S) g = g.replace("∎", A("∎"));
+  if (f.O) g = g.replace("†", A("†"));
+  return g + (L.outcome ?? "");
+}
+function body(L) {
+  if (L.genesis) return `⟦ ${L.genesis} ⟧`;
+  const f = fields(L.c), ab = L.absent ?? {}, op = (f.D ? STRUCK : OPS)[f.R];
+  const v = k => ab[k] ?? L[k];
+  const parts = [];
+  if (L.s || ab.s) {
+    const s = v("s") + (L.sOther ? A("†") : "");
+    const kind = v("k") ? (RES.has(L.k) ? A("∎") : "") + v("k") : "";
+    if (f.R === 0) parts.push(`${s} ${op} ${v("o") ?? ""}${kind ? "  k:" + kind : ""}`);
+    if (f.R === 1) parts.push(`${s} ${op} ${v("o")} = ${v("m")}`.replace("= " + L.m, "= " + (L.est ? "≈" : "") + L.m));
+    if (f.R === 2) parts.push(`${s} ${op} ${v("o")}  ${kind}`);
+    if (f.R === 3) parts.push(`${s} ${op} ${v("o")}  ${L.est ? "≈" : ""}${v("m")} ${kind}`);
+  }
+  if (L.valid) parts.push(L.valid);
+  if (L.uses) parts.push("×" + L.uses);
+  if (L.src) parts.push(A(`⟨${L.src}⟩`));
+  (L.links ?? []).forEach(([kind, to], i) => {
+    parts.push(`<span class="link">${ARROW[kind]}${to}${A(br(L.linkRes[i].x))}${L.adjust && kind === "records" ? "≠" : ""}</span>`);
+  });
+  if (L.model) parts.push(L.model);
+  if (L.batch) parts.push("∷" + L.batch);
+  if (L.reason) parts.push(`“${L.reason}”`);
+  return `⟦ ${parts.join("  ")} ⟧`;
+}
+
+// Seal strip: all 128 positions rolled once; positions used in this log are impressed in the accent.
+const used = new Set(ALL.map(L => L.c));
+function sealStrip() {
+  const wrap = el("div");
+  const strip = el("div", "seal-strip");
+  for (let c = 0; c < 128; c++) strip.appendChild(cell(c, { pitch: 1.3, accent: used.has(c), tint: false }));
+  wrap.appendChild(strip);
+  wrap.appendChild(el("div", "strip-caption", `<span>c = 0</span><span>the 128 positions, rolled once like a seal; the ${used.size} used in this log are in blue</span><span>c = 127</span>`));
+  return wrap;
+}
+
+// Braille cells inside running text are set larger, so a single dot stays legible.
+const bigCells = h => String(h).replace(/[\u2800-\u28FF]/g, ch => `<span class="bc">${ch}</span>`);
+const sheetsEl = document.getElementById("sheets");
+for (const s of [1, 2]) {
+  const sh = el("section", "sheet");
+  const hd = el("header");
+  hd.appendChild(el("div", "", s === 1 ? "<h1>STREAM v0.1b<br>Line types</h1>" : "<h1>Line types, continued</h1>"));
+  hd.appendChild(el("div", "", s === 1
+    ? `<p class="lede">One log of ${ALL.length} entries and three framing lines, grouped by kind of line. Each entry shows its two header cells, Set A, its idiom and its body inside <span class="sym">⟦ ⟧</span>. Blue marks relate across places: agreement between header and body, and the cell on every link, which is the XOR of the two positions. Every cell, link and verdict is computed by the page.</p>`
+    : `<p class="lede">The left margin is the reader’s verdict: <span class="sym">│</span> accepted, <span class="sym">╳</span> refused with its code, <span class="sym">⌐</span> GENESIS, <span class="sym">═</span> framing. The right column is each line’s state now, after the lines that follow it.</p>`));
+  sh.appendChild(hd);
+  if (s === 1) sh.appendChild(sealStrip());
+  const regs = el("div", "registers");
+  for (const R of REGISTERS.filter(r => r.sheet === s)) {
+    const reg = el("div", "register");
+    const cs = el("div", "case"); cs.appendChild(el("h2", "", R.title)); cs.appendChild(el("p", "", bigCells(R.text)));
+    reg.appendChild(cs);
+    const t = el("table", "log");
+    for (const L of R.lines) {
+      const tr = el("tr", L.frame ? "framing" : (L.verdict?.ok === false ? "refused" : ""));
+      if (L.frame) {
+        [["margin sym", "═"], ["num", ""], ["d", ""], ["b braille", ""], ["g sym", ""], ["idiom", ""], ["body", L.frame], ["seal sym", ""], ["state sym", ""]]
+          .forEach(([c, h]) => tr.appendChild(el("td", c, h)));
+      } else {
+        const v = L.verdict, margin = L.genesis ? "⌐" : v.ok ? "│" : `╳${v.code}`;
+        const position = L.c === 0
+          ? '<span class="blank-root" role="img" aria-label="Root position zero, no dots">' + br(L.c) + '</span>'
+          : br(L.c);
+        const seal = "⊛" + L.rec + (L.for ? "▸" + L.for : "");
+        [["margin sym", margin], ["num", L.n], ["d", "+" + L.d], ["b braille", position + br(byte2(L))], ["g sym", setAHtml(L)],
+         ["idiom", L.genesis ? L.idiom : IDIOMS[L.c]], ["body sym", bigCells(body(L)) + (v.ok ? "" : `  <span class="note">${v.why}</span>`)], ["seal sym", seal], ["state sym", stateNow(L)]]
+          .forEach(([c, h]) => tr.appendChild(el("td", c, String(h))));
+        tr.title = t4c(L);
+      }
+      t.appendChild(tr);
+    }
+    reg.appendChild(t);
+    regs.appendChild(reg);
+  }
+  sh.appendChild(regs);
+  sheetsEl.appendChild(sh);
+}
+</script>
+</body>
+</html>
