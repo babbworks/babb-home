@@ -1,0 +1,315 @@
+{
+  "audience": "People using the BitPads command-line tools, and readers of the protocol documents.",
+  "hero_links": [
+    {
+      "id": "encode-a-frame",
+      "label": "Encode a frame"
+    },
+    {
+      "id": "decode-and-verify",
+      "label": "Decode and verify a frame"
+    }
+  ],
+  "intro": "A practical guide to encoding, decoding, and verifying BitPads frames with the current command-line tools, and to reading what is in a frame. BitPads is a protocol, not a product: the tools below are the implementation as it stands, and the limits section says plainly what the standard does and does not guarantee.",
+  "layout": "guided",
+  "routes": [
+    {
+      "description": "Build a frame with the assembly encoder and write it to a .bp file.",
+      "eyebrow": "01 · Build",
+      "id": "encode-a-frame",
+      "title": "Encode a frame"
+    },
+    {
+      "description": "Read a .bp file back, inspect it, and verify its CRC-15 with the Node decoder.",
+      "eyebrow": "02 · Check",
+      "id": "decode-and-verify",
+      "title": "Decode and verify a frame"
+    },
+    {
+      "description": "Encode double-entry records, list the account pairs, and check a batch.",
+      "eyebrow": "03 · Account",
+      "id": "ledger-records",
+      "title": "Work with BitLedger records"
+    }
+  ],
+  "sections": [
+    {
+      "audience": "New readers",
+      "blocks": [
+        {
+          "text": "BitPads is a protocol for small, self-checking records: a complete double-entry transaction in 40 bits, carried in frames from one byte to a fully annotated record. It is not hardware, not a device, and not a download-and-install product — the Start page leads with the spec, and this handbook leads with the tools that build and read the frames.",
+          "type": "paragraph"
+        },
+        {
+          "text": "There are two command-line tools, and the README's known-gap sentence — “no decoder — the CLI is encode-only” — is true of only one of them. The assembly CLI encodes and never decodes. The Node CLI exists precisely to decode, inspect, and verify. Every section below states which tool it describes.",
+          "type": "notice"
+        },
+        {
+          "text": "The assembly encoder runs on macOS; a Linux port exists but, per the README, has been assembled to ELF64 and not yet linked or run on a Linux machine. The Node decoder runs anywhere Node 16 or later runs. The protocol documents live in bitpads-standard; the encoder lives in bitpads; the decoder lives in Bitpads-CLI.",
+          "type": "paragraph"
+        }
+      ],
+      "id": "before-you-start",
+      "label": "Orientation",
+      "lead": "What BitPads is, which tool does what, and where each part lives.",
+      "sources": [
+        {
+          "label": "Two-CLIs overview",
+          "path": "overviews/two-clis.md"
+        },
+        {
+          "label": "BitPads README",
+          "path": "README.md"
+        }
+      ],
+      "standing": "reference",
+      "task": "Understand what BitPads is and which tool does what.",
+      "title": "Before you start"
+    },
+    {
+      "audience": "Anyone sending a BitPads frame",
+      "blocks": [
+        {
+          "text": "The assembly encoder takes flags and writes a .bp file. The invocation, as the guide states it, is `bitpads --type <signal|wave|record|ledger> --out <file> [options]`. The output file is the only truly required flag; the frame type defaults to wave. Exit codes: 0 success, 1 argument error, 2 build or protocol error.",
+          "type": "paragraph"
+        },
+        {
+          "language": "sh",
+          "text": "bitpads --type wave --value 42 --out reading.bp\nbitpads --type record --sender 0xDEAD0001 --out bare.bp",
+          "type": "code",
+          "verification": "untested",
+          "verification_note": "Examples from the CLI guide, whose flags were verified against the parser (cli_parse.asm) at bitpads master dffc6d7. No command was executed."
+        },
+        {
+          "text": "Frame types and their sizes, as the dispatcher builds them: Pure Signal, 1 byte; Wave, 2–6 bytes; Full Record, 12–21 bytes; BitLedger, 28+ bytes; Telemetry, which is a routing shorthand for Wave, not a fifth builder. Add --hex to print the frame as hex instead of writing a file, --dry-run to assemble, validate, and discard, and --trace to write a human-readable hex dump alongside the output.",
+          "type": "paragraph"
+        },
+        {
+          "text": "There is no --help flag. A complete usage message exists in the parser and prints to stderr on parse failure; the gap is a missing trigger, not missing text. The guide's Part 2 “What Could Be Added” is stale for signal-slot data and task sub-fields — both are implemented — and only the compound-entry helper (--compound-pair) is genuinely unimplemented.",
+          "type": "notice"
+        }
+      ],
+      "id": "encode-a-frame",
+      "label": "Encode",
+      "lead": "Build a frame with the assembly encoder.",
+      "sources": [
+        {
+          "label": "Frame pipeline overview",
+          "path": "overviews/frame-pipeline.md"
+        },
+        {
+          "label": "Two-CLIs overview",
+          "path": "overviews/two-clis.md"
+        }
+      ],
+      "standing": "implemented",
+      "task": "Encode a frame to a .bp file.",
+      "title": "Encode a frame"
+    },
+    {
+      "audience": "Anyone receiving a BitPads frame",
+      "blocks": [
+        {
+          "text": "The Node CLI reads .bp files and tells you what is in them. It parses in transmission order — Meta Byte 1, then Meta Byte 2, then Layer 1 — recomputing the CRC-15 and reporting a mismatch as an error. Wave frames have no Layer 1, so verification reports CRC-15 as not applicable for them. The decoder is a real second implementation of the CRC check, not a reprint of the encoder's claim: its bit-by-bit shift register is described in the code as an exact match of the assembly computation.",
+          "type": "paragraph"
+        },
+        {
+          "language": "sh",
+          "text": "node bin/bitpads.js decode reading.bp --format report\nnode bin/bitpads.js inspect reading.bp\nnode bin/bitpads.js verify reading.bp",
+          "type": "code",
+          "verification": "untested",
+          "verification_note": "Commands from the Node dispatch table (bin/bitpads.js) at Bitpads-CLI main dbb1804. No command was executed."
+        },
+        {
+          "text": "Decode renders the frame as a report (the default), an annotated hex dump, or JSON. Inspect gives the annotated hex dump with errors and warnings. Verify checks the CRC-15 (Record frames only), the protocol structure, and warnings — but two of its checks are placeholders, not checks: cross-layer validation defers to `ledger decode`, and the conservation check defers to `ledger check`, with the note that it requires a full batch.",
+          "type": "paragraph"
+        },
+        {
+          "text": "The installed command is `bitpads` (the package declares it as its binary); `node bin/bitpads.js` is the same tool run from a checkout, and is the form the repository's own scripts use.",
+          "type": "notice"
+        }
+      ],
+      "id": "decode-and-verify",
+      "label": "Decode",
+      "lead": "Read a .bp file back and verify it with the Node decoder.",
+      "sources": [
+        {
+          "label": "Frame pipeline overview",
+          "path": "overviews/frame-pipeline.md"
+        },
+        {
+          "label": "Two-CLIs overview",
+          "path": "overviews/two-clis.md"
+        }
+      ],
+      "standing": "implemented",
+      "task": "Read and verify a .bp file.",
+      "title": "Decode and verify a frame"
+    },
+    {
+      "audience": "Anyone posting BitLedger records",
+      "blocks": [
+        {
+          "text": "A BitLedger record is 40 bits: a value, an account pair, a direction, and completeness flags. There are 14 valid account pairs (codes 0000–1101); code 1110 means correction or netting, and 1111 is the compound continuation marker. A batch of records must sum to zero.",
+          "type": "paragraph"
+        },
+        {
+          "language": "sh",
+          "text": "bitpads --type ledger --sender 0x00000001 --acct 1 --dir 0 --value 5000 --tier 2 --dp 2 --out debit.bp\nbitpads --type ledger --sender 0x00000001 --acct 1 --dir 1 --value 5000 --tier 2 --dp 2 --out credit.bp\nnode bin/bitpads.js ledger table\nnode bin/bitpads.js ledger check batch.bp",
+          "type": "code",
+          "verification": "untested",
+          "verification_note": "Encoder examples from the CLI guide; decoder commands from the Node dispatch table at Bitpads-CLI main dbb1804. No command was executed."
+        },
+        {
+          "text": "The two ledger frames above are the two sides of one entry: account pair 1 (Debtor/Creditor), direction 0 for the debit side and 1 for the credit side, value 5000 at tier 2 with two decimal places. `ledger table` lists the account pairs — its own output says “14 valid standard pairs.” `ledger check` checks a batch file for conservation; it is the check that `verify` defers to.",
+          "type": "paragraph"
+        },
+        {
+          "text": "The Node CLI's README command table describes `ledger table` as “All 16 account pairs.” That is wrong: the table lists 16 codes, of which 14 are valid pairs. The spec (v3 §6.1/§7) and the code agree on 14. A compound entry uses --complete on the first frame and --acct 15 --compound on the continuation; the compound group is identified implicitly by the Layer 2 Record Separator, which is sufficient only while the receiver has seen the whole batch in order.",
+          "type": "notice"
+        }
+      ],
+      "id": "ledger-records",
+      "label": "Ledger",
+      "lead": "Encode double-entry records and check a batch.",
+      "sources": [
+        {
+          "label": "BitLedger core overview",
+          "path": "overviews/bitledger-core.md"
+        },
+        {
+          "label": "Two-CLIs overview",
+          "path": "overviews/two-clis.md"
+        }
+      ],
+      "standing": "implemented",
+      "task": "Encode and check a BitLedger batch.",
+      "title": "Work with BitLedger records"
+    },
+    {
+      "audience": "Readers of the protocol documents",
+      "blocks": [
+        {
+          "text": "A frame is assembled in a fixed order: Layer 1 (8 bytes, the session header, CRC-15 embedded into bytes 6–7), Layer 2 (6 bytes, only if requested), the two meta bytes, the signal-slot presence byte (only if enhancement is on and slots are set), the auto-inserted Setup Byte, value, time, further signals, task, note, then output. The first byte declares the frame; the receiver expands it from the shared codebook. There is no handshake.",
+          "type": "paragraph"
+        },
+        {
+          "items": [
+            "Layer 1 — Session Initialisation, 64 bits, once per session: identity, permissions, session defaults, CRC-15.",
+            "Layer 2 — Batch Header, 48 bits, once per batch: denomination, precision, currency, separators, rounding balance.",
+            "Layer 3 — the BitLedger record, 40 bits, once per transaction: value, flags, accounting classification.",
+            "Control — 8 bits, on demand: band change, ACK, batch close, parameter update."
+          ],
+          "type": "list"
+        },
+        {
+          "text": "The CRC-15 uses polynomial x^15 + x + 1, computed over the 49-bit Layer 1 payload. Its stated detection rates (v3 §2.3) are 100% for single-bit, double-bit, odd-count, and burst errors up to 15 bits, and 99.997% for longer bursts. The value block encodes an amount as an integer multiple of a precision step: Max Real Value = 33,554,431 × SF / 10^D, with every integer multiple of the step exactly reachable and no gaps within a band.",
+          "type": "paragraph"
+        }
+      ],
+      "id": "read-a-frame",
+      "label": "Read",
+      "lead": "What is inside a frame, layer by layer.",
+      "sources": [
+        {
+          "label": "Frame pipeline overview",
+          "path": "overviews/frame-pipeline.md"
+        },
+        {
+          "label": "BitLedger core overview",
+          "path": "overviews/bitledger-core.md"
+        }
+      ],
+      "standing": "reference",
+      "task": "Understand what is in a frame.",
+      "title": "Read a frame"
+    },
+    {
+      "audience": "Readers deciding what to rely on",
+      "blocks": [
+        {
+          "text": "Four mechanisms the site promises have no normative text behind them anywhere in the protocol documents, the README, or the Website — checked by word-boundary grep. Forward error correction: nothing is specified; all error handling is detection plus NACK-and-retransmit. Store-and-forward: one sentence, Website-only, with no custody, hop, or replay rule. Idempotent records (“Resending causes no harm”): nothing; the nearest mechanism, the batch-close record count, detects duplicated records, which is detection, not safe re-application. Hash chains for ordering: nothing; no hash, no chain, no per-record sequence number is specified.",
+          "type": "paragraph"
+        },
+        {
+          "text": "The same applies to channels: SMS, sub-GHz radio, QR codes, and KaiOS feature phones appear on the site and in the release posts but nowhere in the standard. The standard's transport list is five protocols — CCSDS, DTN, MQTT, raw RF, Ethernet/IP — every one a protocol with routing and delivery semantics, not a bare medium. Whether the four mechanisms and the four channels are roadmap or site copy is an open question for the owner; the Design verification section carries it.",
+          "type": "notice"
+        },
+        {
+          "text": "Three more disagreements affect anyone building on the standard. The footprints disagree three ways (README vs v2 §11.1 vs dispatch comments), including the 28-vs-22-byte gap the README names. The agreed-set count is 28 in the table and 29 in §4.4 and the glossary — 29 + 4 = 33 exceeds the 32 C0 codes that exist. And category 1101 has two incompatible wire formats, the doc's and the Website's. Only measuring assembled frames, and the owner's direction, settle these; this handbook quotes none of them as settled.",
+          "type": "paragraph"
+        }
+      ],
+      "id": "limits-and-open-questions",
+      "label": "Limits",
+      "lead": "What the standard does and does not guarantee.",
+      "sources": [
+        {
+          "label": "Constrained-channels overview",
+          "path": "overviews/constrained-channels.md"
+        },
+        {
+          "label": "Enhancement grammar overview",
+          "path": "overviews/enhancement-grammar.md"
+        }
+      ],
+      "standing": "reference",
+      "task": "Know what to rely on and what is still open.",
+      "title": "Limits and open questions"
+    },
+    {
+      "audience": "Readers going deeper",
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "BitPads Design index (this site)",
+              "url": "/standards/bitpads/design/"
+            },
+            {
+              "label": "Consolidated spec draft (proposal)",
+              "url": "https://github.com/babbworks/bitpads-standard/blob/main/spec/consolidated-spec-draft.md"
+            },
+            {
+              "label": "BitPads standard repository",
+              "url": "https://github.com/babbworks/bitpads-standard"
+            },
+            {
+              "label": "BitPads implementation repository",
+              "url": "https://github.com/babbworks/bitpads"
+            },
+            {
+              "label": "Bitpads-CLI (Node decoder)",
+              "url": "https://github.com/babbworks/Bitpads-CLI"
+            }
+          ],
+          "type": "links"
+        }
+      ],
+      "id": "next",
+      "label": "Next",
+      "lead": "The Design index, the spec draft, and the code.",
+      "sources": [
+        {
+          "label": "BitPads README",
+          "path": "README.md"
+        }
+      ],
+      "standing": "reference",
+      "task": "Find the Design index, the spec draft, and the code.",
+      "title": "Next"
+    }
+  ],
+  "source_files": [
+    "README.md",
+    "overviews/frame-pipeline.md",
+    "overviews/two-clis.md",
+    "overviews/bitledger-core.md",
+    "overviews/constrained-channels.md",
+    "overviews/enhancement-grammar.md"
+  ],
+  "source_repo": "https://github.com/babbworks/bitpads-standard",
+  "source_revision": "a0e91678040d6297fb43731a20b6f8d9a931b463",
+  "status": "Working implementation · assembly encoder (macOS) + Node decoder",
+  "title": "The BitPads handbook"
+}
