@@ -149,5 +149,25 @@
         "match": "*.md"
       }
     ]
+  },
+  "workwarrior": {
+    "repository": "babbworks/ww-standard",
+    "branch": "main",
+    "checkout_env": "WW_STANDARD_REPO",
+    "checkout": "~/make/ww-standard",
+    "files": [
+      {
+        "from": "WORKWARRIOR-STANDARD.md",
+        "to": "_data/workwarrior/standard.md"
+      },
+      {
+        "from": "spec/versions/index.json",
+        "to": "_data/workwarrior/versions.json"
+      },
+      {
+        "from": "docs/design-vision.md",
+        "to": "_data/workwarrior/design-vision.md"
+      }
+    ]
   }
 }
