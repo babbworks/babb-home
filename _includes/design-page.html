@@ -11,7 +11,7 @@
   <header class="design-title">
     <div class="kicker">{% include catalog-kicker.html catalog_id=design_id %}</div>
     <h1>{{ entry.name }} design<span class="punct">.</span></h1>
-    <p>Architecture, the mathematics involved and the questions still open. Each section states its version, its current state and the sources it was written from. Every marked piece has its own linkable entry in the <a href="{{ '/standards/stream/design/elements/' | relative_url }}">Elements index</a>.</p>
+    <p>Architecture, the mathematics involved and the questions still open. Each section states its version, its current state and the sources it was written from.{% if design_id == 'stream' %} Every marked piece has its own linkable entry in the <a href="{{ '/standards/stream/design/elements/' | relative_url }}">Elements index</a>.{% endif %}</p>
     {% if changes.size > 0 %}
     <details class="design-changes">
       <summary>What changed</summary>
