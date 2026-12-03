@@ -75,6 +75,7 @@ items:
     summary: A system concept for security, power management, and constrained operating environments.
     docs_url: /standards/outstack/
   - id: bitpads
+    section_layout: catalog-section
     name: BitPads
     family: protocol
     kind: Protocol
