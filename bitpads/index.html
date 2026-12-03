@@ -51,9 +51,26 @@ body {
 .nav-dropdown { background: var(--cinema-panel); border: 1px solid var(--cinema-rule); }
 .nav-dropdown a { color: var(--cinema-soft); }
 
-/* No sidebar layout */
-.page { display: block; max-width: none; padding: 0; }
-.sidebar { display: none; }
+/* ── SIDEBAR: dark, to match this page ────────────────── */
+/* The shell sidebar inherits the light bp-style variables
+   (--bg cream, --bg-panel white), which read as a white block
+   on this dark page. Retime it with the cinema palette. The
+   variables are scoped to the sidebar subtree only, so the
+   rest of the page is untouched. (The old `.sidebar {
+   display: none }` here was dead: babb-shell.css's
+   `.protocol-landing > .landing-sidebar { display: block }`
+   outranks it, which is why the sidebar shows at all.) */
+.landing-sidebar {
+  --bg: var(--cinema-panel);
+  --bg-panel: var(--cinema-panel2);
+  --bg-soft: var(--signal-dim);
+  --ink: var(--cinema-ink);
+  --ink-soft: var(--cinema-soft);
+  --ink-faint: var(--cinema-faint);
+  --rule: var(--cinema-rule);
+  --rule-soft: var(--cinema-rule);
+  --nasa-blue: var(--signal);
+}
 main { padding: 0; max-width: none; }
 
 /* ── HERO ─────────────────────────────────────── */
@@ -871,16 +888,18 @@ footer {
 </head>
 <body class="protocol-landing">
 
-<div class="babb-global-nav">
-  <a class="babb-wordmark" href="/" aria-label="Babb home">babb<span>.</span></a>
-  <span class="babb-tagline">Tools for the frontier.</span>
-  <nav aria-label="Babb site navigation">
-    <a href="/products/heavymap/">HeavyMap</a>
-    <a href="/products/assemble/">Assemble</a>
-    <a href="/#work">Foundations</a>
-    <a href="/#work">Our work</a>
-  </nav>
-</div>
+<header class="bn-top" id="top">
+  <div class="bn-top-inner">
+    <a class="bn-brand" href="/" aria-label="Babb home"><img class="babb-logo" src="/assets/img/babb-logo.png" alt="Babb" width="2089" height="753"><small>Tools for the frontier.</small></a>
+    <nav aria-label="Main navigation">
+      <a href="/products/">Products</a>
+      <a href="/standards/">Standards</a>
+      <a href="/notes/">Notes</a>
+      <a href="/about/">About</a>
+      <a href="mailto:hello@babb.tel">Contact</a>
+    </nav>
+  </div>
+</header>
 
 <aside class="sidebar landing-sidebar">
 
@@ -910,7 +929,7 @@ footer {
       Bit<span class="accent">Pads</span>
     </h1>
 
-    <a class="view-protocol" href="bitpads-v2.html">View protocol</a>
+    <a class="view-protocol" href="bitpads-v2.html">Open site</a>
 
     <div class="hero-rule"></div>
 
@@ -1364,6 +1383,7 @@ footer {
       " onmouseover="this.style.background='#e02d14'" onmouseout="this.style.background='var(--nasa-red,#FC3D21)'">
         Begin Overview
       </a>
+      <a class="view-protocol" href="bitpads-v2.html" style="margin-top:0;margin-left:16px;">Open site</a>
     </div>
   </div>
 </section>

@@ -1,12 +1,4 @@
 (() => {
-  const globalNav = document.querySelector('.babb-global-nav nav');
-  if (globalNav && !globalNav.querySelector('a[href="/documentation/"]')) {
-    const documentationLink = document.createElement('a');
-    documentationLink.href = '/documentation/';
-    documentationLink.textContent = 'Documentation';
-    globalNav.insertBefore(documentationLink, globalNav.querySelector('a[href="/#work"]'));
-  }
-
   const sidebar = document.querySelector('.sidebar');
   const advance = sidebar?.querySelector('.babb-next-section');
   const links = [...(sidebar?.querySelectorAll('.toc a[href^="#"]') ?? [])];
