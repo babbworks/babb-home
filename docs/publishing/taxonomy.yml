@@ -93,6 +93,12 @@ sections:
   workwarrior:
     name: Workwarrior
     categories: [research, making, editorial]
+  bitpads:
+    name: BitPads
+    categories: [research, making, editorial]
+  bitledger:
+    name: BitLedger
+    categories: [research, making, editorial]
   # Notes about Babb itself, belonging to no product or standard. Published as
   # on-site pages (scripts/babb-home note register); Telegraph is not set up for them.
   company:

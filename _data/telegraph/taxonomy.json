@@ -116,6 +116,22 @@
         "editorial"
       ]
     },
+    "bitpads": {
+      "name": "BitPads",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
+    },
+    "bitledger": {
+      "name": "BitLedger",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
+    },
     "company": {
       "name": "Company",
       "categories": [

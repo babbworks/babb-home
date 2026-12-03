@@ -1,4 +1,91 @@
 {
-  "items": [],
+  "items": [
+    {
+      "approved_at": null,
+      "approver": null,
+      "category": "editorial",
+      "created_at": "2026-12-02",
+      "creator": "muse",
+      "excerpt": "BitPads Protocol v0.1.0 is the first formal release of the open binary encoding standard that underlies Workpads \u2014 a compact representation optimized for constrained transmission channels including SMS, satellite links, KaiOS devices, and low-bandwidth field operations across sub-Saharan Africa.",
+      "id": "q-bitpads-v01",
+      "post_id": null,
+      "published_at": null,
+      "section": "bitpads",
+      "series": null,
+      "series_order": null,
+      "source_path": "_posts/2026-04-25-bitpads-v01.markdown",
+      "source_revision": "f81650794266cc2d19cba46fedcf585f16b84a63",
+      "source_sha256": "2b17d53e2e582403fd1290ead40aff6ee5ad5e3086f260047fac8b97e47570ff",
+      "status": "queued",
+      "tags": [
+        "announcement",
+        "release"
+      ],
+      "title": "BitPads Protocol v0.1.0 \u2014 Initial Release"
+    },
+    {
+      "approved_at": null,
+      "approver": null,
+      "category": "editorial",
+      "created_at": "2026-12-02",
+      "creator": "muse",
+      "excerpt": "BitLedger v0.1.0 is the first formal release of the compact binary transmission protocol for double-entry financial records \u2014 encoding the structural balance invariant at the wire level rather than enforcing it as application-layer validation after the fact.",
+      "id": "q-bitledger-v01",
+      "post_id": null,
+      "published_at": null,
+      "section": "bitledger",
+      "series": null,
+      "series_order": null,
+      "source_path": "_posts/2026-04-25-bitledger-v01.markdown",
+      "source_revision": "f81650794266cc2d19cba46fedcf585f16b84a63",
+      "source_sha256": "166f65b7aca91f2384c518b848d6f27153730a33a6bb36aebfe38d2a58f7fdb7",
+      "status": "queued",
+      "tags": [
+        "announcement",
+        "release"
+      ],
+      "title": "BitLedger Protocol v0.1.0 \u2014 Initial Release"
+    },
+    {
+      "approved_at": null,
+      "approver": null,
+      "category": "editorial",
+      "created_at": "2026-12-02",
+      "creator": "muse",
+      "excerpt": "BitPads is a universal binary communication protocol. It encodes structured records \u2014 from a single heartbeat byte to a fully identified, timestamped, valued, tasked, and annotated civilisational record \u2014 in as few as one byte.",
+      "id": "q-what-is-bitpads",
+      "post_id": null,
+      "published_at": null,
+      "section": "bitpads",
+      "series": null,
+      "series_order": null,
+      "source_path": "_posts/2026-06-12-what-is-bitpads.md",
+      "source_revision": "f81650794266cc2d19cba46fedcf585f16b84a63",
+      "source_sha256": "4ff350150aaa7a7ef84a8c5cb8de2acc233b6af0170e31c94ac6676d1b12cf81",
+      "status": "queued",
+      "tags": [],
+      "title": "BitPads \u2014 What It Is, How It Works, Why It Exists"
+    },
+    {
+      "approved_at": null,
+      "approver": null,
+      "category": "editorial",
+      "created_at": "2026-12-02",
+      "creator": "muse",
+      "excerpt": "BitLedger is a compact binary transmission protocol for double-entry financial records. It encodes the structural balance invariant \u2014 every debit has a matching credit, every credit has a matching debit \u2014 at the wire level, not as an application-layer validation after the fact.",
+      "id": "q-what-is-bitledger",
+      "post_id": null,
+      "published_at": null,
+      "section": "bitledger",
+      "series": null,
+      "series_order": null,
+      "source_path": "_posts/2026-06-12-what-is-bitledger.md",
+      "source_revision": "f81650794266cc2d19cba46fedcf585f16b84a63",
+      "source_sha256": "e7070cd154244cadbe28583b4297a46b4f4c3e3cec5d7e85a62dc4fda91ac1c0",
+      "status": "queued",
+      "tags": [],
+      "title": "BitLedger \u2014 What It Is, How It Works, Why It Exists"
+    }
+  ],
   "version": 1
 }
