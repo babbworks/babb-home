@@ -85,6 +85,26 @@
       "status": "queued",
       "tags": [],
       "title": "BitLedger \u2014 What It Is, How It Works, Why It Exists"
+    },
+    {
+      "approved_at": null,
+      "approver": null,
+      "category": "research",
+      "created_at": "2026-12-02",
+      "creator": "muse",
+      "excerpt": "BitPads with BitLedger as Layer 3 is compact and purpose-built for low-bandwidth, high-integrity double-entry transmission. A full ledger record is 28 bytes in the v2 figures.",
+      "id": "q-bitpads-vs-financial-standards",
+      "post_id": null,
+      "published_at": null,
+      "section": "bitpads",
+      "series": null,
+      "series_order": null,
+      "source_path": "overviews/bitpads-vs-financial-standards.md",
+      "source_revision": "18b44307e0dfe30e30355197a8d4a182d5619abe",
+      "source_sha256": "636d7cf462dc4449872577804c9983265f7063a15d06e9ef4a4eb69ed446df75",
+      "status": "queued",
+      "tags": [],
+      "title": "Accounting protocols closest to BitPads and BitLedger"
     }
   ],
   "version": 1
