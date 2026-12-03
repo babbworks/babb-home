@@ -1,34 +1,38 @@
 ---
-layout: babb-narrative
-title: Workwarrior Handbook | Babb
-description: A practical guide to Workwarrior's model, tools, profiles, browser interface and source documentation.
+layout: catalog-section
+title: Workwarrior · Handbook | Babb
+description: A practical guide to installing Workwarrior and doing daily work with the five tools it wraps.
 catalog_id: workwarrior
 catalog_section: handbook
 ---
-<div class="bn-wrap ww-site">
-  <header class="ww-page-head"><p class="bn-eyebrow">Workwarrior · Handbook</p><h1>Start with one profile.</h1><p class="bn-deck">A guided route through the core ideas, copied examples, and deeper technical references.</p></header>
-  <div class="ww-handbook-grid"><a href="#first-profile"><small>01 · START</small><b>Create your first profile</b><span>What activation changes and where your records live.</span></a><a href="#five-tools"><small>02 · MODEL</small><b>Five tools, one context</b><span>What each tool contributes to the system.</span></a><a href="#browser"><small>03 · INTERFACE</small><b>Local browser UI</b><span>How the browser complements the command line.</span></a><a href="#command-layer"><small>04 · COMMANDS</small><b>Heuristics and optional AI</b><span>Natural language as a convenience over explicit commands.</span></a></div>
-  <section class="ww-doc-section" id="first-profile"><h2>01 · Create a profile</h2><p>The Workwarrior README's example starts with a named profile and activates it in the shell. Commands then operate within that profile's context.</p><pre><code>ww profile create work
-p-work
-
-task add "Ship the API" due:friday
-timew summary
-j "Sprint planning notes"
-l balance</code></pre><p>Profile activation sets the paths used by the underlying tools. A second profile can hold another context, such as a client, personal projects, or a field team.</p><h3>Profile layout</h3><pre><code>profiles/work/
-  .taskrc
-  .task/
-  .timewarrior/
-  journals/
-  ledgers/
-  .config/</code></pre><p>Copied from and lightly condensed from <a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/profiles.md">the Workwarrior Standard profile guide</a>.</p></section>
-  <section class="ww-doc-section" id="five-tools"><h2>02 · What the tools contribute</h2><div class="ww-tool-table"><div><b>TaskWarrior</b><span>Tasks, projects, priorities, dependencies, and custom attributes.</span></div><div><b>TimeWarrior</b><span>Time intervals and reports.</span></div><div><b>JRNL</b><span>Timestamped journal entries and search.</span></div><div><b>hledger</b><span>Plain-text double-entry books and financial reports.</span></div><div><b>Bugwarrior</b><span>Pull issues from external trackers into a task workflow.</span></div></div><p>Workwarrior adds the coordination layer: profile isolation, command routing, shell integration, a local browser interface, and optional services. It aims to keep the underlying projects visible and useful on their own.</p><p>See <a href="{{ '/workwarrior/field-notes/the-stack.html' | relative_url }}">The Stack</a> for the original longer account.</p></section>
-  <section class="ww-doc-section" id="browser"><h2>03 · Local browser interface</h2><p>The project documents a browser UI served locally with Python's standard library. It shares the active profile with the CLI and provides panels for tasks, time, journals, ledgers, and other services.</p><pre><code>ww browser
-# then open http://localhost:7777</code></pre><p>Its design goal is a visual surface without a separate cloud account or a JavaScript package install. Read more in the carried-over note <a href="{{ '/workwarrior/field-notes/browser-ui.html' | relative_url }}">The Browser UI: No npm Required</a> and the <a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/browser-ui.md">current standard documentation</a>.</p></section>
-  <section class="ww-doc-section" id="command-layer"><h2>04 · Heuristic commands and optional AI</h2><p>Workwarrior's published materials describe a command translation path that tries compiled rules before optional AI assistance. Direct commands remain available and are the clearest fallback when a phrase is not understood.</p><pre><code>"start tracking time on code review"
-  → timew start code review
-
-"show my attention queue"
-  → ww ledger attention</code></pre><p>The 627-rule count comes from the current repository README and may change as the code evolves.</p></section>
-  <section class="ww-doc-section ww-source-box"><h2>Reference library</h2><ul><li><a href="https://github.com/babbworks/ww-standard/blob/HEAD/guides/starting/getting-started.md">Getting started guide</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/profiles.md">Profiles</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/services.md">Services</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/heuristics.md">Heuristic engine</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/browser-ui.md">Browser UI</a></li><li><a href="https://github.com/babbworks/ww-standard/blob/HEAD/WORKWARRIOR-STANDARD.md">Full normative standard</a></li></ul></section>
-  <p><a href="{{ '/workwarrior/' | relative_url }}">Back to Workwarrior overview</a></p>
+{% assign handbook = site.data.handbook[page.catalog_id] %}
+<link rel="stylesheet" href="{{ '/assets/css/handbook.css' | relative_url }}">
+<div class="handbook-page">
+  <header class="handbook-hero">
+    <div class="handbook-hero-copy"><p class="handbook-eyebrow">Workwarrior · Handbook</p><h1>{{ handbook.title | escape }}<span>.</span></h1><p class="handbook-intro">{{ handbook.intro | escape }}</p><p class="handbook-status"><span aria-hidden="true"></span>{{ handbook.status | escape }}</p></div>
+    <div class="handbook-hero-aside"><span>START HERE</span><p>Choose a path, then return to the reference as you work.</p>{% for link in handbook.hero_links %}<a href="#{{ link.id | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+  </header>
+  <nav class="handbook-paths" aria-label="Ways to start">
+    {% for route in handbook.routes %}<a href="#{{ route.id | escape }}"><span>{{ route.eyebrow | escape }}</span><strong>{{ route.title | escape }}</strong><small>{{ route.description | escape }}</small><b aria-hidden="true">↗</b></a>{% endfor %}
+  </nav>
+  <div class="handbook-columns">
+    <nav class="handbook-contents" aria-label="Handbook contents"><p>CONTENTS</p><ol>{% for section in handbook.sections %}<li><a href="#{{ section.id | escape }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ section.title | escape }}</a></li>{% endfor %}</ol><a class="handbook-source-link" href="{{ handbook.source_repo | escape }}">Workwarrior repository ↗</a></nav>
+    <div class="handbook-sections">
+      {% for section in handbook.sections %}<section class="handbook-section" id="{{ section.id | escape }}" aria-labelledby="{{ section.id | escape }}-title">
+        <header><p>{{ section.label | escape }} <span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span></p><h2 id="{{ section.id | escape }}-title">{{ section.title | escape }}</h2><p class="handbook-lead">{{ section.lead | escape }}</p></header>
+        {% for block in section.blocks %}
+          {% case block.type %}
+          {% when 'paragraph' %}<p>{{ block.text | escape }}</p>
+          {% when 'notice' %}<aside class="handbook-notice">{{ block.text | escape }}</aside>
+          {% when 'code' %}<div class="handbook-code"><div class="handbook-code-head"><span>{{ block.language | escape }} · {{ block.verification | capitalize | escape }}{% if block.verification_note %} <span title="{{ block.verification_note | escape }}">ⓘ</span>{% endif %}</span><button type="button" data-handbook-copy hidden>Copy</button></div><pre><code>{{ block.text | escape }}</code></pre>{% if block.verification_note %}<p class="handbook-verification-note">{{ block.verification_note | escape }}</p>{% endif %}</div>
+          {% when 'list' %}<ul>{% for item in block.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+          {% when 'links' %}<div class="handbook-links">{% for item in block.items %}{% assign link_url = item.url %}{% unless link_url contains '://' %}{% assign link_url = link_url | relative_url %}{% endunless %}<a href="{{ link_url | escape }}">{{ item.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+          {% endcase %}
+        {% endfor %}
+        <footer><span>Sources</span>{% for source in section.sources %}<a href="{{ handbook.source_repo | append: '/blob/HEAD/' | append: source.path | escape }}">{{ source.label | escape }} ↗</a>{% endfor %}</footer>
+      </section>{% endfor %}
+    </div>
+  </div>
+  <p class="handbook-revision">Based on Workwarrior source revision <code>{{ handbook.source_revision | slice: 0, 7 | escape }}</code>. Source links open the current repository files.</p>
 </div>
+<script src="{{ '/assets/js/handbook.js' | relative_url }}" defer></script>
