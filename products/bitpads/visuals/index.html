@@ -1,0 +1,142 @@
+---
+layout: catalog-section
+title: BitPads · Visuals | Babb
+description: Diagrams and tables from the BitPads protocol documents.
+catalog_id: bitpads
+catalog_section: visuals
+---
+<div class="shell section-start">
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="bitpads" %}</div>
+      <h1>BitPads visuals<span class="punct">.</span></h1>
+      <p class="deck"><b>Six figures, each drawn from the documents and the overviews — the layers, the record, the frame spectrum, the value formula, the assembly order, and the signal slots. Where the documents disagree, the figure says so.</b></p>
+    </div>
+  </section>
+
+  <section class="ssec" id="figure-layers" aria-labelledby="layers-h">
+    <header>
+      <h2 id="layers-h">The four layers.</h2>
+      <p class="lede">One insight, four layers: the session, the batch, the record, and the control byte.</p>
+    </header>
+    <figure>
+      <div class="spec spec-single">
+        <div class="col">
+          <div class="row"><span class="k">Layer 1 — Session Initialisation</span><span class="v"><b>64 bits / 8 bytes</b> · once per session · identity, permissions, session defaults, CRC-15</span></div>
+          <div class="row"><span class="k">Layer 2 — Batch Header</span><span class="v"><b>48 bits / 6 bytes</b> · once per batch · denomination, precision, currency, separators, rounding balance</span></div>
+          <div class="row"><span class="k">Layer 3 — BitLedger record</span><span class="v"><b>40 bits / 5 bytes</b> · once per transaction · value, flags, accounting classification</span></div>
+          <div class="row"><span class="k">Control record</span><span class="v"><b>8 bits / 1 byte</b> · on demand · band change, ACK, batch close, parameter update</span></div>
+        </div>
+      </div>
+      <figcaption>Source: BitLedger core overview, “The three layers (plus control)” — BitLedger Protocol v3.0 §1. All layers are exact multiples of 8 bits.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="figure-record" aria-labelledby="record-h">
+    <header>
+      <h2 id="record-h">The 40-bit record.</h2>
+      <p class="lede">A complete double-entry transaction in 5 bytes: a value, an account pair, a direction, and completeness flags — and nothing else.</p>
+    </header>
+    <figure>
+      <div class="spec spec-single">
+        <div class="col">
+          <div class="row"><span class="k">Bits 1–32 — Value block (Set A)</span><span class="v">The amount, as an integer multiple of the precision step</span></div>
+          <div class="row"><span class="k">Bits 26–32 — Flags, inside the value block</span><span class="v">Including bit 31, Debit/Credit (0 = credit side, 1 = debit side), resolved against the account pair</span></div>
+          <div class="row"><span class="k">Bits 33–36 — Account pair code</span><span class="v">14 valid pairs (0000–1101); 1110 correction/netting; 1111 compound continuation</span></div>
+          <div class="row"><span class="k">Bits 37–40 — Direction, completeness, extension</span><span class="v">Bit 39 Completeness (1 = Partial, a continuation follows)</span></div>
+        </div>
+      </div>
+      <figcaption>Source: BitLedger core overview — BitLedger Protocol v3.0 §§5–7. No account names, no timestamps, no currency in the record itself: those live in the session and batch headers it rides under.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="figure-spectrum" aria-labelledby="spectrum-h">
+    <header>
+      <h2 id="spectrum-h">The frame spectrum.</h2>
+      <p class="lede">From a heartbeat to a compound document, in the v2 document's own figures.</p>
+    </header>
+    <figure>
+      <div class="spec spec-single">
+        <div class="col">
+          <div class="row"><span class="k">Pure Signal</span><span class="v"><b>1 byte</b> · heartbeat, ACK request, status flag</span></div>
+          <div class="row"><span class="k">Wave</span><span class="v"><b>2–6 bytes</b> · simple value, status, command</span></div>
+          <div class="row"><span class="k">Record</span><span class="v"><b>13 bytes</b> · identified transaction, logged event</span></div>
+          <div class="row"><span class="k">Full Record</span><span class="v"><b>29 bytes</b> · identity + value + time + task + note</span></div>
+          <div class="row"><span class="k">Full BitLedger</span><span class="v"><b>28 bytes</b> · complete double-entry record with CRC-15</span></div>
+        </div>
+      </div>
+      <figcaption>Source: frame pipeline overview — BitPads Protocol v2.0 §11.1. Footprints are disputed: three sources disagree (the README names a 28-vs-22-byte gap); these are the v2 figures. See Design, frame-pipeline.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="figure-value" aria-labelledby="value-h">
+    <header>
+      <h2 id="value-h">Value encoding.</h2>
+      <p class="lede">An amount is an integer multiple of a precision step — every multiple exactly reachable, no gaps within a band.</p>
+    </header>
+    <figure>
+      <div class="spec spec-single">
+        <div class="col">
+          <div class="row"><span class="k">Max Real Value</span><span class="v"><b>33,554,431 × SF / 10<sup>D</sup></b></span></div>
+          <div class="row"><span class="k">Precision Step</span><span class="v"><b>SF / 10<sup>D</sup></b> · the minimum non-zero value is the same step</span></div>
+          <div class="row"><span class="k">Worked range</span><span class="v"><b>$4.53 exact</b> to <b>$1,847,293,651.37</b> — arbitrary billion-scale, exact via compound</span></div>
+        </div>
+      </div>
+      <figcaption>Source: BitLedger core overview — BitLedger Protocol v3.0 §10.1 (the Master Formula) and §4.4 (worked decode examples). SF is the scaling factor, D the decimal position, both inherited from Layer 2.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="figure-assembly" aria-labelledby="assembly-h">
+    <header>
+      <h2 id="assembly-h">How a Record frame is assembled, in order.</h2>
+      <p class="lede">A transmission is assembled, not written. Each builder writes its bytes and the buffer pointer advances — no post-processing, no rewriting.</p>
+    </header>
+    <figure>
+      <ol>
+        <li><b>layer1_build</b> — 8 bytes, CRC-15 embedded into bytes 6–7</li>
+        <li><b>layer2_build</b> — 6 bytes, only with <code>--layer2</code></li>
+        <li><b>meta1_build</b> — 1 byte</li>
+        <li><b>meta2_build</b> — 1 byte</li>
+        <li><b>c0gram_build</b> — signal-slot presence byte + P4 signal, only with <code>--enhance</code> and slots set</li>
+        <li><b>setup_build</b> — auto-inserted</li>
+        <li><b>value_encode</b> — 1–4 bytes</li>
+        <li><b>time_build</b> — 1–2 bytes</li>
+        <li><b>Signal builds P5 / P6 / P7</b> — at their defined positions</li>
+        <li><b>task_build</b> — 1–3 bytes</li>
+        <li><b>note_build</b> — 1 + N bytes, length prefix + payload</li>
+        <li><b>I/O dispatch</b></li>
+      </ol>
+      <figcaption>Source: frame pipeline overview — the Record assembly pass, as the assembly encoder builds it (bitpads, <code>assemblycli/src/</code>).</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="figure-slots" aria-labelledby="slots-h">
+    <header>
+      <h2 id="slots-h">Signal slots P1–P13.</h2>
+      <p class="lede">Thirteen declared positions where enhanced C0 bytes appear. The slot position itself is the declaration — no byte is ever enhanced by accident.</p>
+    </header>
+    <figure>
+      <div class="spec spec-single">
+        <div class="col">
+          <div class="row"><span class="k">P1 · Session</span><span class="v">After SOH bit, before Layer 1 remainder — ENQ, SYN, BEL, SOH+Continuation</span></div>
+          <div class="row"><span class="k">P2 · Session</span><span class="v">After Layer 1, before Layer 2 — ETB, STX+Priority, DC2+Continuation</span></div>
+          <div class="row"><span class="k">P3 · Session</span><span class="v">After last record, before session close — EOT, EOT+ACK, EOT+Continuation</span></div>
+          <div class="row"><span class="k">P4 · Record</span><span class="v">Before Value block — STX, BEL, DC2+Continuation</span></div>
+          <div class="row"><span class="k">P5 · Record</span><span class="v">After Value, before Time — US, RS, ACK</span></div>
+          <div class="row"><span class="k">P6 · Record</span><span class="v">After Time, before Task — RS, DC1, SYN</span></div>
+          <div class="row"><span class="k">P7 · Record</span><span class="v">After Task, before Note — STX, DLE</span></div>
+          <div class="row"><span class="k">P8 · Record</span><span class="v">After final component — ETX, EOT, ETB+Continuation</span></div>
+          <div class="row"><span class="k">P9 · Stream</span><span class="v">After Meta byte 1, before stream content — STX, SOH+Continuation, BEL+Priority</span></div>
+          <div class="row"><span class="k">P10 · Stream</span><span class="v">Before each stream unit — SYN, RS, CAN, BEL+Priority</span></div>
+          <div class="row"><span class="k">P11 · Stream</span><span class="v">After last stream byte — ETX+ACK, EOT, ETB+Continuation</span></div>
+          <div class="row"><span class="k">P12 · Wave</span><span class="v">After Meta byte 1, before Wave content — STX, BEL+Priority, SYN</span></div>
+          <div class="row"><span class="k">P13 · Wave</span><span class="v">After Wave content — ETX, ETX+ACK, EOT+Continuation</span></div>
+        </div>
+      </div>
+      <figcaption>Source: enhancement grammar overview, §§6.2–6.5 and Appendix B — Enhancement Sub-Protocol v2.0 §6. The agreed set is 28 codes (23 CORE + 5 INCLUDE + 4 conditional); the document's §4.4 figure of 29 is wrong on its own evidence (29 + 4 = 33 exceeds the 32 C0 codes that exist).</figcaption>
+    </figure>
+  </section>
+
+  <p class="back"><a href="{{ '/products/bitpads/' | relative_url }}">Back to BitPads Start</a></p>
+
+</div>
