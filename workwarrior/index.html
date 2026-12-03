@@ -1,31 +1,148 @@
 ---
-layout: babb-narrative
-title: Workwarrior — Open work systems | Babb
-description: Workwarrior brings tasks, time, journals, ledgers and operational records into isolated work contexts using an open, composable toolchain.
+layout: catalog-section
+title: Workwarrior
+nav_active: standards
 catalog_id: workwarrior
 catalog_section: start
 ---
-<div class="bn-wrap ww-site">
-  <section class="ww-hero">
-    <div><p class="bn-eyebrow">Babb · Open-source product · Active development</p><h1>Work that stays in its own context.</h1><p class="bn-deck">A practical operating system for the many records that make up a working life.</p><p class="bn-copy">Workwarrior connects respected open tools for task management, time, journaling, accounting, and issue tracking. Its central idea is a profile: one bounded workspace for one kind of work, with its own data, commands, and operating context.</p><div class="bn-meta"><span class="bn-chip bn-chip-test">Active development</span><span class="bn-chip bn-chip-status">Open source</span><span class="bn-chip">Local-first foundations</span></div><div class="bn-actions"><a class="bn-button bn-button-primary" href="{{ '/workwarrior/architecture.html' | relative_url }}">See how it fits together</a><a class="bn-button" href="{{ '/workwarrior/handbook/' | relative_url }}">Read the handbook</a><a class="bn-button" href="https://github.com/babbworks/workwarrior">Explore the source</a></div></div>
-    <div class="ww-hero-art" role="img" aria-label="Workwarrior architecture: five open tools are coordinated inside isolated profiles, with command line and local browser interfaces"><div class="ww-art-top"><span>WORKWARRIOR / SYSTEM MAP</span><span>01 — 05</span></div><div class="ww-tools"><span>TaskWarrior<br><small>tasks</small></span><span>TimeWarrior<br><small>time</small></span><span>JRNL<br><small>journal</small></span><span>hledger<br><small>accounts</small></span><span>Bugwarrior<br><small>issues</small></span></div><div class="ww-connect">↓ &nbsp;shared profile boundary&nbsp; ↓</div><div class="ww-profile"><small>PROFILE · FIELD TEAM</small><strong>One context, coherent records.</strong><div class="ww-profile-files"><code>tasks</code><code>time</code><code>journals</code><code>ledgers</code><code>config</code></div></div><div class="ww-interfaces"><span><b>ww</b><small>CLI</small></span><i>↔</i><span><b>Browser</b><small>localhost</small></span></div></div>
-  </section>
-  <section class="bn-section"><div class="bn-section-head"><div><p class="bn-label">The organizing idea</p><h2>Make context explicit. Keep the underlying tools excellent.</h2></div><p class="bn-intro">Workwarrior is an integration layer. The tools underneath it continue to do the work they were built for; Workwarrior connects their configuration, data, and workflows around the context a person is working in.</p></div><div class="bn-proof"><article><h3>Separate the work</h3><p>Give each profile its own task data, time database, journals, ledgers, and service configuration.</p></article><article><h3>Use the tools directly</h3><p>Task, time, journal, and ledger commands remain recognizable. Workwarrior provides a shared frame and convenient entry points.</p></article><article><h3>Keep the system local</h3><p>The CLI and local browser interface work against profile data on the machine. Optional integrations extend the system when wanted.</p></article></div></section>
-  <section class="bn-section"><div class="bn-section-head"><div><p class="bn-label">From personal system to open product</p><h2>Built where the coordination cost is real.</h2></div><p class="bn-intro">The original Workwarrior story began with a familiar failure: work tasks, client hours, personal notes, and separate books leaking into one another as people crossed contexts.</p></div><div class="ww-story"><div><p>The first answer was not another all-in-one application. It was a boundary. A profile makes the current context visible and gives the tools a consistent place to read and write.</p><p>From that foundation came a unified command surface, a local browser interface, service discovery, optional natural-language commands, and connections to external issue trackers. The broader system is still being actively developed: the current repository also describes Stream and ledger-derived attention views for operational work. Its Stream service is identified by the Works draft as a reference implementation of that layer. <a href="{{ '/standards/works/' | relative_url }}">Read how the systems relate</a>.</p><p>That evolution reflects Babb's focus on tools for entrepreneurs, operators, and teams: practical systems that can work with real records, changing contexts, and imperfect infrastructure.</p></div><aside class="ww-pullquote"><span>THE DESIGN BET</span><blockquote>Build the connection layer. Let mature tools remain themselves.</blockquote><a href="{{ '/workwarrior/field-notes/why-we-wrapped.html' | relative_url }}">Read: Why we wrapped instead of built</a></aside></div></section>
-  <section class="bn-section" id="architecture"><div class="bn-section-head"><div><p class="bn-label">Architecture</p><h2>A profile is the unit of context.</h2></div><p class="bn-intro">Activation changes the environment variables that supported tools already understand. The profile boundary keeps each tool pointed at the records for the active workspace.</p></div><div class="ww-architecture"><div class="ww-arch-side"><small>PERSON / SHELL</small><b>p-field-team</b><span>Activate a named context</span></div><div class="ww-arch-arrow">→</div><div class="ww-arch-profile"><small>PROFILE DIRECTORY</small><b>profiles/field-team/</b><div><span>.task + .taskrc</span><span>.timewarrior</span><span>journals/</span><span>ledgers/</span><span>service config</span></div></div><div class="ww-arch-arrow">→</div><div class="ww-arch-side"><small>TOOLS</small><b>task · timew · j · l</b><span>Read and write through their own interfaces</span></div></div><p class="ww-caption">Conceptual profile model, adapted from the Workwarrior Standard and project documentation. Exact files vary by subsystem and version.</p><div class="bn-actions"><a class="bn-button" href="{{ '/workwarrior/architecture.html' | relative_url }}">Detailed architecture notes</a><a class="bn-button" href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/profiles.md">Source profile reference</a></div></section>
-  <section class="bn-section"><div class="bn-section-head"><div><p class="bn-label">A wider system for operators</p><h2>From personal work records to operational signals.</h2></div><p class="bn-intro">The active codebase describes a path that reaches beyond a personal productivity stack: events can be recorded, reconciled, and interpreted as work and equipment compete for attention.</p></div><div class="ww-stream-map"><div class="ww-stream-step"><small>01 · RECORD</small><b>Stream</b><p>Append-only punches capture who or what is working, on which object, and when.</p></div><span>→</span><div class="ww-stream-step"><small>02 · RECONCILE</small><b>Ledger</b><p>Derived journals are regenerated from the event stream; transaction balance is checked.</p></div><span>→</span><div class="ww-stream-step"><small>03 · INTERPRET</small><b>Attention</b><p>Profile weights turn the same records into a ranked view of where attention is needed.</p></div></div><p class="ww-caption">This map summarizes capabilities described in the current repository README. The Stream and ledger work remain part of an actively developing system.</p></section>
-  <section class="bn-section" id="code"><div class="bn-section-head"><div><p class="bn-label">A small piece of the model</p><h2>Profiles are ordinary directories and familiar commands.</h2></div><p class="bn-intro">The examples below are copied and lightly edited from the public Workwarrior README and ww-standard documentation. They show the intended interaction model, not a guarantee that every command is available in every release.</p></div><div class="ww-code-grid"><figure><figcaption>Activate a work profile · Workwarrior README</figcaption><pre><code>ww profile create field-team
-p-field-team
+<!-- Start page. Schema: _data/start_schema.json. -->
+<div class="shell section-start">
 
-task add "Inspect line 4" due:friday
+  <!-- BLOCK: hero (required). scripts/babb-home brief --block hero -->
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="workwarrior" %}</div>
+      <h1>Workwarrior<span class="punct">.</span></h1>
+      <p class="deck"><b>Work that stays in its own context — a practical operating system for the many records that make up a working life.</b></p>
+      <div class="bn-meta"><span class="bn-chip">Standard v0.2 · Draft</span><span class="bn-chip">Five tools · one clock</span><span class="bn-chip">Open source</span></div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="/workwarrior/handbook/#install-workwarrior">Install Workwarrior</a>
+        <a class="bn-button" href="https://github.com/babbworks/ww-standard/blob/main/guides/starting/install.md">Install guide on GitHub</a>
+        <a class="bn-button" href="https://github.com/babbworks/workwarrior">Explore the source</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <pre><code>ww profile create work
+p-work
+
+task add "Ship the API" due:friday
 timew summary
-j "Shift handoff with maintenance"
-l balance</code></pre></figure><figure><figcaption>Profile data layout · Workwarrior Standard</figcaption><pre><code>profiles/field-team/
-  .taskrc
-  .task/
-  .timewarrior/
-  journals/
-  ledgers/
-  .config/</code></pre></figure></div><p class="ww-source">Source: <a href="https://github.com/babbworks/workwarrior#profiles">babbworks/workwarrior README</a> and <a href="https://github.com/babbworks/ww-standard/blob/HEAD/docs/profiles.md">ww-standard · Profiles</a>.</p></section>
-  <section class="bn-section"><div class="bn-section-head"><div><p class="bn-label">Explore the materials</p><h2>Start with the product; go deeper when you need to.</h2></div><p class="bn-intro">This section brings the former Workwarrior site and current technical materials into Babb's shared presentation, with source links and selected text/code carried into the pages.</p></div><ul class="bn-tech-list"><li><a href="{{ '/workwarrior/architecture.html' | relative_url }}">System architecture · profiles, services, Stream</a></li><li><a href="{{ '/workwarrior/handbook/' | relative_url }}">Handbook · getting started and core concepts</a></li><li><a href="{{ '/workwarrior/field-notes/' | relative_url }}">Field notes · design decisions and technical essays</a></li><li><a href="https://github.com/babbworks/workwarrior">Workwarrior source repository ↗</a></li><li><a href="https://github.com/babbworks/ww-standard">Workwarrior Standard ↗</a></li><li><a href="https://workwarrior.org/">Former Workwarrior site ↗</a></li></ul></section>
+j "Sprint planning notes"
+l balance</code></pre>
+      <figcaption>Activate a work profile · Workwarrior Handbook, Create your first profile.</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOCK: differentiation (required). scripts/babb-home brief --block differentiation -->
+  <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
+    <header>
+      <h2 id="differentiation-h">Make context explicit. Keep the underlying tools excellent.</h2>
+      <p class="lede">Workwarrior is an integration layer. The tools underneath it continue to do the work they were built for; Workwarrior connects their configuration, data, and workflows around the context a person is working in.</p>
+    </header>
+    <figure class="anatomy">
+      <div class="line"><span>TaskWarrior · TimeWarrior · JRNL · Hledger · Bugwarrior</span><span>One profile, one clock</span></div>
+      <div class="legend">
+        <div><b>The tools stay themselves</b>You still use task, timew, j, and l directly; Workwarrior adds the coordination layer.</div>
+        <div><b>One profile, one context</b>A profile is one directory with everything for one context; activation sets five environment variables.</div>
+        <div><b>Activation is only pointing</b>The tools never know Workwarrior exists — activation only points them at the active profile's data.</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- BLOCK: overview (required). scripts/babb-home brief --block overview -->
+  <section class="ssec" id="block-overview" aria-labelledby="overview-h">
+    <header>
+      <h2 id="overview-h">What it is made of.</h2>
+      <p class="lede">Five tools, one dispatcher, and one record — the parts of the system and what each one does.</p>
+    </header>
+    <div class="spec">
+      <div class="col">
+        <h4>Parts</h4>
+        <div class="row"><span class="k"><a href="/workwarrior/handbook/#first-profile">Profile</a></span><span class="v">One directory, everything for one context</span></div>
+        <div class="row"><span class="k"><a href="/workwarrior/handbook/#everyday-commands">Dispatcher</a></span><span class="v"><b>ww &lt;service&gt; &lt;command&gt;</b> routes every operation</span></div>
+        <div class="row"><span class="k"><a href="/workwarrior/handbook/#stream-and-ledger">Stream and ledger</a></span><span class="v">One append-only log; ledgers derived from it</span></div>
+        <div class="row"><span class="k"><a href="/workwarrior/handbook/#browser-and-heuristics">Browser</a></span><span class="v">Local web UI on localhost:7777, stdlib only</span></div>
+        <div class="row"><span class="k"><a href="/workwarrior/handbook/#sync-github">GitHub sync</a></span><span class="v">Two-way sync for linked tasks; Bugwarrior pulls issues in</span></div>
+      </div>
+      <div class="col">
+        <h4>The five tools</h4>
+        <div class="row"><span class="k">TaskWarrior</span><span class="v">Tasks, projects, priorities, dependencies</span></div>
+        <div class="row"><span class="k">TimeWarrior</span><span class="v">Time intervals and reports</span></div>
+        <div class="row"><span class="k">JRNL</span><span class="v">Timestamped journal entries and search</span></div>
+        <div class="row"><span class="k">Hledger</span><span class="v">Plain-text double-entry books and reports</span></div>
+        <div class="row"><span class="k">Bugwarrior</span><span class="v">Pull issues from external trackers into tasks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: framing (optional). scripts/babb-home brief --block framing -->
+  <section class="ssec" id="block-framing" aria-labelledby="framing-h">
+    <header>
+      <h2 id="framing-h">Capture, record, interpret.</h2>
+      <p class="lede">The stream is one append-only log per installation, shared by profiles. Every operation appends a five-field positional event; lenses read the log and the derived journal is regenerated from it.</p>
+    </header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">01 · CAPTURE</span><h3>Stream</h3><p>Append-only punches capture who or what is working, on which object, and when.</p></article>
+      <article class="card"><span class="code">02 · RECORD</span><h3>Ledger</h3><p>Derived journals are regenerated from the event stream; a batch must sum to zero or be rejected.</p></article>
+      <article class="card"><span class="code">03 · INTERPRET</span><h3>Attention</h3><p>Profile weights turn the same records into a ranked view of where attention is needed — the attention queue answers “which next?” as a price table over actor weights.</p></article>
+    </div>
+  </section>
+
+  <!-- BLOCK: builtness (required). scripts/babb-home brief --block builtness -->
+  <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
+    <header>
+      <h2 id="builtness-h">Where it stands.</h2>
+      <p class="lede">What is built, from the v0.2 standard and the implementation as read; what is still open, from the Design's open directions — including where the standard and the implementation disagree.</p>
+    </header>
+    <div class="spec">
+      <div class="col">
+        <h4>Built</h4>
+        <div class="row"><span class="k">Profiles and activation</span><span class="v">One directory per context; activation sets five variables</span></div>
+        <div class="row"><span class="k">Dispatcher and shell functions</span><span class="v"><b>ww &lt;service&gt; &lt;command&gt;</b>; task, timew, j, l, i, q, list, search, p-&lt;name&gt;</span></div>
+        <div class="row"><span class="k">Stream and ledger</span><span class="v">One append-only log per installation; nine lenses; batches sum to zero</span></div>
+        <div class="row"><span class="k">GitHub sync</span><span class="v">Two-way for linked tasks; last-write-wins by timestamp</span></div>
+        <div class="row"><span class="k">Browser and heuristics</span><span class="v">localhost:7777, Python stdlib only; 627 rules, AI off by default</span></div>
+        <div class="row"><span class="k">Install presets</span><span class="v">Six presets; basic is the default; plain is an accepted-with-warning alias</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/ww-standard/blob/HEAD/WORKWARRIOR-STANDARD.md">Workwarrior Standard v0.2</a></div>
+      </div>
+      <div class="col">
+        <h4>Developing</h4>
+        <div class="row"><span class="k">Stream Monitoring Manager</span><span class="v">Proposed, not built</span></div>
+        <div class="row"><span class="k">Regeneration layer</span><span class="v">Proposed, not built</span></div>
+        <div class="row"><span class="k">Agent handoffs</span><span class="v">No agent handoff event in the v1 schema</span></div>
+        <div class="row"><span class="k">Babbage–Lovelace framework</span><span class="v">A Rust design sketch; no implementation</span></div>
+        <div class="row"><span class="k">Conflict window and [tw] prefix</span><span class="v">Neither exists in the implementation; both are doc fixes</span></div>
+        <div class="row"><span class="k">Open questions</span><span class="v">Profile delete wording, the D-C7 revisit, and more — see open directions</span></div>
+        <div class="col-footer"><a href="/workwarrior/design/">Design — open directions</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: reading (required). scripts/babb-home brief --block reading -->
+  <section class="ssec" id="block-reading" aria-labelledby="reading-h">
+    <header>
+      <h2 id="reading-h">Where to read next.</h2>
+      <p class="lede">Four entry points, lowest weight first: the standard, the design vision, the Handbook, the field notes.</p>
+    </header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="spec" href="https://github.com/babbworks/ww-standard/blob/HEAD/WORKWARRIOR-STANDARD.md">
+        <span class="kind">spec</span><h4>Workwarrior Standard v0.2</h4><p>The normative document: 26 sections, v0.2 Draft, superseding v0.1.0.</p>
+        <span class="meta"><span>WORKWARRIOR-STANDARD.md</span></span>
+      </a>
+      <a class="pcard" data-post-type="design-vision" href="/workwarrior/design/">
+        <span class="kind">design-vision</span><h4>Design vision</h4><p>The direction document, adopted as the Start page's design-vision block: the tools stay themselves; one record, many readings; humans and agents work the same stream.</p>
+        <span class="meta"><span>docs/design-vision.md</span></span>
+      </a>
+      <a class="pcard" data-post-type="handbook" href="/workwarrior/handbook/">
+        <span class="kind">handbook</span><h4>Handbook</h4><p>Install, first profile, daily commands, sync, stream, browser — the operator's guide, leading with the install.</p>
+        <span class="meta"><span>/workwarrior/handbook/</span></span>
+      </a>
+      <a class="pcard" data-post-type="note" href="/workwarrior/field-notes/">
+        <span class="kind">note</span><h4>Field notes</h4><p>Design decisions and technical essays, including why we wrapped instead of built.</p>
+        <span class="meta"><span>/workwarrior/field-notes/</span></span>
+      </a>
+    </div>
+    <p class="back"><a href="{{ '/products/' | relative_url }}">Back to Products</a></p>
+  </section>
+
 </div>
