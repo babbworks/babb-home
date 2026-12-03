@@ -27,7 +27,7 @@ items:
     summary: A profile-based system for coordinating tasks, time, journals, ledgers, and operational records.
     code_url: https://github.com/babbworks/workwarrior
     docs_url: https://github.com/babbworks/ww-standard
-    design_path: /workwarrior/architecture.html
+    design_path: /workwarrior/design/
     handbook_path: /workwarrior/handbook/
     notes_path: /workwarrior/field-notes/
   - id: workpads
