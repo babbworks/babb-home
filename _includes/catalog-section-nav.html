@@ -17,6 +17,7 @@
       <a href="{{ section_path | relative_url }}"{% if page.catalog_section == section %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
       {% if nav_catalog_id == 'stream' and section == 'handbook' %}<a href="{{ '/standards/stream/visuals/' | relative_url }}"{% if page.catalog_section == 'visuals' %} aria-current="page"{% endif %}>Visuals</a>{% endif %}
     {% endfor %}
+    {% if nav_catalog_id == 'bitpads' %}<a href="{{ '/bitpads/' | relative_url }}"{% if page.url | slice: 0, 9 == '/bitpads/' %} aria-current="page"{% endif %}>Site</a>{% endif %}
   {% endunless %}
   {% assign logic = site.data.design_pages[nav_catalog_id] %}
   <span class="stream-nav-tools">
