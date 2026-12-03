@@ -113,7 +113,7 @@ def validate_queue_row(row):
         raise ValueError(f"Queue row {row.get('id')} has invalid status {row.get('status')!r}")
     if row.get('source_sha256') and not re.fullmatch(r'[a-f0-9]{64}', row['source_sha256']):
         raise ValueError(f"Queue row {row.get('id')} has an invalid source SHA-256")
-    if row.get('section') and row['section'] not in ('stream', 'outstack'):
+    if row.get('section') and row['section'] not in ('stream', 'outstack', 'workwarrior', 'company', 'bitpads', 'bitledger'):
         raise ValueError(f"Queue row {row.get('id')} has an unknown section")
     if row.get('category') and row['category'] not in CATEGORIES:
         raise ValueError(f"Queue row {row.get('id')} has an unknown category")
