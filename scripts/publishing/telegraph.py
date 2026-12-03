@@ -11,6 +11,8 @@ CATEGORIES = ('research', 'making', 'editorial')
 NOTES_URLS = {
     'stream': 'https://www.babb.tel/standards/stream/notes/',
     'outstack': 'https://www.babb.tel/standards/outstack/notes/',
+    'bitpads': 'https://www.babb.tel/products/bitpads/notes/',
+    'bitledger': 'https://www.babb.tel/products/bitledger/notes/',
 }
 SITE_URL = 'https://www.babb.tel'
 TELEGRAPH_IMAGE_DIR = 'assets/telegraph'
