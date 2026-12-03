@@ -167,6 +167,15 @@
       {
         "from": "docs/design-vision.md",
         "to": "_data/workwarrior/design-vision.md"
+      },
+      {
+        "from": "design/workwarrior.json",
+        "to": "_data/design/workwarrior.json"
+      },
+      {
+        "from": "design/workwarrior",
+        "to": "_design/workwarrior",
+        "match": "*.md"
       }
     ]
   }
