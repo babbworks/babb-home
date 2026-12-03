@@ -13,12 +13,12 @@
   num: "02 / 04"
   name: Bitpads
   url: /products/bitpads/
-  line: The hardware companion. Low-power radio, e-ink display, weeks per charge.
-  meta: hardware · rev C
-  ver: fw 0.4
+  line: A universal binary communication protocol — a transaction in 40 bits, a heartbeat in one byte.
+  meta: protocol · v2.0
+  ver: v2.0
   status: active
   glyph: |
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="12" rx="1.5"/><circle cx="8" cy="12" r="1.4"/><circle cx="14" cy="12" r="1.4"/><path d="M3 10h18"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10v4M11 10v4M15 10v4"/></svg>
 
 - id: tel
   num: "03 / 04"
