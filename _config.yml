@@ -55,5 +55,15 @@ exclude:
   - clark-report/CNAME
   - bitpadsdotorg/README.md
   - bitpadsdotorg/CNAME
+  # repository tooling and internal notes — kept in the repo, not published (docs/site-inventory.md)
+  - scripts/
+  - babb-new
+  - content-creation.md
+  - "- MANAGEMENT/"
+  - package.json
+  - package-lock.json
+  - cname
+  - "104.18.32.47:https"
+  - "172.64.151.40:https"
   # old posts — not yet migrated to new dispatch format
  
