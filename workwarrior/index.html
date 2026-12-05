@@ -62,7 +62,7 @@ l balance</code></pre>
         <div class="row"><span class="k"><a href="/workwarrior/handbook/#everyday-commands">Dispatcher</a></span><span class="v"><b>ww &lt;service&gt; &lt;command&gt;</b> routes every operation</span></div>
         <div class="row"><span class="k"><a href="/workwarrior/handbook/#stream-and-ledger">Stream and ledger</a></span><span class="v">One append-only log; ledgers derived from it</span></div>
         <div class="row"><span class="k"><a href="/workwarrior/handbook/#browser-and-heuristics">Browser</a></span><span class="v">Local web UI on localhost:7777, stdlib only</span></div>
-        <div class="row"><span class="k"><a href="/workwarrior/handbook/#sync-github">GitHub sync</a></span><span class="v">Two-way sync for linked tasks; Bugwarrior pulls issues in</span></div>
+        <div class="row"><span class="k"><a href="/workwarrior/design/#github-sync">Issues and GitHub sync</a></span><span class="v">One-way issue import; separately enabled two-way sync for linked GitHub tasks</span></div>
       </div>
       <div class="col">
         <h4>The five tools</h4>
@@ -100,7 +100,7 @@ l balance</code></pre>
         <div class="row"><span class="k">Profiles and activation</span><span class="v">One directory per context; activation sets five variables</span></div>
         <div class="row"><span class="k">Dispatcher and shell functions</span><span class="v"><b>ww &lt;service&gt; &lt;command&gt;</b>; task, timew, j, l, i, q, list, search, p-&lt;name&gt;</span></div>
         <div class="row"><span class="k">Stream and ledger</span><span class="v">One append-only log per installation; nine lenses; batches sum to zero</span></div>
-        <div class="row"><span class="k">GitHub sync</span><span class="v">Two-way for linked tasks; last-write-wins by timestamp</span></div>
+        <div class="row"><span class="k">Issues and GitHub sync</span><span class="v">Profile-scoped import; opt-in linked sync, with failure reporting and protected comparison state</span></div>
         <div class="row"><span class="k">Browser and heuristics</span><span class="v">localhost:7777, Python stdlib only; 627 rules, AI off by default</span></div>
         <div class="row"><span class="k">Install presets</span><span class="v">Six presets; basic is the default; plain is an accepted-with-warning alias</span></div>
         <div class="col-footer"><a href="https://github.com/babbworks/ww-standard/blob/HEAD/WORKWARRIOR-STANDARD.md">Workwarrior Standard v0.2</a></div>
@@ -111,8 +111,9 @@ l balance</code></pre>
         <div class="row"><span class="k">Regeneration layer</span><span class="v">Proposed, not built</span></div>
         <div class="row"><span class="k">Agent handoffs</span><span class="v">No agent handoff event in the v1 schema</span></div>
         <div class="row"><span class="k">Babbage–Lovelace framework</span><span class="v">A Rust design sketch; no implementation</span></div>
-        <div class="row"><span class="k">Conflict window and [tw] prefix</span><span class="v">Neither exists in the implementation; both are doc fixes</span></div>
-        <div class="row"><span class="k">Open questions</span><span class="v">Profile delete wording, the D-C7 revisit, and more — see open directions</span></div>
+        <div class="row"><span class="k">Sync conflicts</span><span class="v">Last-write-wins can discard independent edits; no conflict window or field-level merge</span></div>
+        <div class="row"><span class="k">Issue relations and recovery</span><span class="v">Field ownership and durable review of partial sync effects remain open</span></div>
+        <div class="row"><span class="k">Open questions</span><span class="v">Profile delete wording and more — see open directions</span></div>
         <div class="col-footer"><a href="/workwarrior/design/">Design — open directions</a></div>
       </div>
     </div>
