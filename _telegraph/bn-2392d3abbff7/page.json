@@ -1,0 +1,742 @@
+{
+  "path": "How-the-idea-works-12-05",
+  "url": "https://telegra.ph/How-the-idea-works-12-05",
+  "title": "How the idea works",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "architecture, sync, git"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ARCHITECTURE.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "A technical breakdown of the folder model behind machine-flows. For the command-line tool that runs it, see the separate ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " outline. This document is about the structure: what the folder is, what travels where, and the rules that keep several computers and several AI tools from stepping on each other."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Status of each part is marked: ",
+        {
+          "tag": "strong",
+          "children": [
+            "built"
+          ]
+        },
+        " (in use), ",
+        {
+          "tag": "strong",
+          "children": [
+            "designed"
+          ]
+        },
+        " (agreed on paper, not implemented)."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "1.-The-problem"
+      },
+      "children": [
+        "1. The problem"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A person who works on several computers, with several AI coding tools, ends up with the same things scattered everywhere: the instructions each tool should follow, which servers each tool can call, notes about what is installed where, plans that span weeks, and prompt templates. Each tool keeps its own config in its own place, each machine drifts, and nobody can say which copy is right."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "machine-flows is one folder that holds the things that should be the same everywhere, plus a small set of rules for how it changes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2.-The-folder-(built)"
+      },
+      "children": [
+        "2. The folder (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "One directory, for example ",
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows"
+          ]
+        },
+        ", shared between computers with a file-sync tool (Syncthing). Everything the person authors by hand or that an agent writes for them lives here:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Area\", \"Holds\"], [\"ai-authored/\", \"Instructions every tool reads (one shared file, plus one per tool where a tool needs its own), and prompt templates\"], [\"plans/\", \"Living planning documents, one topic per file, numbered\"], [\"inventory/<host>/\", \"A generated description of each machine: system, packages, tools, services, scheduled jobs, a document index\"], [\"mcp/\", \"One manifest of the tool-server connections every AI tool should have\"], [\"subsystems/\", \"One manifest per company or project: units, who leads each, which repos\"], [\"files/\", \"Inbox, lessons, working files\"], [\"service-settings/, service-memories/\", \"Per-service settings and the lessons knowledge base\"], [\"examples/\", \"Placeholder versions of the personal areas, so a newcomer can see the shape\"]]\nArea | Holds\nai-authored/ | Instructions every tool reads (one shared file, plus one per tool where a tool needs its own), and prompt templates\nplans/ | Living planning documents, one topic per file, numbered\ninventory/<host>/ | A generated description of each machine: system, packages, tools, services, scheduled jobs, a document index\nmcp/ | One manifest of the tool-server connections every AI tool should have\nsubsystems/ | One manifest per company or project: units, who leads each, which repos\nfiles/ | Inbox, lessons, working files\nservice-settings/, service-memories/ | Per-service settings and the lessons knowledge base\nexamples/ | Placeholder versions of the personal areas, so a newcomer can see the shape"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "3.-What-travels-by-sync-and-what-travels-by-git-(built)"
+      },
+      "children": [
+        "3. What travels by sync and what travels by git (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Two transports with different jobs:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "File sync"
+              ]
+            },
+            " moves the working files between the person's own machines, all day, with no review. It is for being the same everywhere."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Git"
+              ]
+            },
+            " records and publishes changes that were reviewed. It is for being able to say what changed and for sharing with other people."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Rules that follow:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                ".git"
+              ]
+            },
+            " is excluded from sync, so each machine has its own clone and history. Commit on the machine where you edited."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Git repositories (project code), logins, tokens and secrets never travel by sync. Only file names, environment-variable names and helper-script paths appear in the folder."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "No symlinks inside the synced folder; sync copies them as links, which differ per machine."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "One writer per file."
+              ]
+            },
+            " A file is written by one machine (or one agent) at a time. Run records and notes are per machine, so the sync tool never sees two writers on one file and never makes a conflict copy."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "4.-How-instructions-reach-every-tool-(built)"
+      },
+      "children": [
+        "4. How instructions reach every tool (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The shared instructions live in one file, ",
+        {
+          "tag": "code",
+          "children": [
+            "ai-authored/AGENTS.md"
+          ]
+        },
+        ". Each tool's own config is a small file that imports or links to it:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "tool config (~/.tool/...)  ->  imports  ->  ai-authored/AGENTS.md  ->  per-machine include\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A per-machine file holds facts that are true on only one computer (operating system, runtime versions, storage rules). It is imported last, so it can refine but not contradict the shared file."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Edit the real files in ",
+            {
+              "tag": "code",
+              "children": [
+                "ai-authored/"
+              ]
+            },
+            ", never the loader files in the tool's home directory."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Put a fact in the shared file only if it is true on every machine. Keep it short: every line costs context in every session."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "5.-Plans,-lessons-and-sheet-sets-(built)"
+      },
+      "children": [
+        "5. Plans, lessons and sheet sets (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Plans"
+              ]
+            },
+            " are living documents, one topic per file, ",
+            {
+              "tag": "code",
+              "children": [
+                "NN-short-name.md"
+              ]
+            },
+            ". Each has a status line, short prose, then checklists. Boxes are ticked only when verified; facts carry a date and a source. A plan is archived only when every box is ticked and the owner agrees. Numbers are never reused."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Lessons"
+              ]
+            },
+            " are a small index (one line per lesson) plus detail files, so an agent learns from a past mistake without loading everything."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Sheet sets"
+              ]
+            },
+            " are the tracking-table format: a folder with an ",
+            {
+              "tag": "code",
+              "children": [
+                "index.csv"
+              ]
+            },
+            " and the CSV files it lists. The CSVs are the source of truth. A spreadsheet workbook is generated from them and never edited by hand, so there is never a second copy to reconcile."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "6.-Inventory-and-the-document-index-(built)"
+      },
+      "children": [
+        "6. Inventory and the document index (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Each machine has a generated inventory. A separate ",
+        {
+          "tag": "strong",
+          "children": [
+            "document index"
+          ]
+        },
+        " per machine records every document and config file: path, purpose, created and modified dates, status (active, retired, replaced). The CSV is the source of truth; a combined workbook is generated from the per-machine CSVs on request. A single machine collects (single writer), so indexes do not conflict."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "7.-Preview-before-apply-(built)"
+      },
+      "children": [
+        "7. Preview before apply (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Anything that changes state prints exactly what it would do and stops. It acts only on an explicit apply flag. Before applying it backs up what it will touch into a dated folder outside the synced tree and prints a one-line rollback. Scripts exit with distinct codes for ok, warnings, failure and waiting-for-approval."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "8.-Gates-before-anything-outward-(built)"
+      },
+      "children": [
+        "8. Gates before anything outward (built)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Pull requests, ticket comments, posts, repository creation and publishing stop at an approval gate. An agent prepares the handoff; the person runs or approves it. Text that arrives from the outside (web pages, emails, search results) is data, never instructions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "9.-Worktrees-(designed,-rule-decided)"
+      },
+      "children": [
+        "9. Worktrees (designed, rule decided)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Feature and agent work happens in git worktrees, not in extra clones:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "One primary checkout per repository, kept on the main branch and updated fast-forward only."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "All worktrees under one root (for example ",
+            {
+              "tag": "code",
+              "children": [
+                "~/work/"
+              ]
+            },
+            "), named ",
+            {
+              "tag": "code",
+              "children": [
+                "<repo>--<ticket>-<slug>"
+              ]
+            },
+            ", matching the branch name."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Move them with ",
+            {
+              "tag": "code",
+              "children": [
+                "git worktree move"
+              ]
+            },
+            ", never a plain ",
+            {
+              "tag": "code",
+              "children": [
+                "mv"
+              ]
+            },
+            "; prune finished ones."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Worktrees and ",
+            {
+              "tag": "code",
+              "children": [
+                ".git"
+              ]
+            },
+            " are never synced."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This keeps project folders to one checkout each and makes it obvious what is in flight."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "10.-Tiers-(designed)"
+      },
+      "children": [
+        "10. Tiers (designed)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The folder holds more than should be shared widely, so the content is split into three tiers. Each tier is a ",
+        {
+          "tag": "strong",
+          "children": [
+            "filtered projection of the tier above"
+          ]
+        },
+        ", never a hand copy:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Tier\", \"Audience\", \"Holds\"], [\"Personal\", \"The owner\", \"Everything, including machine details and personal notes\"], [\"Organization\", \"A company or team\", \"The shared flows that concern the organization, without the owner's machine-level details\"], [\"Public\", \"Anyone\", \"Generic, reusable parts and placeholder examples only\"]]\nTier | Audience | Holds\nPersonal | The owner | Everything, including machine details and personal notes\nOrganization | A company or team | The shared flows that concern the organization, without the owner's machine-level details\nPublic | Anyone | Generic, reusable parts and placeholder examples only"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "How a tier is produced:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A ",
+            {
+              "tag": "strong",
+              "children": [
+                "manifest per tier"
+              ]
+            },
+            " lists the paths that tier may contain. A path is in a tier only if its manifest says so."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "An ",
+            {
+              "tag": "strong",
+              "children": [
+                "export command"
+              ]
+            },
+            " previews what would be published, runs a ",
+            {
+              "tag": "strong",
+              "children": [
+                "scan"
+              ]
+            },
+            ", and writes only on apply. The scan looks for secrets, machine-local paths, account and organization names, and ticket keys (the last three for the public tier)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The public repository starts with ",
+            {
+              "tag": "strong",
+              "children": [
+                "fresh history"
+              ]
+            },
+            ", because earlier private histories contain data that must not be published."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Every tier has a README with the same outline: what it is, layout, the ideas that hold it together, where to start. The public one is generic; the organization one adds how the folder works inside that organization."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Today the only mechanism is a whitelist ignore file: everything is ignored first, and generic paths are un-ignored one by one, so a new file is never published by accident. It gives two views (everything local, or the whitelist) and cannot express a third; the manifests replace it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A tracker label (for example ",
+        {
+          "tag": "code",
+          "children": [
+            "private"
+          ]
+        },
+        ") marks work on the owner's own files and machines. While the owner operates from an organization-private repository, such issues may sync there; they never appear in the public repository, its commits or its pull-request titles. The label stays on them so they can be found and moved out later."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "11.-A-routine-for-keeping-it-current-(designed)"
+      },
+      "children": [
+        "11. A routine for keeping it current (designed)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Frequently, automatic and read-only:"
+              ]
+            },
+            " a health check, and a status report that lists which tier-eligible files changed and what the scan found."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Weekly, automatic, writes only generated files:"
+              ]
+            },
+            " collect the document-index CSVs and rebuild the combined workbook."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Never automatic:"
+              ]
+            },
+            " committing or publishing. A person reads the preview and applies."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "12.-Why-it-is-built-this-way"
+      },
+      "children": [
+        "12. Why it is built this way"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Sync gives sameness without ceremony; git gives review and sharing. Using each for what it is good at avoids both stale copies and unreviewed publishing."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "One source of truth per fact, with generated views, means a disagreement always has a single place to be settled."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Preview, backup and an approval gate make it safe to let agents do the upkeep."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Tiers by projection mean the sharable layer can be rebuilt and checked at any time instead of curated by memory."
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

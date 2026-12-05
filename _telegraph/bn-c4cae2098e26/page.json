@@ -1,0 +1,585 @@
+{
+  "path": "Covering-several-AI-tools-from-one-source-12-05",
+  "url": "https://telegra.ph/Covering-several-AI-tools-from-one-source-12-05",
+  "title": "Covering several AI tools from one source",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "ai-tools, rules, mcp"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/06-covering-several-ai-tools.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/design/06-covering-several-ai-tools.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "A design for giving every AI tool you use (here: Claude, Codex, Cursor, Kiro and a chat assistant with local execution) the same rules, skills and MCP servers on every computer, from one place. \"Fully covered\" means a tool gets all three from the shared folder, not that every tool is configured identically. Tool behaviors were checked in October 2026; verify them before relying on them."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Machines: ",
+        {
+          "tag": "code",
+          "children": [
+            "laptop-a"
+          ]
+        },
+        " (macOS) and ",
+        {
+          "tag": "code",
+          "children": [
+            "laptop-b"
+          ]
+        },
+        " (Linux). ",
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows"
+          ]
+        },
+        " is the synced folder. Legend for coverage tables: wired from the shared folder / partial or native only / nothing yet / not applicable."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "1.-One-source-of-truth"
+      },
+      "children": [
+        "1. One source of truth"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Everything shared is written ",
+        {
+          "tag": "strong",
+          "children": [
+            "once"
+          ]
+        },
+        " under the synced folder. Each tool gets it through the lightest mechanism it supports. There are ",
+        {
+          "tag": "strong",
+          "children": [
+            "no symlinks inside the synced folder"
+          ]
+        },
+        " (the sync tool would sync the links themselves); links are made ",
+        {
+          "tag": "em",
+          "children": [
+            "from"
+          ]
+        },
+        " a tool's own directory ",
+        {
+          "tag": "em",
+          "children": [
+            "into"
+          ]
+        },
+        " the folder, per machine."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows/\n  ai-authored/\n    AGENTS.md                    tool-neutral shared rules: canonical for all tools\n    claude/CLAUDE.md             Claude extras; first line imports ../AGENTS.md\n    claude/machines/<host>.md    per-machine overrides, appended by every renderer, not just Claude's\n    codex/extra.md               optional Codex-only addendum\n    cursor/user-rules.md         GENERATED: text to paste into Cursor's account-wide User Rules\n    kiro/steering/*.md           optional Kiro-only steering\n    skills/<name>/SKILL.md       shared skills (name, description, body)\n    skills/<name>/agents/openai.yaml   optional Codex extras\n  mcp/servers.yaml               MCP manifest with a target per tool\n  service-settings/<tool>/       shared settings fragments\n  scripts/mcp-apply.sh           MCP renderer (dry run by default)\n  scripts/ai-apply.sh            renders rules and links skills (dry run by default)\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Commands are skills."
+          ]
+        },
+        " All of these tools now treat slash commands as skills. A shared \"command\" is a skill that the model may not invoke by itself: ",
+        {
+          "tag": "code",
+          "children": [
+            "disable-model-invocation: true"
+          ]
+        },
+        " for Claude and Cursor, ",
+        {
+          "tag": "code",
+          "children": [
+            "policy.allow_implicit_invocation: false"
+          ]
+        },
+        " in ",
+        {
+          "tag": "code",
+          "children": [
+            "agents/openai.yaml"
+          ]
+        },
+        " for Codex. There is no separate commands directory."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2.-Wiring-per-tool"
+      },
+      "children": [
+        "2. Wiring per tool"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Aspect\", \"Claude\", \"Codex\", \"Cursor\", \"Kiro\", \"Chat assistant (account-side)\"], [\"Rules\", \"~/.claude/CLAUDE.md is a real file containing an @ import of the shared Claude file (up to four hops)\", \"Generated ~/.codex/AGENTS.md = shared rules + machine file + extras, with a header carrying the source hash (\\\"generated, edit the shared source\\\"); Codex has no import\", \"No global rules file: User Rules live in the account, so paste a generated text; project rules in .cursor/rules/*.mdc\", \"Steering files under ~/.kiro/steering/, which can include other files\", \"Account skill whose body is generated from the shared rules\"], [\"Skills\", \"one symlink per skill into ~/.claude/skills/ (leave the tool-synced folder alone)\", \"one symlink per skill into ~/.agents/skills/\", \"reads ~/.agents/skills and ~/.claude/skills: nothing extra\", \"link or copy into ~/.kiro/skills/ (test links first)\", \"mirror chosen skills into the account library, recorded with source hash and date\"], [\"MCP\", \"render with claude mcp add-json --scope user (writes the tool's global state file; never edit it directly)\", \"managed [mcp_servers.*] block in config.toml\", \"JSON merge into ~/.cursor/mcp.json (${env:NAME}); one file for the IDE and the CLI\", \"JSON merge into ~/.kiro/settings/mcp.json (${NAME}) plus approved env-var names\", \"account connectors; nothing local\"], [\"Settings\", \"generated from a shared fragment plus a host fragment (design 03)\", \"managed block of shared keys (model, reasoning effort, features); trust entries stay local\", \"jq merge of a shared settings fragment into the user settings.json\", \"same idea\", \"n/a\"], [\"Memory\", \"optional per-project pilot (design 03)\", \"on per machine, never live-synced; collect reviewed lessons (design 09)\", \"none\", \"steering is the memory\", \"server-side\"], [\"Transcripts\", \"copy-only archive later\", \"copy-only archive later\", \"keep local\", \"keep local\", \"server-side\"]]\nAspect | Claude | Codex | Cursor | Kiro | Chat assistant (account-side)\nRules | ~/.claude/CLAUDE.md is a real file containing an @ import of the shared Claude file (up to four hops) | Generated ~/.codex/AGENTS.md = shared rules + machine file + extras, with a header carrying the source hash (\"generated, edit the shared source\"); Codex has no import | No global rules file: User Rules live in the account, so paste a generated text; project rules in .cursor/rules/*.mdc | Steering files under ~/.kiro/steering/, which can include other files | Account skill whose body is generated from the shared rules\nSkills | one symlink per skill into ~/.claude/skills/ (leave the tool-synced folder alone) | one symlink per skill into ~/.agents/skills/ | reads ~/.agents/skills and ~/.claude/skills: nothing extra | link or copy into ~/.kiro/skills/ (test links first) | mirror chosen skills into the account library, recorded with source hash and date\nMCP | render with claude mcp add-json --scope user (writes the tool's global state file; never edit it directly) | managed [mcp_servers.*] block in config.toml | JSON merge into ~/.cursor/mcp.json (${env:NAME}); one file for the IDE and the CLI | JSON merge into ~/.kiro/settings/mcp.json (${NAME}) plus approved env-var names | account connectors; nothing local\nSettings | generated from a shared fragment plus a host fragment (design 03) | managed block of shared keys (model, reasoning effort, features); trust entries stay local | jq merge of a shared settings fragment into the user settings.json | same idea | n/a\nMemory | optional per-project pilot (design 03) | on per machine, never live-synced; collect reviewed lessons (design 09) | none | steering is the memory | server-side\nTranscripts | copy-only archive later | copy-only archive later | keep local | keep local | server-side"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "3.-Per-machine-overrides"
+      },
+      "children": [
+        "3. Per-machine overrides"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Text:"
+              ]
+            },
+            " one per-machine rules file per host, appended by every renderer, so all tools see the same machine notes. Mind the import depth: if the Claude chain is already three of four hops, a machine file may import at most one more level."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "MCP:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "servers.yaml"
+              ]
+            },
+            " has ",
+            {
+              "tag": "code",
+              "children": [
+                "platforms:"
+              ]
+            },
+            " and ",
+            {
+              "tag": "code",
+              "children": [
+                "machines:"
+              ]
+            },
+            " per server (for example a Mac-only notes app)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Settings:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "service-settings/<tool>/<host>.json"
+              ]
+            },
+            " overlays."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Paths:"
+              ]
+            },
+            " use ",
+            {
+              "tag": "code",
+              "children": [
+                "~/"
+              ]
+            },
+            " and ",
+            {
+              "tag": "code",
+              "children": [
+                "$HOME"
+              ]
+            },
+            " everywhere; scripts resolve OS-specific app-settings locations."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "4.-What-always-stays-local-(never-synced,-never-generated)"
+      },
+      "children": [
+        "4. What always stays local (never synced, never generated)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Tool\", \"Local only\"], [\"Claude\", \"credentials, the global state file (MCP state and OAuth), project transcripts (until a pilot), sessions, plugin caches, locks\"], [\"Codex\", \"auth.json, installation id, SQLite databases, live memories, sessions, the auto-appended approvals file, trust entries, plugin caches\"], [\"Cursor\", \"app state databases and workspace storage; per-project chats, plans, worktrees, sandbox policies, extensions and plugin caches; CLI state\"], [\"Kiro\", \"app state, sessions, installed powers, OAuth tokens, CLI history\"], [\"Chat assistant\", \"everything under its local-execution daemon directory (credentials, connection files): never read or copied\"], [\"All\", \"API keys and tokens live only in the shell environment or a keychain; manifests carry variable names\"]]\nTool | Local only\nClaude | credentials, the global state file (MCP state and OAuth), project transcripts (until a pilot), sessions, plugin caches, locks\nCodex | auth.json, installation id, SQLite databases, live memories, sessions, the auto-appended approvals file, trust entries, plugin caches\nCursor | app state databases and workspace storage; per-project chats, plans, worktrees, sandbox policies, extensions and plugin caches; CLI state\nKiro | app state, sessions, installed powers, OAuth tokens, CLI history\nChat assistant | everything under its local-execution daemon directory (credentials, connection files): never read or copied\nAll | API keys and tokens live only in the shell environment or a keychain; manifests carry variable names"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "5.-Rollout-order"
+      },
+      "children": [
+        "5. Rollout order"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Foundation, then Claude (finish), Codex, Cursor, the chat assistant, Kiro."
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A foundation step comes first: every tool after Claude needs the tool-neutral rules file and the ",
+            {
+              "tag": "code",
+              "children": [
+                "skills/"
+              ]
+            },
+            " folder."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Codex and Cursor stay back to back because they share ",
+            {
+              "tag": "code",
+              "children": [
+                "~/.agents/skills"
+              ]
+            },
+            ": the skills step for one is the skills step for the other."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The account-side assistant moves ahead of the least-used IDE: one skill created in a chat covers every device, its MCP is already covered by connectors, and it has no local config to break, so it is high value per minute."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The least-used tool goes last: its config is empty, and it has the most open questions (copy versus link for skills, the approved env vars step), so it benefits from a renderer already proven on the others."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Per tool, a stage is: render rules, link skills, render MCP, merge settings, verify with the tool's own context view, tick the checklist with a date and machine."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "6.-The-MCP-renderer"
+      },
+      "children": [
+        "6. The MCP renderer"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mcp/servers.yaml"
+          ]
+        },
+        " has a ",
+        {
+          "tag": "code",
+          "children": [
+            "tools:"
+          ]
+        },
+        " block (file, format and env syntax per tool) and a target per tool on every server. Methods: ",
+        {
+          "tag": "code",
+          "children": [
+            "user"
+          ]
+        },
+        " (render into the tool's file), ",
+        {
+          "tag": "code",
+          "children": [
+            "connector"
+          ]
+        },
+        " (an account connector), ",
+        {
+          "tag": "code",
+          "children": [
+            "chat"
+          ]
+        },
+        " (ask the assistant to add it), or ",
+        {
+          "tag": "code",
+          "children": [
+            "none"
+          ]
+        },
+        " with a reason. The renderer previews, per tool, the fragment that would be merged: ",
+        {
+          "tag": "code",
+          "children": [
+            "${NAME}"
+          ]
+        },
+        " becomes ",
+        {
+          "tag": "code",
+          "children": [
+            "${env:NAME}"
+          ]
+        },
+        " for Cursor and ",
+        {
+          "tag": "code",
+          "children": [
+            "${NAME}"
+          ]
+        },
+        " for Kiro, and Kiro's approved-env-vars list is updated. It prints only variable names, never values. Add an ",
+        {
+          "tag": "code",
+          "children": [
+            "--apply"
+          ]
+        },
+        " mode one tool at a time, Claude first, and keep a dated backup of every file it will change."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "7.-Explicit-CLI-names-and-installer-behavior"
+      },
+      "children": [
+        "7. Explicit CLI names and installer behavior"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Some installers recreate a bare ",
+        {
+          "tag": "code",
+          "children": [
+            "agent"
+          ]
+        },
+        " command (Cursor's installer replaces ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.local/bin/agent"
+          ]
+        },
+        " and the named command; a Grok CLI installer links ",
+        {
+          "tag": "code",
+          "children": [
+            "agent"
+          ]
+        },
+        " in its own bin directory and may add that directory to your shell rc). Two tools claiming the same short name is a trap for scripts and agents."
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Decide one explicit name per CLI and have scripts call only that name. Check for the bare name after any install or update with a small script that ",
+            {
+              "tag": "strong",
+              "children": [
+                "reports"
+              ]
+            },
+            " first and fixes only symlinks in user-owned bin directories, recording the old link targets so the change is reversible."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Mind PATH order: a directory earlier on PATH can re-expose the bare name even after you remove it elsewhere."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Where a self-updating tool keeps recreating its own bare name, you may decide to accept that one name and keep the explicit name as an alias; record that decision in the rules file."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "8.-Open-questions-to-settle-early"
+      },
+      "children": [
+        "8. Open questions to settle early"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Whether the Cursor CLI honors a user-level rules file as well as project rules (test with a marker word before relying on it)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Whether shared skills should be links or copies for tools that do not document symlink support."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Where each tool's memory fits the lessons design (design 09), and which tools need the external-context protection."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Whether to mirror skills into an account-side assistant automatically or by hand."
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

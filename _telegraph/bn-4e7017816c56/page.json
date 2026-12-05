@@ -1,0 +1,476 @@
+{
+  "path": "Plans-as-living-documents-12-05",
+  "url": "https://telegra.ph/Plans-as-living-documents-12-05",
+  "title": "Plans as living documents",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "plans, conventions"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/examples/plans/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: examples/plans/README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The real ",
+        {
+          "tag": "code",
+          "children": [
+            "plans/"
+          ]
+        },
+        " folder stays local because plans name people, machines and organisations. This is its convention in generic form. Agents read it before they create, update or archive a plan. Plan ",
+        {
+          "tag": "code",
+          "children": [
+            "00"
+          ]
+        },
+        " is the master plan; every other plan covers one topic and points back to it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "1.-The-convention"
+      },
+      "children": [
+        "1. The convention"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "One topic, one living file."
+              ]
+            },
+            " Update the plan in place; don't start a \"v2\" file. When a decision changes, edit the text and add a dated note."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Shape:"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "# NN: Title"
+              ]
+            },
+            ", then a ",
+            {
+              "tag": "code",
+              "children": [
+                "Status:"
+              ]
+            },
+            " line (what's done, what's waiting, with date), then 1–3 short paragraphs saying what the plan is for and why. After that come checklists (",
+            {
+              "tag": "code",
+              "children": [
+                "- [ ]"
+              ]
+            },
+            " / ",
+            {
+              "tag": "code",
+              "children": [
+                "- [x]"
+              ]
+            },
+            ") and tables that agents keep current."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Tick boxes only when verified."
+              ]
+            },
+            " Add when and where: ",
+            {
+              "tag": "code",
+              "children": [
+                "- [x] … (done 2026-01-05 10:40 host)"
+              ]
+            },
+            ". If an item is dropped or moved, say so and where it went: ",
+            {
+              "tag": "code",
+              "children": [
+                "- [x] ~~…~~ dropped 2026-01-09: replaced by plan 09 §5"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Facts carry a date and a source"
+              ]
+            },
+            " (command, file, doc URL). Times carry a zone label."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Lead with the result."
+              ]
+            },
+            " Put the current state and the next decision near the top. Put history in a Change log section at the end, or in plan 00's Change log when the change affects more than one plan."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "No secrets."
+              ]
+            },
+            " Name credential files only, and show config files by key names only."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Not plans:"
+              ]
+            },
+            " standing rules go in plan 00's operational rules and the shared instruction files. Lessons go in ",
+            {
+              "tag": "code",
+              "children": [
+                "service-memories/lessons/"
+              ]
+            },
+            ". Machine facts go in ",
+            {
+              "tag": "code",
+              "children": [
+                "inventory/<host>/"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Tracking tables are sheet sets:"
+              ]
+            },
+            " an ",
+            {
+              "tag": "code",
+              "children": [
+                "index.csv"
+              ]
+            },
+            " plus the CSVs it lists are the source of truth and the workbook is generated (",
+            {
+              "tag": "code",
+              "children": [
+                "mach sheets build <dir>"
+              ]
+            },
+            "); never edit a workbook by hand."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2.-Numbering"
+      },
+      "children": [
+        "2. Numbering"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "File name: ",
+            {
+              "tag": "code",
+              "children": [
+                "NN-short-kebab-name.md"
+              ]
+            },
+            ", with a two-digit number."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "New plan = the highest number used in ",
+            {
+              "tag": "code",
+              "children": [
+                "plans/"
+              ]
+            },
+            " ",
+            {
+              "tag": "strong",
+              "children": [
+                "or"
+              ]
+            },
+            " ",
+            {
+              "tag": "code",
+              "children": [
+                "plans/archived/"
+              ]
+            },
+            ", plus one. Never reuse a number and never renumber a plan, even after it is archived: other documents cite plans as \"plan 06 §10\", so a number must always mean the same plan."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "00"
+              ]
+            },
+            " is the master plan and is never archived."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "When you add or archive a plan, update the register in the same task."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"#\", \"File\", \"Topic\", \"State\"], [\"00\", \"00-master-plan.md\", \"Master plan: stages, operational rules, change log\", \"active (never archived)\"], [\"02\", \"02-example-topic.md\", \"One topic\", \"active\"]]\n# | File | Topic | State\n00 | 00-master-plan.md | Master plan: stages, operational rules, change log | active (never archived)\n02 | 02-example-topic.md | One topic | active"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "3.-When-a-plan-is-done"
+      },
+      "children": [
+        "3. When a plan is done"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A plan is done when ",
+        {
+          "tag": "strong",
+          "children": [
+            "both"
+          ]
+        },
+        " are true:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Every checklist item is ticked, or explicitly marked as dropped or moved to another plan (with where it went)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The owner agrees it is done. Agents may propose archiving (\"plan 04 has no open items; archive it?\"), but never archive on their own judgment."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "4.-How-to-archive-a-plan"
+      },
+      "children": [
+        "4. How to archive a plan"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Finished plans move to ",
+        {
+          "tag": "code",
+          "children": [
+            "plans/archived/"
+          ]
+        },
+        " and keep their file name and number."
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Get the owner's OK (section 3)."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Set the status line to ",
+            {
+              "tag": "code",
+              "children": [
+                "Status: **done YYYY-MM-DD, archived**"
+              ]
+            },
+            ", plus one line naming where any follow-ups went."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Move any still-open items to the plan that now owns them."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Move the file with ",
+            {
+              "tag": "code",
+              "children": [
+                "mv"
+              ]
+            },
+            ". Don't leave a stub, copy or symlink behind."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Fix references: search the folder for the file name and repoint each link to ",
+            {
+              "tag": "code",
+              "children": [
+                "plans/archived/NN-name.md"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Add a dated line to plan 00's Change log saying what was archived and why it is done."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "[ ] Update the documents index for the machine, and the register in section 2."
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

@@ -2457,5 +2457,705 @@
     "local_url": "/workwarrior/field-notes/udas.html",
     "source_path": "workwarrior/field-notes/udas.md",
     "source_sha256": "5c60fb71d2eb4bb69d485227b42d4d9869216f02a341be3232ebcfe52b437441"
+  },
+  {
+    "id": "bn-2392d3abbff7",
+    "title": "How the idea works",
+    "excerpt": "The folder model behind machine-flows: what travels by sync and what by git, and the rules that keep machines and AI tools from stepping on each other.",
+    "section": "machine-flows",
+    "category": "making",
+    "tags": [
+      "architecture",
+      "sync",
+      "git"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "How-the-idea-works-12-05",
+    "telegraph_url": "https://telegra.ph/How-the-idea-works-12-05",
+    "status": "live",
+    "word_count": 1483,
+    "source_path": "ARCHITECTURE.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "ARCHITECTURE.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+        "sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+    "source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+    "content_hash": "40ea47d064f21acea89e2d4a83a5534fb9393a55b231b134d163bb40f2437a57",
+    "snapshot_at": "2026-12-05T20:53:55.266221+00:00"
+  },
+  {
+    "id": "bn-de31a38085d4",
+    "title": "Sharing AI-tool configuration across machines",
+    "excerpt": "Keeping instructions, skills, settings and memory for several AI coding tools the same on several computers, with one synced folder plus git.",
+    "section": "machine-flows",
+    "category": "research",
+    "tags": [
+      "ai-tools",
+      "configuration",
+      "memory"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Sharing-AI-tool-configuration-across-machines-12-05",
+    "telegraph_url": "https://telegra.ph/Sharing-AI-tool-configuration-across-machines-12-05",
+    "status": "live",
+    "word_count": 1558,
+    "series": "design-notes",
+    "series_order": 1,
+    "source_path": "docs/design/03-sharing-ai-tool-config.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/03-sharing-ai-tool-config.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/03-sharing-ai-tool-config.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/03-sharing-ai-tool-config.md",
+        "sha256": "99f858ef3c7574540b1a487edcda8dddfecf27561e1ce3bcdbb8248a12f25f70"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "99f858ef3c7574540b1a487edcda8dddfecf27561e1ce3bcdbb8248a12f25f70",
+    "source_sha256": "99f858ef3c7574540b1a487edcda8dddfecf27561e1ce3bcdbb8248a12f25f70",
+    "content_hash": "54d68f8d0dcaba3fc200a103634ec0d654b2775feccbd6cc5bd107c0b7e8e2d0",
+    "snapshot_at": "2026-12-05T20:53:57.501939+00:00"
+  },
+  {
+    "id": "bn-84a72c57ced1",
+    "title": "Building blocks: what the documentation says, and what to do about it",
+    "excerpt": "Research behind a multi-machine, multi-AI-tool folder: sync, tool config, MCP, dotfiles, secrets, hand-off, onboarding and inventories.",
+    "section": "machine-flows",
+    "category": "research",
+    "tags": [
+      "research",
+      "mcp",
+      "secrets"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Building-blocks-what-the-documentation-says-and-what-to-do-about-it-12-05",
+    "telegraph_url": "https://telegra.ph/Building-blocks-what-the-documentation-says-and-what-to-do-about-it-12-05",
+    "status": "live",
+    "word_count": 2145,
+    "series": "design-notes",
+    "series_order": 2,
+    "source_path": "docs/design/05-building-blocks-research.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/05-building-blocks-research.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/05-building-blocks-research.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/05-building-blocks-research.md",
+        "sha256": "cb076989d7dc73d1652975397b7d0b9048e0c3d94a417f0609863f5df35a5ded"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "cb076989d7dc73d1652975397b7d0b9048e0c3d94a417f0609863f5df35a5ded",
+    "source_sha256": "cb076989d7dc73d1652975397b7d0b9048e0c3d94a417f0609863f5df35a5ded",
+    "content_hash": "777969f7640c905b12059735011f3d2d51fad59ab8b617d68e80349299a4aba6",
+    "snapshot_at": "2026-12-05T20:53:59.772723+00:00"
+  },
+  {
+    "id": "bn-c4cae2098e26",
+    "title": "Covering several AI tools from one source",
+    "excerpt": "One source of truth for rules, skills and MCP servers, wired into each AI tool, with per-machine overrides and a rollout order.",
+    "section": "machine-flows",
+    "category": "research",
+    "tags": [
+      "ai-tools",
+      "rules",
+      "mcp"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Covering-several-AI-tools-from-one-source-12-05",
+    "telegraph_url": "https://telegra.ph/Covering-several-AI-tools-from-one-source-12-05",
+    "status": "live",
+    "word_count": 1338,
+    "series": "design-notes",
+    "series_order": 3,
+    "source_path": "docs/design/06-covering-several-ai-tools.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/06-covering-several-ai-tools.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/06-covering-several-ai-tools.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/06-covering-several-ai-tools.md",
+        "sha256": "ff0108150c197ffb7f5aadbc50e102c73c56420cbfe10bb2cd8781d30805909d"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "ff0108150c197ffb7f5aadbc50e102c73c56420cbfe10bb2cd8781d30805909d",
+    "source_sha256": "ff0108150c197ffb7f5aadbc50e102c73c56420cbfe10bb2cd8781d30805909d",
+    "content_hash": "ece5762a9057696bc7969fb39b2441e7f5039671f3297730e48a711d72953b50",
+    "snapshot_at": "2026-12-05T20:54:02.023346+00:00"
+  },
+  {
+    "id": "bn-31f4186f605e",
+    "title": "Memory and lessons: keeping what agents learn small as it grows",
+    "excerpt": "Lessons one per file behind an index, a periodic review, and a hard cap on the standing rules every session reads.",
+    "section": "machine-flows",
+    "category": "research",
+    "tags": [
+      "memory",
+      "lessons",
+      "agents"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Memory-and-lessons-keeping-what-agents-learn-small-as-it-grows-12-05",
+    "telegraph_url": "https://telegra.ph/Memory-and-lessons-keeping-what-agents-learn-small-as-it-grows-12-05",
+    "status": "live",
+    "word_count": 1838,
+    "series": "design-notes",
+    "series_order": 4,
+    "source_path": "docs/design/09-memory-and-lessons.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/09-memory-and-lessons.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/09-memory-and-lessons.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/09-memory-and-lessons.md",
+        "sha256": "9a4cb84f0b1906f8079423655aa6870368c84e966444a9699f7bbf1323930b7a"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "9a4cb84f0b1906f8079423655aa6870368c84e966444a9699f7bbf1323930b7a",
+    "source_sha256": "9a4cb84f0b1906f8079423655aa6870368c84e966444a9699f7bbf1323930b7a",
+    "content_hash": "2f540011166f123122353016456625287ca6930780ba854294678c323b156341",
+    "snapshot_at": "2026-12-05T20:54:04.291634+00:00"
+  },
+  {
+    "id": "bn-4e7017816c56",
+    "title": "Plans as living documents",
+    "excerpt": "How planning documents work in machine-flows: one topic per file, numbered, checklists ticked only when verified, archived only when done.",
+    "section": "machine-flows",
+    "category": "making",
+    "tags": [
+      "plans",
+      "conventions"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Plans-as-living-documents-12-05",
+    "telegraph_url": "https://telegra.ph/Plans-as-living-documents-12-05",
+    "status": "live",
+    "word_count": 620,
+    "source_path": "examples/plans/README.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/examples/plans/README.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "examples/plans/README.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/examples/plans/README.md",
+        "sha256": "c4a38b7fc0ed27bddb7cd2696535199503d3325c7a161cbaa79cf843485dd379"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "c4a38b7fc0ed27bddb7cd2696535199503d3325c7a161cbaa79cf843485dd379",
+    "source_sha256": "c4a38b7fc0ed27bddb7cd2696535199503d3325c7a161cbaa79cf843485dd379",
+    "content_hash": "34beb8e2d3d007a3a3baf083302b7408eb1ac0547ab914c5d0364cda5181da6c",
+    "snapshot_at": "2026-12-05T20:54:06.386994+00:00"
+  },
+  {
+    "id": "bn-5d8917d4f989",
+    "title": "Setting up each AI tool",
+    "excerpt": "How to use machine-flows from Claude Code, Codex, Cursor, ChatGPT and other agents, and how git fits with a synced folder.",
+    "section": "machine-flows",
+    "category": "making",
+    "tags": [
+      "setup",
+      "ai-tools"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Setting-up-each-AI-tool-12-05",
+    "telegraph_url": "https://telegra.ph/Setting-up-each-AI-tool-12-05",
+    "status": "live",
+    "word_count": 559,
+    "source_path": "SETUP.md",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/SETUP.md",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "SETUP.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/SETUP.md",
+        "sha256": "1e5958fbffc6af4c7d19079e17a28040452735976e4bf5c8519a7bd42e199e23"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "1e5958fbffc6af4c7d19079e17a28040452735976e4bf5c8519a7bd42e199e23",
+    "source_sha256": "1e5958fbffc6af4c7d19079e17a28040452735976e4bf5c8519a7bd42e199e23",
+    "content_hash": "f0ee6b7a15ed67f08de1f94b55ff75b53507cd181aa98b00425b1ac13f44c223",
+    "snapshot_at": "2026-12-05T20:54:08.523743+00:00"
+  },
+  {
+    "id": "bn-4cc09a872edf",
+    "title": "Public exports, tiers and allowlists",
+    "excerpt": "Three tiers, each a filtered projection of the one above: how a shareable layer is produced, scanned and reviewed rather than curated.",
+    "section": "machine-flows",
+    "category": "making",
+    "tags": [
+      "tiers",
+      "publishing"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Public-exports-tiers-and-allowlists-12-05",
+    "telegraph_url": "https://telegra.ph/Public-exports-tiers-and-allowlists-12-05",
+    "status": "live",
+    "word_count": 456,
+    "source_path": "ARCHITECTURE.md#10-tiers-designed",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md#10-tiers-designed",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "ARCHITECTURE.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+        "sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/10-public-allowlists.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/10-public-allowlists.md",
+        "sha256": "814fa3566cefa50411ea37f2107f437b93134e3267034fb9f450a44fc658fc9c"
+      }
+    ],
+    "creator": "Claude Opus 5.5, adapting source documents",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "11367474433908a3866d22856874b2d8a4d11bde9c351cccfba4bcfb17f86210",
+    "source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+    "content_hash": "88b92bf0752339eb51a657a8c925dbb540931254676dda740c2cf55bb0a77087",
+    "snapshot_at": "2026-12-05T20:54:10.971211+00:00"
+  },
+  {
+    "id": "bn-fb1ac8e7cb62",
+    "title": "One folder, many computers: why sync and git each get one job",
+    "excerpt": "Sync gives sameness without ceremony; git gives review and sharing. Why machine-flows keeps the two apart.",
+    "section": "machine-flows",
+    "category": "editorial",
+    "tags": [
+      "sync",
+      "git",
+      "essay"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "One-folder-many-computers-why-sync-and-git-each-get-one-job-12-05",
+    "telegraph_url": "https://telegra.ph/One-folder-many-computers-why-sync-and-git-each-get-one-job-12-05",
+    "status": "live",
+    "word_count": 476,
+    "source_path": "ARCHITECTURE.md#3-what-travels-by-sync-and-what-travels-by-git-built",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md#3-what-travels-by-sync-and-what-travels-by-git-built",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "ARCHITECTURE.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+        "sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "README.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/README.md",
+        "sha256": "d01cf941d363451c09c6a7c704f75c2bacd825d79e5abfbea6e2c5c8cb395f16"
+      }
+    ],
+    "creator": "Claude Opus 5.5, at the owner's direction",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "08379627cdb2b54946a12a6015b668fbcdb6c203d57cb8341c8b6e9a24105276",
+    "source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+    "content_hash": "8df0eff30f3c76bd5611dda21a64811b262bc3af826cbd236dd3e50b2d742f40",
+    "snapshot_at": "2026-12-05T20:54:12.907225+00:00"
+  },
+  {
+    "id": "bn-be58ad7ce92e",
+    "title": "Your working life should belong to you",
+    "excerpt": "Why machine-flows exists: one folder you own, read by every AI tool you use, so your rules, plans and lessons stay with you.",
+    "section": "machine-flows",
+    "category": "editorial",
+    "tags": [
+      "mission",
+      "autonomy",
+      "agents"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Your-working-life-should-belong-to-you-12-05",
+    "telegraph_url": "https://telegra.ph/Your-working-life-should-belong-to-you-12-05",
+    "status": "live",
+    "word_count": 542,
+    "source_path": "README.md#the-idea-in-one-minute",
+    "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+    "source_url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/README.md#the-idea-in-one-minute",
+    "sources": [
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "README.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/README.md",
+        "sha256": "d01cf941d363451c09c6a7c704f75c2bacd825d79e5abfbea6e2c5c8cb395f16"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "ARCHITECTURE.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+        "sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/09-memory-and-lessons.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/09-memory-and-lessons.md",
+        "sha256": "9a4cb84f0b1906f8079423655aa6870368c84e966444a9699f7bbf1323930b7a"
+      }
+    ],
+    "creator": "Claude Opus 5.5, at the owner's direction",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "730816dda8b5cd39e3a6e4d7c066c0a5e2001c187dd7c7710e37ecc082608355",
+    "source_sha256": "d01cf941d363451c09c6a7c704f75c2bacd825d79e5abfbea6e2c5c8cb395f16",
+    "content_hash": "3847d17b0d56070b2b4287ac8d7402aaf0c4ccd7382663cfc95047ada23ce09e",
+    "snapshot_at": "2026-12-05T20:54:14.866097+00:00"
+  },
+  {
+    "id": "bn-04d90acfac85",
+    "title": "What mach is",
+    "excerpt": "A portable command-line toolkit for people who work across computers, AI tools and project workspaces: what it does, how to install it, and its safety rules.",
+    "section": "mach",
+    "category": "making",
+    "tags": [
+      "overview",
+      "install"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "What-mach-is-12-05",
+    "telegraph_url": "https://telegra.ph/What-mach-is-12-05",
+    "status": "live",
+    "word_count": 575,
+    "source_path": "README.md",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "README.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+        "sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+    "source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+    "content_hash": "3f17f23c940585f53bca75d1e26cf33cabe2dc607f30753f03626dd7df9aa171",
+    "snapshot_at": "2026-12-05T20:54:17.062359+00:00"
+  },
+  {
+    "id": "bn-e381ea4026e4",
+    "title": "Preview, apply, and four exit codes",
+    "excerpt": "How mach keeps changes from happening by surprise: previews, explicit apply, a read-only doctor, and an exit code for \"waiting for you\".",
+    "section": "mach",
+    "category": "making",
+    "tags": [
+      "preview",
+      "safety"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Preview-apply-and-four-exit-codes-12-05",
+    "telegraph_url": "https://telegra.ph/Preview-apply-and-four-exit-codes-12-05",
+    "status": "live",
+    "word_count": 430,
+    "source_path": "docs/COMMANDS.md#mach-setup",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md#mach-setup",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "docs/COMMANDS.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+        "sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9"
+      },
+      {
+        "repository": "babbworks/mach",
+        "path": "README.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+        "sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c"
+      }
+    ],
+    "creator": "Claude Opus 5.5, adapting source documents",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "e994affc6bcd2c9ec51f5dd7a6d133a218c3e1a911fe1afeba47bcb97c75b61d",
+    "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+    "content_hash": "1eabb782eaa23f7fe18f9d80e301e00c8b082a27f16f97521d56ee59cf152983",
+    "snapshot_at": "2026-12-05T20:54:19.082316+00:00"
+  },
+  {
+    "id": "bn-f09530582648",
+    "title": "How a run waits at a gate",
+    "excerpt": "Prompt documents and multi-step flows pause at approval gates, and outward steps only ever become handoffs.",
+    "section": "mach",
+    "category": "making",
+    "tags": [
+      "runs",
+      "approval",
+      "agents"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "How-a-run-waits-at-a-gate-12-05",
+    "telegraph_url": "https://telegra.ph/How-a-run-waits-at-a-gate-12-05",
+    "status": "live",
+    "word_count": 397,
+    "source_path": "docs/COMMANDS.md#mach-run",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md#mach-run",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "docs/COMMANDS.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+        "sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9"
+      }
+    ],
+    "creator": "Claude Opus 5.5, adapting source documents",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "ddb9682cf67dde5b477a7fc4f108a752b1df36d76692f2722f27ed1e1a5cf10e",
+    "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+    "content_hash": "c24febd31acaa263cb9c1bb956c073ef80e76fb2585d3c1d3838eb268b37e62e",
+    "snapshot_at": "2026-12-05T20:54:21.213529+00:00"
+  },
+  {
+    "id": "bn-49e463a0d71a",
+    "title": "Local-first scanning: what stays on the machine",
+    "excerpt": "Scans run and save locally; only reviewed summaries, in allowed categories, can be shared.",
+    "section": "mach",
+    "category": "making",
+    "tags": [
+      "scan",
+      "privacy"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Local-first-scanning-what-stays-on-the-machine-12-05",
+    "telegraph_url": "https://telegra.ph/Local-first-scanning-what-stays-on-the-machine-12-05",
+    "status": "live",
+    "word_count": 344,
+    "source_path": "docs/COMMANDS.md#mach-scan",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md#mach-scan",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "docs/COMMANDS.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+        "sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9"
+      },
+      {
+        "repository": "babbworks/mach",
+        "path": "README.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+        "sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c"
+      }
+    ],
+    "creator": "Claude Opus 5.5, adapting source documents",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "472f2cbd63be042d1a2ba39f3182392d404c67719d3744bc09c1aca67aa34e1e",
+    "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+    "content_hash": "00ee80bab22045f08b17c0eb1f900d71f9700acc564bce866a15260053875873",
+    "snapshot_at": "2026-12-05T20:54:23.241734+00:00"
+  },
+  {
+    "id": "bn-28a2fcb2355c",
+    "title": "Sheet sets: CSVs as the source of truth",
+    "excerpt": "Edit plain CSV files and generate the workbook from them: how mach sheets lints, builds and scaffolds tracking tables.",
+    "section": "mach",
+    "category": "making",
+    "tags": [
+      "sheets",
+      "csv"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Sheet-sets-CSVs-as-the-source-of-truth-12-05",
+    "telegraph_url": "https://telegra.ph/Sheet-sets-CSVs-as-the-source-of-truth-12-05",
+    "status": "live",
+    "word_count": 349,
+    "source_path": "docs/COMMANDS.md#mach-sheets",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md#mach-sheets",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "docs/COMMANDS.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+        "sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "README.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/README.md",
+        "sha256": "d01cf941d363451c09c6a7c704f75c2bacd825d79e5abfbea6e2c5c8cb395f16"
+      }
+    ],
+    "creator": "Claude Opus 5.5, adapting source documents",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "70edc110eda3dc3bc9fe576a04399aa6e216fac187011ac46a8c077f803b3275",
+    "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+    "content_hash": "3ce4f8778960f370c0ef8fc52bbc1be09342462762be26ecc9e4cc0894cb7c0a",
+    "snapshot_at": "2026-12-05T20:54:26.481837+00:00"
+  },
+  {
+    "id": "bn-ebf79c285ec0",
+    "title": "Publishing a filtered tier with mach publish",
+    "excerpt": "A tier is selected by a manifest, scanned, previewed and written only on apply, and mach never runs git.",
+    "section": "mach",
+    "category": "making",
+    "tags": [
+      "publishing",
+      "tiers"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Publishing-a-filtered-tier-with-mach-publish-12-05",
+    "telegraph_url": "https://telegra.ph/Publishing-a-filtered-tier-with-mach-publish-12-05",
+    "status": "live",
+    "word_count": 348,
+    "source_path": "docs/COMMANDS.md#mach-publish",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md#mach-publish",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "docs/COMMANDS.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+        "sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "docs/design/10-public-allowlists.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/10-public-allowlists.md",
+        "sha256": "814fa3566cefa50411ea37f2107f437b93134e3267034fb9f450a44fc658fc9c"
+      }
+    ],
+    "creator": "Claude Opus 5.5, adapting source documents",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "57a8e881b1c362d3b3ecc14c9422dbea3b55ca04b0bb4a480d432a95f5124ab4",
+    "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+    "content_hash": "6755831bf480a03cd6b0c0da5bdee444393d62f07d480cbae993b946fc9ac4aa",
+    "snapshot_at": "2026-12-05T20:54:29.052151+00:00"
+  },
+  {
+    "id": "bn-d865b7fdeac0",
+    "title": "Why the tool lives outside the folder",
+    "excerpt": "A tool that does upkeep has to be the one thing that does not drift under you. Why mach is installed outside the workspaces it manages.",
+    "section": "mach",
+    "category": "editorial",
+    "tags": [
+      "install",
+      "design",
+      "essay"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Why-the-tool-lives-outside-the-folder-12-05",
+    "telegraph_url": "https://telegra.ph/Why-the-tool-lives-outside-the-folder-12-05",
+    "status": "live",
+    "word_count": 355,
+    "source_path": "README.md#install",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md#install",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "README.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+        "sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c"
+      },
+      {
+        "repository": "babbworks/machine-flows",
+        "path": "SETUP.md",
+        "revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+        "url": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/SETUP.md",
+        "sha256": "1e5958fbffc6af4c7d19079e17a28040452735976e4bf5c8519a7bd42e199e23"
+      }
+    ],
+    "creator": "Claude Opus 5.5, at the owner's direction",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "661e369a5f253b04c5967fd061f9737b612c949b530017afafcf72e2eb68bd96",
+    "source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+    "content_hash": "3b9d0d0c76dc09ba421851273b6b5fbd1e45764c1ad4ab45cc72088c5723c972",
+    "snapshot_at": "2026-12-05T20:54:31.321617+00:00"
+  },
+  {
+    "id": "bn-bc190327b7c2",
+    "title": "Strong tools for one person at a time",
+    "excerpt": "Why mach exists: serious capability over your own machines and agents, on your own terms, with a person holding the keys.",
+    "section": "mach",
+    "category": "editorial",
+    "tags": [
+      "mission",
+      "autonomy",
+      "agents"
+    ],
+    "date": "2026-12-05",
+    "telegraph_path": "Strong-tools-for-one-person-at-a-time-12-05",
+    "telegraph_url": "https://telegra.ph/Strong-tools-for-one-person-at-a-time-12-05",
+    "status": "live",
+    "word_count": 501,
+    "source_path": "README.md#what-it-does",
+    "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+    "source_url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md#what-it-does",
+    "sources": [
+      {
+        "repository": "babbworks/mach",
+        "path": "README.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+        "sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c"
+      },
+      {
+        "repository": "babbworks/mach",
+        "path": "docs/COMMANDS.md",
+        "revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+        "url": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+        "sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9"
+      }
+    ],
+    "creator": "Claude Opus 5.5, at the owner's direction",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "55eb379968c1094f36d61301ed55f480a1896b50ba2dbc8be9e684e2bde2641b",
+    "source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+    "content_hash": "9c22de042304bf4d37495d48b9f1fce5d17f84a8520a1f73c2e1b209489270e8",
+    "snapshot_at": "2026-12-05T20:54:33.635050+00:00"
   }
 ]

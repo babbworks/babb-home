@@ -76,7 +76,7 @@ items:
     docs_url: /standards/outstack/
   - id: mach
     section_layout: catalog-section
-    sections: design, handbook, code, docs
+    sections: design, handbook, notes, code, docs
     name: mach
     family: product
     kind: Open-source tool · CLI
@@ -88,7 +88,7 @@ items:
     docs_path: https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS.md
   - id: machine-flows
     section_layout: catalog-section
-    sections: design, handbook, code, docs
+    sections: design, handbook, notes, code, docs
     name: machine-flows
     family: product
     kind: Open-source pattern · workspace

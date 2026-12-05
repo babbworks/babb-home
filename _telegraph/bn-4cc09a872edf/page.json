@@ -1,0 +1,190 @@
+{
+  "path": "Public-exports-tiers-and-allowlists-12-05",
+  "url": "https://telegra.ph/Public-exports-tiers-and-allowlists-12-05",
+  "title": "Public exports, tiers and allowlists",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "tiers, publishing"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ARCHITECTURE.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/10-public-allowlists.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/design/10-public-allowlists.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The machine-flows folder holds more than should be shared widely: machine details, personal notes, plans with private names. Yet much of it is generic and worth sharing. The answer in the architecture is tiers, each a filtered projection of the one above, produced rather than curated. This note combines the architecture's section on tiers with the design note on public allowlists."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Three-tiers"
+      },
+      "children": [
+        "Three tiers"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Tier\", \"Audience\", \"Holds\"], [\"Personal\", \"The owner\", \"Everything, including machine details and personal notes\"], [\"Organization\", \"A company or team\", \"The shared flows that concern the organization, without the owner's machine-level details\"], [\"Public\", \"Anyone\", \"Generic, reusable parts and placeholder examples only\"]]\nTier | Audience | Holds\nPersonal | The owner | Everything, including machine details and personal notes\nOrganization | A company or team | The shared flows that concern the organization, without the owner's machine-level details\nPublic | Anyone | Generic, reusable parts and placeholder examples only"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "How-a-tier-is-produced"
+      },
+      "children": [
+        "How a tier is produced"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "A manifest per tier lists the paths that tier may contain. A path is in a tier only if its manifest says so."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "An export command previews what would be published, runs a scan, and writes only on apply. The scan looks for secrets, and for the public tier also machine-local paths, account and organization names, and ticket keys."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The public repository starts with fresh history, because earlier private histories contain data that must not be published."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Every tier has a README with the same outline: what it is, the layout, the ideas that hold it together, where to start."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Select-files-explicitly"
+      },
+      "children": [
+        "Select files explicitly"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A reliable public export starts from an empty destination and selects only reviewed files. New local files stay private until someone deliberately adds them to the publication map. Keep the allowlist beside the source project, but outside the public export if it contains real organization names or private paths."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Publish-generic-rewrites"
+      },
+      "children": [
+        "Publish generic rewrites"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "When a useful source document contains local details, write a separate generic version. Map that version into the public tree and keep the original in its local tier. The relationship stays visible without exporting the source content."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Preview-and-review"
+      },
+      "children": [
+        "Preview and review"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Run the exporter in preview mode. Review every selected path and each finding, then apply only when the result is clean. Treat scans as a backstop: the allowlist and human review decide what belongs in a public export."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-it-stands"
+      },
+      "children": [
+        "Where it stands"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The architecture marks tiers as designed. Today the working mechanism is a whitelist ignore file: everything is ignored first, and generic paths are un-ignored one by one, so a new file is never published by accident. It gives two views, everything local or the whitelist, and cannot express a third; per-tier manifests replace it. Tiers by projection mean the shareable layer can be rebuilt and checked at any time instead of curated by memory."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

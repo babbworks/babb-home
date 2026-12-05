@@ -1,0 +1,332 @@
+{
+  "path": "How-a-run-waits-at-a-gate-12-05",
+  "url": "https://telegra.ph/How-a-run-waits-at-a-gate-12-05",
+  "title": "How a run waits at a gate",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "runs, approval, agents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/COMMANDS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " routes work to AI tools through prompt documents and multi-step recipes. Both can stop at approval gates, and neither ever performs an outward action itself. This note follows a run from start to gate to handoff, using the command reference."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-prompt-document-becomes-a-run"
+      },
+      "children": [
+        "A prompt document becomes a run"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach run <file.md>"
+          ]
+        },
+        " validates a prompt document (a task, research or flow brief), plans the run, records it and executes it. Unknown frontmatter keys or values are an error with the line number. The input file is never modified; its state lives in the run record."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach run brief.md --dry-run\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "--dry-run"
+          ]
+        },
+        " shows the plan and the exact tool command, with the prompt truncated, and creates no record. ",
+        {
+          "tag": "code",
+          "children": [
+            "--queue"
+          ]
+        },
+        " creates a queued run and returns its id at once."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Where-a-run-can-wait"
+      },
+      "children": [
+        "Where a run can wait"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The prompt document chooses its approval point:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "approval: before-run"
+              ]
+            },
+            " waits at a gate first."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "approval: before-apply"
+              ]
+            },
+            " runs the tool read-only and waits before writing the output."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A task or research document that grants writes forces a before-run gate."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Recipes-with-numbered-steps"
+      },
+      "children": [
+        "Recipes with numbered steps"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach flow <name>"
+          ]
+        },
+        " runs a multi-step recipe with approval gates. Recipes are Markdown files with numbered steps. A step can name a tool, a machine, a prompt, a ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " command, a handoff and an output, and ",
+        {
+          "tag": "code",
+          "children": [
+            "gate:"
+          ]
+        },
+        " marks an approval stop after that step. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach flow list"
+          ]
+        },
+        " shows what is available; the built-in flows are ",
+        {
+          "tag": "code",
+          "children": [
+            "morning"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "research-to-plan"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "issue-to-pr"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Approving-or-rejecting"
+      },
+      "children": [
+        "Approving or rejecting"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A gate pauses the run with status ",
+        {
+          "tag": "code",
+          "children": [
+            "waiting-approval"
+          ]
+        },
+        " and exit code 3."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach approve <id>\nmach reject <id> \"why\"\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "<id>"
+          ]
+        },
+        " may be a unique prefix. Flows continue from the gate step. Agent output is saved in the run folder as ",
+        {
+          "tag": "code",
+          "children": [
+            "transcript.txt"
+          ]
+        },
+        ", and approval prints a short status and the transcript path."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Outward-steps-become-handoffs"
+      },
+      "children": [
+        "Outward steps become handoffs"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Pull requests, ticket comments and posts are never executed by ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        ". An outward step always stops at a gate; once approved, it only writes a ready-to-run command or draft into the run folder, and the step is marked \"handoff\". The person runs it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-the-record-keeps"
+      },
+      "children": [
+        "What the record keeps"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Run records include pickup, approval and agent timings, the actual tool, quota errors, Git sandbox warnings and the transcript. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach runs reindex"
+          ]
+        },
+        " backfills an index of run records; it appends under a file lock and never rewrites or deletes existing rows."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

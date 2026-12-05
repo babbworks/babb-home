@@ -1,0 +1,346 @@
+{
+  "path": "Preview-apply-and-four-exit-codes-12-05",
+  "url": "https://telegra.ph/Preview-apply-and-four-exit-codes-12-05",
+  "title": "Preview, apply, and four exit codes",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "preview, safety"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/COMMANDS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Nothing in ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " should change a machine by surprise. The rule runs through the whole command reference: administrative changes preview first and act only with ",
+        {
+          "tag": "code",
+          "children": [
+            "--apply"
+          ]
+        },
+        ". This note collects how that rule shows up, using the reference's own wording."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Global-options-and-exit-codes"
+      },
+      "children": [
+        "Global options and exit codes"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Global options go before the command: ",
+        {
+          "tag": "code",
+          "children": [
+            "--json"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "--dry-run"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "--host H"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "--version"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "--help"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Exit code\", \"Meaning\"], [\"0\", \"OK\"], [\"1\", \"Warnings\"], [\"2\", \"Failure\"], [\"3\", \"Waiting for approval\"]]\nExit code | Meaning\n0 | OK\n1 | Warnings\n2 | Failure\n3 | Waiting for approval"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The fourth code matters. A script or scheduler that calls ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " can tell a run that paused for a person apart from one that failed, and do the right thing with each."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Setup-shows-its-whole-plan"
+      },
+      "children": [
+        "Setup shows its whole plan"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach setup"
+          ]
+        },
+        " is the guided first setup for machine identity, one workspace, optional scans and sync touchpoints. It prints a complete action plan (scripts, reads, writes and network use) before asking to apply. With a terminal, it asks for an explicit yes after the plan. ",
+        {
+          "tag": "code",
+          "children": [
+            "--json-plan"
+          ]
+        },
+        " prints the plan only and never applies it:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach setup --mode existing --name personal --path ~/machine-flows --json-plan\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Sync is never configured automatically, and no scan results are shared by default."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Health-checks-change-nothing"
+      },
+      "children": [
+        "Health checks change nothing"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach doctor"
+          ]
+        },
+        " prints one line per check, ",
+        {
+          "tag": "code",
+          "children": [
+            "OK"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "WARN"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "FAIL"
+          ]
+        },
+        " or ",
+        {
+          "tag": "code",
+          "children": [
+            "INFO"
+          ]
+        },
+        ", then a summary. Exit code 0 means all OK or INFO, 1 means any WARN, 2 means any FAIL. It is read-only: it changes nothing and prints no secrets. Every external call has a timeout, and the run stays under about fifteen seconds. ",
+        {
+          "tag": "code",
+          "children": [
+            "--quiet"
+          ]
+        },
+        " prints only the warnings, failures and summary; ",
+        {
+          "tag": "code",
+          "children": [
+            "--json"
+          ]
+        },
+        " prints a structured result."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Workspaces:-previews-and-local-labels"
+      },
+      "children": [
+        "Workspaces: previews and local labels"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach workspace add"
+          ]
+        },
+        " previews an existing directory; ",
+        {
+          "tag": "code",
+          "children": [
+            "--apply"
+          ]
+        },
+        " records it without copying, cloning or configuring Syncthing. ",
+        {
+          "tag": "code",
+          "children": [
+            "leave"
+          ]
+        },
+        " removes only the local registry entry: it never deletes workspace files or changes Git, Syncthing or Tailscale. The registry itself is local and unsynced, at ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.config/mach/workspaces.json"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-one-exception"
+      },
+      "children": [
+        "The one exception"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The command reference states one exception plainly: subsystem sends execute immediately. Routing a prompt to a subsystem unit is treated as sending a message, not as an administrative change."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-it-is-built-this-way"
+      },
+      "children": [
+        "Why it is built this way"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Preview-then-apply makes it safe to let agents do upkeep. An agent can run the preview, a person can read it, and only an explicit flag acts. The same idea appears in the machine-flows folder that ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " works on: anything that changes state shows what it would do first and acts only on an explicit flag."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

@@ -1,0 +1,212 @@
+{
+  "path": "Why-the-tool-lives-outside-the-folder-12-05",
+  "url": "https://telegra.ph/Why-the-tool-lives-outside-the-folder-12-05",
+  "title": "Why the tool lives outside the folder",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "install, design, essay"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, at the owner's direction"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/SETUP.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: SETUP.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is the command-line tool that works on machine-flows folders. A natural first guess is that it should live inside the folder it manages: one place, synced everywhere, always up to date. The design says the opposite. The checkout and the installed command should stay outside any synced machine-flows workspace. This note explains why."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Sync-would-update-the-live-tool"
+      },
+      "children": [
+        "Sync would update the live tool"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A synced folder changes whenever any machine saves into it. If the tool's code lived there, an edit made on one machine would silently change the running command on every other machine, with no review and no record of which version is active where. A tool that performs upkeep has to be the one thing that does not drift under you."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Code-travels-by-git,-not-by-sync"
+      },
+      "children": [
+        "Code travels by git, not by sync"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "machine-flows has a rule that predates the tool: project code never travels by sync. Code moves through git, where a change is recorded and reviewed. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is code, so it follows the same rule. It is a separate repository, installed from a checkout, and updated deliberately."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Install-once,-use-with-many-folders"
+      },
+      "children": [
+        "Install once, use with many folders"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Kept outside, one install can serve several workspaces. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach workspace"
+          ]
+        },
+        " keeps a local, unsynced registry of folders: a personal workspace, a group workspace, an existing folder you already use. ",
+        {
+          "tag": "code",
+          "children": [
+            "use"
+          ]
+        },
+        " picks the default, and a workspace that contains the current directory takes precedence. The tool and the folders it works on can change on their own schedules."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-install-itself-previews"
+      },
+      "children": [
+        "The install itself previews"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "git clone https://github.com/babbworks/mach ~/github/babbworks/mach\nbash ~/github/babbworks/mach/install.sh       # preview installation\nbash ~/github/babbworks/mach/install.sh --apply\nmach --version\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The installer links ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " into ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.local/bin"
+          ]
+        },
+        " by default, and ",
+        {
+          "tag": "code",
+          "children": [
+            "MACH_BIN_DIR"
+          ]
+        },
+        " chooses another command directory. Like everything else in the tool, it shows what it would do before it does it."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Everything-else-works-without-it"
+      },
+      "children": [
+        "Everything else works without it"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The folder does not depend on the tool. Its conventions are plain files: instructions, plans, sheet sets, manifests. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " makes the upkeep faster and safer, but the machine-flows setup guide is explicit that everything else in the folder works without it. Keeping the tool outside is what makes that true."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

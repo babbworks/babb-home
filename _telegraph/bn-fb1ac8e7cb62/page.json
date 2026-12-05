@@ -1,0 +1,193 @@
+{
+  "path": "One-folder-many-computers-why-sync-and-git-each-get-one-job-12-05",
+  "url": "https://telegra.ph/One-folder-many-computers-why-sync-and-git-each-get-one-job-12-05",
+  "title": "One folder, many computers: why sync and git each get one job",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "sync, git, essay"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, at the owner's direction"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/ARCHITECTURE.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ARCHITECTURE.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Anyone who works across a laptop, a desktop and a server, with several AI tools on each, meets the same problem within weeks. The instructions each tool follows, the servers each tool can reach, the notes about what is installed where, the plans that run for a month: all of it drifts. Each tool keeps its own configuration in its own place. Each machine changes a little at a time. Soon nobody can say which copy is right."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "machine-flows answers with one folder that holds the things that should be the same everywhere, and a small set of rules for how it changes. The most important of those rules is a division of labour between two transports."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Sync-is-for-sameness"
+      },
+      "children": [
+        "Sync is for sameness"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "File sync moves working files between your own machines all day, with no ceremony and no review. Save on one machine and the file appears on the others. That is exactly what you want for instructions, templates and plans: the same text, everywhere, now."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Git-is-for-review"
+      },
+      "children": [
+        "Git is for review"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Git records and publishes changes that someone has looked at. It answers different questions: what changed, when, why, and is it ready to share? That is exactly what you want before anything leaves your own machines."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-not-one-tool-for-both?"
+      },
+      "children": [
+        "Why not one tool for both?"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Using sync for publishing means unreviewed changes go out the moment they are saved. Using git for sameness means every small edit needs a commit, a push and a pull on each machine, and copies fall behind. Each tool is good at one job and poor at the other. So machine-flows gives each one job and keeps them apart."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-rules-that-follow"
+      },
+      "children": [
+        "The rules that follow"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                ".git"
+              ]
+            },
+            " is never synced. Each machine keeps its own clone and history, and you commit on the machine where you edited."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Project code, logins, tokens and secrets never travel by sync. Only file names, environment-variable names and helper-script paths appear in the folder."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "No symlinks inside the synced folder, because sync copies them as links and links differ per machine."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "One writer per file. A file is written by one machine or one agent at a time, so sync never sees two writers and never makes a conflict copy."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "The git side is a whitelist: everything is ignored first and generic paths are added one by one, so nothing is committed by accident."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-it-buys"
+      },
+      "children": [
+        "What it buys"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Sync gives sameness without ceremony; git gives review and sharing. Using each for what it is good at avoids both stale copies and unreviewed publishing. Add one source of truth per fact, preview before every change, and an approval gate before anything outward, and it becomes safe to let agents do the upkeep, because a person still decides what changes and what leaves."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

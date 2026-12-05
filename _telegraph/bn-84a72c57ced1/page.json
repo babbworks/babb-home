@@ -1,0 +1,810 @@
+{
+  "path": "Building-blocks-what-the-documentation-says-and-what-to-do-about-it-12-05",
+  "url": "https://telegra.ph/Building-blocks-what-the-documentation-says-and-what-to-do-about-it-12-05",
+  "title": "Building blocks: what the documentation says, and what to do about it",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "research, mcp, secrets"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/05-building-blocks-research.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/design/05-building-blocks-research.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Research behind a multi-machine, multi-AI-tool working folder: the sync tool, each AI tool's config layout, MCP servers, dotfile managers, secrets, remote handoff, onboarding and inventories. Findings come from vendor documentation read in October 2026; verify them before relying on them, because tools change. Machines are ",
+        {
+          "tag": "code",
+          "children": [
+            "laptop-a"
+          ]
+        },
+        " (macOS) and ",
+        {
+          "tag": "code",
+          "children": [
+            "laptop-b"
+          ]
+        },
+        " (Linux, always on). ",
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows"
+          ]
+        },
+        " is the synced folder."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Bottom line:"
+          ]
+        },
+        " keep the architecture \"real files in one synced folder, a thin apply layer per machine\". Five adjustments: (1) tools load synced files through imports and links, instead of syncing the tools' home folders; (2) one canonical MCP manifest rendered into each tool's format, with secrets only as environment-variable ",
+        {
+          "tag": "em",
+          "children": [
+            "names"
+          ]
+        },
+        "; (3) an inbox for hand-offs where each file has exactly one writer; (4) a doctor script that checks conflicts, secrets and version skew; (5) a desired-state file next to every generated inventory."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "1.-The-sync-tool-(Syncthing)-for-config-and-many-devices"
+      },
+      "children": [
+        "1. The sync tool (Syncthing) for config and many devices"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Topic\", \"Finding\"], [\"Ignore file\", \".stignore is never synced, but it can #include a synced file (the \\\"global ignore\\\" pattern). An #included file that does not exist is an error, so every machine needs it before the ignore applies.\"], [\"Matching\", \"First match wins, so put ! exceptions before broader patterns. /pattern anchors to the root; ** crosses directories; (?d) lets the tool delete OS junk that blocks a folder delete; (?i) is case-insensitive (always on for macOS). A non-rooted !pattern forces a walk of ignored folders; a rooted one does not.\"], [\"Timing\", \"Changes are batched about 10 s; deletions wait about a minute more. Keep hourly full scans on because the watcher can miss changes.\"], [\"Conflicts\", \"Edits on two devices produce *.sync-conflict-<date>-<time>-<device>.*; the file with the older mtime becomes the copy. Conflict copies are normal files and sync everywhere.\"], [\"Case\", \"Names differing only in case cannot coexist on macOS; the tool reports a case conflict instead of overwriting.\"], [\"What travels\", \"Contents and mtimes; permission bits where supported; symlinks as links, never followed; not hard links or directory mtimes. Leave ignorePerms off between macOS and Linux so the executable bit on scripts survives.\"], [\"Versioning\", \"Configured per folder per device, and archives only files changed by remote devices. Staggered versioning keeps 30 s / 1 h / 1 day / 1 week buckets up to maxAge; versions go to .stversions/ by default.\"], [\"Folder types\", \"sendonly and receiveonly suit one-writer folders (a machine's own inventory).\"], [\"Introducer\", \"Mark one always-on device as introducer; never make two devices introducers of each other.\"], [\"Linux limit\", \"The default of 8192 inotify watches may be too low for big trees.\"], [\"On-demand clouds\", \"iCloud-style \\\"evict old files\\\" folders confuse the tool (placeholders look like changes). Keep synced folders outside them: in $HOME, not ~/Desktop or ~/Documents on macOS.\"]]\nTopic | Finding\nIgnore file | .stignore is never synced, but it can #include a synced file (the \"global ignore\" pattern). An #included file that does not exist is an error, so every machine needs it before the ignore applies.\nMatching | First match wins, so put ! exceptions before broader patterns. /pattern anchors to the root; ** crosses directories; (?d) lets the tool delete OS junk that blocks a folder delete; (?i) is case-insensitive (always on for macOS). A non-rooted !pattern forces a walk of ignored folders; a rooted one does not.\nTiming | Changes are batched about 10 s; deletions wait about a minute more. Keep hourly full scans on because the watcher can miss changes.\nConflicts | Edits on two devices produce *.sync-conflict-<date>-<time>-<device>.*; the file with the older mtime becomes the copy. Conflict copies are normal files and sync everywhere.\nCase | Names differing only in case cannot coexist on macOS; the tool reports a case conflict instead of overwriting.\nWhat travels | Contents and mtimes; permission bits where supported; symlinks as links, never followed; not hard links or directory mtimes. Leave ignorePerms off between macOS and Linux so the executable bit on scripts survives.\nVersioning | Configured per folder per device, and archives only files changed by remote devices. Staggered versioning keeps 30 s / 1 h / 1 day / 1 week buckets up to maxAge; versions go to .stversions/ by default.\nFolder types | sendonly and receiveonly suit one-writer folders (a machine's own inventory).\nIntroducer | Mark one always-on device as introducer; never make two devices introducers of each other.\nLinux limit | The default of 8192 inotify watches may be too low for big trees.\nOn-demand clouds | iCloud-style \"evict old files\" folders confuse the tool (placeholders look like changes). Keep synced folders outside them: in $HOME, not ~/Desktop or ~/Documents on macOS."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Practices."
+          ]
+        },
+        " One writer per file: per-machine data in per-machine names (",
+        {
+          "tag": "code",
+          "children": [
+            "inventory/<host>/"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            "inbox/*-<host>-*.md"
+          ]
+        },
+        ", logs); shared files edited on one machine at a time, waiting for \"Up to Date\" before switching. A conflict sweep (",
+        {
+          "tag": "code",
+          "children": [
+            "find ~/machine-flows -name '*.sync-conflict-*'"
+          ]
+        },
+        ") in the doctor script, and agents never leave conflict copies unresolved. Staggered versioning, 30-90 days, on ",
+        {
+          "tag": "strong",
+          "children": [
+            "every"
+          ]
+        },
+        " device. Never sync absolute symlinks into tool homes. Auto-upgrade off; upgrade all devices together."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A secrets guard for the global ignore file (order matters; keep ",
+        {
+          "tag": "code",
+          "children": [
+            "!*.pub"
+          ]
+        },
+        " above the key patterns). Check it on a staging copy with the tool's \"ignored files\" view, and check that no authored file matches ",
+        {
+          "tag": "code",
+          "children": [
+            "credentials*.json"
+          ]
+        },
+        ":"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "!*.pub\n(?i)*.env\n(?i).env.*\n*.pem\n*.p12\nid_rsa*\nid_ed25519*\n**/credentials*.json\n**/logs\n*.log\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Leave ",
+        {
+          "tag": "code",
+          "children": [
+            "*.key"
+          ]
+        },
+        " out on purpose: presentation software uses that extension."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "2.-Portable-configuration-for-AI-tools"
+      },
+      "children": [
+        "2. Portable configuration for AI tools"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Item\", \"Claude Code\", \"Codex\", \"Cursor\", \"Cross-tool standard\"], [\"Global instructions\", \"~/.claude/CLAUDE.md, supports @path imports (user-scope imports load without approval)\", \"~/.codex/AGENTS.md (or AGENTS.override.md)\", \"User Rules in settings (UI, not a file)\", \"AGENTS.md\"], [\"Project instructions\", \"CLAUDE.md; reads AGENTS.md only when no CLAUDE.md exists, or via an @AGENTS.md import\", \"AGENTS.md from repo root to cwd, 32 KiB cap\", \".cursor/rules/*.mdc and nested AGENTS.md\", \"agents.md\"], [\"Skills\", \"~/.claude/skills/<name>/SKILL.md; a skill folder may be a symlink\", \"~/.agents/skills, follows symlinks\", \"listed as supported\", \"Agent Skills: SKILL.md with name and description\"], [\"Settings\", \"~/.claude/settings.json plus project and local files; watched and reloaded\", \"~/.codex/config.toml (project file only in trusted projects)\", \"app settings\", \"none\"], [\"Machine and auth state\", \"~/.claude.json (sign-in, MCP servers, trust): never sync\", \"runtime and auth files\", \"app storage\", \"none\"], [\"Memory\", \"Auto memory per project, machine-local by default; a setting can point it elsewhere\", \"none\", \"none\", \"none\"], [\"Relocate home\", \"CLAUDE_CONFIG_DIR\", \"CODEX_HOME\", \"none\", \"none\"]]\nItem | Claude Code | Codex | Cursor | Cross-tool standard\nGlobal instructions | ~/.claude/CLAUDE.md, supports @path imports (user-scope imports load without approval) | ~/.codex/AGENTS.md (or AGENTS.override.md) | User Rules in settings (UI, not a file) | AGENTS.md\nProject instructions | CLAUDE.md; reads AGENTS.md only when no CLAUDE.md exists, or via an @AGENTS.md import | AGENTS.md from repo root to cwd, 32 KiB cap | .cursor/rules/*.mdc and nested AGENTS.md | agents.md\nSkills | ~/.claude/skills/<name>/SKILL.md; a skill folder may be a symlink | ~/.agents/skills, follows symlinks | listed as supported | Agent Skills: SKILL.md with name and description\nSettings | ~/.claude/settings.json plus project and local files; watched and reloaded | ~/.codex/config.toml (project file only in trusted projects) | app settings | none\nMachine and auth state | ~/.claude.json (sign-in, MCP servers, trust): never sync | runtime and auth files | app storage | none\nMemory | Auto memory per project, machine-local by default; a setting can point it elsewhere | none | none | none\nRelocate home | CLAUDE_CONFIG_DIR | CODEX_HOME | none | none"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Pattern."
+          ]
+        },
+        " Author once in ",
+        {
+          "tag": "code",
+          "children": [
+            "ai-authored/"
+          ]
+        },
+        " (a canonical ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        "; a Claude file whose first line imports it; skills in Agent Skills format so one copy serves all tools; Claude path rules; Cursor ",
+        {
+          "tag": "code",
+          "children": [
+            ".mdc"
+          ]
+        },
+        " rules). Apply per machine with an idempotent script that defaults to a dry run: write a ",
+        {
+          "tag": "em",
+          "children": [
+            "real"
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.claude/CLAUDE.md"
+          ]
+        },
+        " containing only the import (an atomic rewrite by the tool cannot replace a symlink); link each skill folder into ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.claude/skills"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.agents/skills"
+          ]
+        },
+        "; link or copy the Codex ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        " (test whether Codex follows a link; if not, copy and compare hashes); merge shared settings into the real settings file with ",
+        {
+          "tag": "code",
+          "children": [
+            "jq"
+          ]
+        },
+        ", preserving local keys, because the tool writes that file from ",
+        {
+          "tag": "code",
+          "children": [
+            "/config"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "/model"
+          ]
+        },
+        ". Verify with the tool's own context view."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "3.-MCP-configuration-portability"
+      },
+      "children": [
+        "3. MCP configuration portability"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Tool\", \"Where\", \"Variable syntax\", \"Secrets\"], [\"Claude Code\", \"local and user scope in ~/.claude.json; project scope in .mcp.json (needs approval)\", \"${VAR}, ${VAR:-default}\", \"local scope is meant for credentials; use variables for paths and keys\"], [\"Codex\", \"[mcp_servers.<name>] in config.toml\", \"env_vars = [...], bearer_token_env_var, codex mcp login for OAuth\", \"reference variable names\"], [\"Cursor\", \"~/.cursor/mcp.json or .cursor/mcp.json\", \"${env:NAME}, ${userHome}, ${workspaceFolder}, envFile\", \"never hard-code\"]]\nTool | Where | Variable syntax | Secrets\nClaude Code | local and user scope in ~/.claude.json; project scope in .mcp.json (needs approval) | ${VAR}, ${VAR:-default} | local scope is meant for credentials; use variables for paths and keys\nCodex | [mcp_servers.<name>] in config.toml | env_vars = [...], bearer_token_env_var, codex mcp login for OAuth | reference variable names\nCursor | ~/.cursor/mcp.json or .cursor/mcp.json | ${env:NAME}, ${userHome}, ${workspaceFolder}, envFile | never hard-code"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Recommendation."
+          ]
+        },
+        " ",
+        {
+          "tag": "code",
+          "children": [
+            "mcp/servers.yaml"
+          ]
+        },
+        " is the canonical list (name, transport, command and args or URL, platforms, tools, required env-var ",
+        {
+          "tag": "strong",
+          "children": [
+            "names"
+          ]
+        },
+        ", OAuth yes or no). An apply script renders the entries for this machine: ",
+        {
+          "tag": "code",
+          "children": [
+            "claude mcp add-json --scope user"
+          ]
+        },
+        " (never edit ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.claude.json"
+          ]
+        },
+        " directly), a managed block in ",
+        {
+          "tag": "code",
+          "children": [
+            "config.toml"
+          ]
+        },
+        ", and a merge into ",
+        {
+          "tag": "code",
+          "children": [
+            "mcp.json"
+          ]
+        },
+        "; it prints a diff first. Prefer remote HTTP servers with OAuth where vendors offer them; each machine just logs in. Pin the versions of ",
+        {
+          "tag": "code",
+          "children": [
+            "npx"
+          ]
+        },
+        " stdio servers to avoid drift."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "4.-Dotfile-managers-next-to-the-sync-tool"
+      },
+      "children": [
+        "4. Dotfile managers next to the sync tool"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Tool\", \"Model\", \"Fit\"], [\"chezmoi\", \"source dir rendered into $HOME; Go templates on OS and hostname; built-in age encryption and password-manager functions\", \"the best complement when templating or secrets get painful\"], [\"yadm\", \"git repo with $HOME as work tree; alternate files per OS or class\", \"overlaps the sync tool's role\"], [\"bare git repo\", \"git --git-dir=$HOME/.cfg --work-tree=$HOME\", \"fine for shell rc files with history\"], [\"GNU Stow\", \"packages of files become a symlink farm\", \"links are made per machine, which is good\"]]\nTool | Model | Fit\nchezmoi | source dir rendered into $HOME; Go templates on OS and hostname; built-in age encryption and password-manager functions | the best complement when templating or secrets get painful\nyadm | git repo with $HOME as work tree; alternate files per OS or class | overlaps the sync tool's role\nbare git repo | git --git-dir=$HOME/.cfg --work-tree=$HOME | fine for shell rc files with history\nGNU Stow | packages of files become a symlink farm | links are made per machine, which is good"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Judgement."
+          ]
+        },
+        " The sync tool is for live, frequently edited shared content. A bare repo stays for shell dotfiles that want history. Adopt chezmoi later, only if per-host templates or secrets in dotfiles become a problem. Never manage the same target file with two systems."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "5.-Secrets"
+      },
+      "children": [
+        "5. Secrets"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Option\", \"Use for\"], [\"References, not values, in the synced tree\", \"any config that needs a key: op://vault/item/field in templates, op inject at apply time, delete the rendered file after\"], [\"chezmoi with a password manager or age\", \"dotfiles that need secrets\"], [\"OS keychain (security, secret-tool)\", \"scripts and executors\"], [\"Tool-native stores\", \"logins (always per machine)\"], [\"Machine-local env files, mode 600, outside the synced folder\", \"interim, blocked by the ignore guard\"]]\nOption | Use for\nReferences, not values, in the synced tree | any config that needs a key: op://vault/item/field in templates, op inject at apply time, delete the rendered file after\nchezmoi with a password manager or age | dotfiles that need secrets\nOS keychain (security, secret-tool) | scripts and executors\nTool-native stores | logins (always per machine)\nMachine-local env files, mode 600, outside the synced folder | interim, blocked by the ignore guard"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Rules for agents:"
+          ]
+        },
+        " never write a secret value into the synced folder; refer to secrets by env-var name or reference path; when you find one, report where, not what."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "6.-Live-hand-off-with-a-mesh-VPN,-SSH-and-tmux"
+      },
+      "children": [
+        "6. Live hand-off with a mesh VPN, SSH and tmux"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Tailscale SSH servers run on Linux and on the open-source macOS build; the App Store macOS app is a client only. Plain OpenSSH over the mesh works everywhere. Default policy lets users SSH to their own devices in check mode (periodic re-auth). ",
+        {
+          "tag": "code",
+          "children": [
+            "tmux-resurrect"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "tmux-continuum"
+          ]
+        },
+        " persist sessions across reboots."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "Pattern."
+          ]
+        },
+        " Enable the SSH server on the always-on machine; enable Remote Login on the Mac; ",
+        {
+          "tag": "code",
+          "children": [
+            "ssh <host> -t 'tmux new -A -s work'"
+          ]
+        },
+        " attaches the same live session or creates it; name sessions per project; keep host aliases (hostnames only, no keys) in a synced ",
+        {
+          "tag": "code",
+          "children": [
+            "ssh/config.d/"
+          ]
+        },
+        " file."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "7.-Onboarding-a-new-machine"
+      },
+      "children": [
+        "7. Onboarding a new machine"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "An idempotent script where every step checks before it acts:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ol",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Install the sync tool from a verified release as a user service, auto-upgrade off; check the version matches the others."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Pair with the introducer, accept the folder, create the local ",
+            {
+              "tag": "code",
+              "children": [
+                ".stignore"
+              ]
+            },
+            " with ",
+            {
+              "tag": "code",
+              "children": [
+                "#include .stglobalignore"
+              ]
+            },
+            "; check \"Up to Date\"."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Run the inventory script for this OS."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Install desired packages (",
+            {
+              "tag": "code",
+              "children": [
+                "brew bundle --file desired/Brewfile"
+              ]
+            },
+            ", or apt from ",
+            {
+              "tag": "code",
+              "children": [
+                "desired/apt-manual.txt"
+              ]
+            },
+            "); diff observed against desired."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Run the AI apply script; check the context view lists the files."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Run the MCP apply script; check ",
+            {
+              "tag": "code",
+              "children": [
+                "mcp list"
+              ]
+            },
+            " for each tool."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Secrets: sign in or prompt for each machine-local env file; the doctor confirms none sit inside the synced folder."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Bring up the VPN and an SSH alias; check ",
+            {
+              "tag": "code",
+              "children": [
+                "ssh <other> true"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Record the result in a plan checklist and the machine's summary file."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "8.-Inventory-as-code"
+      },
+      "children": [
+        "8. Inventory as code"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Platform\", \"Observed\", \"Desired\"], [\"macOS Homebrew\", \"brew bundle dump --file desired/Brewfile\", \"brew bundle --file ...; brew bundle cleanup lists extras (use it without --force)\"], [\"Debian apt\", \"apt-mark showmanual > desired/apt-manual.txt\", \"install from the list on a new laptop; apt-mark minimize-manual tidies metapackages\"], [\"Language tools\", \"npm ls -g --depth=0, pipx list --short, cargo install --list, flatpak list --app\", \"plain lists per host\"]]\nPlatform | Observed | Desired\nmacOS Homebrew | brew bundle dump --file desired/Brewfile | brew bundle --file ...; brew bundle cleanup lists extras (use it without --force)\nDebian apt | apt-mark showmanual > desired/apt-manual.txt | install from the list on a new laptop; apt-mark minimize-manual tidies metapackages\nLanguage tools | npm ls -g --depth=0, pipx list --short, cargo install --list, flatpak list --app | plain lists per host"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Keep ",
+        {
+          "tag": "strong",
+          "children": [
+            "observed"
+          ]
+        },
+        " (generated) and ",
+        {
+          "tag": "strong",
+          "children": [
+            "desired"
+          ]
+        },
+        " (hand-curated, short) side by side; the doctor reports the differences. Machines of one family can share a ",
+        {
+          "tag": "code",
+          "children": [
+            "_common/desired/"
+          ]
+        },
+        " file."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "9.-Folder-verdicts"
+      },
+      "children": [
+        "9. Folder verdicts"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Folder\", \"Verdict and rules\"], [\"ai-authored/\", \"Canonical AGENTS.md, a Claude file importing it, skills, rules, Cursor rules, commands, agents.\"], [\"service-settings/\", \"Base settings per tool, scheduler templates (launchd, systemd), SSH config fragments. Templates and references only, no values.\"], [\"mcp/\", \"servers.yaml + apply script + README.\"], [\"service-memories/\", \"Pilot memory sharing per project first; one active machine at a time; transcripts later and only if size and privacy allow.\"], [\"inventory/\", \"Observed plus desired/ per host.\"], [\"scripts/\", \"Apply, doctor (paths, conflicts, secrets guard, versions), conflict finder, onboarding.\"], [\"plans/\", \"Numbered living documents with checklists.\"], [\"inbox/\", \"Add: capture and hand-off folders where each filename carries the host, so each file has one writer.\"]]\nFolder | Verdict and rules\nai-authored/ | Canonical AGENTS.md, a Claude file importing it, skills, rules, Cursor rules, commands, agents.\nservice-settings/ | Base settings per tool, scheduler templates (launchd, systemd), SSH config fragments. Templates and references only, no values.\nmcp/ | servers.yaml + apply script + README.\nservice-memories/ | Pilot memory sharing per project first; one active machine at a time; transcripts later and only if size and privacy allow.\ninventory/ | Observed plus desired/ per host.\nscripts/ | Apply, doctor (paths, conflicts, secrets guard, versions), conflict finder, onboarding.\nplans/ | Numbered living documents with checklists.\ninbox/ | Add: capture and hand-off folders where each filename carries the host, so each file has one writer."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "10.-Prioritized-checklist"
+      },
+      "children": [
+        "10. Prioritized checklist"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "P0, before pairing:"
+          ]
+        },
+        " add the secrets guard and runtime ignores and test them on a staging copy; confirm the folder is outside cloud-sync paths; pair the machines and enable staggered versioning on both."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "P1, authored files and MCP:"
+          ]
+        },
+        " create the canonical instructions and the Claude import; write the apply script (dry run default) and verify with each tool's context view; write the MCP manifest and render script, preferring OAuth remote servers and pinned ",
+        {
+          "tag": "code",
+          "children": [
+            "npx"
+          ]
+        },
+        " versions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "P2, hand-off and onboarding:"
+          ]
+        },
+        " VPN SSH on the always-on machine, Remote Login on the Mac, tmux aliases; write the onboarding script and test it on the next new laptop; add desired-state files; upgrade runtimes that current MCP servers need."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "strong",
+          "children": [
+            "P3, refinement:"
+          ]
+        },
+        " memory pilot for one project; a doctor script run weekly by launchd or systemd; revisit chezmoi only if templating pain grows; with a third device, make the always-on one the single introducer."
+      ]
+    },
+    "\n",
+    {
+      "tag": "hr"
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Sources-(fetched-October-2026)"
+      },
+      "children": [
+        "Sources (fetched October 2026)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Syncthing: Ignoring Files, File Versioning, Understanding Synchronization, Introducer, FAQ, Config (docs.syncthing.net). Claude Code: Settings, Memory, Skills, MCP (code.claude.com/docs). Codex: AGENTS.md, Skills, MCP (developers.openai.com/codex). Cursor: Rules, MCP (cursor.com/docs). Standards: agents.md, agentskills.io. Dotfiles: chezmoi.io (comparison, machine differences, password managers, age). Secrets: 1Password CLI secrets in config files. Remote: Tailscale SSH, tmux-resurrect. Inventory: Homebrew Bundle, apt-mark(8)."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

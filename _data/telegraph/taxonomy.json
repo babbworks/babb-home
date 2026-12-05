@@ -45,6 +45,15 @@
       "sections": [
         "stream"
       ]
+    },
+    {
+      "id": "design-notes",
+      "name": "machine-flows Design Notes",
+      "description": "Generic write-ups of the reasoning behind the machine-flows folder.",
+      "category": "research",
+      "sections": [
+        "machine-flows"
+      ]
     }
   ],
   "tags": [
@@ -94,6 +103,22 @@
   "sections": {
     "stream": {
       "name": "Stream",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
+    },
+    "mach": {
+      "name": "mach",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
+    },
+    "machine-flows": {
+      "name": "machine-flows",
       "categories": [
         "research",
         "making",
