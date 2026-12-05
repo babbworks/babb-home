@@ -9,7 +9,7 @@ excerpt: "A new service is an executable script in services/<category>/ — no r
 category: making
 section: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-26</p><h1>Adding a Service in 20 Lines</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-26-adding-a-service-in-20-lines.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-26</p><h1>Adding a Service in 20 Lines</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-26-adding-a-service-in-20-lines.md">original source</a>.</p>
 
 The service architecture is designed to be extended. A new service is an executable script in `services/<category>/`. The `ww` dispatcher discovers it by scanning for executables. No registration step. No config update. Write the script, make it executable, it's available as `ww <category>`.
 

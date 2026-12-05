@@ -9,7 +9,7 @@ excerpt: "The heuristic engine is the primary interface; AI is optional, disable
 category: making
 section: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-27</p><h1>Natural Language Should Earn Its Way In</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-27-natural-language-should-earn-its-way-in.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-27</p><h1>Natural Language Should Earn Its Way In</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-27-natural-language-should-earn-its-way-in.md">original source</a>.</p>
 
 There's a temptation when building a CLI tool in 2024 to make AI the primary interface. Type anything, the model figures it out. No documentation needed. Natural language all the way down.
 

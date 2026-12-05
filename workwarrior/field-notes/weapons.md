@@ -9,7 +9,7 @@ excerpt: "Tools that manipulate profile data in special ways — creating, slici
 category: making
 section: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-23</p><h1>Weapons: Gun, Sword, and the Philosophy of Task Manipulation</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-23-weapons-gun-sword-and-task-manipulation.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-23</p><h1>Weapons: Gun, Sword, and the Philosophy of Task Manipulation</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-23-weapons-gun-sword-and-task-manipulation.md">original source</a>.</p>
 
 Weapons are tools that manipulate profile data in special ways — creating, slicing, and packaging tasks beyond what direct TaskWarrior commands produce. They're called weapons because they're more powerful than a standard command and require more care.
 

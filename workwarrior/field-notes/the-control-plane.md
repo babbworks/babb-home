@@ -9,7 +9,7 @@ excerpt: "The directory that doesn't ship — the internal coordination layer th
 category: making
 section: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-25</p><h1>The Control Plane: What ww/system Actually Is</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-25-the-control-plane.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-25</p><h1>The Control Plane: What ww/system Actually Is</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-25-the-control-plane.md">original source</a>.</p>
 
 `ww/system` is the directory that doesn't ship. It's the project's internal coordination layer — planning documents, task boards, fragility registers, agent role definitions, gate contracts. Users never see it. But it's the reason the codebase is coherent.
 

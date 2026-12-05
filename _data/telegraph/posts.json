@@ -2288,7 +2288,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/five-tools-one-profile.html",
     "source_path": "workwarrior/field-notes/five-tools-one-profile.md",
-    "source_sha256": "fef64daa32db68d78c9963660d06656975e7e3e8a3c444e817a8a3a17b8aad38"
+    "source_sha256": "771151cd7c3922794d6cccfebfcca840c64305c31ae2472e7a00f5c4d99d908a"
   },
   {
     "id": "bn-25fe827a649d",
@@ -2302,7 +2302,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/natural-language.html",
     "source_path": "workwarrior/field-notes/natural-language.md",
-    "source_sha256": "e8c1cb4175655c0237a874296878a0e0787ff01aed0dbe4d5f9e195f3dbe6736"
+    "source_sha256": "2f6a2fb6d323f293eb3d663e4eb5dd208ba6b6ded66bd8d5df67ddfa31fceb05"
   },
   {
     "id": "bn-c6395c7f53de",
@@ -2316,7 +2316,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/browser-ui.html",
     "source_path": "workwarrior/field-notes/browser-ui.md",
-    "source_sha256": "4e033dfb365600089c24280ca7e8927df1b270a866a176210b3409a8bc8f7021"
+    "source_sha256": "c1594bfba3d441bc7f0a3436ee545d6fb34e6f7a255d2c6f6625ed5388706686"
   },
   {
     "id": "bn-454e62213b70",
@@ -2330,7 +2330,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/why-we-wrapped.html",
     "source_path": "workwarrior/field-notes/why-we-wrapped.md",
-    "source_sha256": "ebb2763b63d31899e0e79f359c14b7cfdf4a18a89024b72eae8df8dbec6114ad"
+    "source_sha256": "12c4299ad09a7e5ab01244a0d273542d115f0f4e3f38ab6c9b45a3689a8c1e31"
   },
   {
     "id": "bn-8cb18101be4a",
@@ -2372,7 +2372,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/weapons.html",
     "source_path": "workwarrior/field-notes/weapons.md",
-    "source_sha256": "c272834a6c5c063719aee98b7e3ae9c4c2487fe3c101abd16e78051e5175e630"
+    "source_sha256": "2ce392a88c064ee6d3728b1483a54e155f308105ed55c394b4490b81fb6b07ea"
   },
   {
     "id": "bn-d7764115dd33",
@@ -2386,7 +2386,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/two-sync-engines.html",
     "source_path": "workwarrior/field-notes/two-sync-engines.md",
-    "source_sha256": "db781bed20fb8207236f857a2045fac60f356de21fb963a2f0c61a41a1702c18"
+    "source_sha256": "c8fe6d787ff46c23ce4e0cdee21eb3afa4885cafd786d0f904764f75bc38b2f9"
   },
   {
     "id": "bn-c3f66088e436",
@@ -2400,7 +2400,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/the-control-plane.html",
     "source_path": "workwarrior/field-notes/the-control-plane.md",
-    "source_sha256": "b5b79c3b6243868a6fd76b25d9ffe7f908d1a7df8007583d1a9900d0ab1c409f"
+    "source_sha256": "6a102481e84a17757cd6e7a644316f4dd0fe78c321cd4205ac473a0fd9df0af9"
   },
   {
     "id": "bn-2edda99a2343",
@@ -2414,7 +2414,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/adding-a-service-in-20-lines.html",
     "source_path": "workwarrior/field-notes/adding-a-service-in-20-lines.md",
-    "source_sha256": "20797fdaad5a9a558cc41bab47432bb6b2265cc0b2e6e0f93d9a2bd8e80329f1"
+    "source_sha256": "7db86f8729aee216e5f6b0eaf541c197ee378c7a04b41e58fa20a65e79ca6db5"
   },
   {
     "id": "bn-35bb20ef3589",
@@ -2428,7 +2428,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/natural-language-should-earn-its-way-in.html",
     "source_path": "workwarrior/field-notes/natural-language-should-earn-its-way-in.md",
-    "source_sha256": "3959b7b6205303ee46cc28938cb66574b563f28907818f176a3e6a78263d56b6"
+    "source_sha256": "1456e9ded27c1814dbfdf91d1dafa7eb9c899dd655a81c9e725e414cd92ffb62"
   },
   {
     "id": "bn-f6efb4cc211e",
@@ -2442,7 +2442,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/services-all-the-way-down.html",
     "source_path": "workwarrior/field-notes/services-all-the-way-down.md",
-    "source_sha256": "b28fab588274bff4223bbf8ae950ea8178652349283add9b02f8d232941e5bfc"
+    "source_sha256": "73163a808d8b8feb79d987adabb491d51750a3c9703da4b82551455d796d0835"
   },
   {
     "id": "bn-4bf91a5d1089",
@@ -2456,7 +2456,7 @@
     "source": "native",
     "local_url": "/workwarrior/field-notes/udas.html",
     "source_path": "workwarrior/field-notes/udas.md",
-    "source_sha256": "5c60fb71d2eb4bb69d485227b42d4d9869216f02a341be3232ebcfe52b437441"
+    "source_sha256": "ab5d9f81ec84af831f9af15e2531b9bdbcb9ef0f3ea2a7ed0715ed57206be247"
   },
   {
     "id": "bn-2392d3abbff7",
