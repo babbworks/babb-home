@@ -6,7 +6,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / '_data' / 'telegraph'
 PAGES = ROOT / '_telegraph'
-TOKEN = Path.home() / '.config/babb-home/telegraph.env'
+TOKEN_PATHS = (
+    Path.home() / 'machine-flows/private-secrets/babb-home/telegraph.credential',
+    Path.home() / '.config/babb-home/telegraph.env',
+)
 CATEGORIES = ('research', 'making', 'editorial')
 NOTES_URLS = {
     'stream': 'https://www.babb.tel/standards/stream/notes/',
@@ -25,9 +28,12 @@ def api(method, **params):
     return result['result']
 
 def token():
-    for line in TOKEN.read_text().splitlines():
-        if line.startswith('TELEGRAPH_ACCESS_TOKEN='):
-            return line.split('=', 1)[1].strip()
+    for path in TOKEN_PATHS:
+        if not path.is_file():
+            continue
+        for line in path.read_text().splitlines():
+            if line.startswith('TELEGRAPH_ACCESS_TOKEN='):
+                return line.split('=', 1)[1].strip()
     raise SystemExit('Telegraph token missing')
 
 def hosted(rows):
