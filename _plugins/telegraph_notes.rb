@@ -35,7 +35,7 @@ module Jekyll
       posts.each do |post|
         section = post['section']
         entry = (site.data.dig('catalog', 'items') || []).find { |item| item['id'] == section }
-        next unless post['status'] == 'live' && entry && %w[product standard].include?(entry['family']) && post['id'].to_s.match?(/\Abn-[0-9a-f]{12}\z/)
+        next unless post['status'] == 'live' && entry && %w[product standard protocol].include?(entry['family']) && post['id'].to_s.match?(/\Abn-[0-9a-f]{12}\z/)
         file = File.join(site.source, '_telegraph', post['id'], 'page.json')
         next unless File.file?(file)
         snapshot = JSON.parse(File.read(file))

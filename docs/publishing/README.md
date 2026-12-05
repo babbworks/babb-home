@@ -1,6 +1,6 @@
 # Telegraph publishing
 
-The Babb Notes Telegraph account token is on deb at `~/.config/babb-home/telegraph.env`; keep it private and outside Git. Post source, page snapshots and a register are stored in this repository so the site can render articles without a live Telegraph request. `taxonomy.yml` tracks sections and categories across the site. The publisher currently supports Stream and Outstack; each section has a separate Telegraph index recorded in `_data/telegraph/index.json`. The first post in a section creates its index automatically.
+The Babb Notes Telegraph account token is on deb at `~/.config/babb-home/telegraph.env`; keep it private and outside Git. Post source, page snapshots and a register are stored in this repository so the site can render articles without a live Telegraph request. `taxonomy.yml` tracks categories across the site. The publisher accepts any product, protocol or standard ID in `_data/catalog.yml`; each section has a separate Telegraph index recorded in `_data/telegraph/index.json`. The first post in a section creates its index automatically. Company notes remain native.
 
 Write a plain UTF-8 file with paragraphs, `##` headings, `> ` quotations and `- ` lists. Then inspect it before publication:
 
@@ -16,7 +16,7 @@ python3 scripts/publishing/telegraph.py edit bn-0123456789ab revised.md
 python3 scripts/publishing/telegraph.py snapshot bn-0123456789ab
 ```
 
-If the index update fails after publication, run `python3 scripts/publishing/telegraph.py index POST_ID` to retry without creating another post. Snapshot without an ID refreshes all posts. The local reader accepts text, headings, lists, quotes and HTTP(S) links; unsupported Telegraph nodes, including embeds, are omitted. Images are published as Telegraph img nodes (see Images); the local reader renders them (https: sources only, lazy-loaded). The publisher currently treats inline Markdown as plain text. Categories are research, making and editorial. Add a taxonomy entry and a Notes page before enabling another section in the publisher.
+If the index update fails after publication, run `python3 scripts/publishing/telegraph.py index POST_ID` to retry without creating another post. Snapshot without an ID refreshes all posts. The local reader accepts text, headings, lists, quotes and HTTP(S) links; unsupported Telegraph nodes, including embeds, are omitted. Images are published as Telegraph img nodes (see Images); the local reader renders them (https: sources only, lazy-loaded). Categories are research, making and editorial. Sections with no dedicated Notes page appear in the shared Notes hub.
 
 ## Images in Telegraph
 

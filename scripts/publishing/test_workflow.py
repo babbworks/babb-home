@@ -20,6 +20,24 @@ relations = module('relations')
 
 
 class SourceTests(unittest.TestCase):
+    def test_all_catalogue_sections_can_be_selected(self):
+        self.assertEqual(set(telegraph.SECTIONS), set(telegraph.CATALOGUE))
+        self.assertEqual(telegraph.notes_url('workwarrior'), 'https://www.babb.tel/workwarrior/field-notes/')
+        self.assertEqual(telegraph.notes_url('workpads-standard'), 'https://www.babb.tel/notes/')
+        for section in telegraph.SECTIONS:
+            telegraph.validate_queue_row({'id':'example', 'status':'queued', 'section':section})
+        with self.assertRaises(ValueError):
+            telegraph.validate_queue_row({'id':'example', 'status':'queued', 'section':'nonexistent'})
+
+    def test_new_section_index_preflight_does_not_create_remote_page(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / 'index.json').write_text('{}')
+            with mock.patch.object(telegraph, 'DATA', path), mock.patch.object(telegraph, 'api') as api:
+                telegraph.update_index({'section':'workwarrior'}, check_only=True)
+                api.assert_not_called()
+
     def test_multiple_sources_are_distinct_and_all_rendered(self):
         sources = [{'repository':'babbworks/stream', 'path':f'docs/{n}.md', 'revision':'abc',
                     'url':f'https://example.org/{n}', 'sha256':'a'*64} for n in (1, 2)]
