@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Why We Wrapped Instead of Built · Workwarrior Field Note"
 date: 2026-04-28
 permalink: /workwarrior/field-notes/why-we-wrapped.html
@@ -8,9 +8,16 @@ note_title: "Why We Wrapped Instead of Built"
 excerpt: "Workwarrior connects mature tools instead of replacing them."
 category: editorial
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-28-why-we-wrapped-instead-of-built.md\">original source</a>."
+note_post:
+  id: bn-454e62213b70
+  path: /workwarrior/field-notes/why-we-wrapped.html
+  title: "Why We Wrapped Instead of Built"
+  section: workwarrior
+  date: "2026-04-28"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-28</p><h1>Why We Wrapped Instead of Built</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-28-why-we-wrapped-instead-of-built.md">original source</a>.</p>
-
 TaskWarrior is almost 20 years old. Hledger is over 15. JRNL has been actively maintained for over a decade. These aren't projects that emerged from a hackathon and might disappear next year. They have communities, changelogs, issue trackers with years of history, and maintainers who care.
 
 Building replacements for any of these tools would mean rebuilding years of accumulated design decisions and then maintaining those decisions indefinitely. Wrapping them means the tools stay excellent, the communities keep them current, and Workwarrior builds only the layer that didn't exist.
@@ -46,5 +53,3 @@ When working at the interface layer reveals a limitation in an underlying tool, 
 The wrapper relationship is bidirectional. Workwarrior depends on these tools and owes them the bugs found while using them in unusual ways. The upstream communities get better test coverage. The tools get better. Workwarrior benefits directly.
 
 This is what "open source as it gets" means in practice. Not just a public repo and an MIT license. Using the ecosystem, attributing it, finding and reporting bugs, contributing back where possible, being explicit about what you depend on. The whole system works better when the connection layer takes those obligations seriously.
-
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

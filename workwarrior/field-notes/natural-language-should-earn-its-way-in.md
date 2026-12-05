@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Natural Language Should Earn Its Way In · Workwarrior Field Note"
 date: 2026-04-27
 permalink: /workwarrior/field-notes/natural-language-should-earn-its-way-in.html
@@ -8,9 +8,16 @@ note_title: "Natural Language Should Earn Its Way In"
 excerpt: "The heuristic engine is the primary interface; AI is optional, disabled by default, and explicitly opt-in."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-27-natural-language-should-earn-its-way-in.md\">original source</a>."
+note_post:
+  id: bn-35bb20ef3589
+  path: /workwarrior/field-notes/natural-language-should-earn-its-way-in.html
+  title: "Natural Language Should Earn Its Way In"
+  section: workwarrior
+  date: "2026-04-27"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-27</p><h1>Natural Language Should Earn Its Way In</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-27-natural-language-should-earn-its-way-in.md">original source</a>.</p>
-
 There's a temptation when building a CLI tool in 2024 to make AI the primary interface. Type anything, the model figures it out. No documentation needed. Natural language all the way down.
 
 Workwarrior went the other direction. The heuristic engine is the primary interface. AI is optional, disabled by default, and explicitly opt-in. If you want to type natural language commands, you can — but they go through 627 regex rules first, and only reach an LLM if nothing matches.
@@ -63,4 +70,3 @@ Per-profile overrides in `profiles/<name>/ai.yaml`. Work profile might have AI o
 The controls are available from `ww ctrl` and from the browser CTRL panel. No restart required. Toggle AI mode mid-session.
 
 The point is: you decide. The heuristics work without AI. AI helps when you want it to. The system doesn't require a subscription.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

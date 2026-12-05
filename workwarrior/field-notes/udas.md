@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "UDAs: TaskWarrior's Extensible Data Model and What We Did With It · Workwarrior Field Note"
 date: 2026-04-29
 permalink: /workwarrior/field-notes/udas.html
@@ -8,9 +8,16 @@ note_title: "UDAs: TaskWarrior's Extensible Data Model and What We Did With It"
 excerpt: "Arbitrary typed fields on every task, with a registry, source badges, and per-UDA sync permissions."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-29-udas-the-extensible-data-model.md\">original source</a>."
+note_post:
+  id: bn-4bf91a5d1089
+  path: /workwarrior/field-notes/udas.html
+  title: "UDAs: TaskWarrior's Extensible Data Model and What We Did With It"
+  section: workwarrior
+  date: "2026-04-29"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-29</p><h1>UDAs: TaskWarrior's Extensible Data Model and What We Did With It</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-29-udas-the-extensible-data-model.md">original source</a>.</p>
-
 TaskWarrior's User Defined Attributes system is one of the most underused features in the tool. You can add arbitrary typed fields to every task — strings, numbers, dates, durations, booleans. Workwarrior treats UDAs as a first-class concept and exposes a full management layer on top of them.
 
 The result: profiles can carry 100+ UDAs covering project metadata, financial fields, compliance tracking, people, equipment, and more — and the browser UI renders all of them in the task inline editor.
@@ -77,4 +84,3 @@ Per-profile urgency tuning is the right abstraction. Your work profile might wei
 100+ UDAs covering: project metadata (phase, epic, component, sprint, story points), financial fields (estimate, actuals, billable, rate), compliance (owner, reviewer, approval date, compliance tag), people (assignee, stakeholder, reporter), and equipment (asset ID, location, maintenance date).
 
 These aren't built-in. They're documented patterns in `docs/setups/` that users can apply to their profiles using `ww profile uda group <name>`. The templates are starting points, not requirements. The data model is yours.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

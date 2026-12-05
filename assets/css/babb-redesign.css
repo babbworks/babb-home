@@ -458,6 +458,12 @@ html:has(.zoom-dialog[open]) :is(#mascot, #mascot-front) { display: none; }
 .reader-selection-comment-actions button:last-child { border-color:#aeb4aa; background:#fff; color:#172333; }
 .stream-status-dots .yellow { background:#d9a529; }
 .note-category-kicker { margin:0 0 10px; color:#2c79c7; font:600 11px/1.35 var(--bn-sans); letter-spacing:.15em; text-transform:uppercase; }
+.stream-article .note-deck { margin:0 0 22px; color:var(--bn-copy); font:400 20px/1.45 var(--bn-serif, Georgia, serif); }
+.stream-article .note-source { margin:36px 0 0; padding-top:14px; border-top:1px dashed #d8dbd2; color:#6a716d; font:13px/1.5 var(--bn-sans); }
+.stream-article .note-source a { color:inherit; }
+.stream-article .note-source-detail { color:#6a716d; font-size:14px; }
+.stream-article-body pre { box-sizing:border-box; max-width:100%; margin:18px 0 22px; padding:14px 16px; border:1px solid #e0e1d9; border-radius:8px; background:#fbfaf6; font-size:15px; line-height:1.55; }
+.stream-article-body pre code { padding:0; border:0; background:transparent; font-size:inherit; }
 
 /* Subnav Categories: searchable panel, matching the Reader's picker */
 [data-categories] .stream-nav-panel { width: 240px; max-height: min(320px, 60vh); padding-top: 0; align-content: start; }
