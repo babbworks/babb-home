@@ -1,7 +1,5 @@
 {% comment %}Shared Handbook page body. Data: _data/handbook/<catalog_id>.json; name from _data/catalog.yml.{% endcomment %}
 {% assign hb_entry = site.data.catalog.items | where: "id", page.catalog_id | first %}
-catalog_section: handbook
----
 {% assign handbook = site.data.handbook[page.catalog_id] %}
 <link rel="stylesheet" href="{{ '/assets/css/handbook.css' | relative_url }}">
 <div class="handbook-page">
