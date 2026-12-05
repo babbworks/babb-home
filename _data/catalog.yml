@@ -74,6 +74,30 @@ items:
     path: /standards/outstack/
     summary: A system concept for security, power management, and constrained operating environments.
     docs_url: /standards/outstack/
+  - id: mach
+    section_layout: catalog-section
+    sections: design, handbook, code, docs
+    name: mach
+    family: product
+    kind: Open-source tool · CLI
+    status: In use · v1.3.0
+    path: /products/mach/
+    summary: A local-first command-line toolkit for people who work across computers, AI tools and project workspaces.
+    code_url: https://github.com/babbworks/mach
+    code_path: https://github.com/babbworks/mach
+    docs_path: https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS.md
+  - id: machine-flows
+    section_layout: catalog-section
+    sections: design, handbook, code, docs
+    name: machine-flows
+    family: product
+    kind: Open-source pattern · workspace
+    status: In use · public generic layer
+    path: /products/machine-flows/
+    summary: One folder that several computers share and several AI tools read, with rules for how it changes.
+    code_url: https://github.com/babbworks/machine-flows
+    code_path: https://github.com/babbworks/machine-flows
+    docs_path: https://github.com/babbworks/machine-flows/blob/HEAD/ARCHITECTURE.md
   - id: bitpads
     section_layout: catalog-section
     name: BitPads

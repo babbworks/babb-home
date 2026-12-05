@@ -1,0 +1,118 @@
+---
+layout: catalog-section
+title: machine-flows
+nav_active: products
+catalog_id: machine-flows
+catalog_section: start
+---
+<!-- Start page (light section). Schema: _data/start_schema.json. Sources: babbworks/machine-flows README.md and ARCHITECTURE.md, default branch (93b742a, 2026-12-05). -->
+<div class="shell section-start">
+
+  <!-- BLOCK: hero (required). scripts/babb-home brief --block hero -->
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="machine-flows" %}</div>
+      <h1>machine-flows<span class="punct">.</span></h1>
+      <p class="deck"><b>One folder that several computers share and several AI tools read.</b> It holds the things that should be the same everywhere: shared AI instructions, plans, prompt templates, MCP server definitions and inventories of each machine, plus a small set of rules for how it changes.</p>
+      <div class="bn-meta"><span class="bn-chip">Syncthing-shared folder</span><span class="bn-chip">Public generic layer</span><span class="bn-chip">Companion CLI: mach</span></div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="https://github.com/babbworks/machine-flows/blob/HEAD/ARCHITECTURE.md">How it works</a>
+        <a class="bn-button" href="https://github.com/babbworks/machine-flows">Open on GitHub</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <span class="ent"><span class="ts">tool config (~/.tool/...)</span></span>
+      <span class="ent"><span class="verb">imports</span> ai-authored/AGENTS.md</span>
+      <span class="ent"><span class="verb">then</span> the per-machine include</span>
+      <figcaption>How instructions reach every tool, from <code>ARCHITECTURE.md</code> §4.</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOCK: differentiation (required). scripts/babb-home brief --block differentiation -->
+  <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
+    <header>
+      <h2 id="differentiation-h">Sync for sameness, git for review.</h2>
+      <p class="lede">File sync moves working files between your own machines all day with no review. Git records and publishes changes that someone has looked at. <code>.git</code> is never synced; secrets and project code never travel by sync.</p>
+    </header>
+    <figure class="anatomy">
+      <div class="line"><span>Personal</span><span>Organization</span><span>Public</span></div>
+      <div class="legend">
+        <div><b>Three tiers</b>each a filtered projection of the one above, produced through a manifest per tier and a scan, never by hand copying.</div>
+        <div><b>Preview, then apply</b>anything that changes state shows what it would do first and acts only on an explicit flag.</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- BLOCK: overview (required). scripts/babb-home brief --block overview -->
+  <section class="ssec" id="block-overview" aria-labelledby="overview-h">
+    <header>
+      <h2 id="overview-h">One source of truth per fact.</h2>
+      <p class="lede">Each area of the folder holds one kind of thing. This repository is the public part; private areas are represented by safe stubs in <code>examples/</code>.</p>
+    </header>
+    <div class="spec spec-single">
+      <div class="col">
+        <h4>The folder</h4>
+        <div class="row"><span class="k"><code>ai-authored/</code></span><span class="v">Instructions every tool reads, and prompt templates</span></div>
+        <div class="row"><span class="k"><code>plans/</code></span><span class="v">Living planning documents, one topic per file, numbered</span></div>
+        <div class="row"><span class="k"><code>inventory/&lt;host&gt;/</code></span><span class="v">A generated description of each machine, with a document index</span></div>
+        <div class="row"><span class="k"><code>mcp/</code></span><span class="v">One manifest of the tool-server connections every AI tool should have</span></div>
+        <div class="row"><span class="k"><code>subsystems/</code></span><span class="v">One manifest per company or project: units, who leads each, which repos</span></div>
+        <div class="row"><span class="k"><code>examples/</code></span><span class="v">Placeholder versions of the personal areas, so a newcomer can see the shape</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: builtness (required). scripts/babb-home brief --block builtness -->
+  <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
+    <header>
+      <h2 id="builtness-h">The folder is in use; tiers and the upkeep routine are designed.</h2>
+      <p class="lede">Status as <code>ARCHITECTURE.md</code> marks each part: built (in use) or designed (agreed on paper, not implemented).</p>
+    </header>
+    <div class="spec">
+      <div class="col">
+        <h4>Built</h4>
+        <div class="row"><span class="k">Folder and transports</span><span class="v">Sync for working files, git for reviewed changes; one writer per file</span></div>
+        <div class="row"><span class="k">Instructions</span><span class="v">One shared file, imported by each tool's own config</span></div>
+        <div class="row"><span class="k">Plans, lessons, sheet sets</span><span class="v">Living documents; CSVs as source of truth with a generated workbook</span></div>
+        <div class="row"><span class="k">Inventory and gates</span><span class="v">Per-machine inventory and document index; preview before apply; approval gates before anything outward</span></div>
+        <div class="row"><span class="k">Limit</span><span class="v">Today's only tier mechanism is a whitelist ignore file, which gives two views and cannot express a third</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/machine-flows/blob/HEAD/ARCHITECTURE.md">ARCHITECTURE.md</a></div>
+      </div>
+      <div class="col">
+        <h4>Designed</h4>
+        <div class="row"><span class="k">Worktrees</span><span class="v">Rule decided: all under one root, primary checkouts on main, never synced</span></div>
+        <div class="row"><span class="k">Tiers</span><span class="v">Manifests per tier, an export command with a scan, fresh public history</span></div>
+        <div class="row"><span class="k">Upkeep routine</span><span class="v">Automatic read-only checks; weekly generated files; never automatic commits</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/machine-flows/blob/HEAD/docs/design/INDEX.csv">Design notes</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: reading (required). scripts/babb-home brief --block reading -->
+  <section class="ssec" id="block-reading" aria-labelledby="reading-h">
+    <header>
+      <h2 id="reading-h">Where to read next.</h2>
+      <p class="lede">The design notes are generic write-ups of the reasoning behind the folder; start with 03 and 09.</p>
+    </header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="design-vision" href="https://github.com/babbworks/machine-flows/blob/HEAD/ARCHITECTURE.md">
+        <span class="kind">design-vision</span><h4>How the idea works</h4><p>The folder model, what travels where, and the rules that keep machines and tools from stepping on each other.</p>
+        <span class="meta"><span>ARCHITECTURE.md</span></span>
+      </a>
+      <a class="pcard" data-post-type="implementation" href="https://github.com/babbworks/machine-flows/blob/HEAD/README.md">
+        <span class="kind">implementation</span><h4>README</h4><p>The idea in one minute, the layout, and where to start.</p>
+        <span class="meta"><span>README.md</span></span>
+      </a>
+      <a class="pcard" data-post-type="handbook" href="https://github.com/babbworks/machine-flows/blob/HEAD/SETUP.md">
+        <span class="kind">handbook</span><h4>Setup</h4><p>Using the folder with an AI tool.</p>
+        <span class="meta"><span>SETUP.md</span></span>
+      </a>
+      <a class="pcard" href="{{ '/products/mach/' | relative_url }}">
+        <span class="kind">companion</span><h4>mach</h4><p>The command-line tool that works on this folder.</p>
+        <span class="meta"><span>babbworks/mach</span></span>
+      </a>
+    </div>
+    <p class="back"><a href="{{ '/products/' | relative_url }}">Back to Products</a></p>
+  </section>
+
+</div>

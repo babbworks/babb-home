@@ -16,18 +16,34 @@
         <a href="/about/">About</a>
       </nav>
     </div>
-    <div class="site-select">
-      <select id="site-switcher" aria-label="Explore Babb sites" onchange="if(this.value)window.location=this.value;this.selectedIndex=0;">
-        <option value="" selected disabled>Explore</option>
-        <option value="/basics/">BASICS</option>
-        <option value="/bitpads/">BitPads</option>
-        <option value="/clark/">Clark Report</option>
-        <option value="/workpads/">Workpads</option>
-        <option value="/workwarrior/">Workwarrior</option>
-        <option value="/works-app/">Works</option>
-        <option value="/flow/">Works Flow</option>
-      </select>
-    </div>
+    <details class="site-select site-explore" data-site-explore>
+      <summary aria-label="Explore products, standards and sites">Explore</summary>
+      <div class="site-explore-panel">
+        <input type="search" class="site-explore-search" placeholder="Search products and standards" aria-label="Search products and standards" autocomplete="off">
+        {% assign explore_groups = "product:Products,standard:Standards,protocol:Protocols" | split: "," %}
+        {% for group in explore_groups %}
+          {% assign group_parts = group | split: ":" %}
+          {% assign group_items = site.data.catalog.items | where: "family", group_parts[0] | sort_natural: "name" %}
+          {% if group_items.size > 0 %}
+          <section class="site-explore-group" aria-label="{{ group_parts[1] }}">
+            <h3>{{ group_parts[1] }}</h3>
+            {% for item in group_items %}<a href="{{ item.path | relative_url }}" data-search="{{ item.name | downcase }} {{ item.kind | downcase }} {{ item.summary | downcase | escape }}"><span>{{ item.name }}</span><small>{{ item.kind }}</small></a>{% endfor %}
+          </section>
+          {% endif %}
+        {% endfor %}
+        <section class="site-explore-group" aria-label="Sites">
+          <h3>Sites</h3>
+          <a href="/basics/" data-search="basics site"><span>BASICS</span><small>Site</small></a>
+          <a href="/bitpads/" data-search="bitpads site"><span>BitPads</span><small>Site</small></a>
+          <a href="/clark/" data-search="clark report site"><span>Clark Report</span><small>Site</small></a>
+          <a href="/workpads/" data-search="workpads site"><span>Workpads</span><small>Site</small></a>
+          <a href="/workwarrior/" data-search="workwarrior site"><span>Workwarrior</span><small>Site</small></a>
+          <a href="/works-app/" data-search="works app site"><span>Works</span><small>Site</small></a>
+          <a href="/flow/" data-search="works flow site"><span>Works Flow</span><small>Site</small></a>
+        </section>
+        <p class="site-explore-none" hidden>No matches</p>
+      </div>
+    </details>
     <div class="right">
       <span class="ascii sysbar-build">build {{ site.time | date: "%Y.%m.%d" }}</span>
       <span class="ascii sysbar-clock-separator">·</span>
@@ -53,6 +69,30 @@
   document.addEventListener("click", event => { if (!menu.contains(event.target)) close(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape") { close(); button.focus(); } });
   nav.addEventListener("click", event => { if (event.target.closest("a")) close(); });
+})();
+</script>
+<script>
+(function(){
+  const menu = document.querySelector("[data-site-explore]");
+  if (!menu) return;
+  const search = menu.querySelector(".site-explore-search");
+  const links = [...menu.querySelectorAll(".site-explore-group a")];
+  const groups = [...menu.querySelectorAll(".site-explore-group")];
+  const none = menu.querySelector(".site-explore-none");
+  const filter = () => {
+    const q = search.value.trim().toLocaleLowerCase();
+    links.forEach(a => { a.hidden = q && !(a.dataset.search + " " + a.textContent.toLocaleLowerCase()).includes(q); });
+    groups.forEach(g => { g.hidden = ![...g.querySelectorAll("a")].some(a => !a.hidden); });
+    none.hidden = links.some(a => !a.hidden);
+  };
+  search.addEventListener("input", filter);
+  search.addEventListener("keydown", event => {
+    if (event.key === "Enter") { const first = links.find(a => !a.hidden); if (first) { event.preventDefault(); window.location = first.href; } }
+    if (event.key === "ArrowDown") { const first = links.find(a => !a.hidden); if (first) { event.preventDefault(); first.focus(); } }
+  });
+  menu.addEventListener("toggle", () => { if (menu.open) { search.value = ""; filter(); search.focus(); } });
+  menu.addEventListener("keydown", event => { if (event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+  document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false; });
 })();
 </script>
 {% include stream-reader.html %}

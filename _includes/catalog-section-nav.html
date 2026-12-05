@@ -13,6 +13,7 @@
       {% assign path_key = section | append: "_path" %}
       {% assign section_path = catalog_entry[path_key] | default: "" %}
       {% if section == "implementations" and section_path == "" %}{% continue %}{% endif %}
+      {% if catalog_entry.sections %}{% assign allowed_sections = catalog_entry.sections | split: "," %}{% assign allowed = false %}{% for s in allowed_sections %}{% assign s_clean = s | strip %}{% if s_clean == section %}{% assign allowed = true %}{% endif %}{% endfor %}{% unless allowed %}{% continue %}{% endunless %}{% endif %}
       {% if section_path == "" %}{% assign section_path = catalog_entry.path | append: section | append: "/" %}{% endif %}
       <a href="{{ section_path | relative_url }}"{% if page.catalog_section == section %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
       {% if nav_catalog_id == 'stream' and section == 'handbook' %}<a href="{{ '/standards/stream/visuals/' | relative_url }}"{% if page.catalog_section == 'visuals' %} aria-current="page"{% endif %}>Visuals</a>{% endif %}

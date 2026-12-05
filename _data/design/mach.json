@@ -1,0 +1,75 @@
+{
+ "current": "v1.3.0",
+ "repo": "https://github.com/babbworks/mach",
+ "sections": [
+  {
+   "basis": {
+    "quote": "The command is designed to sit outside machine-flows folders.",
+    "source": "README.md"
+   },
+   "commit": "5c48ba0",
+   "id": "why-mach",
+   "part": "genesis",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "README.md"
+   ],
+   "state": null,
+   "title": "Why mach: one command outside the folders",
+   "version": "v1.3.0"
+  },
+  {
+   "basis": {
+    "quote": "Administrative changes preview first and act with --apply",
+    "source": "docs/COMMANDS.md"
+   },
+   "commit": "5c48ba0",
+   "id": "preview-and-gates",
+   "part": "fundamentals",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "docs/COMMANDS.md",
+    "README.md"
+   ],
+   "state": null,
+   "title": "Preview, apply and approval gates",
+   "version": "v1.3.0"
+  },
+  {
+   "basis": {
+    "quote": "Scans and reports stay on the machine unless you explicitly review and share a summary.",
+    "source": "README.md"
+   },
+   "commit": "5c48ba0",
+   "id": "local-first",
+   "part": "elements",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "README.md",
+    "docs/COMMANDS.md"
+   ],
+   "state": null,
+   "title": "Local-first: what stays on the machine",
+   "version": "v1.3.0"
+  }
+ ],
+ "versions": [
+  {
+   "documents": [
+    {
+     "path": "README.md",
+     "role": "critical"
+    },
+    {
+     "path": "docs/COMMANDS.md",
+     "role": "supporting"
+    }
+   ],
+   "id": "v1.3.0",
+   "label": "v1.3.0"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "current": "none",
+ "repo": "https://github.com/babbworks/machine-flows",
+ "sections": [
+  {
+   "basis": {
+    "quote": "machine-flows is one folder that holds the things that should be the same everywhere, plus a small set of rules for how it changes.",
+    "source": "ARCHITECTURE.md"
+   },
+   "commit": "93b742a",
+   "id": "why-one-folder",
+   "part": "genesis",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "ARCHITECTURE.md"
+   ],
+   "state": null,
+   "title": "Why one folder",
+   "version": null
+  },
+  {
+   "basis": {
+    "quote": "Sync gives sameness without ceremony; git gives review and sharing.",
+    "source": "ARCHITECTURE.md"
+   },
+   "commit": "93b742a",
+   "id": "sync-and-git",
+   "part": "fundamentals",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "ARCHITECTURE.md",
+    "SETUP.md",
+    "docs/design/03-sharing-ai-tool-config.md"
+   ],
+   "state": null,
+   "title": "Sync for sameness, git for review",
+   "version": null
+  },
+  {
+   "basis": {
+    "quote": "This design keeps the always-loaded text small and capped",
+    "source": "docs/design/09-memory-and-lessons.md"
+   },
+   "commit": "93b742a",
+   "id": "memory-and-lessons",
+   "part": "elements",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "docs/design/09-memory-and-lessons.md",
+    "docs/design/06-covering-several-ai-tools.md"
+   ],
+   "state": null,
+   "title": "Memory and lessons that stay small",
+   "version": null
+  },
+  {
+   "basis": {
+    "quote": "Tiers by projection mean the sharable layer can be rebuilt and checked at any time instead of curated by memory.",
+    "source": "ARCHITECTURE.md"
+   },
+   "commit": "93b742a",
+   "id": "tiers",
+   "part": "critical",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "ARCHITECTURE.md",
+    "docs/design/10-public-allowlists.md"
+   ],
+   "state": null,
+   "title": "Tiers by projection",
+   "version": null
+  },
+  {
+   "basis": {
+    "quote": "Open decisions to settle early",
+    "source": "docs/design/03-sharing-ai-tool-config.md"
+   },
+   "commit": "93b742a",
+   "id": "open-directions",
+   "part": "open",
+   "published": true,
+   "reviewed": "",
+   "sources": [
+    "docs/design/03-sharing-ai-tool-config.md",
+    "docs/design/06-covering-several-ai-tools.md",
+    "docs/design/09-memory-and-lessons.md"
+   ],
+   "state": "open",
+   "title": "Open directions",
+   "version": null
+  }
+ ],
+ "versions": [
+  {
+   "documents": [
+    {
+     "path": "ARCHITECTURE.md",
+     "role": "critical"
+    },
+    {
+     "path": "README.md",
+     "role": "supporting"
+    },
+    {
+     "path": "docs/design/INDEX.csv",
+     "role": "supporting"
+    }
+   ],
+   "id": "public",
+   "label": "Public layer"
+  }
+ ]
+}

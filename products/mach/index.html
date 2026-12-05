@@ -1,0 +1,111 @@
+---
+layout: catalog-section
+title: mach
+nav_active: products
+catalog_id: mach
+catalog_section: start
+---
+<!-- Start page (light section). Schema: _data/start_schema.json. Source: babbworks/mach README.md, default branch (5c48ba0, 2026-12-05). -->
+<div class="shell section-start">
+
+  <!-- BLOCK: hero (required). scripts/babb-home brief --block hero -->
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="mach" %}</div>
+      <h1>mach<span class="punct">.</span></h1>
+      <p class="deck"><b>A portable command-line toolkit for people who work across computers, AI tools and project workspaces.</b> It keeps machine inventories and shared instructions current, organizes workspace folders, and routes work through explicit review gates.</p>
+      <div class="bn-meta"><span class="bn-chip">v1.3.0</span><span class="bn-chip">MIT</span><span class="bn-chip">Bash 3.2+ · Python 3.9+ · Git</span></div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="https://github.com/babbworks/mach#install">Install</a>
+        <a class="bn-button" href="https://github.com/babbworks/mach">Open on GitHub</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <span class="ent"><span class="verb">git clone</span> https://github.com/babbworks/mach ~/github/babbworks/mach</span>
+      <span class="ent"><span class="verb">bash</span> ~/github/babbworks/mach/install.sh <span class="ts"># preview installation</span></span>
+      <span class="ent"><span class="verb">bash</span> ~/github/babbworks/mach/install.sh --apply</span>
+      <span class="ent"><span class="verb">mach setup</span> <span class="ts"># review the full plan, then apply</span></span>
+      <figcaption>Install and first setup, from <code>README.md</code>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOCK: differentiation (required). scripts/babb-home brief --block differentiation -->
+  <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
+    <header>
+      <h2 id="differentiation-h">It previews every change, and keeps what it finds on your machine.</h2>
+      <p class="lede">Setup and administrative changes show a preview before applying. <code>mach</code> is intentionally local-first: scans and reports stay on the machine unless you explicitly review and share a summary.</p>
+    </header>
+    <figure class="anatomy">
+      <div class="line"><span>mach setup</span><span>plan shown → confirm → apply</span></div>
+      <div class="legend">
+        <div><b>Shown first</b>the complete action plan: scripts, reads, writes, temporary destinations and network use.</div>
+        <div><b>Never done</b>configuring Syncthing or Tailscale, committing or pushing repositories, or transmitting scan results automatically.</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- BLOCK: overview (required). scripts/babb-home brief --block overview -->
+  <section class="ssec" id="block-overview" aria-labelledby="overview-h">
+    <header>
+      <h2 id="overview-h">Five jobs, one command.</h2>
+      <p class="lede">The command sits outside the workspace folders it works on. Install it once, then use it with one or more folders you choose.</p>
+    </header>
+    <div class="spec spec-single">
+      <div class="col">
+        <h4>What it does</h4>
+        <div class="row"><span class="k">Setup and workspaces</span><span class="v">Register personal or group folders, select the active workspace, choose optional scans, initialize blank tracking templates.</span></div>
+        <div class="row"><span class="k">Machine upkeep</span><span class="v">Inspect system tools, applications, services, AI tools and workspace metadata; preview inventory changes before saving them.</span></div>
+        <div class="row"><span class="k">AI workflow wiring</span><span class="v">Shared instruction links, MCP definitions, tool names, service records and lessons.</span></div>
+        <div class="row"><span class="k">Work gateway</span><span class="v">Capture notes, prepare prompts, run reusable flows, route tasks to supported agents; runs pause at approval gates before actions that write or send.</span></div>
+        <div class="row"><span class="k">Tracking sheets</span><span class="v">CSV-first sheet sets, with the Excel workbook rebuilt when needed.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: builtness (required). scripts/babb-home brief --block builtness -->
+  <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
+    <header>
+      <h2 id="builtness-h">In use, and deliberately limited.</h2>
+      <p class="lede">The repository has no status section; this is drawn from the README's own statements and its command reference.</p>
+    </header>
+    <div class="spec">
+      <div class="col">
+        <h4>Built</h4>
+        <div class="row"><span class="k">Read-only checks</span><span class="v"><code>mach doctor</code>, <code>mach scan catalog</code>, <code>mach workspace list</code></span></div>
+        <div class="row"><span class="k">Gated work</span><span class="v"><code>mach run brief.md --dry-run</code>, <code>mach flow list</code></span></div>
+        <div class="row"><span class="k">Sheets</span><span class="v"><code>mach sheets new … --apply</code></span></div>
+        <div class="row"><span class="k">Limits</span><span class="v">Does not pair devices, push repositories or share scan results.</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS-TABLE.md">Command table</a></div>
+      </div>
+      <div class="col">
+        <h4>Developing</h4>
+        <div class="row"><span class="k">Contributions</span><span class="v">Issues and pull requests are welcome; examples stay generic and tests use synthetic fixtures.</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/mach/issues">Issues</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: reading (required). scripts/babb-home brief --block reading -->
+  <section class="ssec" id="block-reading" aria-labelledby="reading-h">
+    <header>
+      <h2 id="reading-h">Where to read next.</h2>
+      <p class="lede">The README and the generated command reference cover the whole tool.</p>
+    </header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="implementation" href="https://github.com/babbworks/mach/blob/HEAD/README.md">
+        <span class="kind">implementation</span><h4>README</h4><p>What it does, install, first setup, safety and privacy.</p>
+        <span class="meta"><span>README.md</span></span>
+      </a>
+      <a class="pcard" data-post-type="handbook" href="https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS.md">
+        <span class="kind">handbook</span><h4>Command reference</h4><p>Every command and its options, generated from the command help.</p>
+        <span class="meta"><span>docs/COMMANDS.md</span></span>
+      </a>
+      <a class="pcard" href="{{ '/products/machine-flows/' | relative_url }}">
+        <span class="kind">companion</span><h4>machine-flows</h4><p>The shared workspace folder that mach works on.</p>
+        <span class="meta"><span>babbworks/machine-flows</span></span>
+      </a>
+    </div>
+    <p class="back"><a href="{{ '/products/' | relative_url }}">Back to Products</a></p>
+  </section>
+
+</div>

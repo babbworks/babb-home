@@ -19,6 +19,11 @@ module Jekyll
           %w[design specification implementations notes code]
         end
         sections += %w[labs]
+        # Light sections: `sections: code, docs` keeps only the listed tabs (Start is always present).
+        if entry["sections"]
+          wanted = entry["sections"].to_s.split(",").map(&:strip)
+          sections &= wanted
+        end
         sections.each do |section|
           next if entry["#{section}_path"]
           dir = "#{base}/#{section}"
