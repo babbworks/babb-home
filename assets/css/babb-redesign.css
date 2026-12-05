@@ -612,8 +612,50 @@ html:has(.logic-viewer[open]) :is(#mascot, #mascot-front) { display: none; }
 .bn-home-intro .bn-eyebrow { margin-bottom:8px; }
 .bn-home-intro h1 { max-width:46rem; margin:0; font-size:clamp(24px,3vw,34px); line-height:1.15; letter-spacing:-.02em; color:var(--bn-ink); }
 
-/* ─── Catalogue rows: in-use products pinned above the rest ─── */
-.catalog-row + .catalog-row { margin-top: 40px; }
-.catalog-row-label { margin: 28px 0 0; font: 600 12px/1.4 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--bn-muted); }
-.catalog-row-pinned .bn-card { border-color: #89987f; }
+/* ─── Catalogue rows and cards ───────────────────────────────
+   Pinned "In use" row above the rest. Cards borrow the note-annotation
+   language: white surface, warm hairline, a coloured status edge, soft
+   corners and a lifted focus shadow. */
+.catalog-row + .catalog-row { margin-top: 44px; }
+.catalog-row-label { display: flex; align-items: center; gap: 10px; margin: 30px 0 0; color: #5b6874; font: 600 12px/1.4 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.catalog-row-label::after { content: ""; flex: 1; border-top: 1px solid #d8dbd2; }
+.catalog-row-pinned .catalog-row-label { color: #172333; }
+.catalog-row-pinned .catalog-row-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #36a66a; }
+
+.catalog-card { position: relative; min-height: 270px; padding: 20px 22px 16px; border: 1px solid #e0e1d9; border-top: 4px solid #d4b95e; border-radius: 10px; background: #fff; transition: transform .18s ease, box-shadow .18s ease, border-color .15s ease; }
+.catalog-card.is-in-use { border-top-color: #36a66a; }
+.catalog-card.is-developing { border-top-color: #d4b95e; }
+.catalog-card.is-research { border-top-color: #c9605c; }
+.catalog-card:hover, .catalog-card:focus-within { border-color: #172333; transform: translateY(-2px); box-shadow: 0 8px 22px #1723331f; }
+.catalog-card.is-in-use:hover, .catalog-card.is-in-use:focus-within { border-top-color: #36a66a; }
+.catalog-card.is-developing:hover, .catalog-card.is-developing:focus-within { border-top-color: #d4a514; }
+.catalog-card.is-research:hover, .catalog-card.is-research:focus-within { border-top-color: #c9605c; }
+.catalog-card .bn-card-meta { align-items: center; }
+.catalog-card .bn-chip-status { border-radius: 999px; padding: 2px 9px; font-size: 11px; }
+.catalog-card h3 { margin: 26px 0 8px; font-size: 28px; }
+.catalog-card-link { color: #172333; text-decoration: none; }
+.catalog-card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.catalog-card-link:focus-visible { outline: none; }
+.catalog-card:has(.catalog-card-link:focus-visible) { outline: 3px solid #2c79c7; outline-offset: 2px; }
+.catalog-card .punct { color: var(--alt); }
+.catalog-card p { color: #3d4853; font-size: 15px; line-height: 1.55; }
+.catalog-card-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px dashed #d8dbd2; }
+.catalog-card p + .catalog-card-foot { margin-top: auto; }
+.catalog-card-foot:not(:has(a)) { border-top-color: transparent; }
+.catalog-card-sections { display: flex; flex-wrap: wrap; gap: 6px; min-height: 26px; }
+.catalog-card-sections a { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border: 1px solid #e0e1d9; border-radius: 999px; background: #fbfaf6; color: #233d58; font: 600 12px/1.4 var(--bn-sans, system-ui, sans-serif); text-decoration: none; }
+.catalog-card-sections a:hover { border-color: #172333; background: #fff; color: #172333; }
+.catalog-card-sections a:focus-visible, .catalog-card-source:focus-visible { outline: 2px solid #2c79c7; outline-offset: 2px; }
+.catalog-card-glyph { color: #b08a1c; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.catalog-card-source { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1px solid #e0e1d9; border-radius: 50%; color: #5b6874; }
+.catalog-card-source:hover { border-color: #172333; color: #172333; }
+.catalog-card-source svg { width: 15px; height: 15px; }
+.catalog-card-source svg path { fill: currentColor; }
 .bn-card-meta .stream-status-dots { margin: 0 6px 0 0; vertical-align: 1px; }
+@media (prefers-reduced-motion: reduce) { .catalog-card { transition: none; } .catalog-card:hover, .catalog-card:focus-within { transform: none; } }
+
+/* ─── Page heads: breathing room under the sysbar on every page ───
+   :where() keeps this at zero specificity, so workwarrior.css and
+   standards.css still set their own values where they are loaded. */
+:where(.ww-page-head) { padding-top: 56px; padding-bottom: 24px; }
+@media (max-width: 650px) { :where(.ww-page-head) { padding-top: 36px; } }
