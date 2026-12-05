@@ -75,6 +75,25 @@ Section status copy is rendered from `_data/catalog.yml` by `_includes/catalog-k
 
 Reference pages: `standards/stream/index.html` and `standards/works/index.html`.
 
+### Light sections
+
+Small tools do not need the full tab set. Add `sections:` to the catalogue entry with the tabs to keep, comma-separated; Start is always present. Point a tab at an outside page with its `*_path` key (an absolute URL works), and nothing is generated for it. The plugin, the subnav and `sections_for` all honour `sections:`.
+
+```yaml
+  - id: mach
+    section_layout: catalog-section
+    sections: code, docs
+    name: mach
+    family: product
+    path: /products/mach/
+    code_path: https://github.com/babbworks/mach
+    docs_path: https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS.md
+```
+
+Design and Handbook tabs need no page code of their own: a Design page is front matter plus `{% include design-page.html %}` over `_data/design/<id>.json` and `_design/<id>/*.md`; a Handbook page is front matter plus `{% include handbook-page.html %}` over `_data/handbook/<id>.json` (check it with `scripts/babb-home handbook check <id>`). The global Explore menu lists every catalogue entry by family, so a new entry appears there without edits.
+
+A new section is then: the catalogue entry, `scripts/babb-home start scaffold <id>`, and the Start blocks filled from the subject repository's default branch. The optional framing block can be dropped. Reference light sections: `products/mach/index.html` and `products/machine-flows/index.html`. Notes need the section added to `_data/telegraph/taxonomy.json` and the hardcoded section lists in `scripts/publishing/telegraph.py` before anything is posted.
+
 ## Start here: brief
 
 `brief` is what to point an agent at before it changes anything.

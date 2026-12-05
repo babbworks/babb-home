@@ -1,0 +1,268 @@
+{
+ "title": "The mach handbook",
+ "layout": "guided",
+ "intro": "Install mach, run its guided setup, and use the everyday commands: health checks, local scans, gated work runs and tracking sheets.",
+ "status": "In use · v1.3.0, babbworks/mach 5c48ba0",
+ "audience": "People who work across several computers and AI tools and want one command for upkeep.",
+ "source_repo": "https://github.com/babbworks/mach",
+ "source_revision": "5c48ba0fc9954d85ed2478159b28149eec2691f7",
+ "source_files": [
+  "README.md",
+  "docs/COMMANDS.md",
+  "docs/COMMANDS-TABLE.md"
+ ],
+ "hero_links": [
+  {
+   "id": "install",
+   "label": "Install mach"
+  },
+  {
+   "id": "first-setup",
+   "label": "Run first setup"
+  },
+  {
+   "id": "runs-and-gates",
+   "label": "Run work with gates"
+  }
+ ],
+ "routes": [
+  {
+   "id": "install",
+   "eyebrow": "01 · Install",
+   "title": "Install mach",
+   "description": "Clone, preview the installer, apply it, check the version."
+  },
+  {
+   "id": "daily-checks",
+   "eyebrow": "02 · Check",
+   "title": "Check a machine",
+   "description": "Read-only health checks and private local scans."
+  },
+  {
+   "id": "runs-and-gates",
+   "eyebrow": "03 · Work",
+   "title": "Run work with gates",
+   "description": "Dry-run a prompt, run a flow, approve or reject at a gate."
+  }
+ ],
+ "sections": [
+  {
+   "id": "install",
+   "label": "Install",
+   "title": "Install mach",
+   "lead": "Clone the repository, preview the installer, then apply it.",
+   "audience": "New users",
+   "task": "Install mach and confirm it runs.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "README · Install",
+     "path": "README.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Requirements: Bash 3.2 or newer, Python 3.9 or newer, and Git. The runtime uses the Python standard library."
+    },
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "git clone https://github.com/babbworks/mach ~/github/babbworks/mach\nbash ~/github/babbworks/mach/install.sh       # preview installation\nbash ~/github/babbworks/mach/install.sh --apply\nmach --version",
+     "verification": "untested",
+     "verification_note": "Copied from README.md and docs/COMMANDS.md at babbworks/mach 5c48ba0. Not run against that revision."
+    },
+    {
+     "type": "notice",
+     "text": "The installer links mach into ~/.local/bin by default; set MACH_BIN_DIR to choose another command directory. Keep the checkout and the installed command outside any synced machine-flows workspace."
+    }
+   ]
+  },
+  {
+   "id": "first-setup",
+   "label": "Setup",
+   "title": "Run first setup",
+   "lead": "Review the setup plan before anything is applied.",
+   "audience": "New users",
+   "task": "Register a workspace folder with mach.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "README · First setup",
+     "path": "README.md"
+    },
+    {
+     "label": "Command reference · setup, workspace",
+     "path": "docs/COMMANDS.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Setup defaults to ~/machine-flows and can also register a group workspace or an existing folder. It prints a complete action plan, including scripts, reads, writes, temporary destinations and network use, and asks for an explicit yes."
+    },
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "mach setup\nmach setup --mode existing --name personal --path ~/machine-flows --json-plan",
+     "verification": "untested",
+     "verification_note": "Copied from README.md and docs/COMMANDS.md at babbworks/mach 5c48ba0. Not run against that revision."
+    },
+    {
+     "type": "paragraph",
+     "text": "--json-plan prints the plan only and never applies it. To manage several independent workspaces:"
+    },
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "mach workspace list\nmach workspace use NAME --apply",
+     "verification": "untested",
+     "verification_note": "Copied from README.md and docs/COMMANDS.md at babbworks/mach 5c48ba0. Not run against that revision."
+    },
+    {
+     "type": "notice",
+     "text": "Setup never pairs devices, configures Syncthing or Tailscale, or shares scan results. The workspace registry is local and unsynced."
+    }
+   ]
+  },
+  {
+   "id": "daily-checks",
+   "label": "Check",
+   "title": "Check a machine",
+   "lead": "Health checks change nothing; scans stay on the machine.",
+   "audience": "Everyday users",
+   "task": "Check a machine's health and save a private report.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "Command reference · doctor, scan",
+     "path": "docs/COMMANDS.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "mach doctor                       # read-only health checks\nmach scan catalog                 # scan categories available on this machine\nmach scan machine --save-local    # save a private report on this machine",
+     "verification": "untested",
+     "verification_note": "Copied from README.md and docs/COMMANDS.md at babbworks/mach 5c48ba0. Not run against that revision."
+    },
+    {
+     "type": "paragraph",
+     "text": "mach doctor prints one line per check (OK, WARN, FAIL or INFO) and exits 0, 1 or 2. --save-local stores reports under ~/.local/state/mach/scans; raw details are never synced."
+    },
+    {
+     "type": "notice",
+     "text": "mach scan share copies only reviewed Markdown summaries, for categories the workspace allows, and requires both --apply and --reviewed."
+    }
+   ]
+  },
+  {
+   "id": "runs-and-gates",
+   "label": "Work",
+   "title": "Run work with gates",
+   "lead": "Prompt documents and multi-step flows pause at approval gates.",
+   "audience": "Everyday users",
+   "task": "Run a prompt or flow and approve it at a gate.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "Command reference · run, flow, approve, reject",
+     "path": "docs/COMMANDS.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "mach run brief.md --dry-run       # inspect a prompt and its planned route\nmach flow list                    # reusable multi-step flows\nmach approve <id>\nmach reject <id> \"why\"",
+     "verification": "untested",
+     "verification_note": "Copied from README.md and docs/COMMANDS.md at babbworks/mach 5c48ba0. Not run against that revision."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Exit 0: done or queued",
+      "Exit 1: warnings",
+      "Exit 2: validation or tool failure",
+      "Exit 3: waiting for approval"
+     ]
+    },
+    {
+     "type": "notice",
+     "text": "Outward steps, such as a pull request or a post, are never executed by mach. Once approved they only write a ready-to-run handoff into the run folder."
+    }
+   ]
+  },
+  {
+   "id": "sheets",
+   "label": "Sheets",
+   "title": "Keep tracking sheets",
+   "lead": "CSV files are the source of truth; the workbook is generated.",
+   "audience": "Everyday users",
+   "task": "Start, check and build a sheet set.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "Command reference · sheets",
+     "path": "docs/COMMANDS.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "mach sheets new ~/making/project/tracking --apply\nmach sheets lint <dir>\nmach sheets build <dir>",
+     "verification": "untested",
+     "verification_note": "Copied from README.md and docs/COMMANDS.md at babbworks/mach 5c48ba0. Not run against that revision."
+    },
+    {
+     "type": "paragraph",
+     "text": "A sheet set is a folder with index.csv, the CSV files it lists, and a workbook generated from them. Edit the CSVs, never the workbook; build rewrites it and is reproducible."
+    }
+   ]
+  },
+  {
+   "id": "reference",
+   "label": "Reference",
+   "title": "Full command reference",
+   "lead": "Every command and option, generated from the command help.",
+   "audience": "All users",
+   "task": "Look up a command.",
+   "standing": "reference",
+   "sources": [
+    {
+     "label": "Command reference",
+     "path": "docs/COMMANDS.md"
+    },
+    {
+     "label": "Command table",
+     "path": "docs/COMMANDS-TABLE.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "links",
+     "items": [
+      {
+       "label": "Command reference",
+       "url": "https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS.md"
+      },
+      {
+       "label": "Command table",
+       "url": "https://github.com/babbworks/mach/blob/HEAD/docs/COMMANDS-TABLE.md"
+      },
+      {
+       "label": "Design: preview and gates",
+       "url": "/products/mach/design/"
+      },
+      {
+       "label": "machine-flows",
+       "url": "/products/machine-flows/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

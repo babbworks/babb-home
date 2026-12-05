@@ -96,6 +96,10 @@ def sections_for(entry):
     if entry.get("implementations_path"):
         sections.append("implementations")
     sections.append("labs")
+    if entry.get("sections"):
+        # Light sections list their tabs explicitly; Start is always kept.
+        wanted = {s.strip() for s in entry["sections"].split(",")}
+        sections = [s for s in sections if s == "start" or s in wanted]
     return sections
 
 

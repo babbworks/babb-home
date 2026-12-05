@@ -37,31 +37,35 @@
 .sysbar .right { display: flex; gap: 14px; align-items: center; }
 .sysbar a:hover { color: var(--ink); }
 
-/* ─── site switcher dropdown (in sysbar) ─────────────────── */
-.sysbar .site-select select {
-  appearance: none; -webkit-appearance: none;
-  background: transparent;
-  border: 1px solid var(--hair);
-  border-radius: 3px;
+/* ─── Explore menu (in sysbar): catalogue grouped by family, with search ─── */
+.sysbar .site-explore { position: relative; }
+.sysbar .site-explore summary {
+  list-style: none; cursor: pointer;
+  border: 1px solid var(--hair); border-radius: 3px;
   padding: 2px 18px 2px 7px;
-  font-family: inherit;
-  font-size: 10px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  cursor: pointer;
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 4 4-4' fill='none' stroke='%23999' stroke-width='1'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 5px center;
+  background-repeat: no-repeat; background-position: right 5px center;
 }
-.sysbar .site-select select:hover {
-  border-color: var(--ink-2);
-  color: var(--ink);
+.sysbar .site-explore summary::-webkit-details-marker { display: none; }
+.sysbar .site-explore summary:hover, .sysbar .site-explore[open] summary { border-color: var(--ink-2); color: var(--ink); }
+.sysbar .site-explore summary:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 1px; }
+.site-explore-panel {
+  position: absolute; z-index: 300; top: calc(100% + 8px); right: 0;
+  width: 340px; max-width: calc(100vw - 24px); max-height: 70vh; overflow: auto;
+  padding: 0 10px 10px; background: #fff; border: 1px solid var(--hair); box-shadow: 0 8px 24px #0002;
 }
-.sysbar .site-select select:focus {
-  outline: 1px solid var(--ink-2);
-  outline-offset: 1px;
+.site-explore-search {
+  position: sticky; top: 0; z-index: 1; box-sizing: border-box; width: 100%;
+  margin: 0; padding: 8px; border: 1px solid var(--hair); background: #fff; color: var(--ink);
+  font: 13px var(--bn-sans, sans-serif); box-shadow: 0 -10px 0 #fff, 0 8px 0 #fff; margin-block: 10px 8px;
 }
+.site-explore-group h3 { margin: 10px 8px 4px; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.site-explore-group a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 8px; color: var(--ink); text-decoration: none; font-size: 13px; }
+.site-explore-group a small { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+.site-explore-group a:hover, .site-explore-group a:focus { background: var(--bg, #f4f3ee); outline: none; }
+.site-explore-group[hidden], .site-explore-group a[hidden] { display: none; }
+.site-explore-none { margin: 10px 8px; color: var(--muted); font-size: 12px; }
 @media (max-width: 820px) {
   .sysbar .row { flex-wrap: wrap; }
   .sysbar-nav { order: 3; width: 100%; justify-content: center; margin: 0; }

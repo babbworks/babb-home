@@ -1,0 +1,258 @@
+{
+ "title": "The machine-flows handbook",
+ "layout": "guided",
+ "intro": "Build your own shared folder for several computers and AI tools: set it up with Syncthing and git, connect each tool to one set of instructions, and keep plans and sheets in the folder's conventions.",
+ "status": "Public generic layer · babbworks/machine-flows 93b742a",
+ "audience": "People setting up a shared workspace folder across machines and AI tools.",
+ "source_repo": "https://github.com/babbworks/machine-flows",
+ "source_revision": "93b742aebb00d40dff9b1fe4c738fa0f9ac067c2",
+ "source_files": [
+  "README.md",
+  "SETUP.md",
+  "ARCHITECTURE.md",
+  "AGENTS.md",
+  "docs/design/INDEX.csv",
+  "docs/design/03-sharing-ai-tool-config.md",
+  "docs/design/09-memory-and-lessons.md"
+ ],
+ "hero_links": [
+  {
+   "id": "build-your-copy",
+   "label": "Build your copy"
+  },
+  {
+   "id": "connect-tools",
+   "label": "Connect your AI tools"
+  },
+  {
+   "id": "git-with-sync",
+   "label": "Use git with sync"
+  }
+ ],
+ "routes": [
+  {
+   "id": "build-your-copy",
+   "eyebrow": "01 · Start",
+   "title": "Build your copy",
+   "description": "Create the folder, share it, fill in the example stubs."
+  },
+  {
+   "id": "connect-tools",
+   "eyebrow": "02 · Connect",
+   "title": "Connect your AI tools",
+   "description": "Point each tool at one set of shared instructions."
+  },
+  {
+   "id": "conventions",
+   "eyebrow": "03 · Work",
+   "title": "Keep the conventions",
+   "description": "Plans, sheet sets and preview before apply."
+  }
+ ],
+ "sections": [
+  {
+   "id": "build-your-copy",
+   "label": "Start",
+   "title": "Build your copy",
+   "lead": "Create the folder, share it, and fill in the stubs.",
+   "audience": "New users",
+   "task": "Create a working machine-flows folder.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "README · Where to start",
+     "path": "README.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create the folder, for example ~/machine-flows.",
+      "Share it with Syncthing between your own machines.",
+      "Copy the examples/ stubs to the real locations and fill them in."
+     ]
+    },
+    {
+     "type": "notice",
+     "text": "Personal areas (inventory/, files/, service-settings/, service-memories/, drafts/, plans/, ai-tools/) stay in your own copy and are never committed to the public repository."
+    }
+   ]
+  },
+  {
+   "id": "git-with-sync",
+   "label": "Git",
+   "title": "Use git with a synced folder",
+   "lead": "Sync moves files; git reviews and publishes them.",
+   "audience": "New users",
+   "task": "Commit changes safely from a synced folder.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "Setup · The folder and git",
+     "path": "SETUP.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "The Syncthing ignore file lists .git, so each machine has its own clone and history. Commit on the machine where you edited."
+    },
+    {
+     "type": "list",
+     "items": [
+      ".gitignore is a whitelist whose first line is /*; a new file stays untracked until you add an un-ignore line for it.",
+      "Check git status before committing and never use a blind git add -A.",
+      "Do not make symlinks inside the folder; Syncthing syncs them as links, which differ per machine."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connect-tools",
+   "label": "Connect",
+   "title": "Connect your AI tools",
+   "lead": "One set of instructions, imported by each tool.",
+   "audience": "New users",
+   "task": "Make each AI tool read the shared instructions.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "Setup · per tool",
+     "path": "SETUP.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Claude Code reads ~/.claude/CLAUDE.md. Make that file a two-line import so one edit reaches every machine:"
+    },
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "@~/machine-flows/ai-authored/claude/CLAUDE.md\n@~/.claude/CLAUDE.machine.md",
+     "verification": "untested",
+     "verification_note": "Copied from SETUP.md and README.md at babbworks/machine-flows 93b742a. Not run against that revision."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Codex CLI reads AGENTS.md; keep a short AGENTS.md per repository that points at the shared rules. Define MCP servers once in mcp/servers.yaml and apply them per machine.",
+      "Cursor reads AGENTS.md at the workspace root and rules under .cursor/rules/; keep rules short and pointing at AGENTS.md.",
+      "ChatGPT cannot read your disk: paste the generic instruction block into each project and upload only files that are safe to share.",
+      "Any other agent: tell it to read AGENTS.md first and to show a preview before every change."
+     ]
+    },
+    {
+     "type": "notice",
+     "text": "Back up an existing ~/.claude/CLAUDE.md before replacing it, and edit the real files in ai-authored/, not the loader files. Never paste secrets, tokens or inventories into a chat."
+    }
+   ]
+  },
+  {
+   "id": "install-mach",
+   "label": "mach",
+   "title": "Add the mach CLI (optional)",
+   "lead": "Everything else in the folder works without it.",
+   "audience": "New users",
+   "task": "Install the companion command-line tool.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "Setup · Install mach",
+     "path": "SETUP.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "code",
+     "language": "sh",
+     "text": "git clone https://github.com/babbworks/mach ~/github/babbworks/mach\nbash ~/github/babbworks/mach/install.sh            # preview only\nbash ~/github/babbworks/mach/install.sh --apply    # links ~/.local/bin/mach\nmach setup",
+     "verification": "untested",
+     "verification_note": "Copied from SETUP.md and README.md at babbworks/machine-flows 93b742a. Not run against that revision."
+    },
+    {
+     "type": "notice",
+     "text": "Keep mach's checkout and installed command outside the synced folder."
+    },
+    {
+     "type": "links",
+     "items": [
+      {
+       "label": "mach handbook",
+       "url": "/products/mach/handbook/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conventions",
+   "label": "Conventions",
+   "title": "Keep the conventions",
+   "lead": "Plans, sheet sets, and preview before apply.",
+   "audience": "Everyday users",
+   "task": "Work in the folder the way it expects.",
+   "standing": "implemented",
+   "sources": [
+    {
+     "label": "README · Ideas that hold the folder together",
+     "path": "README.md"
+    },
+    {
+     "label": "Architecture",
+     "path": "ARCHITECTURE.md"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Plans: one living document per topic in plans/, numbered NN-short-name.md, with a Status line, short prose and checklists. Tick boxes only when verified; archive only when every box is ticked and the owner agrees.",
+      "Sheet sets: a folder with index.csv and the CSV files it lists. The CSVs are the source of truth; the workbook is generated (mach sheets build) and never edited.",
+      "Preview, then apply: scripts and mach commands that change anything print a preview first and need --apply, back up what they overwrite, and print a rollback line.",
+      "One writer per file: run records and notes are per machine, so sync never sees two writers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "label": "Reading",
+   "title": "Design notes",
+   "lead": "Generic write-ups of the reasoning behind the folder.",
+   "audience": "All users",
+   "task": "Understand why the folder works the way it does.",
+   "standing": "reference",
+   "sources": [
+    {
+     "label": "Design notes index",
+     "path": "docs/design/INDEX.csv"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "links",
+     "items": [
+      {
+       "label": "How the idea works (ARCHITECTURE.md)",
+       "url": "https://github.com/babbworks/machine-flows/blob/HEAD/ARCHITECTURE.md"
+      },
+      {
+       "label": "03 · Sharing AI-tool configuration",
+       "url": "https://github.com/babbworks/machine-flows/blob/HEAD/docs/design/03-sharing-ai-tool-config.md"
+      },
+      {
+       "label": "09 · Memory and lessons",
+       "url": "https://github.com/babbworks/machine-flows/blob/HEAD/docs/design/09-memory-and-lessons.md"
+      },
+      {
+       "label": "Design page",
+       "url": "/products/machine-flows/design/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
