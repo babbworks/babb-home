@@ -521,11 +521,11 @@
       "source_sha256": "5575a615bd03bbd5757489a776710ad57d79a5d334b932945259c07da823752f",
       "creator": "Codex",
       "created_at": "2026-12-05",
-      "status": "queued",
-      "approver": null,
-      "approved_at": null,
-      "post_id": null,
-      "published_at": null
+      "status": "published",
+      "approver": "Morgen",
+      "approved_at": "2026-12-05T21:47:28.593570+00:00",
+      "post_id": "bn-f728b681dc75",
+      "published_at": "2026-12-05T21:49:16.982217+00:00"
     },
     {
       "id": "q-ww-issue-round-trips",
@@ -546,11 +546,11 @@
       "source_sha256": "ee0d4d66b4c9e352bef89cacbce2a8639011124c32611f6dc915ee3acc155095",
       "creator": "Codex",
       "created_at": "2026-12-05",
-      "status": "queued",
-      "approver": null,
-      "approved_at": null,
-      "post_id": null,
-      "published_at": null
+      "status": "published",
+      "approver": "Morgen",
+      "approved_at": "2026-12-05T21:47:31.875622+00:00",
+      "post_id": "bn-8c03021e5597",
+      "published_at": "2026-12-05T21:49:33.836809+00:00"
     },
     {
       "id": "q-ww-sync-stops-halfway",
@@ -571,11 +571,11 @@
       "source_sha256": "d479ec33f9ab11c15252a17f960caf65ffa9bbedee3cf84777a3a6605e30e6b6",
       "creator": "Codex",
       "created_at": "2026-12-05",
-      "status": "queued",
-      "approver": null,
-      "approved_at": null,
-      "post_id": null,
-      "published_at": null
+      "status": "published",
+      "approver": "Morgen",
+      "approved_at": "2026-12-05T21:47:32.230639+00:00",
+      "post_id": "bn-81e4faeed857",
+      "published_at": "2026-12-05T21:49:36.118109+00:00"
     },
     {
       "id": "q-ww-issues-profile-import",
@@ -596,11 +596,11 @@
       "source_sha256": "071c8655b1eedb329f4d0437593e7264d73ef939cb24060b7dd8ebec6f685df1",
       "creator": "Codex",
       "created_at": "2026-12-05",
-      "status": "queued",
-      "approver": null,
-      "approved_at": null,
-      "post_id": null,
-      "published_at": null
+      "status": "published",
+      "approver": "Morgen",
+      "approved_at": "2026-12-05T21:47:32.592220+00:00",
+      "post_id": "bn-9cdb65b4f945",
+      "published_at": "2026-12-05T21:49:38.313409+00:00"
     },
     {
       "id": "q-ww-concurrent-sync-state",
@@ -621,11 +621,11 @@
       "source_sha256": "a27d6022738ddc333d042ac76d0cd61e031e02f47670edab43161167e54574ca",
       "creator": "Codex",
       "created_at": "2026-12-05",
-      "status": "queued",
-      "approver": null,
-      "approved_at": null,
-      "post_id": null,
-      "published_at": null
+      "status": "published",
+      "approver": "Morgen",
+      "approved_at": "2026-12-05T21:47:32.977483+00:00",
+      "post_id": "bn-5d7e413b5263",
+      "published_at": "2026-12-05T21:49:40.678302+00:00"
     }
   ],
   "version": 1
