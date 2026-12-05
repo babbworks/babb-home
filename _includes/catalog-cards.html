@@ -1,11 +1,24 @@
-{% assign entries = site.data.catalog.items | where: "family", include.family %}
+{% comment %}
+Catalogue cards for one family. With pinned=true, entries whose status starts with "In use" or "Published"
+are shown first in their own row, and the rest below. With dots=true, each card shows its status dots.
+{% endcomment %}{% assign entries = site.data.catalog.items | where: "family", include.family %}
+{% if include.pinned %}
+  {% assign pinned_entries = "" | split: "" %}{% assign other_entries = "" | split: "" %}
+  {% for item in entries %}{% assign st = item.status | downcase %}{% if st contains "in use" or st contains "published" %}{% assign pinned_entries = pinned_entries | push: item %}{% else %}{% assign other_entries = other_entries | push: item %}{% endif %}{% endfor %}
+  {% if pinned_entries.size > 0 %}
+  <section class="catalog-row catalog-row-pinned" aria-labelledby="catalog-row-in-use">
+    <h2 class="catalog-row-label" id="catalog-row-in-use">In use</h2>
+    <div class="bn-grid catalog-grid">{% for item in pinned_entries %}{% include catalog-card.html item=item dots=include.dots %}{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if other_entries.size > 0 %}
+  <section class="catalog-row" aria-labelledby="catalog-row-developing">
+    <h2 class="catalog-row-label" id="catalog-row-developing">In development and research</h2>
+    <div class="bn-grid catalog-grid">{% for item in other_entries %}{% include catalog-card.html item=item dots=include.dots %}{% endfor %}</div>
+  </section>
+  {% endif %}
+{% else %}
 <div class="bn-grid catalog-grid">
-  {% for item in entries %}
-  <a class="bn-card" href="{{ item.path | relative_url }}">
-    <div class="bn-card-meta"><span>{{ item.kind }}</span><span class="bn-chip bn-chip-status">{{ item.status }}</span></div>
-    <h3>{{ item.name }}</h3>
-    <p>{{ item.summary }}</p>
-    <div class="bn-card-cta"><span>Explore {{ item.name }}</span><span></span></div>
-  </a>
-  {% endfor %}
+  {% for item in entries %}{% include catalog-card.html item=item dots=include.dots %}{% endfor %}
 </div>
+{% endif %}

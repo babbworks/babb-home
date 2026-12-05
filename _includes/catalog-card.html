@@ -1,0 +1,6 @@
+{% assign card = include.item %}<a class="bn-card" href="{{ card.path | relative_url }}">
+    <div class="bn-card-meta"><span>{% if include.dots %}{% include status-dots.html family=card.family status=card.status %} {% endif %}{{ card.kind }}</span><span class="bn-chip bn-chip-status">{{ card.status }}</span></div>
+    <h3>{{ card.name }}</h3>
+    <p>{{ card.summary }}</p>
+    <div class="bn-card-cta"><span>Explore {{ card.name }}</span><span></span></div>
+  </a>

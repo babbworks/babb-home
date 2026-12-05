@@ -52,10 +52,13 @@ def status_dots(entry):
     route = entry.get("path", "")
     family = "standard" if route.startswith("/standards/") else entry.get("family", "product")
     dots = ["blue" if family in {"standard", "protocol"} else "green"]
+    # Mirrors _includes/status-dots.html.
     status = entry.get("status", "").lower()
+    if "in use" in status or "published" in status:
+        return dots
     if any(term in status for term in ("unreleased", "research", "draft")):
         dots.append("red")
-    elif any(term in status for term in ("development", "in progress", "working")):
+    elif any(term in status for term in ("development", "in progress", "working", "beta", "alpha", "active", "early")):
         dots.append("yellow")
     return dots
 
