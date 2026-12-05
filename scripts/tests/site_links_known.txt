@@ -1,0 +1,43 @@
+# Known broken internal links in legacy material, reviewed 2026-12-05.
+# test_site_links.py fails on any broken target NOT listed here, and notes entries
+# that stop breaking so this list only shrinks. Context: docs/site-inventory.md.
+# Do not add current pages here: fix the link instead.
+
+# /clark/ frames /clark-report/, a submodule entry with no .gitmodules (inventory §3)
+/clark-report/index.html
+
+# v0.1 release posts link to per-product release indexes that were never built (inventory §2)
+/basics/releases/
+/bitledger/releases/
+/bitpads/releases/
+/workpads/releases/
+/workwarrior/releases/
+
+# "What is X" posts cross-link to an /updates/ URL scheme the posts never used (inventory §2)
+/updates/what-is-bitpads/
+/updates/what-is-outstack/
+/updates/what-is-telux/
+/updates/email/
+
+# Places demo (/places/hamilton-steel-mill/) links to pages that were never built (inventory §2)
+/people/
+/people/dee/
+/people/editor-a/
+/people/janelle/
+/people/marisol/
+/people/tony-r/
+/places/hamilton-steel-mill/angles/the-floor/
+/places/hamilton-steel-mill/angles/the-future/
+/places/hamilton-steel-mill/angles/the-owners/
+/places/hamilton-steel-mill/angles/the-town/
+/places/hamilton-steel-mill/b-roll/
+/places/hamilton-steel-mill/dailies/
+/places/hamilton-steel-mill/dailies/day-1-arrival/
+/places/hamilton-steel-mill/dailies/day-2-third-shift/
+/places/hamilton-steel-mill/dailies/day-3-interview-foreman/
+/places/hamilton-steel-mill/dailies/day-4-final-pour/
+/places/hamilton-steel-mill/field-notes/
+/places/hudson-bank/
+/places/midwest-dairy-run/
+/places/sioux-falls-feedlot/
+/places/tailgate-asheville/

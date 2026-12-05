@@ -48,7 +48,7 @@
 [data-notes-type][hidden], [data-note-product][hidden] { display: none !important; }
 .bn-eyebrow, .bn-label { margin: 0 0 13px; color: var(--bn-rust); font-size: 13px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
 .bn-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .94fr); gap: clamp(36px, 7vw, 88px); align-items: center; padding: clamp(54px, 8vw, 100px) 0; }
-.bn-hero h1 { max-width: 760px; margin: 0; font-size: clamp(54px, 8vw, 92px); line-height: .96; letter-spacing: -.065em; }
+.bn-hero h1, .bn-hero .bn-hero-title { max-width: 760px; margin: 0; font-size: clamp(54px, 8vw, 92px); line-height: .96; letter-spacing: -.065em; }
 .bn-hero h1 em { color: var(--bn-rust); font-weight: 400; }
 .bn-deck { max-width: 660px; margin: 22px 0 0; color: var(--bn-copy); font: 400 clamp(20px, 2.5vw, 27px)/1.38 var(--bn-serif); }
 .bn-copy { max-width: 660px; margin: 17px 0 0; color: var(--bn-copy); }
@@ -106,7 +106,7 @@
   .bn-top nav { width: 100%; justify-content: space-between; gap: 8px; }.bn-top nav a { font-size: 12px; }
   .catalog-subnav { width: calc(100% - 36px); align-items: flex-start; flex-direction: column; gap: 8px; }
   .catalog-subnav-links { gap: 7px 14px; }
-  .bn-hero { gap: 30px; padding: 48px 0 54px; }.bn-hero h1 { font-size: clamp(52px, 16vw, 78px); }.bn-visual { min-height: 300px; }
+  .bn-hero { gap: 30px; padding: 48px 0 54px; }.bn-hero h1, .bn-hero .bn-hero-title { font-size: clamp(52px, 16vw, 78px); }.bn-visual { min-height: 300px; }
   .bn-section { padding: 50px 0; }.bn-section-head { grid-template-columns: 1fr; gap: 13px; }.bn-section h2 { font-size: 39px; }
   .bn-grid, .bn-proof { grid-template-columns: 1fr; }.bn-card { min-height: 245px; }.bn-flow { grid-template-columns: 1fr 1fr; }.bn-flow article { min-height: 125px; }
   .bn-tech-list { grid-template-columns: 1fr; }.notes-card-list { grid-template-columns: 1fr; }
@@ -163,15 +163,10 @@ body.babb-redesign > main { flex: 1 0 auto; }
 /* Status marks and expandable gallery affordance on the homepage. */
 .bn-icon-card { position:relative; }
 .bn-icon-card[href*="heavymap"]::before { content:""; position:absolute; top:10px; left:calc(50% - 19px); width:10px; height:10px; border-radius:50%; background:#36a66a; box-shadow:13px 0 #d9a529, -13px 0 #2c79c7; }
-.bn-card-filters { display:flex; justify-content:center; gap:12px; margin:4px 0 12px; }
-.bn-card-filters button { width:32px; height:32px; display:grid; place-items:center; padding:0; border:1px solid var(--bn-line); border-radius:50%; background:transparent; cursor:pointer; }
-.bn-card-filters i { width:13px; height:13px; display:block; border-radius:50%; }
-.bn-card-filters .green { background:#36a66a; }.bn-card-filters .blue { background:#2c79c7; }.bn-card-filters .yellow { background:#d9a529; }.bn-card-filters .red { background:#d53a36; }
 .bn-icon-gallery { position:relative; border-bottom:0; padding-bottom:32px; }
 .bn-icon-gallery::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:#999b96; box-shadow:0 -2px 3px #0002; }
 .bn-icon-gallery::before { content:""; position:absolute; z-index:2; bottom:-8px; left:50%; transform:translateX(-50%); border-left:5px solid transparent; border-right:5px solid transparent; border-top:5px solid #666; }
 @media (min-width: 821px) {
-  .bn-card-filters,
   .bn-icon-card[href*="heavymap"]::before { display:none; }
 }
 
@@ -611,3 +606,8 @@ html:has(.logic-viewer[open]) :is(#mascot, #mascot-front) { display: none; }
 .section-standby-available h2 { margin:0 0 10px; font:750 12px/1.4 var(--bn-sans, sans-serif); letter-spacing:.15em; text-transform:uppercase; color:var(--bn-muted, #6b6b6b); }
 .section-standby-available ul { display:flex; flex-wrap:wrap; gap:8px 22px; margin:0; padding:0; list-style:none; }
 .section-standby-available a { color:var(--bn-ink); }
+
+/* Homepage: one page-level heading for Babb above the product gallery. */
+.bn-home-intro { padding:34px 0 6px; }
+.bn-home-intro .bn-eyebrow { margin-bottom:8px; }
+.bn-home-intro h1 { max-width:46rem; margin:0; font-size:clamp(24px,3vw,34px); line-height:1.15; letter-spacing:-.02em; color:var(--bn-ink); }
