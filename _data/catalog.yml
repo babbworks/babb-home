@@ -1,5 +1,8 @@
 # Public Babb catalogue. `family` controls which catalogue lists an entry;
 # `kind` describes it without asserting that every item is a released product.
+# `<section>_path` points a section tab at an existing page; the section list itself
+# lives in _plugins/generate_catalog_sections.rb (visuals, implementations and site
+# tabs appear only when their path is set).
 items:
   - id: heavymap
     name: HeavyMap
@@ -105,6 +108,8 @@ items:
     kind: Protocol
     status: Published · version history under reconciliation
     path: /products/bitpads/
+    visuals_path: /products/bitpads/visuals/
+    site_path: /bitpads/
     summary: A compact protocol for exchanging structured information across constrained channels.
     code_url: https://github.com/babbworks/bitpads-standard
     docs_url: https://bitpads.org/
@@ -181,6 +186,7 @@ items:
     kind: Standard
     status: In development · unreleased
     path: /standards/stream/
+    visuals_path: /standards/stream/visuals/
     notes_path: /standards/stream/notes/
     code_path: /standards/stream/code/
     summary: A Babb standard in development.

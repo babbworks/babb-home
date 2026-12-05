@@ -1,16 +1,59 @@
+{%- comment -%}
+  Standby page for a catalogue section with no published material yet.
+  Used by pages generated in _plugins/generate_catalog_sections.rb and by
+  `scripts/babb-home` section scaffolds. Says what the section will hold,
+  where the material lives today, and which sections are already published.
+{%- endcomment -%}
 {% assign entry_id = page.catalog_id | default: page.product_id %}
 {% assign entry = site.data.catalog.items | where: "id", entry_id | first %}
-<div class="shell section-start section-placeholder">
-  <section class="ptitle">
-    <div>
-      <div class="kicker">{% include catalog-kicker.html catalog_id=entry_id %}</div>
-      <h1>{{ page.section_heading }}</h1>
-      {% case page.catalog_section %}
-        {% when "code" %}<p class="deck">{% if entry.code_url %}Source repository for {{ entry.name }}.{% else %}No source repository is linked for {{ entry.name }} yet.{% endif %}</p>
-        {% else %}<p class="deck">{{ page.section_heading }} material for {{ entry.name }} has not been published here yet.</p>
-      {% endcase %}
-      {% if page.catalog_section == "code" and entry.code_url %}<p class="bn-actions"><a class="bn-button bn-button-primary" href="{{ entry.code_url }}">Open on GitHub</a></p>{% endif %}
-      {% if page.catalog_section == "docs" and entry.docs_url and entry.docs_url != entry.path %}<p class="bn-actions"><a class="bn-button bn-button-primary" href="{{ entry.docs_url }}">Open current documentation</a></p>{% endif %}
-    </div>
-  </section>
+{% assign heading = page.section_heading | default: page.catalog_section | capitalize %}
+{% assign section = page.catalog_section %}
+<div class="bn-wrap section-standby">
+  <header class="section-standby-head">
+    <p class="bn-eyebrow">{{ entry.name }} · {{ heading }}</p>
+    <h1>{{ entry.name }} {{ heading }}<span class="section-standby-dot">.</span></h1>
+    <p class="section-standby-deck">
+      {%- case section -%}
+        {%- when "design" -%}The design record for {{ entry.name }}: its structure, decisions and the reasons behind them.
+        {%- when "handbook" -%}Practical guidance for using and operating {{ entry.name }}.
+        {%- when "code" -%}Source code and repositories for {{ entry.name }}.
+        {%- when "docs" -%}Reference documentation for {{ entry.name }}.
+        {%- when "specification" -%}The formal specification of {{ entry.name }}: what conforming work must do.
+        {%- when "implementations" -%}Implementations of {{ entry.name }}, and how each one conforms.
+        {%- when "labs" -%}Dated records of work that tests the {{ entry.name }} design.
+        {%- else -%}{{ heading }} material for {{ entry.name }}.
+      {%- endcase -%}
+    </p>
+  </header>
+
+  <div class="section-standby-body">
+    {% if section == "code" and entry.code_url %}
+      <p>The source for {{ entry.name }} is kept in its public repository.</p>
+    {% else %}
+      <p class="section-standby-status"><strong>Not published here yet.</strong> {{ entry.name }} is listed as <em>{{ entry.status }}</em>; this page will carry the {{ heading | downcase }} once it is ready for readers.</p>
+    {% endif %}
+
+    {% assign self_url = page.url %}
+    {% assign show_docs = false %}
+    {% if entry.docs_url and entry.docs_url != entry.path and entry.docs_url != self_url %}{% assign show_docs = true %}{% endif %}
+    {% assign docs_parts = entry.docs_url | split: "/" %}
+    {% capture docs_host %}{% if entry.docs_url contains "://" %}{{ docs_parts[2] }}{% endif %}{% endcapture %}
+    <p class="bn-actions">
+      {% if section == "code" and entry.code_url %}<a class="bn-button bn-button-primary" href="{{ entry.code_url }}">Open the repository</a>{% endif %}
+      {% if show_docs %}<a class="bn-button{% unless section == 'code' and entry.code_url %} bn-button-primary{% endunless %}" href="{% if entry.docs_url contains '://' %}{{ entry.docs_url }}{% else %}{{ entry.docs_url | relative_url }}{% endif %}">{% if docs_host != "" %}Current material at {{ docs_host }}{% else %}Current material{% endif %}</a>{% endif %}
+      {% if entry.code_url and section != "code" %}<a class="bn-button" href="{{ entry.code_url }}">Source on GitHub</a>{% endif %}
+      <a class="bn-button" href="{{ entry.path | relative_url }}">{{ entry.name }} start</a>
+    </p>
+
+    {% assign published = entry.section_links | where: "standby", false %}
+    {% if published.size > 0 %}
+      <nav class="section-standby-available" aria-label="Published {{ entry.name }} sections">
+        <h2>Published now</h2>
+        <ul>
+          <li><a href="{{ entry.path | relative_url }}">Start</a></li>
+          {% for link in published %}{% if link.url != self_url %}<li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
 </div>
