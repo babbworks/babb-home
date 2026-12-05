@@ -1,0 +1,581 @@
+{
+  "path": "Setting-up-each-AI-tool-12-05",
+  "url": "https://telegra.ph/Setting-up-each-AI-tool-12-05",
+  "title": "Setting up each AI tool",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "setup, ai-tools"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/SETUP.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: SETUP.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "How to use machine-flows from each AI tool, and how git fits with a Syncthing-synced folder."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-folder-and-git"
+      },
+      "children": [
+        "The folder and git"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows/"
+          ]
+        },
+        " is a Syncthing folder. Its ignore file (",
+        {
+          "tag": "code",
+          "children": [
+            ".stglobalignore"
+          ]
+        },
+        ", synced) lists ",
+        {
+          "tag": "code",
+          "children": [
+            ".git"
+          ]
+        },
+        ", so ",
+        {
+          "tag": "strong",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                ".git"
+              ]
+            },
+            " is never synced"
+          ]
+        },
+        ": each machine has its own clone and history. Only the working files travel through Syncthing."
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Treat Syncthing as the way files reach other machines and git as the way a change is reviewed and published. Commit on the machine where you edited."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                ".gitignore"
+              ]
+            },
+            " is a whitelist (first line ",
+            {
+              "tag": "code",
+              "children": [
+                "/*"
+              ]
+            },
+            "). A new file stays untracked until you add an un-ignore line for it. Check ",
+            {
+              "tag": "code",
+              "children": [
+                "git status"
+              ]
+            },
+            " before committing and never use a blind ",
+            {
+              "tag": "code",
+              "children": [
+                "git add -A"
+              ]
+            },
+            "."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Personal areas (",
+            {
+              "tag": "code",
+              "children": [
+                "inventory/"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "files/"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "service-settings/"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "service-memories/"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "drafts/"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "plans/"
+              ]
+            },
+            ", ",
+            {
+              "tag": "code",
+              "children": [
+                "ai-tools/"
+              ]
+            },
+            ") are not in the repo. See ",
+            {
+              "tag": "code",
+              "children": [
+                "examples/"
+              ]
+            },
+            " for what they hold."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            "Do not make symlinks inside the folder; Syncthing syncs them as links, which differ per machine."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Install-mach-(optional)"
+      },
+      "children": [
+        "Install mach (optional)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is a separate tool repository. Keep its checkout outside the Syncthing folder; for example, use ",
+        {
+          "tag": "code",
+          "children": [
+            "~/github/babbworks/mach/"
+          ]
+        },
+        ". The public companion is ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach",
+            "target": "_blank"
+          },
+          "children": [
+            "babbworks/mach"
+          ]
+        },
+        ":"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "git clone https://github.com/babbworks/mach ~/github/babbworks/mach\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Then follow the install steps in mach's ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach#install",
+            "target": "_blank"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "README"
+              ]
+            }
+          ]
+        },
+        " and its generated command reference:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "bash ~/github/babbworks/mach/install.sh            # preview only\nbash ~/github/babbworks/mach/install.sh --apply    # links ~/.local/bin/mach\nmach setup                                           # review the complete setup plan, then choose whether to apply\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The installed command and its source checkout stay outside the synced folder. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach setup"
+          ]
+        },
+        " can register this folder or another independent workspace, and it shows its complete action plan before asking to apply. Everything else in this repo works without mach."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Claude-Code"
+      },
+      "children": [
+        "Claude Code"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Claude reads ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.claude/CLAUDE.md"
+          ]
+        },
+        ". Make that file a two-line import of the shared instructions so one edit reaches every machine:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "@~/machine-flows/ai-authored/claude/CLAUDE.md\n@~/.claude/CLAUDE.machine.md\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Put machine-specific facts (OS, runtimes, storage rules) in ",
+        {
+          "tag": "code",
+          "children": [
+            "ai-authored/claude/machines/<hostname>.md"
+          ]
+        },
+        " and import that from ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.claude/CLAUDE.machine.md"
+          ]
+        },
+        ". Back up an existing ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.claude/CLAUDE.md"
+          ]
+        },
+        " before replacing it. Edit the real files in ",
+        {
+          "tag": "code",
+          "children": [
+            "ai-authored/"
+          ]
+        },
+        ", not the loader files."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Codex-CLI"
+      },
+      "children": [
+        "Codex CLI"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Codex reads ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        " (the global one in ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.codex/"
+          ]
+        },
+        ", then one per repository). Point it at the shared rules by keeping a short ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        " in each repo, like the one at the root of this repository, and reference ",
+        {
+          "tag": "code",
+          "children": [
+            "ai-authored/claude/CLAUDE.md"
+          ]
+        },
+        " as the long form. MCP servers go in ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.codex/config.toml"
+          ]
+        },
+        "; define them once in ",
+        {
+          "tag": "code",
+          "children": [
+            "mcp/servers.yaml"
+          ]
+        },
+        " (format in ",
+        {
+          "tag": "code",
+          "children": [
+            "examples/mcp/"
+          ]
+        },
+        ") and apply per machine with preview first."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Cursor"
+      },
+      "children": [
+        "Cursor"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Open ",
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows"
+          ]
+        },
+        " (or a project) as the workspace. Cursor reads ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        " at the workspace root and rules under ",
+        {
+          "tag": "code",
+          "children": [
+            ".cursor/rules/"
+          ]
+        },
+        ". Keep rules short and make them point at ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        " instead of repeating it. For terminal use call ",
+        {
+          "tag": "code",
+          "children": [
+            "agent"
+          ]
+        },
+        " (Cursor's CLI; ",
+        {
+          "tag": "code",
+          "children": [
+            "cursor-agent"
+          ]
+        },
+        " is an alias). ",
+        {
+          "tag": "code",
+          "children": [
+            "mach names"
+          ]
+        },
+        " checks the names and ",
+        {
+          "tag": "code",
+          "children": [
+            "mach names --fix"
+          ]
+        },
+        " removes a non-Cursor ",
+        {
+          "tag": "code",
+          "children": [
+            "agent"
+          ]
+        },
+        " (e.g. grok's)."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "ChatGPT-(web-or-desktop)"
+      },
+      "children": [
+        "ChatGPT (web or desktop)"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "ChatGPT cannot read your disk. For each ChatGPT project, paste the contents of the shared instruction block (the generic rules in ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        ", plus any project-specific block) into the project's instructions, and upload only files that are safe to share. Never paste secrets, tokens or inventories into a chat or a project. Keep each instruction block short; if it grows past a screen, move detail into a file in the project."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Any-other-agent"
+      },
+      "children": [
+        "Any other agent"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Tell it to read ",
+        {
+          "tag": "code",
+          "children": [
+            "AGENTS.md"
+          ]
+        },
+        " first. It should not read or write anything outside ",
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows"
+          ]
+        },
+        " and the project it was given, and it should show a preview before every change."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

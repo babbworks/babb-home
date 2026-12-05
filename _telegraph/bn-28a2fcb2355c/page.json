@@ -1,0 +1,168 @@
+{
+  "path": "Sheet-sets-CSVs-as-the-source-of-truth-12-05",
+  "url": "https://telegra.ph/Sheet-sets-CSVs-as-the-source-of-truth-12-05",
+  "title": "Sheet sets: CSVs as the source of truth",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "sheets, csv"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/COMMANDS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Tracking tables in machine-flows are sheet sets, and ",
+        {
+          "tag": "code",
+          "children": [
+            "mach sheets"
+          ]
+        },
+        " keeps them honest. The idea is simple: edit plain CSV files, and generate the spreadsheet from them. There is never a second copy to reconcile."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-a-sheet-set-is"
+      },
+      "children": [
+        "What a sheet set is"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A sheet set is a folder with an ",
+        {
+          "tag": "code",
+          "children": [
+            "index.csv"
+          ]
+        },
+        ", the CSV files it lists, and a workbook generated from them. The index has these columns: id, file, sheet_name, title, description, owner, source, generated_by, updated, rows. The workbook has the index sheet first, then one sheet per CSV, with a frozen bold header and autofilter."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The CSVs are the source of truth. Edit them, never the workbook."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-commands"
+      },
+      "children": [
+        "The commands"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach sheets new ~/making/project/tracking --apply\nmach sheets lint <dir>\nmach sheets build <dir>\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Command\", \"What it does\"], [\"new\", \"Previews, then with --apply scaffolds an empty set: an index.csv with the header row, plus a README\"], [\"lint\", \"Checks the set: every CSV indexed, every listed file present, rows and updated dates right, sheet names unique and at most 31 characters, cells safe for Excel, workbook current. Exit 0 OK, 1 warnings, 2 failures\"], [\"build\", \"The explicit action, so it writes: it fixes rows and updated dates in the index, then writes the workbook, with backups first. --dry-run only reports\"]]\nCommand | What it does\nnew | Previews, then with --apply scaffolds an empty set: an index.csv with the header row, plus a README\nlint | Checks the set: every CSV indexed, every listed file present, rows and updated dates right, sheet names unique and at most 31 characters, cells safe for Excel, workbook current. Exit 0 OK, 1 warnings, 2 failures\nbuild | The explicit action, so it writes: it fixes rows and updated dates in the index, then writes the workbook, with backups first. --dry-run only reports"
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-reproducible-workbook"
+      },
+      "children": [
+        "A reproducible workbook"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The workbook is reproducible: the same input gives the same bytes. It needs no extra install, because ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " writes it with the Python standard library."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-CSV-first"
+      },
+      "children": [
+        "Why CSV first"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A spreadsheet is a good place to read and sort, and a bad place to keep the record: it hides changes, invites hand edits in two places, and does not diff. CSV files diff cleanly in git and sync cleanly between machines, and a generated workbook gives everyone the spreadsheet view without making it the thing anyone edits. One source of truth per fact, with generated views over it, means a disagreement always has a single place to be settled."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

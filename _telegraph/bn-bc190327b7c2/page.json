@@ -1,0 +1,191 @@
+{
+  "path": "Strong-tools-for-one-person-at-a-time-12-05",
+  "url": "https://telegra.ph/Strong-tools-for-one-person-at-a-time-12-05",
+  "title": "Strong tools for one person at a time",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "mission, autonomy, agents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, at the owner's direction"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/COMMANDS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "There is a quiet assumption in most work software: serious capability is for organizations. The person gets an app; the organization gets the administration console, the automation, the audit trail, the integrations. If you want real control over your own machines, your own AI tools and your own records, you are expected to be an IT department."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is built on the opposite assumption. One person, working across several computers and several AI agents, should have the kind of command over their setup that used to belong to whole teams, and should keep it on their own terms."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Capability-that-answers-to-you"
+      },
+      "children": [
+        "Capability that answers to you"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " gives an individual five jobs in one command: setting up workspaces, keeping machines in order, wiring AI tools to shared instructions, routing work to agents through reviewed runs, and keeping tracking sheets honest. None of it reports to a central service. Scans and reports stay on your machine unless you explicitly review and share a summary. It does not pair your devices, push your code, or send your data anywhere on its own."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-agentic-era-needs-gates,-not-blind-trust"
+      },
+      "children": [
+        "The agentic era needs gates, not blind trust"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Agents are now good enough to do real work: research, writing, code, upkeep. That makes the question of control sharper, not softer. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " puts approval gates where they belong. Administrative changes preview first and act only on an explicit flag. Runs pause at a gate and wait for a person, with a distinct exit code for \"waiting for you\". Outward actions, such as opening a pull request or posting, are never executed by the tool: once approved, they become a ready-to-run handoff that the person carries out."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "That is what autonomy looks like in practice. Not a person replaced by agents, and not a person buried in permission dialogs, but a person who sets the direction, lets the agents run, and holds the keys to anything that leaves the building."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Learning,-recorded-where-it-belongs"
+      },
+      "children": [
+        "Learning, recorded where it belongs"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Every run leaves a record: what was asked, which tool did the work, what it produced, where it stopped. Lessons feed back into the shared instructions every tool reads. Over time, the system gets better because the person using it gets better, and both improvements stay with that person."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Small,-open,-and-yours"
+      },
+      "children": [
+        "Small, open, and yours"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " runs on Bash, Python and Git, using the Python standard library. It is MIT licensed. It lives outside your workspace folders, so you update it deliberately rather than having it change under you. It is deliberately modest in size and deliberately strong in what it lets one person do."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-Babb-builds-this"
+      },
+      "children": [
+        "Why Babb builds this"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Babb builds tools for the people we cover: people doing real work in the working world, often without a department behind them. We think the next decade of work will be shaped less by bigger platforms and more by capable individuals directing capable agents. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is one small piece of that bet: a command line for running your own operation."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

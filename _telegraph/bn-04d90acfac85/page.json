@@ -1,0 +1,416 @@
+{
+  "path": "What-mach-is-12-05",
+  "url": "https://telegra.ph/What-mach-is-12-05",
+  "title": "What mach is",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "overview, install"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is a portable command-line toolkit for people who work across computers, AI tools and project workspaces. It helps keep machine inventories and shared instructions current, organizes independent workspace folders, and routes work through explicit review gates."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The command is designed to sit ",
+        {
+          "tag": "strong",
+          "children": [
+            "outside"
+          ]
+        },
+        " machine-flows folders. Install it once, then use it with one or more folders you choose. The companion workspace examples and shared-flow patterns live in ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows",
+            "target": "_blank"
+          },
+          "children": [
+            {
+              "tag": "code",
+              "children": [
+                "babbworks/machine-flows"
+              ]
+            }
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-it-does"
+      },
+      "children": [
+        "What it does"
+      ]
+    },
+    "\n",
+    {
+      "tag": "ul",
+      "children": [
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Setup and workspaces:"
+              ]
+            },
+            " register existing personal or group folders, select the active workspace, choose optional scans, and initialize blank tracking templates. Setup presents the complete action plan—including scripts, reads, writes, temporary destinations and network use—before asking to apply it. Syncthing and Tailscale pairing remain under your control."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Machine upkeep:"
+              ]
+            },
+            " inspect system tools, applications, services, AI tools and workspace metadata; preview inventory changes before saving them."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "AI workflow wiring:"
+              ]
+            },
+            " manage shared instruction links, MCP definitions, tool names, service records and lessons."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Work gateway:"
+              ]
+            },
+            " capture notes, prepare prompts, run reusable flows and route tasks to supported agents. Runs record their state and pause at approval gates before actions that can write or send."
+          ]
+        },
+        "\n",
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "strong",
+              "children": [
+                "Tracking sheets:"
+              ]
+            },
+            " maintain CSV-first sheet sets and rebuild their Excel workbook when needed."
+          ]
+        },
+        "\n"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " is intentionally local-first. Scans and reports stay on the machine unless you explicitly review and share a summary. It does not configure Syncthing or Tailscale, commit or push repositories, or transmit scan results automatically."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Install"
+      },
+      "children": [
+        "Install"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Requirements: Bash 3.2 or newer, Python 3.9 or newer, and Git. The runtime uses the Python standard library."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "git clone https://github.com/babbworks/mach ~/github/babbworks/mach\nbash ~/github/babbworks/mach/install.sh       # preview installation\nbash ~/github/babbworks/mach/install.sh --apply\nmach --version\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The installer links ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " into ",
+        {
+          "tag": "code",
+          "children": [
+            "~/.local/bin"
+          ]
+        },
+        " by default. Set ",
+        {
+          "tag": "code",
+          "children": [
+            "MACH_BIN_DIR"
+          ]
+        },
+        " to choose another command directory. The checkout and installed command should remain outside any synced machine-flows workspace."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "First-setup"
+      },
+      "children": [
+        "First setup"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Start with the setup wizard. It defaults to ",
+        {
+          "tag": "code",
+          "children": [
+            "~/machine-flows"
+          ]
+        },
+        " and can also register a group workspace or an existing folder. Review the full plan, then explicitly apply it:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach setup\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "For a non-interactive preview, print the exact action plan as JSON:"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach setup --mode existing --name personal --path ~/machine-flows --json-plan\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Setup can optionally scan machine resources, initialize blank tracking templates, and show Syncthing or Tailscale connection guidance. It never pairs devices or shares scan results. Use ",
+        {
+          "tag": "code",
+          "children": [
+            "mach workspace list"
+          ]
+        },
+        " and ",
+        {
+          "tag": "code",
+          "children": [
+            "mach workspace use NAME --apply"
+          ]
+        },
+        " to manage multiple independent workspaces."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Common-commands"
+      },
+      "children": [
+        "Common commands"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach help                         # command list and options\nmach doctor                       # read-only health checks\nmach scan catalog                 # scan categories available on this machine\nmach scan machine --save-local    # save a private report on this machine\nmach workspace list               # registered workspace folders\nmach flow list                    # reusable multi-step flows\nmach run brief.md --dry-run       # inspect a prompt and its planned route\nmach sheets new ~/making/project/tracking --apply\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "See the generated ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "command reference"
+          ]
+        },
+        " and ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS-TABLE.md",
+            "target": "_blank"
+          },
+          "children": [
+            "command table"
+          ]
+        },
+        " for full options."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Safety-and-privacy"
+      },
+      "children": [
+        "Safety and privacy"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Setup and administrative changes show a preview before applying. Setup additionally shows its complete action plan before its confirmation prompt. Sensitive local configuration stays outside synced folders. Shared workspace files and local machine state are treated separately; choose what to sync, scan or share."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Contributing"
+      },
+      "children": [
+        "Contributing"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Issues and pull requests are welcome. Keep examples generic: do not include real machine names, credentials, private project identifiers or personal inventory data. Use synthetic fixtures for tests. Before proposing changes, review the relevant command help and generated documentation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "License"
+      },
+      "children": [
+        "License"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "MIT. See ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/LICENSE",
+            "target": "_blank"
+          },
+          "children": [
+            "LICENSE"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

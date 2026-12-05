@@ -6,7 +6,7 @@
       "category": "editorial",
       "created_at": "2026-12-02",
       "creator": "muse",
-      "excerpt": "BitPads Protocol v0.1.0 is the first formal release of the open binary encoding standard that underlies Workpads \u2014 a compact representation optimized for constrained transmission channels including SMS, satellite links, KaiOS devices, and low-bandwidth field operations across sub-Saharan Africa.",
+      "excerpt": "BitPads Protocol v0.1.0 is the first formal release of the open binary encoding standard that underlies Workpads — a compact representation optimized for constrained transmission channels including SMS, satellite links, KaiOS devices, and low-bandwidth field operations across sub-Saharan Africa.",
       "id": "q-bitpads-v01",
       "post_id": null,
       "published_at": null,
@@ -21,7 +21,7 @@
         "announcement",
         "release"
       ],
-      "title": "BitPads Protocol v0.1.0 \u2014 Initial Release"
+      "title": "BitPads Protocol v0.1.0 — Initial Release"
     },
     {
       "approved_at": null,
@@ -29,7 +29,7 @@
       "category": "editorial",
       "created_at": "2026-12-02",
       "creator": "muse",
-      "excerpt": "BitLedger v0.1.0 is the first formal release of the compact binary transmission protocol for double-entry financial records \u2014 encoding the structural balance invariant at the wire level rather than enforcing it as application-layer validation after the fact.",
+      "excerpt": "BitLedger v0.1.0 is the first formal release of the compact binary transmission protocol for double-entry financial records — encoding the structural balance invariant at the wire level rather than enforcing it as application-layer validation after the fact.",
       "id": "q-bitledger-v01",
       "post_id": null,
       "published_at": null,
@@ -44,7 +44,7 @@
         "announcement",
         "release"
       ],
-      "title": "BitLedger Protocol v0.1.0 \u2014 Initial Release"
+      "title": "BitLedger Protocol v0.1.0 — Initial Release"
     },
     {
       "approved_at": null,
@@ -52,7 +52,7 @@
       "category": "editorial",
       "created_at": "2026-12-02",
       "creator": "muse",
-      "excerpt": "BitPads is a universal binary communication protocol. It encodes structured records \u2014 from a single heartbeat byte to a fully identified, timestamped, valued, tasked, and annotated civilisational record \u2014 in as few as one byte.",
+      "excerpt": "BitPads is a universal binary communication protocol. It encodes structured records — from a single heartbeat byte to a fully identified, timestamped, valued, tasked, and annotated civilisational record — in as few as one byte.",
       "id": "q-what-is-bitpads",
       "post_id": null,
       "published_at": null,
@@ -64,7 +64,7 @@
       "source_sha256": "4ff350150aaa7a7ef84a8c5cb8de2acc233b6af0170e31c94ac6676d1b12cf81",
       "status": "queued",
       "tags": [],
-      "title": "BitPads \u2014 What It Is, How It Works, Why It Exists"
+      "title": "BitPads — What It Is, How It Works, Why It Exists"
     },
     {
       "approved_at": null,
@@ -72,7 +72,7 @@
       "category": "editorial",
       "created_at": "2026-12-02",
       "creator": "muse",
-      "excerpt": "BitLedger is a compact binary transmission protocol for double-entry financial records. It encodes the structural balance invariant \u2014 every debit has a matching credit, every credit has a matching debit \u2014 at the wire level, not as an application-layer validation after the fact.",
+      "excerpt": "BitLedger is a compact binary transmission protocol for double-entry financial records. It encodes the structural balance invariant — every debit has a matching credit, every credit has a matching debit — at the wire level, not as an application-layer validation after the fact.",
       "id": "q-what-is-bitledger",
       "post_id": null,
       "published_at": null,
@@ -84,7 +84,7 @@
       "source_sha256": "e7070cd154244cadbe28583b4297a46b4f4c3e3cec5d7e85a62dc4fda91ac1c0",
       "status": "queued",
       "tags": [],
-      "title": "BitLedger \u2014 What It Is, How It Works, Why It Exists"
+      "title": "BitLedger — What It Is, How It Works, Why It Exists"
     },
     {
       "approved_at": null,
@@ -105,6 +105,402 @@
       "status": "queued",
       "tags": [],
       "title": "Accounting protocols closest to BitPads and BitLedger"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:38.681607+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "The folder model behind machine-flows: what travels by sync and what by git, and the rules that keep machines and AI tools from stepping on each other.",
+      "id": "q-mf-architecture",
+      "post_id": "bn-2392d3abbff7",
+      "published_at": "2026-12-05T20:53:55.274220+00:00",
+      "section": "machine-flows",
+      "source_path": "ARCHITECTURE.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+      "status": "published",
+      "tags": [
+        "architecture",
+        "sync",
+        "git"
+      ],
+      "title": "How the idea works"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:38.874381+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "research",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "Keeping instructions, skills, settings and memory for several AI coding tools the same on several computers, with one synced folder plus git.",
+      "id": "q-mf-03",
+      "post_id": "bn-de31a38085d4",
+      "published_at": "2026-12-05T20:53:57.507406+00:00",
+      "section": "machine-flows",
+      "source_path": "docs/design/03-sharing-ai-tool-config.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "99f858ef3c7574540b1a487edcda8dddfecf27561e1ce3bcdbb8248a12f25f70",
+      "status": "published",
+      "tags": [
+        "ai-tools",
+        "configuration",
+        "memory"
+      ],
+      "title": "Sharing AI-tool configuration across machines",
+      "series": "design-notes",
+      "series_order": 1
+    },
+    {
+      "approved_at": "2026-12-05T20:53:39.013289+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "research",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "Research behind a multi-machine, multi-AI-tool folder: sync, tool config, MCP, dotfiles, secrets, hand-off, onboarding and inventories.",
+      "id": "q-mf-05",
+      "post_id": "bn-84a72c57ced1",
+      "published_at": "2026-12-05T20:53:59.782879+00:00",
+      "section": "machine-flows",
+      "source_path": "docs/design/05-building-blocks-research.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "cb076989d7dc73d1652975397b7d0b9048e0c3d94a417f0609863f5df35a5ded",
+      "status": "published",
+      "tags": [
+        "research",
+        "mcp",
+        "secrets"
+      ],
+      "title": "Building blocks: what the documentation says, and what to do about it",
+      "series": "design-notes",
+      "series_order": 2
+    },
+    {
+      "approved_at": "2026-12-05T20:53:39.207215+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "research",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "One source of truth for rules, skills and MCP servers, wired into each AI tool, with per-machine overrides and a rollout order.",
+      "id": "q-mf-06",
+      "post_id": "bn-c4cae2098e26",
+      "published_at": "2026-12-05T20:54:02.029540+00:00",
+      "section": "machine-flows",
+      "source_path": "docs/design/06-covering-several-ai-tools.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "ff0108150c197ffb7f5aadbc50e102c73c56420cbfe10bb2cd8781d30805909d",
+      "status": "published",
+      "tags": [
+        "ai-tools",
+        "rules",
+        "mcp"
+      ],
+      "title": "Covering several AI tools from one source",
+      "series": "design-notes",
+      "series_order": 3
+    },
+    {
+      "approved_at": "2026-12-05T20:53:39.375276+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "research",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "Lessons one per file behind an index, a periodic review, and a hard cap on the standing rules every session reads.",
+      "id": "q-mf-09",
+      "post_id": "bn-31f4186f605e",
+      "published_at": "2026-12-05T20:54:04.300539+00:00",
+      "section": "machine-flows",
+      "source_path": "docs/design/09-memory-and-lessons.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "9a4cb84f0b1906f8079423655aa6870368c84e966444a9699f7bbf1323930b7a",
+      "status": "published",
+      "tags": [
+        "memory",
+        "lessons",
+        "agents"
+      ],
+      "title": "Memory and lessons: keeping what agents learn small as it grows",
+      "series": "design-notes",
+      "series_order": 4
+    },
+    {
+      "approved_at": "2026-12-05T20:53:39.509389+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "How planning documents work in machine-flows: one topic per file, numbered, checklists ticked only when verified, archived only when done.",
+      "id": "q-mf-plans",
+      "post_id": "bn-4e7017816c56",
+      "published_at": "2026-12-05T20:54:06.393761+00:00",
+      "section": "machine-flows",
+      "source_path": "examples/plans/README.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "c4a38b7fc0ed27bddb7cd2696535199503d3325c7a161cbaa79cf843485dd379",
+      "status": "published",
+      "tags": [
+        "plans",
+        "conventions"
+      ],
+      "title": "Plans as living documents"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:39.680828+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "How to use machine-flows from Claude Code, Codex, Cursor, ChatGPT and other agents, and how git fits with a synced folder.",
+      "id": "q-mf-setup",
+      "post_id": "bn-5d8917d4f989",
+      "published_at": "2026-12-05T20:54:08.549740+00:00",
+      "section": "machine-flows",
+      "source_path": "SETUP.md",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "1e5958fbffc6af4c7d19079e17a28040452735976e4bf5c8519a7bd42e199e23",
+      "status": "published",
+      "tags": [
+        "setup",
+        "ai-tools"
+      ],
+      "title": "Setting up each AI tool"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:39.840662+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, adapting source documents",
+      "excerpt": "Three tiers, each a filtered projection of the one above: how a shareable layer is produced, scanned and reviewed rather than curated.",
+      "id": "q-mf-tiers",
+      "post_id": "bn-4cc09a872edf",
+      "published_at": "2026-12-05T20:54:10.976422+00:00",
+      "section": "machine-flows",
+      "source_path": "ARCHITECTURE.md#10-tiers-designed",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+      "status": "published",
+      "tags": [
+        "tiers",
+        "publishing"
+      ],
+      "title": "Public exports, tiers and allowlists"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:40.025671+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "editorial",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, at the owner's direction",
+      "excerpt": "Sync gives sameness without ceremony; git gives review and sharing. Why machine-flows keeps the two apart.",
+      "id": "q-mf-essay",
+      "post_id": "bn-fb1ac8e7cb62",
+      "published_at": "2026-12-05T20:54:12.913923+00:00",
+      "section": "machine-flows",
+      "source_path": "ARCHITECTURE.md#3-what-travels-by-sync-and-what-travels-by-git-built",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "293cc62e7b86a4e704ce54e3915cfb4977fd8ca9585bca93f532f2f17f74b77d",
+      "status": "published",
+      "tags": [
+        "sync",
+        "git",
+        "essay"
+      ],
+      "title": "One folder, many computers: why sync and git each get one job"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:40.197188+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "editorial",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, at the owner's direction",
+      "excerpt": "Why machine-flows exists: one folder you own, read by every AI tool you use, so your rules, plans and lessons stay with you.",
+      "id": "q-mf-mission",
+      "post_id": "bn-be58ad7ce92e",
+      "published_at": "2026-12-05T20:54:14.877742+00:00",
+      "section": "machine-flows",
+      "source_path": "README.md#the-idea-in-one-minute",
+      "source_revision": "7f03977d261b04408c22d83751110d541ab3e2f6",
+      "source_sha256": "d01cf941d363451c09c6a7c704f75c2bacd825d79e5abfbea6e2c5c8cb395f16",
+      "status": "published",
+      "tags": [
+        "mission",
+        "autonomy",
+        "agents"
+      ],
+      "title": "Your working life should belong to you"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:40.342901+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "unknown",
+      "excerpt": "A portable command-line toolkit for people who work across computers, AI tools and project workspaces: what it does, how to install it, and its safety rules.",
+      "id": "q-mach-readme",
+      "post_id": "bn-04d90acfac85",
+      "published_at": "2026-12-05T20:54:17.072781+00:00",
+      "section": "mach",
+      "source_path": "README.md",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+      "status": "published",
+      "tags": [
+        "overview",
+        "install"
+      ],
+      "title": "What mach is"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:40.530301+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, adapting source documents",
+      "excerpt": "How mach keeps changes from happening by surprise: previews, explicit apply, a read-only doctor, and an exit code for \"waiting for you\".",
+      "id": "q-mach-preview",
+      "post_id": "bn-e381ea4026e4",
+      "published_at": "2026-12-05T20:54:19.090086+00:00",
+      "section": "mach",
+      "source_path": "docs/COMMANDS.md#mach-setup",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+      "status": "published",
+      "tags": [
+        "preview",
+        "safety"
+      ],
+      "title": "Preview, apply, and four exit codes"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:40.687538+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, adapting source documents",
+      "excerpt": "Prompt documents and multi-step flows pause at approval gates, and outward steps only ever become handoffs.",
+      "id": "q-mach-gates",
+      "post_id": "bn-f09530582648",
+      "published_at": "2026-12-05T20:54:21.220133+00:00",
+      "section": "mach",
+      "source_path": "docs/COMMANDS.md#mach-run",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+      "status": "published",
+      "tags": [
+        "runs",
+        "approval",
+        "agents"
+      ],
+      "title": "How a run waits at a gate"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:40.883102+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, adapting source documents",
+      "excerpt": "Scans run and save locally; only reviewed summaries, in allowed categories, can be shared.",
+      "id": "q-mach-local",
+      "post_id": "bn-49e463a0d71a",
+      "published_at": "2026-12-05T20:54:23.249844+00:00",
+      "section": "mach",
+      "source_path": "docs/COMMANDS.md#mach-scan",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+      "status": "published",
+      "tags": [
+        "scan",
+        "privacy"
+      ],
+      "title": "Local-first scanning: what stays on the machine"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:41.035049+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, adapting source documents",
+      "excerpt": "Edit plain CSV files and generate the workbook from them: how mach sheets lints, builds and scaffolds tracking tables.",
+      "id": "q-mach-sheets",
+      "post_id": "bn-28a2fcb2355c",
+      "published_at": "2026-12-05T20:54:26.511980+00:00",
+      "section": "mach",
+      "source_path": "docs/COMMANDS.md#mach-sheets",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+      "status": "published",
+      "tags": [
+        "sheets",
+        "csv"
+      ],
+      "title": "Sheet sets: CSVs as the source of truth"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:41.188815+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "making",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, adapting source documents",
+      "excerpt": "A tier is selected by a manifest, scanned, previewed and written only on apply, and mach never runs git.",
+      "id": "q-mach-publish",
+      "post_id": "bn-ebf79c285ec0",
+      "published_at": "2026-12-05T20:54:29.060498+00:00",
+      "section": "mach",
+      "source_path": "docs/COMMANDS.md#mach-publish",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "ec14c5e242a141fafc8591d866783bf0b37b8034a043c40e5a417716e6c5edb9",
+      "status": "published",
+      "tags": [
+        "publishing",
+        "tiers"
+      ],
+      "title": "Publishing a filtered tier with mach publish"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:41.360228+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "editorial",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, at the owner's direction",
+      "excerpt": "A tool that does upkeep has to be the one thing that does not drift under you. Why mach is installed outside the workspaces it manages.",
+      "id": "q-mach-essay",
+      "post_id": "bn-d865b7fdeac0",
+      "published_at": "2026-12-05T20:54:31.331232+00:00",
+      "section": "mach",
+      "source_path": "README.md#install",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+      "status": "published",
+      "tags": [
+        "install",
+        "design",
+        "essay"
+      ],
+      "title": "Why the tool lives outside the folder"
+    },
+    {
+      "approved_at": "2026-12-05T20:53:41.527946+00:00",
+      "approver": "Morgen (instructed in a Claude Code session, 2026-12-05)",
+      "category": "editorial",
+      "created_at": "2026-12-05",
+      "creator": "Claude Opus 5.5, at the owner's direction",
+      "excerpt": "Why mach exists: serious capability over your own machines and agents, on your own terms, with a person holding the keys.",
+      "id": "q-mach-mission",
+      "post_id": "bn-bc190327b7c2",
+      "published_at": "2026-12-05T20:54:33.646762+00:00",
+      "section": "mach",
+      "source_path": "README.md#what-it-does",
+      "source_revision": "08cac9c20b8be6d7eb0721cd6cb493e00f20de83",
+      "source_sha256": "f40295c97f124585313c831aa8b4edd44d1438ba6206f9bc7ddf5243ab50a53c",
+      "status": "published",
+      "tags": [
+        "mission",
+        "autonomy",
+        "agents"
+      ],
+      "title": "Strong tools for one person at a time"
     }
   ],
   "version": 1

@@ -1,0 +1,218 @@
+{
+  "path": "Publishing-a-filtered-tier-with-mach-publish-12-05",
+  "url": "https://telegra.ph/Publishing-a-filtered-tier-with-mach-publish-12-05",
+  "title": "Publishing a filtered tier with mach publish",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "publishing, tiers"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/COMMANDS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/machine-flows/blob/7f03977d261b04408c22d83751110d541ab3e2f6/docs/design/10-public-allowlists.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/design/10-public-allowlists.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The machine-flows folder holds more than should be shared widely. ",
+        {
+          "tag": "code",
+          "children": [
+            "mach publish"
+          ]
+        },
+        " is how a shareable layer is produced from it: selected by a manifest, scanned, previewed, and written only on apply. It never runs git. This note sets out how it works, from the command reference and the machine-flows design notes."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-tier-is-a-projection"
+      },
+      "children": [
+        "A tier is a projection"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A tier (personal, organization or public) is a filtered projection of the whole tree, described by a line-based manifest with include, exclude, map, scan, deny and allow lines. A path is in a tier only if its manifest says so."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach publish --tier NAME\nmach publish --tier NAME --apply\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Preview,-scan,-compare"
+      },
+      "children": [
+        "Preview, scan, compare"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The preview selects the files, scans them and compares the result with the last export. The scan always looks for secrets; it also looks for machine paths, ticket keys and denied names when the manifest asks. Secret values are masked in the report."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "--apply"
+          ]
+        },
+        " writes the export folder and refuses while any finding is open. It never exports symlinks, ",
+        {
+          "tag": "code",
+          "children": [
+            ".git"
+          ]
+        },
+        ", ",
+        {
+          "tag": "code",
+          "children": [
+            ".env"
+          ]
+        },
+        " files, keys, tokens or credential-looking names."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "No-git,-on-purpose"
+      },
+      "children": [
+        "No git, on purpose"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach publish"
+          ]
+        },
+        " never runs git. You review the export folder, then commit and push by hand. Publishing stays a decision a person makes, not a side effect of a command."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "A-features-index"
+      },
+      "children": [
+        "A features index"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Instead of a manifest, ",
+        {
+          "tag": "code",
+          "children": [
+            "--features"
+          ]
+        },
+        " reads a features index with the columns feature, paths, tiers, status and note. A row is exported for a tier only when it names that tier and its status is ",
+        {
+          "tag": "code",
+          "children": [
+            "ready"
+          ]
+        },
+        "; every other row is held back."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Allowlists-and-generic-rewrites"
+      },
+      "children": [
+        "Allowlists and generic rewrites"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The machine-flows design note on public exports gives the reasoning. A reliable public export starts from an empty destination and selects only reviewed files, so new local files stay private until someone deliberately adds them. When a useful document contains local details, write a separate generic version, publish that, and keep the original in its own tier."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Treat scans as a backstop: the allowlist and human review decide what belongs in a public export."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

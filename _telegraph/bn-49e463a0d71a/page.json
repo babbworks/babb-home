@@ -1,0 +1,233 @@
+{
+  "path": "Local-first-scanning-what-stays-on-the-machine-12-05",
+  "url": "https://telegra.ph/Local-first-scanning-what-stays-on-the-machine-12-05",
+  "title": "Local-first scanning: what stays on the machine",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "scan, privacy"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Created by: Claude Opus 5.5, adapting source documents"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/docs/COMMANDS.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: docs/COMMANDS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mach/blob/08cac9c20b8be6d7eb0721cd6cb493e00f20de83/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " inspects machines, but it does not report on them to anyone. Scans run locally and save locally. Only summaries a person has reviewed, in categories the workspace allows, can be shared. This note sets out what each scan sees and what can leave the machine."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-there-is-to-scan"
+      },
+      "children": [
+        "What there is to scan"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach scan catalog"
+          ]
+        },
+        " lists the scan categories available on the machine: system, packages, tools, apps, ai, shell, operations, workspace and connections."
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach scan catalog\nmach scan machine --save-local\n"
+          ]
+        }
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-each-scan-sees"
+      },
+      "children": [
+        "What each scan sees"
+      ]
+    },
+    "\n",
+    {
+      "tag": "pre",
+      "children": [
+        "babb-table/1\n[[\"Scan\", \"What it reports\"], [\"machine\", \"Delegates to the redacting inventory generator and previews by default. --save-local stores the selected reports under ~/.local/state/mach/scans; raw details are never synced.\"], [\"workspace\", \"Folder metadata and tracking-set counts only, not file contents.\"], [\"connections\", \"Runs mach doctor and reports Tailscale state and peer count only. It never prints peer names, addresses, keys or raw command output.\"]]\nScan | What it reports\nmachine | Delegates to the redacting inventory generator and previews by default. --save-local stores the selected reports under ~/.local/state/mach/scans; raw details are never synced.\nworkspace | Folder metadata and tracking-set counts only, not file contents.\nconnections | Runs mach doctor and reports Tailscale state and peer count only. It never prints peer names, addresses, keys or raw command output."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Inventory is never applied by ",
+        {
+          "tag": "code",
+          "children": [
+            "mach scan"
+          ]
+        },
+        "."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-can-be-shared"
+      },
+      "children": [
+        "What can be shared"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach scan share"
+          ]
+        },
+        " copies only selected Markdown summaries from a saved local report, and only for categories the workspace policy allows. It previews first. ",
+        {
+          "tag": "code",
+          "children": [
+            "--apply"
+          ]
+        },
+        " also requires ",
+        {
+          "tag": "code",
+          "children": [
+            "--reviewed"
+          ]
+        },
+        ". Raw inventory files are never shared."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "What-setup-will-not-do"
+      },
+      "children": [
+        "What setup will not do"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "Setup can scan machine resources, initialize blank tracking templates and show Syncthing or Tailscale guidance, but it never pairs devices or shares scan results. More broadly, ",
+        {
+          "tag": "code",
+          "children": [
+            "mach"
+          ]
+        },
+        " does not configure Syncthing or Tailscale, commit or push repositories, or transmit scan results automatically."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-health-check-is-read-only-too"
+      },
+      "children": [
+        "The health check is read-only too"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            "mach doctor"
+          ]
+        },
+        " changes nothing and prints no secrets. It uses the Syncthing API key from memory only, and puts a timeout on every external call."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Why-local-first"
+      },
+      "children": [
+        "Why local-first"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "A tool that describes your machines in detail is only safe if those descriptions stay where you are. Keeping scans local by default means the person decides, case by case, what is worth sharing, and shares a reviewed summary rather than raw data."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}
