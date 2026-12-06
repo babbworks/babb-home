@@ -9,6 +9,22 @@ import { open, root, skip } from './browser.mjs';
 const LABS = '/standards/stream/labs/';
 const labs = JSON.parse(readFileSync(join(root, '_data/stream_labs.json')));
 const touching = id => labs.filter(lab => lab.footprint.some(cell => cell.id === id && cell.relation)).map(lab => lab.title);
+const touches = (lab, id) => lab.footprint.some(cell => cell.id === id && cell.relation);
+// Expectations follow the page's own rules (assets/js/stream-lab-filters.js), so new Labs do not break them:
+// a group is offered when choosing one of its values would leave some Lab out; sorting from SORT_FROM Labs.
+const SORT_FROM = Number(readFileSync(join(root, 'assets/js/stream-lab-filters.js'), 'utf8').match(/SORT_FROM\s*=\s*(\d+)/)[1]);
+const differs = valuesOf => {
+  const counts = new Map();
+  labs.forEach(lab => valuesOf(lab).forEach(value => counts.set(value, (counts.get(value) || 0) + 1)));
+  return [...counts.values()].some(count => count < labs.length);
+};
+const offered = [
+  'section',
+  ...(differs(lab => [lab.status]) ? ['status'] : []),
+  ...(differs(lab => [lab.counts.pages ? 'pages' : '', lab.counts.runs ? 'runs' : ''].filter(Boolean)) ? ['has'] : []),
+  ...(differs(lab => lab.author ? [lab.author] : []) ? ['by'] : []),
+  ...(labs.length >= SORT_FROM ? ['sort'] : []),
+];
 const shown = page => page.$$eval('.lab-card:not([hidden]) h3', all => all.map(x => x.textContent.trim()));
 const groups = page => page.$$eval('[data-filter-group]', all => all.map(x => x.dataset.filterGroup));
 const ready = async (t, url = LABS, options) => {
@@ -30,7 +46,7 @@ const six = html => {
 
 test('only the filters that tell Labs apart are offered', { skip }, async t => {
   const page = await ready(t);
-  assert.deepEqual(await groups(page), ['section', 'has']);
+  assert.deepEqual(await groups(page), offered);
   assert.equal((await shown(page)).length, labs.length);
   assert.equal(await page.locator('.lab-section-filter button').count(), 15);
   assert.deepEqual(page.errors, []);
@@ -41,7 +57,7 @@ test('a design section narrows the Labs, stays in the address and clears', { ski
   await page.click('.lab-section-filter button[data-value="kernel-identity"]');
   assert.deepEqual(await shown(page), touching('kernel-identity'));
   assert.match(page.url(), /section=kernel-identity/);
-  assert.match(await page.locator('.lab-filter-count').innerText(), /Showing 1 of 2/);
+  assert.match(await page.locator('.lab-filter-count').innerText(), new RegExp(`Showing ${touching('kernel-identity').length} of ${labs.length}`));
   await page.click('.lab-filter-clear');
   assert.equal((await shown(page)).length, labs.length);
   assert.doesNotMatch(page.url(), /section=/);
@@ -51,9 +67,10 @@ test('two sections show either; a second group must also match', { skip }, async
   const page = await ready(t);
   await page.click('.lab-section-filter button[data-value="kernel-identity"]');
   await page.click('.lab-section-filter button[data-value="verbs-and-phases"]');
-  assert.equal((await shown(page)).length, 2);
+  const either = labs.filter(lab => touches(lab, 'kernel-identity') || touches(lab, 'verbs-and-phases'));
+  assert.equal((await shown(page)).length, either.length);
   await page.click('[data-filter-group="has"] button[data-value="pages"]');
-  assert.deepEqual(await shown(page), labs.filter(lab => lab.counts.pages).map(lab => lab.title));
+  assert.deepEqual(await shown(page), either.filter(lab => lab.counts.pages).map(lab => lab.title));
 });
 
 test('a section no Lab touches cannot be chosen', { skip }, async t => {
