@@ -41,7 +41,11 @@
       "2026-11-29-unfolding-kernel-muse",
       "2026-11-30-primitives-verbs-lineage-muse",
       "2026-11-30-v0-1b-direction-claude",
-      "2026-12-01-v0-1b-reference-reader-claude"
+      "2026-12-01-v0-1b-reference-reader-claude",
+      "2026-12-06-local-worktree-recovery-codex",
+      "2026-12-06-assemble-worktree-recovery-codex",
+      "2026-12-06-replay-experiment-worktree-recovery-codex",
+      "2026-12-06-reader-and-kernel-worktree-recovery-codex"
     ],
     "titles": {
       "2026-11-29-unfolding-kernel-muse": {

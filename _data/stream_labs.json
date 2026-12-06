@@ -398,5 +398,405 @@
     "footprint_label": "No design sections recorded",
     "footprint_description": "No design sections recorded",
     "touched": 0
+  },
+  {
+    "id": "2026-12-06-local-worktree-recovery-codex",
+    "title": "Local worktree recovery index",
+    "question": "Which uncommitted lab and experiment worktree artifacts can be preserved on main with complete provenance, without implying adoption into the canonical Stream design or implementation?",
+    "status": "open",
+    "by": "codex",
+    "date": "2026-12-06",
+    "created": "2026-12-06",
+    "date_label": "6 Dec 2026",
+    "author": "Codex",
+    "base": "fd397901e3c7e75f5221e66b6798571e46333c1e",
+    "url": "/standards/stream/labs/2026-12-06-local-worktree-recovery-codex/",
+    "counts": {
+      "exhibits": 0,
+      "materials": 1,
+      "runs": 0,
+      "pages": 0
+    },
+    "footprint": [
+      {
+        "id": "starting-inquiry",
+        "title": "The starting inquiry: logs, acts and cost",
+        "relation": ""
+      },
+      {
+        "id": "one-log",
+        "title": "One log: acts, views as folds, caches",
+        "relation": ""
+      },
+      {
+        "id": "relativity-of-data",
+        "title": "The relativity of data",
+        "relation": ""
+      },
+      {
+        "id": "kernel-identity",
+        "title": "The kernel and its identity",
+        "relation": ""
+      },
+      {
+        "id": "entry-grammar",
+        "title": "The entry and its grammar",
+        "relation": ""
+      },
+      {
+        "id": "verbs-and-phases",
+        "title": "Verbs and phases",
+        "relation": ""
+      },
+      {
+        "id": "authority-and-packs",
+        "title": "Authority, the Register and packs",
+        "relation": ""
+      },
+      {
+        "id": "the-books",
+        "title": "The Books: conservation, capacity, attribution",
+        "relation": ""
+      },
+      {
+        "id": "integrity-and-replay",
+        "title": "Integrity, replay and verification",
+        "relation": ""
+      },
+      {
+        "id": "text-wire-header",
+        "title": "Text, wire and the compact header",
+        "relation": ""
+      },
+      {
+        "id": "people-and-agents",
+        "title": "People and agents recording work",
+        "relation": ""
+      },
+      {
+        "id": "unfolding-kernel",
+        "title": "The unfolding kernel: a seed that acquires vocabulary",
+        "relation": ""
+      },
+      {
+        "id": "relations-and-matrix",
+        "title": "Relations, the 128 positions and the matrix",
+        "relation": ""
+      },
+      {
+        "id": "loom",
+        "title": "Building applications: Loom",
+        "relation": ""
+      },
+      {
+        "id": "persistent-questions",
+        "title": "Persistent questions",
+        "relation": ""
+      }
+    ],
+    "footprint_proposed": false,
+    "footprint_label": "No design sections recorded",
+    "footprint_description": "No design sections recorded",
+    "touched": 0
+  },
+  {
+    "id": "2026-12-06-assemble-worktree-recovery-codex",
+    "title": "Assemble worktree recovery",
+    "question": "Which uncommitted Assemble-on-Stream research, traces, and educational pages can be preserved with exact provenance without promoting them to canonical design or tooling?",
+    "status": "open",
+    "by": "codex",
+    "date": "2026-12-06",
+    "created": "2026-12-06",
+    "date_label": "6 Dec 2026",
+    "author": "Codex",
+    "base": "fd397901e3c7e75f5221e66b6798571e46333c1e",
+    "url": "/standards/stream/labs/2026-12-06-assemble-worktree-recovery-codex/",
+    "counts": {
+      "exhibits": 0,
+      "materials": 1,
+      "runs": 0,
+      "pages": 0
+    },
+    "footprint": [
+      {
+        "id": "starting-inquiry",
+        "title": "The starting inquiry: logs, acts and cost",
+        "relation": ""
+      },
+      {
+        "id": "one-log",
+        "title": "One log: acts, views as folds, caches",
+        "relation": ""
+      },
+      {
+        "id": "relativity-of-data",
+        "title": "The relativity of data",
+        "relation": ""
+      },
+      {
+        "id": "kernel-identity",
+        "title": "The kernel and its identity",
+        "relation": ""
+      },
+      {
+        "id": "entry-grammar",
+        "title": "The entry and its grammar",
+        "relation": ""
+      },
+      {
+        "id": "verbs-and-phases",
+        "title": "Verbs and phases",
+        "relation": ""
+      },
+      {
+        "id": "authority-and-packs",
+        "title": "Authority, the Register and packs",
+        "relation": ""
+      },
+      {
+        "id": "the-books",
+        "title": "The Books: conservation, capacity, attribution",
+        "relation": ""
+      },
+      {
+        "id": "integrity-and-replay",
+        "title": "Integrity, replay and verification",
+        "relation": ""
+      },
+      {
+        "id": "text-wire-header",
+        "title": "Text, wire and the compact header",
+        "relation": ""
+      },
+      {
+        "id": "people-and-agents",
+        "title": "People and agents recording work",
+        "relation": ""
+      },
+      {
+        "id": "unfolding-kernel",
+        "title": "The unfolding kernel: a seed that acquires vocabulary",
+        "relation": ""
+      },
+      {
+        "id": "relations-and-matrix",
+        "title": "Relations, the 128 positions and the matrix",
+        "relation": ""
+      },
+      {
+        "id": "loom",
+        "title": "Building applications: Loom",
+        "relation": ""
+      },
+      {
+        "id": "persistent-questions",
+        "title": "Persistent questions",
+        "relation": ""
+      }
+    ],
+    "footprint_proposed": false,
+    "footprint_label": "No design sections recorded",
+    "footprint_description": "No design sections recorded",
+    "touched": 0
+  },
+  {
+    "id": "2026-12-06-replay-experiment-worktree-recovery-codex",
+    "title": "Replay experiment worktree recovery",
+    "question": "How can uncommitted Bundy interval and mixed synthetic workload experiments be preserved with reproducible fixtures and source provenance without adopting their methods?",
+    "status": "open",
+    "by": "codex",
+    "date": "2026-12-06",
+    "created": "2026-12-06",
+    "date_label": "6 Dec 2026",
+    "author": "Codex",
+    "base": "fd397901e3c7e75f5221e66b6798571e46333c1e",
+    "url": "/standards/stream/labs/2026-12-06-replay-experiment-worktree-recovery-codex/",
+    "counts": {
+      "exhibits": 0,
+      "materials": 1,
+      "runs": 0,
+      "pages": 0
+    },
+    "footprint": [
+      {
+        "id": "starting-inquiry",
+        "title": "The starting inquiry: logs, acts and cost",
+        "relation": ""
+      },
+      {
+        "id": "one-log",
+        "title": "One log: acts, views as folds, caches",
+        "relation": ""
+      },
+      {
+        "id": "relativity-of-data",
+        "title": "The relativity of data",
+        "relation": ""
+      },
+      {
+        "id": "kernel-identity",
+        "title": "The kernel and its identity",
+        "relation": ""
+      },
+      {
+        "id": "entry-grammar",
+        "title": "The entry and its grammar",
+        "relation": ""
+      },
+      {
+        "id": "verbs-and-phases",
+        "title": "Verbs and phases",
+        "relation": ""
+      },
+      {
+        "id": "authority-and-packs",
+        "title": "Authority, the Register and packs",
+        "relation": ""
+      },
+      {
+        "id": "the-books",
+        "title": "The Books: conservation, capacity, attribution",
+        "relation": ""
+      },
+      {
+        "id": "integrity-and-replay",
+        "title": "Integrity, replay and verification",
+        "relation": ""
+      },
+      {
+        "id": "text-wire-header",
+        "title": "Text, wire and the compact header",
+        "relation": ""
+      },
+      {
+        "id": "people-and-agents",
+        "title": "People and agents recording work",
+        "relation": ""
+      },
+      {
+        "id": "unfolding-kernel",
+        "title": "The unfolding kernel: a seed that acquires vocabulary",
+        "relation": ""
+      },
+      {
+        "id": "relations-and-matrix",
+        "title": "Relations, the 128 positions and the matrix",
+        "relation": ""
+      },
+      {
+        "id": "loom",
+        "title": "Building applications: Loom",
+        "relation": ""
+      },
+      {
+        "id": "persistent-questions",
+        "title": "Persistent questions",
+        "relation": ""
+      }
+    ],
+    "footprint_proposed": false,
+    "footprint_label": "No design sections recorded",
+    "footprint_description": "No design sections recorded",
+    "touched": 0
+  },
+  {
+    "id": "2026-12-06-reader-and-kernel-worktree-recovery-codex",
+    "title": "Reader and kernel worktree recovery",
+    "question": "How can local reader, time-header, authority-fix, hardening, and lab-revision work be preserved with provenance without changing canonical reader or kernel behavior?",
+    "status": "open",
+    "by": "codex",
+    "date": "2026-12-06",
+    "created": "2026-12-06",
+    "date_label": "6 Dec 2026",
+    "author": "Codex",
+    "base": "fd397901e3c7e75f5221e66b6798571e46333c1e",
+    "url": "/standards/stream/labs/2026-12-06-reader-and-kernel-worktree-recovery-codex/",
+    "counts": {
+      "exhibits": 0,
+      "materials": 1,
+      "runs": 0,
+      "pages": 0
+    },
+    "footprint": [
+      {
+        "id": "starting-inquiry",
+        "title": "The starting inquiry: logs, acts and cost",
+        "relation": ""
+      },
+      {
+        "id": "one-log",
+        "title": "One log: acts, views as folds, caches",
+        "relation": ""
+      },
+      {
+        "id": "relativity-of-data",
+        "title": "The relativity of data",
+        "relation": ""
+      },
+      {
+        "id": "kernel-identity",
+        "title": "The kernel and its identity",
+        "relation": ""
+      },
+      {
+        "id": "entry-grammar",
+        "title": "The entry and its grammar",
+        "relation": ""
+      },
+      {
+        "id": "verbs-and-phases",
+        "title": "Verbs and phases",
+        "relation": ""
+      },
+      {
+        "id": "authority-and-packs",
+        "title": "Authority, the Register and packs",
+        "relation": ""
+      },
+      {
+        "id": "the-books",
+        "title": "The Books: conservation, capacity, attribution",
+        "relation": ""
+      },
+      {
+        "id": "integrity-and-replay",
+        "title": "Integrity, replay and verification",
+        "relation": ""
+      },
+      {
+        "id": "text-wire-header",
+        "title": "Text, wire and the compact header",
+        "relation": ""
+      },
+      {
+        "id": "people-and-agents",
+        "title": "People and agents recording work",
+        "relation": ""
+      },
+      {
+        "id": "unfolding-kernel",
+        "title": "The unfolding kernel: a seed that acquires vocabulary",
+        "relation": ""
+      },
+      {
+        "id": "relations-and-matrix",
+        "title": "Relations, the 128 positions and the matrix",
+        "relation": ""
+      },
+      {
+        "id": "loom",
+        "title": "Building applications: Loom",
+        "relation": ""
+      },
+      {
+        "id": "persistent-questions",
+        "title": "Persistent questions",
+        "relation": ""
+      }
+    ],
+    "footprint_proposed": false,
+    "footprint_label": "No design sections recorded",
+    "footprint_description": "No design sections recorded",
+    "touched": 0
   }
 ]
