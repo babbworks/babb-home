@@ -47,6 +47,15 @@
       "2026-12-06-replay-experiment-worktree-recovery-codex",
       "2026-12-06-reader-and-kernel-worktree-recovery-codex"
     ],
+    "lab_root": "labs",
+    "lab_collection": {
+      "id": "stream",
+      "name": "Stream",
+      "kind": "standard",
+      "summary": "Formal experiments and research records connected to the Stream standard.",
+      "design_url": "/standards/stream/design/",
+      "legacy_root": "standards/stream/labs"
+    },
     "titles": {
       "2026-11-29-unfolding-kernel-muse": {
         "notes-2026-11-29-prep-02-direction-bit-test": "02 — Direction bit: choosing by testing outcomes"

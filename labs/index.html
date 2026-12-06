@@ -1,0 +1,51 @@
+---
+layout: page
+title: Labs
+permalink: /labs/
+---
+<link rel="stylesheet" href="{{ '/assets/css/global-labs.css' | relative_url }}">
+<header class="global-labs-heading">
+  <p class="global-labs-kicker">Babb research and experiments</p>
+  <h1>Labs</h1>
+  <p>Complete, dated records of questions explored across Babb products and standards. Each Lab links its question, source revision, work, evidence, artifacts, notes, and current status.</p>
+</header>
+<div class="global-labs-controls">
+  <label for="labs-search">Search Labs</label>
+  <input id="labs-search" type="search" data-labs-search placeholder="Title, question, product or standard">
+  <p data-labs-count aria-live="polite"></p>
+</div>
+<div class="global-labs-collections">
+  {% assign collections = site.data.labs %}
+  {% for item in collections %}
+    {% assign collection = item[1] %}
+    {% assign records = collection.labs | sort: 'created' | reverse %}
+    {% if records.size > 0 %}
+      <section class="global-labs-collection" id="{{ collection.id | escape }}" data-labs-collection>
+        <div class="global-labs-collection-heading">
+          <div><p class="global-labs-kicker">{{ collection.kind | capitalize | escape }}</p>
+            <h2>{{ collection.name | escape }}</h2></div>
+          {% if collection.summary != '' %}<p>{{ collection.summary | escape }}</p>{% endif %}
+        </div>
+        <div class="global-lab-grid">
+          {% for lab in records %}
+            <article class="global-lab-card" data-lab-card data-project="{{ collection.name | downcase | escape }}" data-search="{{ lab.title | escape }} {{ lab.question | escape }} {{ collection.name | escape }} {{ collection.kind | escape }} {{ lab.author | escape }} {{ lab.status | escape }}">
+              <div class="global-lab-card-heading">
+                <h3><a href="{{ lab.url | relative_url }}">{{ lab.title | escape }}</a></h3>
+                <span class="global-lab-status is-{{ lab.status | downcase | escape }}">{{ lab.status | capitalize | escape }}</span>
+              </div>
+              <p class="global-lab-meta">{{ lab.date_label | escape }}{% if lab.author != '' %} · {{ lab.author | escape }}{% endif %}</p>
+              <p>{{ lab.question | escape }}</p>
+              <ul class="global-lab-counts">
+                <li>{{ lab.counts.materials }} materials</li>
+                <li>{{ lab.counts.runs }} recorded runs</li>
+                <li>{{ lab.counts.pages }} artifacts</li>
+              </ul>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>
+<p class="global-labs-empty" data-labs-empty hidden>No Labs match that search.</p>
+<script src="{{ '/assets/js/global-labs.js' | relative_url }}" defer></script>

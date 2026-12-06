@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one site page per formal STREAM Lab, from the Stream repository.
+"""Build complete site pages for formal Labs in a registered source repository.
 
 Run it with `scripts/babb-home sync stream`. The Lab ids to publish are listed
 under "labs" in the stream entry of `_data/sources.json`; the generator reads
@@ -16,11 +16,13 @@ each Lab folder in the Stream checkout and writes a small site per Lab under
 - `artifacts/` — the Lab's artifacts, copied verbatim, and only once each file
   a browser could run has been read (`scripts/babb-home review stream`).
 
-Plus a catalogue (`_data/stream_labs.json`) the Labs tab's cards read.
+Plus a collection catalogue (`_data/labs/<collection-id>.json`) for the global
+Labs resource. The Stream catalogue remains as a compatibility input for its
+standard-specific Labs tab.
 The work is split across `lab_markdown.py`, `lab_model.py` (what the Lab
 folder says) and `lab_site.py` (the pages).
 
-This is the workspace-side Lab-page generator (stdlib only, deterministic,
+This is the Babb Home Lab-page generator (stdlib only, deterministic,
 read-only w.r.t. the Lab folder, re-runnable: new materials land in the
 Lab, run the sync again, the pages update in place), vendored here as the
 publishing home the Lab-page routine proposed. It never writes into the
@@ -554,6 +556,9 @@ def load_site(stream, lab_dir, source_entry, elements, sections) -> lab_site.Lab
     """One Lab folder, plus its related files, ready to be drawn."""
     lab = load_lab(lab_dir)
     repo_url = "https://github.com/" + source_entry["repository"]
+    collection = source_entry.get("lab_collection", {})
+    collection_id = collection.get("id", "stream")
+    lab_root = source_entry.get("lab_root", "labs")
     found = lab_model.materials(lab_dir)
     links = []
     for related in source_entry.get("related", {}).get(lab["id"], []):
@@ -581,11 +586,26 @@ def load_site(stream, lab_dir, source_entry, elements, sections) -> lab_site.Lab
         author=lab_model.author_label(lab["author"]),
         footprint=lab_model.footprint(lab, lab_dir, sections, elements),
         materials=found, exhibits=shown, remarks=remarks, related_links=links,
-        elements=elements, repo_url=repo_url)
+        elements=elements, repo_url=repo_url, repo_root=Path(stream), lab_root=lab_root,
+        collection_id=collection_id,
+        collection_name=collection.get("name", collection_id.replace("-", " ").title()),
+        collection_kind=collection.get("kind", "product"),
+        design_url=collection.get("design_url", "/"))
+
+
+def redirect_page(target: str, title: str) -> str:
+    """A small compatibility page for the former Stream-specific URLs."""
+    return ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={html.escape(target, quote=True)}\">\n"
+            f"<link rel=\"canonical\" href=\"{html.escape(target, quote=True)}\">\n"
+            f"<title>{html.escape(title)}</title></head><body>\n"
+            f"<p>This Lab moved to <a href=\"{html.escape(target, quote=True)}\">its global page</a>.</p>\n"
+            "</body></html>\n")
 
 
 def write_site(site, root, written):
-    out_dir = root / "standards" / "stream" / "labs" / site.lab_id
+    out_dir = root / "labs" / site.collection_id / site.lab_id
     artifacts_dir = out_dir / "artifacts"
     pages = {"index.html": lab_site.overview(site)}
     if site.has("exhibits"):
@@ -603,6 +623,41 @@ def write_site(site, root, written):
     # Artifacts, copied verbatim: the same list that publishing review covers.
     for artifact in lab_review.artifact_files(site.lab_dir):
         _emit(artifacts_dir / artifact.name, artifact.read_bytes(), written, root)
+    # Preserve the old Stream URLs as redirects while the global Lab archive
+    # becomes the one canonical website route for each published record.
+    if site.legacy_root:
+        legacy_dir = root / site.legacy_root / site.lab_id
+        for name, _ in pages.items():
+            suffix = name[:-10] if name.endswith("index.html") else name
+            target = site.global_url + suffix
+            _emit(legacy_dir / name, redirect_page(target, site.title), written, root)
+        for artifact in lab_review.artifact_files(site.lab_dir):
+            name = f"artifacts/{artifact.name}"
+            _emit(legacy_dir / name,
+                  redirect_page(site.global_url + name, site.title), written, root)
+
+
+def collection_index(collection, rows):
+    cards = []
+    for row in rows:
+        cards.append(
+            '<article class="global-lab-card"><div class="global-lab-card-heading">'
+            f'<h3><a href="{html.escape(row["url"], quote=True)}">{html.escape(row["title"])}</a></h3>'
+            f'<span class="global-lab-status is-{html.escape(row["status"].lower(), quote=True)}">'
+            f'{html.escape(row["status"].capitalize())}</span></div>'
+            f'<p class="global-lab-meta">{html.escape(row["date_label"])} · {html.escape(row["author"])}</p>'
+            f'<p>{html.escape(row["question"])}</p></article>')
+    title = collection.get("name", "Labs")
+    summary = collection.get("summary", "")
+    return ("---\nlayout: page\n"
+            f"title: {json.dumps(title + ' Labs', ensure_ascii=False)}\n"
+            f"permalink: /labs/{collection['id']}/\n"
+            "render_with_liquid: false\n---\n"
+            '<link rel="stylesheet" href="/assets/css/global-labs.css">\n'
+            '<header class="global-labs-heading"><p><a href="/labs/">All labs</a></p>'
+            f'<h1>{html.escape(title)} Labs</h1><p>{html.escape(summary)}</p></header>\n'
+            '<main class="global-labs-collections"><div class="global-lab-grid">'
+            + "".join(cards) + "</div></main>\n')
 
 
 def catalogue_row(site) -> dict:
@@ -617,8 +672,11 @@ def catalogue_row(site) -> dict:
         "created": site.lab["created"],
         "date_label": site.date,
         "author": site.author,
+        "project": site.collection_id,
+        "project_name": site.collection_name,
+        "project_kind": site.collection_kind,
         "base": site.base,
-        "url": f"/standards/stream/labs/{site.lab_id}/",
+        "url": site.global_url,
         "counts": {
             "exhibits": len(site.exhibits),
             "materials": len(site.materials) + len(site.related_links),
@@ -640,21 +698,42 @@ def build_labs(stream, root, source_entry):
     sections = lab_model.load_sections(stream)
     written, rows = [], []
     lab_ids = source_entry.get("labs", [])
+    lab_root = source_entry.get("lab_root", "labs")
+    collection = source_entry.get("lab_collection", {})
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", lab_root) or lab_root in (".", ".."):
+        raise sources.Refused("lab_root must be one directory directly under the repository root")
+    collection_id = collection.get("id", "stream")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", collection_id):
+        raise sources.Refused("lab_collection.id must be lowercase kebab-case")
     # Before anything is read or written: no links, and every artifact reviewed.
-    lab_review.require([sources.source_file(stream, f"labs/{lab_id}") for lab_id in lab_ids],
+    lab_review.require([sources.source_file(stream, f"{lab_root}/{lab_id}") for lab_id in lab_ids],
                        source_entry.get(lab_review.RECORD, {}))
     for lab_id in lab_ids:
         try:
-            lab_dir = sources.source_file(stream, f"labs/{lab_id}")
+            lab_dir = sources.source_file(stream, f"{lab_root}/{lab_id}")
             if load_lab(lab_dir)["id"] != lab_id:
                 raise LabPageError("folder holds another Lab")
             site = load_site(stream, lab_dir, source_entry, elements, sections)
+            site.legacy_root = collection.get("legacy_root", "")
             write_site(site, root, written)
         except (LabPageError, sources.Refused) as error:
             raise sources.Refused(f"lab {lab_id}: {error}")
         rows.append(catalogue_row(site))
-    _emit(root / "_data" / "stream_labs.json",
-          json.dumps(rows, ensure_ascii=False, indent=2) + "\n", written, root)
+    collection_path = root / "_data" / "labs" / f"{collection_id}.json"
+    collection_data = {
+        "id": collection_id,
+        "name": collection.get("name", collection_id.replace("-", " ").title()),
+        "kind": collection.get("kind", "product"),
+        "summary": collection.get("summary", ""),
+        "labs": rows,
+    }
+    _emit(collection_path, json.dumps(collection_data, ensure_ascii=False, indent=2) + "\n",
+          written, root)
+    _emit(root / "labs" / collection_id / "index.html",
+          collection_index(collection_data, rows), written, root)
+    if collection_id == "stream":
+        _emit(root / "_data" / "stream_labs.json",
+              json.dumps(rows, ensure_ascii=False, indent=2) + "\n", written, root)
     print(f"Built {len(rows)} lab pages", file=sys.stderr)
     return written, rows
 

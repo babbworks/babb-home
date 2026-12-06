@@ -6,6 +6,10 @@
   label: Standards
   url: /standards/
 
+- id: labs
+  label: Labs
+  url: /labs/
+
 - id: notes
   label: Notes
   url: /notes/

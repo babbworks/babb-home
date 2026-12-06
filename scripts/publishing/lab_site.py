@@ -13,7 +13,7 @@ from pathlib import Path
 from lab_markdown import LabPageError, drop_title, md_to_html, split_h2_sections
 from lab_model import MATERIAL_GROUPS, Footprint
 
-LABS_URL = "/standards/stream/labs/"
+LABS_URL = "/labs/"
 TABS = (("overview", "Overview", ""), ("exhibits", "Exhibits", "exhibits/"),
         ("standard", "In the standard", "standard/"), ("materials", "Materials", "materials/"),
         ("record", "Record", "record/"))
@@ -40,6 +40,12 @@ class LabSite:
     elements: dict = field(default_factory=dict)
     design_url: str = "/standards/stream/design/"
     repo_url: str = "https://github.com/babbworks/stream"
+    repo_root: Path = None
+    lab_root: str = "labs"
+    collection_id: str = "stream"
+    collection_name: str = "STREAM"
+    collection_kind: str = "standard"
+    legacy_root: str = ""
 
     @property
     def lab_id(self) -> str:
@@ -48,6 +54,10 @@ class LabSite:
     @property
     def base(self) -> str:
         return self.lab["base"]["commit"]
+
+    @property
+    def global_url(self) -> str:
+        return f"{LABS_URL}{self.collection_id}/{self.lab_id}/"
 
     def note(self, name: str) -> str:
         path = self.lab_dir / "notes" / name
@@ -59,24 +69,26 @@ class LabSite:
         if tab == "materials":
             return bool(self.materials or self.related_links)
         if tab == "standard":
+            if self.collection_kind != "standard":
+                return False
             return bool(self.footprint.touched or self.note("standard-footprint.md")
                         or self.lab.get("engages"))
         return True
 
     def source_url(self, source: Path) -> str:
         inside = source.relative_to(self.lab_dir).as_posix()
-        return f"{self.repo_url}/blob/main/labs/{self.lab_id}/{inside}"
+        return f"{self.repo_url}/blob/main/{self.lab_root}/{self.lab_id}/{inside}"
 
     def file_url(self, target: Path) -> str:
         """Where a file the Lab text links to can be read, or "" if nowhere."""
-        stream = self.lab_dir.parent.parent
-        if not (target.exists() and stream in target.parents):
+        repo_root = self.repo_root
+        if not (target.exists() and repo_root and repo_root in target.parents):
             return ""
         for material in self.materials:
             if material.source == target:
-                return f"{LABS_URL}{self.lab_id}/materials/{material.slug}/"
+                return f"{self.global_url}materials/{material.slug}/"
         kind = "tree" if target.is_dir() else "blob"
-        return f"{self.repo_url}/{kind}/main/{target.relative_to(stream).as_posix()}"
+        return f"{self.repo_url}/{kind}/main/{target.relative_to(repo_root).as_posix()}"
 
     def _repoint(self, page_html: str, folder: Path) -> str:
         """Rewrite links written relative to a source file in `folder`."""
@@ -163,11 +175,11 @@ def page(site: LabSite, current: str, body: str, depth: int = 1, heading: bool =
          title: str = "") -> str:
     """A complete Jekyll page. `depth` counts folders below the Lab's own."""
     labels = {key: label for key, label, _ in TABS}
-    name = title or (f"{site.title} (Stream lab)" if current == "overview"
+        name = title or (f"{site.title} ({site.collection_name} lab)" if current == "overview"
                      else f"{labels[current]}: {site.title}")
     front = ("---\nlayout: catalog-section\n"
              f"title: {json.dumps(name, ensure_ascii=False)}\n"
-             "catalog_id: stream\ncatalog_section: labs\n"
+             f"catalog_id: {site.collection_id}\ncatalog_section: labs\n"
              # Lab text is shown as written: `{{ }}` in a note is not a template tag.
              "render_with_liquid: false\n---\n"
              '<link rel="stylesheet" href="/assets/css/stream-labs.css">\n'

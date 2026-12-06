@@ -90,7 +90,9 @@ def summary(file: Path) -> str:
 
 
 def _lab_dirs(source: dict, checkout: Path) -> list:
-    return [sources.source_file(checkout, f"labs/{lab_id}") for lab_id in source.get("labs", [])]
+    lab_root = source.get("lab_root", "labs")
+    return [sources.source_file(checkout, f"{lab_root}/{lab_id}")
+            for lab_id in source.get("labs", [])]
 
 
 def main(argv=None, root=ROOT):
