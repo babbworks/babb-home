@@ -60,6 +60,18 @@ items:
     summary: A terminal companion for working with Babb tools and information.
     code_url: https://github.com/babbworks/heybabb
     docs_url: https://github.com/babbworks/heybabb
+  - id: pi
+    section_layout: catalog-section
+    sections: notes
+    name: Personal Intelligence
+    family: product
+    kind: Agent · design direction
+    status: Design · under way
+    path: /products/pi/
+    notes_path: /products/pi/notes/
+    summary: A companion for anyone doing consequential work, at any available resolution — from fibre-connected offices down to a programmable calculator.
+    code_url: https://github.com/babbworks/babbs
+    docs_url: /products/pi/
   - id: telux
     section_layout: catalog-section
     sections: design, notes, code, docs, specification

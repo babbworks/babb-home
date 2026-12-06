@@ -1,0 +1,169 @@
+---
+layout: product
+title: Personal Intelligence
+nav_active: products
+product_id: pi
+catalog_id: pi
+status: design
+status_label: Design · under way
+---
+
+<div class="shell">
+  <div class="crumbs">
+    <a href="/">babb</a><span class="sep">/</span>
+    <a href="/products/">products</a><span class="sep">/</span>
+    <span class="here">Personal Intelligence</span>
+  </div>
+
+  <section class="ptitle">
+    <div>
+      <div class="kicker"><span class="k1">Agent &middot; design direction</span><span>Personal Intelligence</span></div>
+      <h1>Personal Intelligence<span class="punct">.</span></h1>
+      <p class="deck">
+        <b>A companion for anyone doing consequential work, at any available resolution.</b>
+        From fibre-connected offices to intermittent rural villages, from field crews at the edge of
+        infrastructure to astronauts and settlers off-world, down to a programmable calculator.
+        Personal Intelligence is the continuity that borrows a model when one is available and keeps
+        serving faithfully when none is.
+      </p>
+    </div>
+    <div class="status" aria-label="PI status">
+      <div class="row head"><span>PI &middot; status</span><span class="live">UNDER WAY</span></div>
+      <div class="row"><span class="k">Direction</span><span class="v">Design &middot; active brainstorm</span></div>
+      <div class="row"><span class="k">Spine</span><span class="v">Four primitives &middot; one log</span></div>
+      <div class="row"><span class="k">Codebook</span><span class="v">64 verbs &middot; closed</span></div>
+      <div class="row"><span class="k">Base case</span><span class="v">Thin-channel &middot; offline-first</span></div>
+      <div class="row"><span class="k">Extreme case</span><span class="v">Programmable calculator</span></div>
+      <div class="cta">
+        <a href="/pdfs/babb-for-the-world-and-the-universe-v1.pdf" class="dark">Read the white paper &rarr;</a>
+        <a href="https://github.com/babbworks/babbs">Design repository</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="smark"><span class="num">&sect; 01</span><span>Recent Research</span><span class="rule"></span><span>visionary white paper</span></div>
+
+  <section class="feat">
+    <div class="cell" style="grid-column: 1 / -1">
+      <div class="num">v1</div>
+      <h3>Babb — For the World and the Universe.</h3>
+      <p>An eight-page vision of Babb as a companion for anyone doing consequential work — from
+      fibre-connected offices to intermittent rural villages, from field crews at the edge of
+      infrastructure to astronauts and settlers off-world, down to the extreme case of a programmable
+      calculator. The paper names the architectural wager and shows how a very small, very disciplined
+      agent — defined by what it preserves, not what it generates — can serve people across the full
+      range of circumstances in which work gets done.</p>
+      <p>
+        <a href="/pdfs/babb-for-the-world-and-the-universe-v1.pdf"><b>Read the PDF &rarr;</b></a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/babbworks/babbs/blob/main/docs/whitepaper/babb-for-the-world-and-the-universe-v1.md">Markdown source</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/babbworks/babbs">Design repository</a>
+      </p>
+      <span class="tag">visionary white paper &middot; v1 &middot; 2026-12-06</span>
+    </div>
+  </section>
+
+  <div class="smark"><span class="num">&sect; 02</span><span>What PI is</span><span class="rule"></span><span>four propositions</span></div>
+
+  <section class="feat">
+    <div class="cell">
+      <div class="num">01</div>
+      <h3>A keeper of a working life.</h3>
+      <p>Not a task app. Four primitives — <b>actions, notes, time, resources</b> — are the eternal shape of work. PI records all four under one roof; views are projections, not separate stores.</p>
+      <span class="tag">tasks &middot; notes &middot; time &middot; resources</span>
+    </div>
+    <div class="cell">
+      <div class="num">02</div>
+      <h3>The continuity, not the model.</h3>
+      <p>The engine that momentarily speaks for PI is swappable — regex, heuristics, a small on-device model, a frontier model. The identity, memory, and discipline persist below every engine and across every channel.</p>
+      <span class="tag">continuum &middot; invariant contract</span>
+    </div>
+    <div class="cell">
+      <div class="num">03</div>
+      <h3>Offline-first by construction.</h3>
+      <p>The thin channel is the base case. Rich-channel operation is amplification. A companion that only works online does not work.</p>
+      <span class="tag">USSD &middot; QR &middot; BLE &middot; SMS &middot; IP</span>
+    </div>
+    <div class="cell">
+      <div class="num">04</div>
+      <h3>The agent that stays.</h3>
+      <p>When the signal drops, PI stays. When the storm comes, PI stays. Presence precedes intelligence; loyalty is the architecture.</p>
+      <span class="tag">first promise</span>
+    </div>
+  </section>
+
+  <div class="smark"><span class="num">&sect; 03</span><span>Architecture in brief</span><span class="rule"></span><span>the invariant contract</span></div>
+
+  <section class="spec">
+    <div class="col">
+      <h4>Invariant</h4>
+      <div class="row"><span class="k">Store</span><span class="v">Append-only log of codebook-encoded events</span></div>
+      <div class="row"><span class="k">Codebook</span><span class="v">64 verbs in 8 bands &middot; closed</span></div>
+      <div class="row"><span class="k">Identity</span><span class="v">Ed25519 / DID / Island root</span></div>
+      <div class="row"><span class="k">Contract</span><span class="v"><code>capture</code> &middot; <code>project</code> &middot; <code>reconcile</code></span></div>
+    </div>
+    <div class="col">
+      <h4>Swappable</h4>
+      <div class="row"><span class="k">Lenses</span><span class="v">Pure projections of the log</span></div>
+      <div class="row"><span class="k">Engines</span><span class="v">Regex &rarr; heuristics &rarr; sub-100M &rarr; frontier</span></div>
+      <div class="row"><span class="k">Channels</span><span class="v">CLI &middot; browser &middot; SMS &middot; USSD &middot; QR &middot; BLE</span></div>
+      <div class="row"><span class="k">Reconciler</span><span class="v">Git-like merge &middot; scoped capability grants</span></div>
+    </div>
+  </section>
+
+  <div class="smark"><span class="num">&sect; 04</span><span>Design record</span><span class="rule"></span><span>where to read more</span></div>
+
+  <section class="feat">
+    <div class="cell">
+      <div class="num">01</div>
+      <h3>White paper.</h3>
+      <p>The visionary v1 overview. Eight pages on what PI can be for the world and the universe, including the calculator case.</p>
+      <p><a href="/pdfs/babb-for-the-world-and-the-universe-v1.pdf"><b>Read the PDF &rarr;</b></a></p>
+    </div>
+    <div class="cell">
+      <div class="num">02</div>
+      <h3>Concept logs.</h3>
+      <p>The running record of the design dialogue. v1 (framing, pillars, reframe, compression) and v2 (the discoveries that reframed the project: ZAKO, the waist, STREAM).</p>
+      <p>
+        <a href="https://github.com/babbworks/babbs/blob/main/docs/concept-v1.md">v1</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/babbworks/babbs/blob/main/docs/concept-v2.md">v2</a>
+      </p>
+    </div>
+    <div class="cell">
+      <div class="num">03</div>
+      <h3>Pillars.</h3>
+      <p>The five pillars of PI, in canonical short form: continuity, scarcity-as-personality, many-Babbs, keeper-of-working-life, brain-you-can-open.</p>
+      <p><a href="https://github.com/babbworks/babbs/blob/main/docs/pillars.md">Read</a></p>
+    </div>
+    <div class="cell">
+      <div class="num">04</div>
+      <h3>Journey.</h3>
+      <p>The eight-phase narrative of how the design came to be, from the opening brief through the discovery that most of the architecture already existed under other names.</p>
+      <p><a href="https://github.com/babbworks/babbs/blob/main/docs/journey.md">Read</a></p>
+    </div>
+    <div class="cell">
+      <div class="num">05</div>
+      <h3>Codebook reconciliation.</h3>
+      <p>How PI's 64-verb record vocabulary aligns with earlier Babb Works work. The single clean seam in the design, with the recommended resolution.</p>
+      <p><a href="https://github.com/babbworks/babbs/blob/main/docs/codebook-reconciliation.md">Read</a></p>
+    </div>
+    <div class="cell">
+      <div class="num">06</div>
+      <h3>Open questions.</h3>
+      <p>The live threads: voice and register, daily shape, service signature, relationship topology, the design seam. Nothing here is decided.</p>
+      <p><a href="https://github.com/babbworks/babbs/blob/main/docs/open-questions.md">Read</a></p>
+    </div>
+  </section>
+
+  <div class="smark"><span class="num">&sect; 05</span><span>Notes</span><span class="rule"></span><span>short dispatches, in PI's working voice</span></div>
+
+  <section class="feat">
+    <div class="cell" style="grid-column: 1 / -1">
+      <p>Ten short dispatches on the design choices that make PI possible, in the clipped dispatcher register PI is designed to speak in. Read in order, or stand-alone.</p>
+      <p><a href="/products/pi/notes/"><b>Read the notes &rarr;</b></a></p>
+    </div>
+  </section>
+
+</div>
