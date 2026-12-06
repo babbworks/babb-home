@@ -1,0 +1,175 @@
+---
+layout: catalog-section
+title: "The 128 positions table: Unfolding kernel"
+catalog_id: stream
+catalog_section: labs
+render_with_liquid: false
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<script src="/assets/js/stream-labs.js" defer></script>
+<div class="lab-site lab-page-materials">
+<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/labs/">All labs</a></p><div class="lab-heading"><p class="lab-name"><a href="../../">Unfolding kernel</a></p><span class="lab-status is-open">Open</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../../">Overview</a><a href="../../exhibits/">Exhibits <span class="lab-count">4</span></a><a href="../../standard/">In the standard</a><a href="../../materials/" aria-current="page">Materials <span class="lab-count">34</span></a><a href="../../record/">Record</a></nav></div></header>
+<div class="lab-shell lab-body">
+<div class="lab-columns is-reversed"><details class="lab-side" open><summary>All materials</summary><nav aria-label="Materials"><p>Reports</p><ul><li><a href="../evidence-STAGE-C-REPORT/">Stage C Audit — the 75-entry kernel-model corpus</a></li><li><a href="../evidence-DERIVE-CONTEXT-V2-REPORT/">derive_context v2 — Stage D prep report</a></li><li><a href="../evidence-DIRECTION-BIT-REPORT/">Direction-bit test — report (Stage D prep)</a></li><li><a href="../evidence-OPTION9-REPORT/">Option 9 direction test — report (Stage D prep)</a></li><li><a href="../evidence-PROVENANCE/">Provenance — evidence/stage-d/</a></li><li><a href="../evidence-READERS-COMPARISON/">Reader A vs Reader B — skeletons, run and compared</a></li><li><a href="../evidence-READERS-DISCRIMINATOR-REPORT/">Reader A/B Discriminator — IN/IS/MAY/TO as typed guarded rewrites + recursive delegation</a></li></ul><p>Tables</p><ul><li><a href="../evidence-stage-c-table/">Stage c table</a></li><li><a href="../evidence-derive_context_table/">Derive context table</a></li></ul><p>Notes</p><ul><li><a href="../notes-2026-11-29-lab-approval-and-open-decisions/">Lab approval and open decisions — 2026-11-29</a></li><li><a href="../notes-amendments-claude-2026-11-29/">Amendments to the STREAM Work Plan — Claude&#x27;s review, 2026-11-29</a></li><li><a href="../notes-construction-order-test/">The construction-order test: does the verb table apply after the fact?</a></li><li><a href="../notes-type-bits-vs-views/">Type bits vs views: what the six stored bits can and cannot carry</a></li></ul><p>Preparation notes</p><ul><li><a href="../notes-2026-11-29-prep-01-stage-c-and-readers/">01 — Stage C audit + Reader A vs Reader B</a></li><li><a href="../notes-2026-11-29-prep-02-direction-bit-test/">02 — Direction bit: choosing by testing outcomes</a></li><li><a href="../notes-2026-11-29-prep-03-type-encodings-lab/">03 — Three type encodings: the Lab, and what choosing the 3rd commits to</a></li><li><a href="../notes-2026-11-29-prep-04-trusted-root-cli/">04 — Trusted root: a simple command-line solution</a></li><li><a href="../notes-2026-11-29-prep-05-genesis-enforcement/">05 — Genesis enforcement: genesis-first/only in the new reader</a></li><li><a href="../notes-2026-11-29-prep-06-seed-minimality/">06 — Seed minimality: re-examining the options (no decision)</a></li><li><a href="../notes-2026-11-29-prep-07-seed-text-and-books/">07 — Seed text for mapping + Books: minimal vs generous, and autogeneration</a></li><li><a href="../notes-2026-11-29-prep-08-slot-naming-candidates/">08 — Naming all 128 slots: candidates for the 42 open positions</a></li><li><a href="../notes-2026-11-29-prep-09-missingness-at-start/">09 — Missingness at the start: Heidegger&#x27;s absent-ness in the seed</a></li><li><a href="../notes-2026-11-29-prep-10-lab-framework/">10 — The Lab framework: what actually exists on remote</a></li><li><a href="../notes-2026-11-29-prep-package-readme/">STREAM Unfolding Kernel — Lab Prep Package</a></li></ul><p>Before the Lab</p><ul><li><a href="../related-unfolding-deep-dive/">Unfolding deep dive</a></li><li><a href="../related-stream-128-positions/" aria-current="page">The 128 positions table</a></li><li><a href="../related-01-kernel-self-building/">Reply 01: Kernel self-building</a></li><li><a href="../related-02-unfolding-deep-dive-options/">Reply 02: Unfolding deep dive options</a></li><li><a href="../related-03-cusp-13-step-derivation/">Reply 03: Cusp 13-step derivation</a></li><li><a href="../related-04-128-positions-table/">Reply 04: 128 positions table</a></li><li><a href="../related-05-issues-before-coding/">Reply 05: Issues before coding</a></li><li><a href="https://github.com/babbworks/stream/blob/main/docs/labs/stream-genesis-from-nothing-to-something.html">Genesis: from nothing to something</a></li><li><a href="https://github.com/babbworks/stream/blob/main/docs/labs/stream-kernel-how-a-log-builds-itself.html">Kernel: how a log builds itself</a></li><li><a href="https://github.com/babbworks/stream/blob/main/docs/labs/stream-128-positions-explorer.html">The 128 positions explorer</a></li></ul></nav></details><article class="lab-prose lab-material"><h1>The 128 positions table</h1><p class="lab-meta"><code>stream-128-positions.md</code> <a href="https://github.com/babbworks/stream/blob/main/docs/labs/stream-128-positions.md">View the source file</a></p><p>Source: <code>docs/kernel-model/DIGEST.md</code> §2 and <code>design/stream/relations-and-matrix.md</code>, read at babbworks/stream main 525c084.</p>
+<p>Coordinate: <code>c = 64F + 32S + 16M + 8O + 2R + D</code>, where F = frame(0)/world(1), S = sign(0)/substance(1), M = fact(0)/possible(1), O = self(0)/other(1), R = relation (0 in, 1 is, 2 may, 3 to), D = direction (0 into, 1 out of). The bit assignments for F/S/M/O/R/D and the relation names are the naming map, applied <em>after</em> the relations are built — see the note at the end. They are stipulated conventions, not derived from the numbers.</p>
+<p>Identity: each position&#x27;s identity is its 7-bit coordinate <code>c</code> (0–127), i.e. the history of the seven binary choices that produced it. It is <strong>not</strong> a byte. In v1 the type byte is different: <code>phase &lt;&lt; 6 | code</code>, 6 bits of verb + 2 bits of phase. In the unfolding model the proposed stored fact type is 6 bits — relation 2 | direction 1 | modality 1 | phase 2 — with frame, sign and self/other recovered as 3 derived context bits. That context derivation is <strong>untested</strong>.</p>
+<h3>Groups — how the count grows</h3>
+<div class="tscroll"><table><thead><tr><th>Step</th><th>Operation</th><th>Group</th><th>Count</th><th>Cumulative</th></tr></thead><tbody>
+<tr><td>0</td><td>—</td><td>unmarked state</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>given</td><td>marked / unmarked</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>cross</td><td>direction: into / out of</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>call</td><td>assertion: is / is not</td><td>2</td><td>2</td></tr>
+<tr><td>4</td><td>combine</td><td>relations: in / is / may / to</td><td>4</td><td>4</td></tr>
+<tr><td>5</td><td>cross</td><td>acts: each relation into or out of</td><td>8</td><td>8</td></tr>
+<tr><td>6</td><td>call</td><td>modality: fact / possible</td><td>16</td><td>16</td></tr>
+<tr><td>7</td><td>re-enter</td><td>frame / world</td><td>32</td><td>32</td></tr>
+<tr><td>8</td><td>call</td><td>sign / substance</td><td>64</td><td>64</td></tr>
+<tr><td>9</td><td>call <code>same</code></td><td>self / other</td><td>128</td><td>128</td></tr>
+<tr><td>10</td><td>re-enter</td><td>phase: instant / begin / end / sample</td><td>×4</td><td>512 fact-forms</td></tr>
+<tr><td>11</td><td>cross</td><td>crossings between rows: sensing, actuating, realising, anticipating, recording</td><td>+5 kinds</td><td>—</td></tr>
+<tr><td>12</td><td>combine inside a fact</td><td>roles: subject / object / kind / measure</td><td>4 per fact</td><td>—</td></tr>
+<tr><td>13</td><td>call, repeated</td><td>kind trees</td><td>as deep as needed</td><td>—</td></tr>
+</tbody></table></div>
+<p>Grading (DIGEST): steps 1–5 and 10 forced; 6–8, 11, 12 strong; 9 promising but newest; the step-4 naming interpretive.</p>
+<h3>The 128 positions</h3>
+<div class="tscroll"><table><thead><tr><th>c (decimal)</th><th>c (7-bit)</th><th>F</th><th>S</th><th>M</th><th>O</th><th>R</th><th>D</th><th>Position</th></tr></thead><tbody>
+<tr><td>0</td><td>0000000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>in</td><td>into</td><td>frame · sign · fact · self · in · into</td></tr>
+<tr><td>1</td><td>0000001</td><td>0</td><td>0</td><td>0</td><td>0</td><td>in</td><td>out</td><td>frame · sign · fact · self · in · out of</td></tr>
+<tr><td>2</td><td>0000010</td><td>0</td><td>0</td><td>0</td><td>0</td><td>is</td><td>into</td><td>frame · sign · fact · self · is · into</td></tr>
+<tr><td>3</td><td>0000011</td><td>0</td><td>0</td><td>0</td><td>0</td><td>is</td><td>out</td><td>frame · sign · fact · self · is · out of</td></tr>
+<tr><td>4</td><td>0000100</td><td>0</td><td>0</td><td>0</td><td>0</td><td>may</td><td>into</td><td>frame · sign · fact · self · may · into</td></tr>
+<tr><td>5</td><td>0000101</td><td>0</td><td>0</td><td>0</td><td>0</td><td>may</td><td>out</td><td>frame · sign · fact · self · may · out of</td></tr>
+<tr><td>6</td><td>0000110</td><td>0</td><td>0</td><td>0</td><td>0</td><td>to</td><td>into</td><td>frame · sign · fact · self · to · into</td></tr>
+<tr><td>7</td><td>0000111</td><td>0</td><td>0</td><td>0</td><td>0</td><td>to</td><td>out</td><td>frame · sign · fact · self · to · out of</td></tr>
+<tr><td>8</td><td>0001000</td><td>0</td><td>0</td><td>0</td><td>1</td><td>in</td><td>into</td><td>frame · sign · fact · other · in · into</td></tr>
+<tr><td>9</td><td>0001001</td><td>0</td><td>0</td><td>0</td><td>1</td><td>in</td><td>out</td><td>frame · sign · fact · other · in · out of</td></tr>
+<tr><td>10</td><td>0001010</td><td>0</td><td>0</td><td>0</td><td>1</td><td>is</td><td>into</td><td>frame · sign · fact · other · is · into</td></tr>
+<tr><td>11</td><td>0001011</td><td>0</td><td>0</td><td>0</td><td>1</td><td>is</td><td>out</td><td>frame · sign · fact · other · is · out of</td></tr>
+<tr><td>12</td><td>0001100</td><td>0</td><td>0</td><td>0</td><td>1</td><td>may</td><td>into</td><td>frame · sign · fact · other · may · into</td></tr>
+<tr><td>13</td><td>0001101</td><td>0</td><td>0</td><td>0</td><td>1</td><td>may</td><td>out</td><td>frame · sign · fact · other · may · out of</td></tr>
+<tr><td>14</td><td>0001110</td><td>0</td><td>0</td><td>0</td><td>1</td><td>to</td><td>into</td><td>frame · sign · fact · other · to · into</td></tr>
+<tr><td>15</td><td>0001111</td><td>0</td><td>0</td><td>0</td><td>1</td><td>to</td><td>out</td><td>frame · sign · fact · other · to · out of</td></tr>
+<tr><td>16</td><td>0010000</td><td>0</td><td>0</td><td>1</td><td>0</td><td>in</td><td>into</td><td>frame · sign · possible · self · in · into</td></tr>
+<tr><td>17</td><td>0010001</td><td>0</td><td>0</td><td>1</td><td>0</td><td>in</td><td>out</td><td>frame · sign · possible · self · in · out of</td></tr>
+<tr><td>18</td><td>0010010</td><td>0</td><td>0</td><td>1</td><td>0</td><td>is</td><td>into</td><td>frame · sign · possible · self · is · into</td></tr>
+<tr><td>19</td><td>0010011</td><td>0</td><td>0</td><td>1</td><td>0</td><td>is</td><td>out</td><td>frame · sign · possible · self · is · out of</td></tr>
+<tr><td>20</td><td>0010100</td><td>0</td><td>0</td><td>1</td><td>0</td><td>may</td><td>into</td><td>frame · sign · possible · self · may · into</td></tr>
+<tr><td>21</td><td>0010101</td><td>0</td><td>0</td><td>1</td><td>0</td><td>may</td><td>out</td><td>frame · sign · possible · self · may · out of</td></tr>
+<tr><td>22</td><td>0010110</td><td>0</td><td>0</td><td>1</td><td>0</td><td>to</td><td>into</td><td>frame · sign · possible · self · to · into</td></tr>
+<tr><td>23</td><td>0010111</td><td>0</td><td>0</td><td>1</td><td>0</td><td>to</td><td>out</td><td>frame · sign · possible · self · to · out of</td></tr>
+<tr><td>24</td><td>0011000</td><td>0</td><td>0</td><td>1</td><td>1</td><td>in</td><td>into</td><td>frame · sign · possible · other · in · into</td></tr>
+<tr><td>25</td><td>0011001</td><td>0</td><td>0</td><td>1</td><td>1</td><td>in</td><td>out</td><td>frame · sign · possible · other · in · out of</td></tr>
+<tr><td>26</td><td>0011010</td><td>0</td><td>0</td><td>1</td><td>1</td><td>is</td><td>into</td><td>frame · sign · possible · other · is · into</td></tr>
+<tr><td>27</td><td>0011011</td><td>0</td><td>0</td><td>1</td><td>1</td><td>is</td><td>out</td><td>frame · sign · possible · other · is · out of</td></tr>
+<tr><td>28</td><td>0011100</td><td>0</td><td>0</td><td>1</td><td>1</td><td>may</td><td>into</td><td>frame · sign · possible · other · may · into</td></tr>
+<tr><td>29</td><td>0011101</td><td>0</td><td>0</td><td>1</td><td>1</td><td>may</td><td>out</td><td>frame · sign · possible · other · may · out of</td></tr>
+<tr><td>30</td><td>0011110</td><td>0</td><td>0</td><td>1</td><td>1</td><td>to</td><td>into</td><td>frame · sign · possible · other · to · into</td></tr>
+<tr><td>31</td><td>0011111</td><td>0</td><td>0</td><td>1</td><td>1</td><td>to</td><td>out</td><td>frame · sign · possible · other · to · out of</td></tr>
+<tr><td>32</td><td>0100000</td><td>0</td><td>1</td><td>0</td><td>0</td><td>in</td><td>into</td><td>frame · substance · fact · self · in · into</td></tr>
+<tr><td>33</td><td>0100001</td><td>0</td><td>1</td><td>0</td><td>0</td><td>in</td><td>out</td><td>frame · substance · fact · self · in · out of</td></tr>
+<tr><td>34</td><td>0100010</td><td>0</td><td>1</td><td>0</td><td>0</td><td>is</td><td>into</td><td>frame · substance · fact · self · is · into</td></tr>
+<tr><td>35</td><td>0100011</td><td>0</td><td>1</td><td>0</td><td>0</td><td>is</td><td>out</td><td>frame · substance · fact · self · is · out of</td></tr>
+<tr><td>36</td><td>0100100</td><td>0</td><td>1</td><td>0</td><td>0</td><td>may</td><td>into</td><td>frame · substance · fact · self · may · into</td></tr>
+<tr><td>37</td><td>0100101</td><td>0</td><td>1</td><td>0</td><td>0</td><td>may</td><td>out</td><td>frame · substance · fact · self · may · out of</td></tr>
+<tr><td>38</td><td>0100110</td><td>0</td><td>1</td><td>0</td><td>0</td><td>to</td><td>into</td><td>frame · substance · fact · self · to · into</td></tr>
+<tr><td>39</td><td>0100111</td><td>0</td><td>1</td><td>0</td><td>0</td><td>to</td><td>out</td><td>frame · substance · fact · self · to · out of</td></tr>
+<tr><td>40</td><td>0101000</td><td>0</td><td>1</td><td>0</td><td>1</td><td>in</td><td>into</td><td>frame · substance · fact · other · in · into</td></tr>
+<tr><td>41</td><td>0101001</td><td>0</td><td>1</td><td>0</td><td>1</td><td>in</td><td>out</td><td>frame · substance · fact · other · in · out of</td></tr>
+<tr><td>42</td><td>0101010</td><td>0</td><td>1</td><td>0</td><td>1</td><td>is</td><td>into</td><td>frame · substance · fact · other · is · into</td></tr>
+<tr><td>43</td><td>0101011</td><td>0</td><td>1</td><td>0</td><td>1</td><td>is</td><td>out</td><td>frame · substance · fact · other · is · out of</td></tr>
+<tr><td>44</td><td>0101100</td><td>0</td><td>1</td><td>0</td><td>1</td><td>may</td><td>into</td><td>frame · substance · fact · other · may · into</td></tr>
+<tr><td>45</td><td>0101101</td><td>0</td><td>1</td><td>0</td><td>1</td><td>may</td><td>out</td><td>frame · substance · fact · other · may · out of</td></tr>
+<tr><td>46</td><td>0101110</td><td>0</td><td>1</td><td>0</td><td>1</td><td>to</td><td>into</td><td>frame · substance · fact · other · to · into</td></tr>
+<tr><td>47</td><td>0101111</td><td>0</td><td>1</td><td>0</td><td>1</td><td>to</td><td>out</td><td>frame · substance · fact · other · to · out of</td></tr>
+<tr><td>48</td><td>0110000</td><td>0</td><td>1</td><td>1</td><td>0</td><td>in</td><td>into</td><td>frame · substance · possible · self · in · into</td></tr>
+<tr><td>49</td><td>0110001</td><td>0</td><td>1</td><td>1</td><td>0</td><td>in</td><td>out</td><td>frame · substance · possible · self · in · out of</td></tr>
+<tr><td>50</td><td>0110010</td><td>0</td><td>1</td><td>1</td><td>0</td><td>is</td><td>into</td><td>frame · substance · possible · self · is · into</td></tr>
+<tr><td>51</td><td>0110011</td><td>0</td><td>1</td><td>1</td><td>0</td><td>is</td><td>out</td><td>frame · substance · possible · self · is · out of</td></tr>
+<tr><td>52</td><td>0110100</td><td>0</td><td>1</td><td>1</td><td>0</td><td>may</td><td>into</td><td>frame · substance · possible · self · may · into</td></tr>
+<tr><td>53</td><td>0110101</td><td>0</td><td>1</td><td>1</td><td>0</td><td>may</td><td>out</td><td>frame · substance · possible · self · may · out of</td></tr>
+<tr><td>54</td><td>0110110</td><td>0</td><td>1</td><td>1</td><td>0</td><td>to</td><td>into</td><td>frame · substance · possible · self · to · into</td></tr>
+<tr><td>55</td><td>0110111</td><td>0</td><td>1</td><td>1</td><td>0</td><td>to</td><td>out</td><td>frame · substance · possible · self · to · out of</td></tr>
+<tr><td>56</td><td>0111000</td><td>0</td><td>1</td><td>1</td><td>1</td><td>in</td><td>into</td><td>frame · substance · possible · other · in · into</td></tr>
+<tr><td>57</td><td>0111001</td><td>0</td><td>1</td><td>1</td><td>1</td><td>in</td><td>out</td><td>frame · substance · possible · other · in · out of</td></tr>
+<tr><td>58</td><td>0111010</td><td>0</td><td>1</td><td>1</td><td>1</td><td>is</td><td>into</td><td>frame · substance · possible · other · is · into</td></tr>
+<tr><td>59</td><td>0111011</td><td>0</td><td>1</td><td>1</td><td>1</td><td>is</td><td>out</td><td>frame · substance · possible · other · is · out of</td></tr>
+<tr><td>60</td><td>0111100</td><td>0</td><td>1</td><td>1</td><td>1</td><td>may</td><td>into</td><td>frame · substance · possible · other · may · into</td></tr>
+<tr><td>61</td><td>0111101</td><td>0</td><td>1</td><td>1</td><td>1</td><td>may</td><td>out</td><td>frame · substance · possible · other · may · out of</td></tr>
+<tr><td>62</td><td>0111110</td><td>0</td><td>1</td><td>1</td><td>1</td><td>to</td><td>into</td><td>frame · substance · possible · other · to · into</td></tr>
+<tr><td>63</td><td>0111111</td><td>0</td><td>1</td><td>1</td><td>1</td><td>to</td><td>out</td><td>frame · substance · possible · other · to · out of</td></tr>
+<tr><td>64</td><td>1000000</td><td>1</td><td>0</td><td>0</td><td>0</td><td>in</td><td>into</td><td>world · sign · fact · self · in · into</td></tr>
+<tr><td>65</td><td>1000001</td><td>1</td><td>0</td><td>0</td><td>0</td><td>in</td><td>out</td><td>world · sign · fact · self · in · out of</td></tr>
+<tr><td>66</td><td>1000010</td><td>1</td><td>0</td><td>0</td><td>0</td><td>is</td><td>into</td><td>world · sign · fact · self · is · into</td></tr>
+<tr><td>67</td><td>1000011</td><td>1</td><td>0</td><td>0</td><td>0</td><td>is</td><td>out</td><td>world · sign · fact · self · is · out of</td></tr>
+<tr><td>68</td><td>1000100</td><td>1</td><td>0</td><td>0</td><td>0</td><td>may</td><td>into</td><td>world · sign · fact · self · may · into</td></tr>
+<tr><td>69</td><td>1000101</td><td>1</td><td>0</td><td>0</td><td>0</td><td>may</td><td>out</td><td>world · sign · fact · self · may · out of</td></tr>
+<tr><td>70</td><td>1000110</td><td>1</td><td>0</td><td>0</td><td>0</td><td>to</td><td>into</td><td>world · sign · fact · self · to · into</td></tr>
+<tr><td>71</td><td>1000111</td><td>1</td><td>0</td><td>0</td><td>0</td><td>to</td><td>out</td><td>world · sign · fact · self · to · out of</td></tr>
+<tr><td>72</td><td>1001000</td><td>1</td><td>0</td><td>0</td><td>1</td><td>in</td><td>into</td><td>world · sign · fact · other · in · into</td></tr>
+<tr><td>73</td><td>1001001</td><td>1</td><td>0</td><td>0</td><td>1</td><td>in</td><td>out</td><td>world · sign · fact · other · in · out of</td></tr>
+<tr><td>74</td><td>1001010</td><td>1</td><td>0</td><td>0</td><td>1</td><td>is</td><td>into</td><td>world · sign · fact · other · is · into</td></tr>
+<tr><td>75</td><td>1001011</td><td>1</td><td>0</td><td>0</td><td>1</td><td>is</td><td>out</td><td>world · sign · fact · other · is · out of</td></tr>
+<tr><td>76</td><td>1001100</td><td>1</td><td>0</td><td>0</td><td>1</td><td>may</td><td>into</td><td>world · sign · fact · other · may · into</td></tr>
+<tr><td>77</td><td>1001101</td><td>1</td><td>0</td><td>0</td><td>1</td><td>may</td><td>out</td><td>world · sign · fact · other · may · out of</td></tr>
+<tr><td>78</td><td>1001110</td><td>1</td><td>0</td><td>0</td><td>1</td><td>to</td><td>into</td><td>world · sign · fact · other · to · into</td></tr>
+<tr><td>79</td><td>1001111</td><td>1</td><td>0</td><td>0</td><td>1</td><td>to</td><td>out</td><td>world · sign · fact · other · to · out of</td></tr>
+<tr><td>80</td><td>1010000</td><td>1</td><td>0</td><td>1</td><td>0</td><td>in</td><td>into</td><td>world · sign · possible · self · in · into</td></tr>
+<tr><td>81</td><td>1010001</td><td>1</td><td>0</td><td>1</td><td>0</td><td>in</td><td>out</td><td>world · sign · possible · self · in · out of</td></tr>
+<tr><td>82</td><td>1010010</td><td>1</td><td>0</td><td>1</td><td>0</td><td>is</td><td>into</td><td>world · sign · possible · self · is · into</td></tr>
+<tr><td>83</td><td>1010011</td><td>1</td><td>0</td><td>1</td><td>0</td><td>is</td><td>out</td><td>world · sign · possible · self · is · out of</td></tr>
+<tr><td>84</td><td>1010100</td><td>1</td><td>0</td><td>1</td><td>0</td><td>may</td><td>into</td><td>world · sign · possible · self · may · into</td></tr>
+<tr><td>85</td><td>1010101</td><td>1</td><td>0</td><td>1</td><td>0</td><td>may</td><td>out</td><td>world · sign · possible · self · may · out of</td></tr>
+<tr><td>86</td><td>1010110</td><td>1</td><td>0</td><td>1</td><td>0</td><td>to</td><td>into</td><td>world · sign · possible · self · to · into</td></tr>
+<tr><td>87</td><td>1010111</td><td>1</td><td>0</td><td>1</td><td>0</td><td>to</td><td>out</td><td>world · sign · possible · self · to · out of</td></tr>
+<tr><td>88</td><td>1011000</td><td>1</td><td>0</td><td>1</td><td>1</td><td>in</td><td>into</td><td>world · sign · possible · other · in · into</td></tr>
+<tr><td>89</td><td>1011001</td><td>1</td><td>0</td><td>1</td><td>1</td><td>in</td><td>out</td><td>world · sign · possible · other · in · out of</td></tr>
+<tr><td>90</td><td>1011010</td><td>1</td><td>0</td><td>1</td><td>1</td><td>is</td><td>into</td><td>world · sign · possible · other · is · into</td></tr>
+<tr><td>91</td><td>1011011</td><td>1</td><td>0</td><td>1</td><td>1</td><td>is</td><td>out</td><td>world · sign · possible · other · is · out of</td></tr>
+<tr><td>92</td><td>1011100</td><td>1</td><td>0</td><td>1</td><td>1</td><td>may</td><td>into</td><td>world · sign · possible · other · may · into</td></tr>
+<tr><td>93</td><td>1011101</td><td>1</td><td>0</td><td>1</td><td>1</td><td>may</td><td>out</td><td>world · sign · possible · other · may · out of</td></tr>
+<tr><td>94</td><td>1011110</td><td>1</td><td>0</td><td>1</td><td>1</td><td>to</td><td>into</td><td>world · sign · possible · other · to · into</td></tr>
+<tr><td>95</td><td>1011111</td><td>1</td><td>0</td><td>1</td><td>1</td><td>to</td><td>out</td><td>world · sign · possible · other · to · out of</td></tr>
+<tr><td>96</td><td>1100000</td><td>1</td><td>1</td><td>0</td><td>0</td><td>in</td><td>into</td><td>world · substance · fact · self · in · into</td></tr>
+<tr><td>97</td><td>1100001</td><td>1</td><td>1</td><td>0</td><td>0</td><td>in</td><td>out</td><td>world · substance · fact · self · in · out of</td></tr>
+<tr><td>98</td><td>1100010</td><td>1</td><td>1</td><td>0</td><td>0</td><td>is</td><td>into</td><td>world · substance · fact · self · is · into</td></tr>
+<tr><td>99</td><td>1100011</td><td>1</td><td>1</td><td>0</td><td>0</td><td>is</td><td>out</td><td>world · substance · fact · self · is · out of</td></tr>
+<tr><td>100</td><td>1100100</td><td>1</td><td>1</td><td>0</td><td>0</td><td>may</td><td>into</td><td>world · substance · fact · self · may · into</td></tr>
+<tr><td>101</td><td>1100101</td><td>1</td><td>1</td><td>0</td><td>0</td><td>may</td><td>out</td><td>world · substance · fact · self · may · out of</td></tr>
+<tr><td>102</td><td>1100110</td><td>1</td><td>1</td><td>0</td><td>0</td><td>to</td><td>into</td><td>world · substance · fact · self · to · into</td></tr>
+<tr><td>103</td><td>1100111</td><td>1</td><td>1</td><td>0</td><td>0</td><td>to</td><td>out</td><td>world · substance · fact · self · to · out of</td></tr>
+<tr><td>104</td><td>1101000</td><td>1</td><td>1</td><td>0</td><td>1</td><td>in</td><td>into</td><td>world · substance · fact · other · in · into</td></tr>
+<tr><td>105</td><td>1101001</td><td>1</td><td>1</td><td>0</td><td>1</td><td>in</td><td>out</td><td>world · substance · fact · other · in · out of</td></tr>
+<tr><td>106</td><td>1101010</td><td>1</td><td>1</td><td>0</td><td>1</td><td>is</td><td>into</td><td>world · substance · fact · other · is · into</td></tr>
+<tr><td>107</td><td>1101011</td><td>1</td><td>1</td><td>0</td><td>1</td><td>is</td><td>out</td><td>world · substance · fact · other · is · out of</td></tr>
+<tr><td>108</td><td>1101100</td><td>1</td><td>1</td><td>0</td><td>1</td><td>may</td><td>into</td><td>world · substance · fact · other · may · into</td></tr>
+<tr><td>109</td><td>1101101</td><td>1</td><td>1</td><td>0</td><td>1</td><td>may</td><td>out</td><td>world · substance · fact · other · may · out of</td></tr>
+<tr><td>110</td><td>1101110</td><td>1</td><td>1</td><td>0</td><td>1</td><td>to</td><td>into</td><td>world · substance · fact · other · to · into</td></tr>
+<tr><td>111</td><td>1101111</td><td>1</td><td>1</td><td>0</td><td>1</td><td>to</td><td>out</td><td>world · substance · fact · other · to · out of</td></tr>
+<tr><td>112</td><td>1110000</td><td>1</td><td>1</td><td>1</td><td>0</td><td>in</td><td>into</td><td>world · substance · possible · self · in · into</td></tr>
+<tr><td>113</td><td>1110001</td><td>1</td><td>1</td><td>1</td><td>0</td><td>in</td><td>out</td><td>world · substance · possible · self · in · out of</td></tr>
+<tr><td>114</td><td>1110010</td><td>1</td><td>1</td><td>1</td><td>0</td><td>is</td><td>into</td><td>world · substance · possible · self · is · into</td></tr>
+<tr><td>115</td><td>1110011</td><td>1</td><td>1</td><td>1</td><td>0</td><td>is</td><td>out</td><td>world · substance · possible · self · is · out of</td></tr>
+<tr><td>116</td><td>1110100</td><td>1</td><td>1</td><td>1</td><td>0</td><td>may</td><td>into</td><td>world · substance · possible · self · may · into</td></tr>
+<tr><td>117</td><td>1110101</td><td>1</td><td>1</td><td>1</td><td>0</td><td>may</td><td>out</td><td>world · substance · possible · self · may · out of</td></tr>
+<tr><td>118</td><td>1110110</td><td>1</td><td>1</td><td>1</td><td>0</td><td>to</td><td>into</td><td>world · substance · possible · self · to · into</td></tr>
+<tr><td>119</td><td>1110111</td><td>1</td><td>1</td><td>1</td><td>0</td><td>to</td><td>out</td><td>world · substance · possible · self · to · out of</td></tr>
+<tr><td>120</td><td>1111000</td><td>1</td><td>1</td><td>1</td><td>1</td><td>in</td><td>into</td><td>world · substance · possible · other · in · into</td></tr>
+<tr><td>121</td><td>1111001</td><td>1</td><td>1</td><td>1</td><td>1</td><td>in</td><td>out</td><td>world · substance · possible · other · in · out of</td></tr>
+<tr><td>122</td><td>1111010</td><td>1</td><td>1</td><td>1</td><td>1</td><td>is</td><td>into</td><td>world · substance · possible · other · is · into</td></tr>
+<tr><td>123</td><td>1111011</td><td>1</td><td>1</td><td>1</td><td>1</td><td>is</td><td>out</td><td>world · substance · possible · other · is · out of</td></tr>
+<tr><td>124</td><td>1111100</td><td>1</td><td>1</td><td>1</td><td>1</td><td>may</td><td>into</td><td>world · substance · possible · other · may · into</td></tr>
+<tr><td>125</td><td>1111101</td><td>1</td><td>1</td><td>1</td><td>1</td><td>may</td><td>out</td><td>world · substance · possible · other · may · out of</td></tr>
+<tr><td>126</td><td>1111110</td><td>1</td><td>1</td><td>1</td><td>1</td><td>to</td><td>into</td><td>world · substance · possible · other · to · into</td></tr>
+<tr><td>127</td><td>1111111</td><td>1</td><td>1</td><td>1</td><td>1</td><td>to</td><td>out</td><td>world · substance · possible · other · to · out of</td></tr>
+</tbody></table></div>
+<h3>Worked examples</h3>
+<ul><li>c = 0 (<code>0000000</code>): frame, sign, fact, self, in, into — the first position, containment entered by the self, as a fact, in the frame.</li><li>c = 1 (<code>0000001</code>): same, but direction out of — containment exited.</li><li>c = 2 (<code>0000010</code>): frame, sign, fact, self, is, into — identity entered.</li><li>c = 127 (<code>1111111</code>): world, substance, possible, other, to, out of — a directed quantity leaving, as a possibility, in the world, by the other.</li><li>Phase is not in <code>c</code>: each position × 4 phases (instant 0, begin 1, end 2, sample 3) = 512 fact-forms.</li></ul>
+<h3>The naming map — applied after, and why that is fine</h3>
+<p>Note 05&#x27;s three statuses: primitive/stipulated (accepted at the base, e.g. &#x27;there is a distinction operation&#x27;); derived (follows by proof, e.g. two binary choices give four combinations); interpreted/assigned (a mathematical object given a domain meaning, e.g. one relation family designated as permission). &#x27;Calling an assignment a derivation makes the system sound more inevitable than it is and makes hidden policy hard to find.&#x27;</p>
+<p>Note 05 again: &#x27;Mathematically, n independent binary choices yield 2^n leaves… This is a valid combinatorial derivation after the axes have been defined. The numbers do not determine the meanings. Four cells do not intrinsically mean in/is/may/to; six bits do not intrinsically encode relation/direction/modality/phase; 128 leaves do not intrinsically mean frame/world, sign/substance, or self/other. Those are design mappings.&#x27;</p>
+<p>That is exactly reverse engineering down to primitives and building back up: the sequential actions in the log establish the <em>nature</em> of each relationship — in behaves like containment (transitive, part–whole), is like identity (one value per property), may like authority (traces to a root), to like a directed quantity (conserved, balances) — and the names are then applied to the slots those behaviours earned. The seed workbook&#x27;s probe confirms the boundary: the equations alone do not say that M means &#x27;is&#x27; in one operand position and &#x27;into&#x27; in another; the labels are interpretive conventions. What the log establishes, through sequential actions, is the behaviour; what the naming map adds, afterwards, is the word for that behaviour. That is legitimate so long as the two are never conflated — which is why every position above is labelled by its coordinate first, and its name second.</p>
+<h3>Why the math matters for lenses</h3>
+<p>Because a position <em>is</em> its coordinate, a lens is arithmetic, not a search. Filtering by one axis is masking one bit: all <code>to</code> facts are the positions where R = 3, i.e. c mod 8 in {6, 7}; all possible facts are M = 1, i.e. c in 16–31, 48–63, 80–95, 112–127; all world-frame facts are F = 1, i.e. c &gt;= 64. A fold over a log prefix is a sum over positions, so a balance, a board, a graph or a timeline is a fold with a different mask and a different grouping — same log, same arithmetic, different lens. Cumulative processes become cumulative sums over coordinates: a <code>to</code> leg leaving one boundary and entering another is a +1 at one coordinate and a −1 at its mirror, and the total must sum to zero per book and unit. That is why coding relationships this way makes rapid lens application possible: the lens does not re-read the payload, it reads the coordinate.</p>
+<p>Caveats, carried from the sources: 51 of the 128 positions hold ZAKO verbs, 35 have proposed names, 42 are open; 13 ZAKO verbs are not positions at all. The 6-bit stored form&#x27;s context derivation is untested. The direction-bit meaning is disputed across inherited specifications. The step-4 naming is interpretive, and there is a second candidate 2×2 explanation (thing/change × membership/evaluation) that yields the same four relations. &#x27;A unique address does not give a unique meaning. Meaning additionally needs typed operands, active definitions, a frame and evidence.&#x27; (relations-and-matrix.md)</p><nav class="lab-steps" aria-label="Materials in order"><a class="is-previous" href="../related-unfolding-deep-dive/"><span>Previous</span>Unfolding deep dive</a><a class="is-next" href="../related-01-kernel-self-building/"><span>Next</span>Reply 01: Kernel self-building</a></nav></article></div>
+</div>
+</div>

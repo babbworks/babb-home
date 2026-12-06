@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>STREAM supporting documents: style</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style type="text/css">
+body{font-family:"Linux Biolinum O","Linux Biolinum",sans-serif;max-width:52rem;margin:3rem auto;padding:0 1.5rem;line-height:1.5;color:#000;font-size:15px}
+code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:.86em}
+pre{background:#f4f4f4;padding:.8rem 1rem;overflow-x:auto;line-height:1.45}
+pre code{font-family:"DejaVu Sans","DejaVu Sans Mono",monospace;white-space:pre}
+table{border-collapse:collapse;margin:1rem 0;font-size:.92em}
+th,td{border-bottom:1px solid #d6d6d6;padding:.35rem .6rem .35rem 0;text-align:left;vertical-align:top}
+th{border-bottom:1.5px solid #000;font-weight:normal;color:#555}
+td code{font-family:"DejaVu Sans","DejaVu Sans Mono",monospace}
+h1{font-weight:normal;font-size:1.9rem;line-height:1.15}
+h2{margin-top:2.2rem}
+blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid #2438a6;color:#333}
+</style>
+</head>
+<body>
+<h1 id="stream-supporting-documents-style">STREAM supporting documents:
+style</h1>
+<p><strong>Status:</strong> house style for documents that support the
+standard: splashsheets, specimens, studies, preparations. Set by the
+owner on 2026-12-01 from the round-12 splashsheets of lab
+<code>2026-11-30-v0-1b-direction-claude</code>. It is not part of the
+standard: changing it changes no kernel, spec or register entry.</p>
+<p><strong>Files in this folder:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>supporting-documents.md</code> / <code>.html</code></td>
+<td>this guide</td>
+</tr>
+<tr class="even">
+<td><code>splashsheet.css</code></td>
+<td>tokens and components for sheets (A3 landscape, fixed size)</td>
+</tr>
+<tr class="odd">
+<td><code>impressions.js</code></td>
+<td>computes and draws everything about a position from c: cells, Set A,
+byte 2, compact text, link contracts</td>
+</tr>
+<tr class="even">
+<td><code>document.css</code></td>
+<td>long-form pages rendered from Markdown with pandoc</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reference sheets</strong> (lab
+<code>docs/labs/v01b-direction/</code>):
+<code>splashsheet/braille-splashsheet.html</code> (the 128),
+<code>splashsheet/line-types.html</code> (every kind of line),
+<code>specimen/symbol-layer-specimen.html</code> (one log in every view,
+plus the symbol inventory).</p>
+<hr />
+<h2 id="direction">1. Direction</h2>
+<p>The documents should carry a quiet sense of age and weight: records
+pressed into a surface, kept in registers, sealed. The influence is the
+accounting of early Mesopotamia (tokens, bullae, ruled tablets, cylinder
+seals), because STREAM descends from those record technologies. It
+should be felt in the structure, never shown as decoration.</p>
+<p><strong>Where the gravitas comes from:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Device</th>
+<th>Origin</th>
+<th>How it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>impressions</td>
+<td>tokens pressed into clay: a mark where something was, nothing where
+it wasn’t</td>
+<td>raised dots in ink, unmade impressions as faint rings; zero is
+unmarked</td>
+</tr>
+<tr class="even">
+<td>registers</td>
+<td>tablets ruled into horizontal bands and cases, read in order</td>
+<td>heavy rules start a register; a case column on the left names
+it</td>
+</tr>
+<tr class="odd">
+<td>the seal strip</td>
+<td>a cylinder seal rolled across the clay, repeating its whole
+design</td>
+<td>a band of all 128 cells in order across the sheet, used positions in
+the accent</td>
+</tr>
+<tr class="even">
+<td>the envelope</td>
+<td>the bulla holds one transaction</td>
+<td><code>⟦ … ⟧</code> holds one line’s body</td>
+</tr>
+<tr class="odd">
+<td>proportion</td>
+<td>tablets are dense but evenly spaced</td>
+<td>generous margins, even rows, tabular figures, nothing crowded</td>
+</tr>
+<tr class="even">
+<td>the blank</td>
+<td>the untouched surface is meaningful</td>
+<td>position 0 is the blank cell; absent fields and ordinary states draw
+nothing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What is never used</strong> (each one turns gravitas into
+kitsch):</p>
+<ul>
+<li>cuneiform or “ancient” display fonts, pictographs of goods, wedge
+ornaments</li>
+<li>clay, sand, terracotta, cream or parchment colours; paper textures;
+weathered or torn edges</li>
+<li>gold, gradients, drop shadows, rounded cards</li>
+<li>emoji, or any character with the Unicode Emoji property (check
+<code>emoji-data.txt</code>; <code>▪</code> U+25AA is one)</li>
+<li>all-caps eyebrow labels, decorative numbering, rhetorical copy</li>
+</ul>
+<h2 id="tokens">2. Tokens</h2>
+<h3 id="colour">2.1 Colour</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Token</th>
+<th>Value</th>
+<th>Meaning, and nothing else</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--ink</code></td>
+<td><code>#000</code></td>
+<td>text, raised dots, heavy rules</td>
+</tr>
+<tr class="even">
+<td><code>--muted</code></td>
+<td><code>#6b6b6b</code></td>
+<td>secondary text, labels, refused lines</td>
+</tr>
+<tr class="odd">
+<td><code>--ring</code></td>
+<td><code>#bdbdbd</code></td>
+<td>an unmade impression: a 0 bit</td>
+</tr>
+<tr class="even">
+<td><code>--rule</code></td>
+<td><code>#d6d6d6</code></td>
+<td>light rules between rows</td>
+</tr>
+<tr class="odd">
+<td><code>--tintL</code></td>
+<td><code>#f1f1f1</code></td>
+<td>left column of a cell: the verb (D, R, F)</td>
+</tr>
+<tr class="even">
+<td><code>--tintR</code></td>
+<td><code>#fafafa</code></td>
+<td>right column of a cell: the context (O, M, S)</td>
+</tr>
+<tr class="odd">
+<td><code>--move</code></td>
+<td><code>#2438a6</code></td>
+<td>the one accent: what relates across places (the moves, agreement
+between header and body, link cells, positions used)</td>
+</tr>
+</tbody>
+</table>
+<p>Paper is plain white. There is one accent, and it always means a
+relation between two places. It is never used for emphasis.</p>
+<h3 id="type">2.2 Type</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Face</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>text, titles, labels</td>
+<td>Linux Biolinum O</td>
+<td>humanist, a little carved, with the proportions of inscription
+rather than screen UI</td>
+</tr>
+<tr class="even">
+<td>symbols, Braille, bodies of log lines</td>
+<td>DejaVu Sans (fallback Noto Sans Symbols2, Noto Sans Math)</td>
+<td>the coverage floor: every symbol in the inventory is in it</td>
+</tr>
+<tr class="odd">
+<td>compact text, framing lines</td>
+<td>Linux Libertine Mono O (fallback DejaVu Sans Mono)</td>
+<td>wire forms are fixed-width</td>
+</tr>
+</tbody>
+</table>
+<p>Scale for sheets: title 21 pt regular, register title 11 pt bold,
+lede 10 pt, body 9 pt, notes 8.5 pt. Sentence case everywhere. Figures
+are tabular.</p>
+<h3 id="geometry">2.3 Geometry</h3>
+<ul>
+<li>A sheet is one A3 landscape page, 420 × 297 mm, margins 13 / 14 / 12
+/ 16 mm (top, right, bottom, left). On screen it is shown at the same
+fixed size, so the screen shows what the printer prints.</li>
+<li>A register is a 62 mm case column plus the content, with 8 mm
+between them, opened by a 0.35 mm ink rule.</li>
+<li>Rows are separated by 0.15 mm <code>--rule</code> lines; a heavier
+0.3 mm rule marks a structural boundary (for example every four rows of
+the 128 grid, where S changes).</li>
+</ul>
+<h2 id="components">3. Components</h2>
+<pre><code>┌─ sheet ────────────────────────────────────────────────────────────────────┐
+│ Title, two lines                         One plain paragraph: what this is │
+│ ⠀⠁⠂⠃⠄⠅⠆⠇ … seal strip: all 128 cells, used ones in the accent … ⡿          │
+│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│
+│ Register title    │ │ 41 +60  ⡆⡾  ⌜⟨→⟩⌟  DEBITED  ⟦ body … ⟧   ⊛rec    ⇜42 │
+│ one sentence      │ │ 42 +2   ⠆⡾  ⌜→⌟    SEND     ⟦ body ⇜41⡀ ⟧ ⊛rec        │
+│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│
+│ verdict │ line │ Δ │ Set B │ Set A │ idiom │ body │ seal │ state now        │
+└────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>drawn cell</strong></td>
+<td>SVG, from <code>Stream.cell(byte)</code>. Raised dots ink, unraised
+dots rings, columns tinted. Never rely on a font for a cell shown large;
+show the real character beside it.</td>
+</tr>
+<tr class="even">
+<td><strong>seal strip</strong></td>
+<td>all 128 cells in order, no tint, pitch 1.3 mm; a caption names both
+ends. Data, not ornament.</td>
+</tr>
+<tr class="odd">
+<td><strong>register</strong></td>
+<td>heavy rule, case column (title + one sentence), then the rows.
+Registers read top to bottom like a tablet.</td>
+</tr>
+<tr class="even">
+<td><strong>log row</strong></td>
+<td>verdict margin · line · Δ · Set B (two cells) · Set A · idiom · body
+in <code>⟦ ⟧</code> · seal <code>⊛rec</code> · state now. The compact
+text goes in the row’s tooltip.</td>
+</tr>
+<tr class="odd">
+<td><strong>link</strong></td>
+<td>arrow + line number + the XOR cell in the accent: <code>↶43⠐</code>,
+<code>⇜41⡀</code>. Drawn large as cited ⊕ citing = difference when a
+sheet explains links.</td>
+</tr>
+<tr class="even">
+<td><strong>agreement</strong></td>
+<td>a derived bit’s mark in the accent in the header and on its source
+field: <code>⟨…⟩</code> source, <code>∎</code> kind, <code>†</code>
+subject.</td>
+</tr>
+<tr class="odd">
+<td><strong>inventory table</strong></td>
+<td>glyph · code point · meaning · ASCII fallback, grouped by Unicode
+block.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rules">4. Rules</h2>
+<ol type="1">
+<li><strong>Compute, don’t type.</strong> Every cell, mark, link cell,
+verdict and state comes from <code>impressions.js</code> and the line’s
+data. A sheet that hand-writes a cell can be wrong; one that computes it
+can’t drift. Markdown companions are exported from the same page.</li>
+<li><strong>Structure is information.</strong> Grid order follows bit
+order (8 roots across, 16 inflections down; c = row × 8 + column). A
+rule, a group or a column exists because the data has that
+boundary.</li>
+<li><strong>Zero is unmarked, on the page too.</strong> Empty, default
+and ordinary things draw nothing. Visual weight equals departure from
+the plain act.</li>
+<li><strong>One accent, one meaning</strong> (§2.1).</li>
+<li><strong>Plain words.</strong> Say what a thing is or does. No
+rhetoric, no selling, no labels that add nothing.</li>
+<li><strong>Symbols are text</strong> in DejaVu Sans, never emoji; every
+symbol has an ASCII fallback
+(<code>specimen/symbol-layer-specimen.md</code>, inventory).</li>
+<li><strong>Words come from label packs</strong>, never from the
+symbols: idioms may change, marks may not.</li>
+</ol>
+<h2 id="outputs-and-rendering">5. Outputs and rendering</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of document</th>
+<th>Formats</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>studies and preparations (explanation, breakdowns, graphics mixed in
+or none)</td>
+<td><code>.md</code> + <code>.html</code></td>
+</tr>
+<tr class="even">
+<td>artifacts, graphical overviews, definitive chart- or table-based
+analysis</td>
+<td><code>.md</code> + <code>.html</code> + <code>.pdf</code></td>
+</tr>
+<tr class="odd">
+<td>a sheet the owner asks for in HTML only</td>
+<td><code>.html</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same basename side by side. Render and check:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sheet → PDF (check the page count afterwards)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">chromium</span> <span class="at">--headless</span><span class="op">=</span>new <span class="at">--no-pdf-header-footer</span> <span class="at">--virtual-time-budget</span><span class="op">=</span>3000 <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--print-to-pdf</span><span class="op">=</span>NAME.pdf file://<span class="va">$PWD</span>/NAME.html</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pdfinfo</span> NAME.pdf <span class="kw">|</span> <span class="fu">grep</span> Pages</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># study → HTML</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">pandoc</span> NAME.md <span class="at">-s</span> <span class="at">--self-contained</span> <span class="at">--css</span> docs/style/document.css <span class="at">-o</span> NAME.html</span></code></pre></div>
+<p>Sheets link <code>splashsheet.css</code> and
+<code>impressions.js</code> by relative path (from the lab folder:
+<code>../../../style/</code>). When a sheet must stand alone (published,
+attached), inline both files.</p>
+</body>
+</html>

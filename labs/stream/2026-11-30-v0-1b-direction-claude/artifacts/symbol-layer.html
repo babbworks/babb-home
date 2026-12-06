@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>STREAM v0.1b symbol layer</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style type="text/css">
+body{font-family:"Linux Biolinum O","Linux Biolinum",sans-serif;max-width:52rem;margin:3rem auto;padding:0 1.5rem;line-height:1.5;color:#000;font-size:15px}
+code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:.86em}
+pre{background:#f4f4f4;padding:.8rem 1rem;overflow-x:auto;line-height:1.45}
+pre code{font-family:"DejaVu Sans","DejaVu Sans Mono",monospace;white-space:pre}
+table{border-collapse:collapse;margin:1rem 0;font-size:.92em}
+th,td{border-bottom:1px solid #d6d6d6;padding:.35rem .6rem .35rem 0;text-align:left;vertical-align:top}
+th{border-bottom:1.5px solid #000;font-weight:normal;color:#555}
+td code{font-family:"DejaVu Sans","DejaVu Sans Mono",monospace}
+h1{font-weight:normal;font-size:1.9rem;line-height:1.15}
+h2{margin-top:2.2rem}
+blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid #2438a6;color:#333}
+</style>
+</head>
+<body>
+<h1 id="stream-v0.1b-the-symbol-layer-for-complete-log-entries">STREAM
+v0.1b: the symbol layer for complete log entries</h1>
+<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code>
+· <strong>Round:</strong> 12 · <strong>Date:</strong> 2026-12-01 ·
+<strong>Status:</strong> study; the seven proposals in §5 were
+<strong>accepted by the owner on 2026-12-01</strong> (round 12).
+Everything else here is still a proposal. A reader-held view pack, never
+the stored form. Choices that aren’t forced are marked CHOICE.</p>
+<p><strong>Question (owner, 2026-12-01):</strong> the Braille cells
+cover the two header bytes. A full verbose log line also has time,
+names, slot values, links, qualifiers, absences and the kernel’s
+verdict. How should those be punctuated with Unicode symbols (no emoji),
+so that the symbols correspond to each other visually the way the
+addresses correspond mathematically?</p>
+<p><strong>Read for this study:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>What it gave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>inputs/stream-in-clay-v2.html</code> (Clay v2, Muse) and its
+v1 (<code>stream-in-clay-bullae-unicode.html</code>, lineage lab)</td>
+<td>the bulla grammar; a full inventory of 17 record slots; typed
+absence marks; phase corners</td>
+</tr>
+<tr class="even">
+<td><code>inputs/README.md</code></td>
+<td>the ten places Clay v2 conflicts with rounds 1–7</td>
+</tr>
+<tr class="odd">
+<td><code>glyph-primitives.md</code>, <code>glyph-sets.md</code></td>
+<td>zero is unmarked; Set A; Set B; the 128 as one inflected verb
+system; label and view packs</td>
+</tr>
+<tr class="even">
+<td><code>logic-giving-shape-to-the-128.html</code> (lineage lab)</td>
+<td>one meaning per bit; lands-as arithmetic (c − 16, XOR 8); mirror c
+XOR 1; Hohfeld correlatives</td>
+</tr>
+<tr class="odd">
+<td><code>verb-table-0-127.html</code> (lineage lab), all 128 rows with
+earning rules, scenes and orchestration rules</td>
+<td>the cross-references between positions (§1.2) and the earlier
+lexicon (§1.1)</td>
+</tr>
+<tr class="even">
+<td><code>lineage-assessment.md</code> (lineage lab)</td>
+<td>bullae, split tallies, double-entry, Petri nets as the record
+technologies STREAM descends from</td>
+</tr>
+<tr class="odd">
+<td><code>spec-v0.1b.md</code> §3–4, design note §2, §3.1–3.7, §7.5,
+§20</td>
+<td>every body field, the link contracts, phase, the derivation of F, S
+and O</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="findings">1. Findings</h2>
+<h3 id="names-drift-bits-dont">1.1 Names drift; bits don’t</h3>
+<p>The fresh verb table (2026-11-29, F read as “the work”) and the v0.1b
+idioms (<code>glyph-sets.md</code>, F read as “reported”) were made two
+days apart over the same 128 positions. Compared by script:</p>
+<ul>
+<li><strong>12 of 128</strong> positions carry the same word in both
+(ADMIT 8, ATTEST 10, DISPUTE 11, GRANT 12, REVOKE 13, REQUEST 20, INVITE
+24, ALLEGE 26, UNSET 35, DRAW 46, SPECIFY 58, WAIVE 59).</li>
+<li><strong>22 words</strong> appear in both, but at different
+positions. In 11 of them the difference includes the F bit (JOIN 72 → 0,
+SEND 79 → 6, START 98 → 32 …), and in 3 more it is S alone (RESERVE 22 →
+54, OFFER 60 → 28, DEPRECATE 51 → 19). Words moved when a bit’s meaning
+was revised.</li>
+</ul>
+<p><strong>Consequence.</strong> A symbol must never be chosen to suit a
+word. Symbols follow the bits and the fields; words stay in label packs,
+as round 9 decided. This also rules out sigils taken from name prefixes
+(<code>book:</code>, <code>actor:</code>): round 11 found that
+principals are known by their slot, not by their prefix.</p>
+<h3 id="the-verb-tables-own-grammar-is-the-three-moves">1.2 The verb
+table’s own grammar is the three moves</h3>
+<p>The 128 rows’ earning rules, scenes and orchestration rules refer to
+other positions 56 times (“lands as ACCEPT (c=6)”, “if it passes it
+becomes ACT (c=96)”). Classified by which bits differ between the two
+positions:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bits that differ</th>
+<th>Count</th>
+<th>Examples</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M</td>
+<td>29</td>
+<td>RESERVE 22 → ACCEPT 6, NEST 16 → OPEN 0</td>
+<td>settle (σ)</td>
+</tr>
+<tr class="even">
+<td>D + M</td>
+<td>6</td>
+<td>INVOICE 126 → PAY 111, BOOK 120 → DEPART 105</td>
+<td>settled by the mirror’s fact</td>
+</tr>
+<tr class="odd">
+<td>D</td>
+<td>5</td>
+<td>SUPERSEDE 3 → CREATE 2, SEND 79 → RECEIVE 78</td>
+<td>undo (μ)</td>
+</tr>
+<tr class="even">
+<td>O + M</td>
+<td>2</td>
+<td>APPLY 52 → LICENCE 44</td>
+<td>settled by the other party (lands-as XOR 8)</td>
+</tr>
+<tr class="odd">
+<td><strong>within {D, O, M}</strong></td>
+<td><strong>42 of 56</strong></td>
+<td></td>
+<td><strong>continuation: the 8-element monoid (design note
+§3.1)</strong></td>
+</tr>
+<tr class="even">
+<td>includes F</td>
+<td>7</td>
+<td>ADMIT 108 → 8, ACCEPT 110 → 6</td>
+<td>the homonym and twin questions</td>
+</tr>
+<tr class="odd">
+<td>includes R</td>
+<td>4</td>
+<td>DISCHARGE 39 → 34, ASSIGN 124 → 104</td>
+<td>an act under another relation: the <code>under</code> evidence kind,
+or a misplaced verb</td>
+</tr>
+<tr class="even">
+<td>S alone, or S with M</td>
+<td>3</td>
+<td>LAPSE 53 → 21, BILL 63 → 15</td>
+<td>record/physical twins</td>
+</tr>
+</tbody>
+</table>
+<p>Almost three quarters of the table’s own cross-references are
+continuation moves. Everything else crosses F, S or R. Those are the
+cases round 6 moved to evidence links, or the open homonym questions.
+<strong>How lines relate to each other is the grammar of the 128, and
+each relation is an XOR between two addresses.</strong></p>
+<h3 id="what-clay-v1-and-v2-got-right-and-what-doesnt-carry-over">1.3
+What Clay v1 and v2 got right, and what doesn’t carry over</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Keep</th>
+<th>Drop or change</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the bulla <code>⟦ … ⟧</code> as the envelope of one whole line</td>
+<td>a mark for both values of every bit</td>
+<td>zero is unmarked; the plain line must stay plain</td>
+</tr>
+<tr class="even">
+<td>typed absence as seven distinct marks, never rendered alike</td>
+<td><code>■</code> for withheld</td>
+<td>too close to the resource mark (§1.4)</td>
+</tr>
+<tr class="odd">
+<td>phase as corners <code>⌜ ⌟</code></td>
+<td><code>✎ ➤ ✳ ⇪ ◉ ◐</code> crossing and lifecycle marks</td>
+<td>invented, not derived (Clay says so itself); <code>✳</code> has the
+Emoji property and <code>✎</code> is pictographic</td>
+</tr>
+<tr class="even">
+<td>the full inventory of what a record carries</td>
+<td>one crossing glyph per record</td>
+<td>links are zero, one or many per line (round 6)</td>
+</tr>
+<tr class="odd">
+<td>seal fragment and sequence shown as data</td>
+<td>per-entry seals</td>
+<td>seals are per segment</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-current-glyphs-fail-the-no-emoji-test">1.4 Two current
+glyphs fail the no-emoji test</h3>
+<p>Checked against <code>/usr/share/unicode/emoji/emoji-data.txt</code>
+and <code>fc-list</code> on thinkpad1:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Glyph</th>
+<th>Use today</th>
+<th>Problem</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>▪</code> U+25AA</td>
+<td>Set A resource mark (S)</td>
+<td>has the <strong>Emoji</strong> property; Noto Color Emoji carries
+it</td>
+<td><code>∎</code> U+220E, end of proof: a filled block from the maths
+block, in DejaVu</td>
+</tr>
+<tr class="even">
+<td><code>⤺</code> U+293A</td>
+<td>continuation link</td>
+<td>only in Noto Sans Math, not in DejaVu</td>
+<td><code>↶</code> U+21B6, in DejaVu</td>
+</tr>
+<tr class="odd">
+<td><code>■</code> U+25A0</td>
+<td>withheld (Clay)</td>
+<td>not emoji, but reads the same as a resource block</td>
+<td><code>▣</code> U+25A3, a filled square inside a square: known,
+sealed inside</td>
+</tr>
+</tbody>
+</table>
+<p><code>⧉</code> and <code>⧗</code> (considered for batch and time
+anchor) are also Noto-Math-only and are not used. All glyphs proposed
+below are in DejaVu Sans, and none has an emoji property.</p>
+<h3 id="the-bulla-the-tally-and-the-ledger-as-visual-lessons">1.5 The
+bulla, the tally and the ledger, as visual lessons</h3>
+<p>From the lineage assessment, three authorless record technologies map
+onto the line, each with one visual lesson:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Technology</th>
+<th>Structure</th>
+<th>Lesson for the layer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bulla</td>
+<td>outside impressed with the contents; tokens and seals inside; broken
+to settle</td>
+<td><strong>header outside, body inside:</strong> the Braille cells sit
+on the envelope <code>⟦</code> and the body sits within it; settling is
+drawn as a mark removed</td>
+</tr>
+<tr class="even">
+<td>token</td>
+<td>shape = kind, count = measure; later number signs written apart from
+goods</td>
+<td><strong>measure then kind, as a numeral and its classifier:</strong>
+<code>120.00 EUR</code>, with the kind carrying its own class mark</td>
+</tr>
+<tr class="odd">
+<td>split tally</td>
+<td>one stick split in two; each party keeps a half; the halves are
+matched later</td>
+<td><strong>the other side (ν) is a matching half:</strong> a line and
+its other-side continuation show the same mark from opposite sides
+(<code>†</code> here, plain there), and their link cell has exactly dot
+4</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="principles">2. Principles</h2>
+<ol type="1">
+<li><strong>Zero is unmarked, everywhere.</strong> It doesn’t apply only
+to the header. An absent field, a default value or an ordinary state
+draws nothing. A line’s visual weight is how far it departs from the
+plain act.</li>
+<li><strong>One mark per bit, repeated where the bit comes from
+(agreement).</strong> F, S and O are derived from body fields (design
+note §2) and the kernel refuses a line whose stored bits differ (500).
+So each derived bit’s mark appears twice: in the header, and on the
+field it was derived from. It works like grammatical agreement between
+verb and noun. A mismatch is then visible: a mark in one place and not
+the other.</li>
+<li><strong>A link is drawn as the difference of two addresses.</strong>
+Every link carries one Braille cell, the XOR of the two positions. The
+visual relation is exactly the arithmetic relation. Continuation cells
+can only use dots 1, 4 and 5, so they are recognisable by shape
+alone.</li>
+<li><strong>One Unicode block per category.</strong> Mathematical
+operators for relations and marks, Braille for bits, arrows for links,
+brackets for envelopes and intervals, geometric shapes for absence and
+state, box drawing for the kernel’s margin. The block a glyph comes from
+says what kind of thing it is.</li>
+<li><strong>Words never carry what bits carry.</strong> Idioms come from
+label packs and may change; symbols may not depend on them.</li>
+<li><strong>Text presentation only, with an ASCII fallback for every
+symbol.</strong> No glyph with the Emoji property; DejaVu Sans as the
+coverage floor.</li>
+</ol>
+<hr />
+<h2 id="the-layer-field-by-field">3. The layer, field by field</h2>
+<h3 id="agreement-marks-the-derived-bits-at-their-sources">3.1 Agreement
+marks: the derived bits at their sources</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bit</th>
+<th>Derived from (design note §2)</th>
+<th>Header mark (Set A / Set B)</th>
+<th>Same mark on the body field</th>
+<th>Example</th>
+<th>ASCII</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F reported</td>
+<td>the line carries <code>src</code></td>
+<td><code>⟨ ⟩</code> / dot 7</td>
+<td>the source is written inside angle brackets</td>
+<td><code>⟨bank-feed⟩</code></td>
+<td><code>&lt;bank-feed&gt;</code></td>
+</tr>
+<tr class="even">
+<td>S resource</td>
+<td>the kind’s class is resource</td>
+<td><code>∎</code> / dot 6</td>
+<td>the kind is prefixed with <code>∎</code></td>
+<td><code>40 ∎kWh</code></td>
+<td><code>*kWh</code></td>
+</tr>
+<tr class="odd">
+<td>O another’s</td>
+<td>the affected party (subject slot) isn’t owned by
+<code>rec</code></td>
+<td><code>†</code> / dot 4</td>
+<td>the subject is suffixed with <code>†</code></td>
+<td><code>actor:bot†</code></td>
+<td><code>actor:bot&#39;</code></td>
+</tr>
+<tr class="even">
+<td>M pending</td>
+<td>stored, not derived</td>
+<td><code>◇</code> / dot 5</td>
+<td>not repeated in the body; shown in the right margin while the item
+is open (§3.6)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D undo</td>
+<td>stored</td>
+<td>struck operator / dot 1</td>
+<td>not repeated; the continuation link shows it (§3.2)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>CHOICE: the marks are Set A’s (with <code>∎</code> replacing
+<code>▪</code>). What is forced is that the same mark appears in both
+places.</p>
+<h3 id="links-an-arrow-a-position-and-the-xor-cell">3.2 Links: an arrow,
+a position and the XOR cell</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Link</th>
+<th>Arrow</th>
+<th>Form</th>
+<th>Cell (XOR of the two positions)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>continuation (<code>cites</code>)</td>
+<td><code>↶</code></td>
+<td><code>↶44⠁</code></td>
+<td>only dots 1, 4, 5: <code>⠁</code> undo · <code>⠈</code> other side ·
+<code>⠐</code> settle · <code>⠉ ⠑ ⠘ ⠙</code> combinations ·
+<code>⠀</code> same position (an end citing its begin)</td>
+</tr>
+<tr class="even">
+<td>evidence <code>records</code></td>
+<td><code>⇜</code></td>
+<td><code>⇜41⡀</code></td>
+<td>always includes dot 7 (F 1 → 0); the arrow points back into the
+frame</td>
+</tr>
+<tr class="odd">
+<td>evidence <code>actuates</code></td>
+<td><code>⇝</code></td>
+<td><code>⇝50⡀</code></td>
+<td>always includes dot 7 (F 0 → 1); the arrow points out to the
+world</td>
+</tr>
+<tr class="even">
+<td>evidence <code>anticipates</code></td>
+<td><code>⇢</code></td>
+<td><code>⇢30</code></td>
+<td>dashed: a forecast, not a fact; target has M = 1</td>
+</tr>
+<tr class="odd">
+<td>evidence <code>realises</code></td>
+<td><code>↶</code> + <code>⇜</code></td>
+<td><code>↶43⠐ ⇜52</code></td>
+<td>the settle continuation plus an evidence link to the observation, as
+the contract says</td>
+</tr>
+<tr class="even">
+<td>evidence <code>under</code></td>
+<td><code>⊣</code></td>
+<td><code>⊣46⠪</code></td>
+<td>the turnstile reversed: “under the authority of” the <code>⊢</code>
+line it cites; R may differ, so any dots</td>
+</tr>
+<tr class="odd">
+<td><code>senses</code></td>
+<td>none</td>
+<td></td>
+<td>it is the <code>src</code> field (§3.1)</td>
+</tr>
+<tr class="even">
+<td><code>retire</code></td>
+<td><code>⊗</code></td>
+<td><code>⊗48⠀ timeout</code></td>
+<td>same position, so a blank cell; the pending item is closed without a
+fact</td>
+</tr>
+</tbody>
+</table>
+<p>The cell makes each contract visible. A <code>records</code> link
+without dot 7 is wrong at a glance. A continuation cell with a dot
+outside 1, 4 and 5 is wrong at a glance. A cell’s dots are the bits the
+two lines disagree on.</p>
+<p>CHOICE: the arrow glyphs. Forced: the XOR cell, and which dots each
+kind permits.</p>
+<h3 id="qualifiers-placed-with-the-bit-or-relation-they-belong-to">3.3
+Qualifiers: placed with the bit or relation they belong to</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Belongs to</th>
+<th>Glyph</th>
+<th>Example</th>
+<th>ASCII</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>valid</code></td>
+<td>a <code>may</code> standing (<code>⊢</code>)</td>
+<td>half-open interval after the operator</td>
+<td><code>[12-01‥12-31)</code></td>
+<td><code>[12-01..12-31)</code></td>
+</tr>
+<tr class="even">
+<td><code>uses</code></td>
+<td>a <code>may</code> standing</td>
+<td>multiplicity</td>
+<td><code>×1</code></td>
+<td><code>x1</code></td>
+</tr>
+<tr class="odd">
+<td><code>outcome</code></td>
+<td>an <code>end</code> (closing corner)</td>
+<td>after <code>⌟</code></td>
+<td><code>⌟✓</code> completed · <code>⌟✗</code> failed</td>
+<td><code>]ok</code> · <code>]fail</code></td>
+</tr>
+<tr class="even">
+<td><code>adjust</code></td>
+<td>a <code>records</code> link</td>
+<td>after the link</td>
+<td><code>⇜41⡀≠</code></td>
+<td><code>&lt;~41!=</code></td>
+</tr>
+<tr class="odd">
+<td><code>reason</code></td>
+<td>an undo, adjustment or retire</td>
+<td>quoted text</td>
+<td><code>“duplicate”</code></td>
+<td><code>&quot;duplicate&quot;</code></td>
+</tr>
+<tr class="even">
+<td>estimate</td>
+<td>a value</td>
+<td>before it</td>
+<td><code>≈120.00</code></td>
+<td><code>~120.00</code></td>
+</tr>
+<tr class="odd">
+<td><code>model</code>, <code>horizon</code></td>
+<td>an <code>anticipates</code> link</td>
+<td>key words after the link</td>
+<td><code>⇢30 model:linear h:30d</code></td>
+<td>same</td>
+</tr>
+<tr class="even">
+<td><code>batch</code></td>
+<td>a group of lines</td>
+<td>proportion mark</td>
+<td><code>∷b17</code></td>
+<td><code>::b17</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="absence-one-family-inside-the-slot">3.4 Absence: one family,
+inside the slot</h3>
+<p>In the extended header, absence codes replace the value in its slot.
+Code 0 (present) draws the value: zero is unmarked.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Meaning</th>
+<th>Glyph</th>
+<th>Changed from Clay?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>not yet</td>
+<td><code>…</code></td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>unknown</td>
+<td><code>?</code></td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>withheld</td>
+<td><code>▣</code></td>
+<td>yes: <code>■</code> was too close to <code>∎</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>not applicable</td>
+<td><code>—</code></td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>refused</td>
+<td><code>✕</code></td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>ambiguous</td>
+<td><code>∨</code></td>
+<td>round 8 already changed it from <code>~</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>reserved (refused on read)</td>
+<td><code>⊘</code></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The codes aren’t built from bits, so these glyphs can’t be
+compositional. That is said so it isn’t mistaken for a gap.</p>
+<h3 id="time-who-and-line-class">3.5 Time, who, and line class</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Glyph</th>
+<th>Example</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>time delta</td>
+<td>plain number with <code>+</code></td>
+<td><code>+4000</code></td>
+<td>magnitude, not bits: no symbol needed</td>
+</tr>
+<tr class="even">
+<td><code>rec</code></td>
+<td><code>⊛</code> before the name: the line’s seal</td>
+<td><code>⊛actor:owner</code></td>
+<td>the cylinder seal of the party recording</td>
+</tr>
+<tr class="odd">
+<td><code>for</code></td>
+<td>after <code>rec</code>, with <code>▸</code></td>
+<td><code>⊛actor:owner▸actor:bot</code></td>
+<td>acting on behalf of</td>
+</tr>
+<tr class="even">
+<td>GENESIS</td>
+<td><code>⌐</code> in the margin</td>
+<td></td>
+<td>the Laws of Form cross: the first mark</td>
+</tr>
+<tr class="odd">
+<td>time anchor</td>
+<td><code>═</code> in the margin</td>
+<td></td>
+<td>a framing line, not an entry</td>
+</tr>
+</tbody>
+</table>
+<h3 id="margins-the-kernels-verdict-and-the-items-state-now">3.6
+Margins: the kernel’s verdict and the item’s state now</h3>
+<p>The <strong>left margin</strong> is the kernel’s: <code>│</code>
+accepted · <code>╳</code> refused, followed by the code
+(<code>╳302</code>). The <strong>right margin</strong> is derived state,
+which can change as later lines arrive:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>State</th>
+<th>Mark</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pending, open</td>
+<td><code>◇</code></td>
+<td><code>◆</code> when settled (the diamond filled: possibility made
+fact), <code>⊗</code> when retired</td>
+</tr>
+<tr class="even">
+<td>in progress (begin)</td>
+<td><code>⌜</code></td>
+<td><code>⌜⌟</code> when its end arrives</td>
+</tr>
+<tr class="odd">
+<td>undone by a later line</td>
+<td><code>↶n</code></td>
+<td>names the line that undid it</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="a-worked-fragment">4. A worked fragment</h2>
+<p>Nine lines from one log, generated by script. Set A and Set B header
+columns, the XOR cells and the link checks were all computed, not
+written by hand. Bodies are abbreviated.</p>
+<pre><code>│ 41 +60   ⌜⟨→⟩⌟  ⡆⡾ DEBITED   ⟦ outside:EUR → book:ops  500.00 EUR  ⟨bank-feed⟩ ⟧
+│ 42 +2    ⌜→⌟    ⠆⡾ SEND      ⟦ outside:EUR → book:ops  500.00 EUR  ⇜41⡀ ⟧         ⊛actor:owner
+│ 43 +4000 ⌜◇→⌟   ⠖⡾ HOLD      ⟦ book:ops → book:acme  120.00 EUR ⟧                 ⊛actor:owner   ◆
+│ 44 +900  ⌜→⌟    ⠆⡾ SEND      ⟦ book:ops → book:acme  120.00 EUR  ↶43⠐ ⟧            ⊛actor:owner   ↶45
+│ 45 +30   ⌜↛⌟    ⠇⡾ REVERSE   ⟦ book:ops → book:acme  120.00 EUR  ↶44⠁ “duplicate” ⟧ ⊛actor:owner
+│ 46 +10   ⌜⊢†⌟   ⠌⣼ GRANT     ⟦ actor:bot† ⊢ ops:dispatch  [12-01‥12-31) ×1  m:▣ ⟧  ⊛actor:owner
+│ 47 +5    ⌜∎→⌟   ⠦⡾ DISPATCH  ⟦ book:plant → site:b  40 ∎kWh  ⊣46⠪ ⟧                 ⊛actor:bot
+│ 48 +20   ⌜∎◇→⌟  ⠶⡾ RESERVE   ⟦ book:plant → site:c  60 ∎kWh ⟧                       ⊛actor:bot     ⊗
+│ 49 +7200 ⌜∎◇→⌟  ⠶⡠ RESERVE   ⟦ ⊗48⠀ “timeout” ⟧                                     ⊛actor:bot</code></pre>
+<p>What the fragment shows:</p>
+<ul>
+<li><strong>42 cites 41 with <code>⡀</code>.</strong> 6 XOR 70 = 64:
+only F differs, as the <code>records</code> contract requires.
+Agreement: 41 has <code>⟨ ⟩</code> in its header and
+<code>⟨bank-feed⟩</code> in its body; 42 has neither.</li>
+<li><strong>44 cites 43 with <code>⠐</code>.</strong> 6 XOR 22 = 16:
+settle. 43’s right margin shows <code>◆</code>.</li>
+<li><strong>45 cites 44 with <code>⠁</code>.</strong> 7 XOR 6 = 1: undo.
+The struck <code>↛</code> and the dot-1 cell say the same thing twice,
+in two views.</li>
+<li><strong>47 cites 46 with <code>⠪</code>.</strong> 38 XOR 12 = 42 = S
++ O + R. R differs, which <code>under</code> allows. O differs because
+the grant was to another party (<code>actor:bot†</code>) and the bot now
+acts as itself. That is Hohfeld’s correlative, the split tally, visible
+as dot 4 in the cell.</li>
+<li><strong>49 retires 48 with <code>⠀</code>.</strong> Same position,
+so a blank cell. 48’s margin shows <code>⊗</code>.</li>
+<li><strong>46’s measure is <code>▣</code>:</strong> withheld, known to
+the granter and not in the record. The absence code lives in the
+extended header, so byte 2 sets dot 8 and drops the m role:
+<code>⣼</code>, compact text <code>may+oth i sok- d10</code>.</li>
+<li><strong>49 restates no slots</strong>, so its byte 2 has no role
+dots: <code>⡠</code>.</li>
+<li>The specimen (<code>specimen/symbol-layer-specimen.md</code>) adds a
+line 50 that carries a source without the reported bit, refused with
+500: agreement made visible.</li>
+</ul>
+<hr />
+<h2 id="decisions">5. Decisions</h2>
+<p><em>Round 12: all seven accepted by the owner, 2026-12-01. Applied to
+<code>glyph-primitives.md</code> and <code>glyph-sets.md</code> (a note
+at the top of each keeps the earlier forms). Specimen:
+<code>specimen/symbol-layer-specimen.html</code>.</em></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Decision</th>
+<th>Accepted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Adopt the six principles of §2 as the rules for every view
+pack?</td>
+<td>yes; they make the layer computed, not chosen</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Replace <code>▪</code> with <code>∎</code> in Set A (the emoji
+finding, §1.4)?</td>
+<td>yes; needed regardless of the rest</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Replace <code>⤺</code> with <code>↶</code> for continuation
+links?</td>
+<td>yes; coverage</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>The XOR cell on every link, in every view, including Set A?</td>
+<td>yes; it is the one place Set B helps the text views</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Withheld becomes <code>▣</code>?</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Drop the family badges <code>● ◆ ▲ ➤</code>?</td>
+<td>yes: <code>➤</code> is a dingbat, the operators already carry the
+relation, and <code>◆</code> is needed for “settled”</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Margins as defined in §3.6?</td>
+<td>proposal only; depends on the reader’s UI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-steps">6. Next steps</h2>
+<ol type="1">
+<li><del>A specimen page showing §4 in all views</del> Done, round 12:
+<code>specimen/symbol-layer-specimen.html</code> with <code>.md</code>
+and <code>.pdf</code>.</li>
+<li>Add the full symbol set to the font-coverage report from the Braille
+hand-off. Test terminals as well as fonts, and check the Emoji property
+mechanically on every release of the pack.</li>
+<li>Conformance vectors for the view pack: expected renderings of §4’s
+lines, so a reader’s pack can be tested like any output
+(<code>glyph-sets.md</code> §4).</li>
+<li>The kernel activation window (design note §21) can use the same
+events: a link check is the XOR cell appearing; a settle is
+<code>◇</code> filling to <code>◆</code>.</li>
+</ol>
+<h2 id="root-and-refusal-display">6. Root and refusal display</h2>
+<ul>
+<li><strong>Root position zero.</strong> The position cell is U+2800, a
+Braille pattern with zero raised dots. Draw a thin outline around the
+cell at position zero and give it an accessible label. The outline is
+part of the display. The encoded cell remains U+2800. Framing lines have
+no position cell.</li>
+<li><strong>Refused lines.</strong> Keep the refusal mark and the
+kernel’s diagnostic code in the margin, with the reason written next to
+the line. Code 500 means the stored and derived bits disagree. Code 602
+means a citation tries to use evidence already consumed by an earlier
+line. The specimen shows the fields involved or identifies the evidence
+and consuming line.</li>
+<li>The <a href="https://github.com/babbworks/stream/blob/main/labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html">editable
+128-position verb table</a> records an earlier complete naming pass. The
+glyph sheets show the positional encoding and use illustrative
+labels.</li>
+</ul>
+</body>
+</html>

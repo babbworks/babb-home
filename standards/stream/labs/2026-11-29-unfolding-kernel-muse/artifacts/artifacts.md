@@ -1,18 +1,8 @@
-# Artifacts — indexed where they are (spec §13)
-
-These pages already live on main at base `5d18970` (merged as PR #7) and are
-indexed here, not copied — existing work is indexed where it is, nothing moves.
-
-| Artifact | Path on main at 5d18970 |
-|---|---|
-| STREAM Genesis — From Nothing to Something | `docs/labs/stream-genesis-from-nothing-to-something.html` |
-| STREAM Kernel — How a Log Builds Itself | `docs/labs/stream-kernel-how-a-log-builds-itself.html` |
-| STREAM 128 Positions Explorer | `docs/labs/stream-128-positions-explorer.html` |
-
-Related records on main at the same base:
-
-| Record | Path on main at 5d18970 |
-|---|---|
-| Five unfolding replies, verbatim | `docs/labs/unfolding-replies/01-kernel-self-building.md` … `05-issues-before-coding.md` |
-| Unfolding deep-dive dossier | `docs/labs/unfolding-replies/unfolding-deep-dive.md` |
-| Full 128-position table | `docs/labs/stream-128-positions.md` |
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=/labs/stream/2026-11-29-unfolding-kernel-muse/artifacts/artifacts.md">
+<link rel="canonical" href="/labs/stream/2026-11-29-unfolding-kernel-muse/artifacts/artifacts.md">
+<title>Unfolding kernel</title></head><body>
+<p>This Lab moved to <a href="/labs/stream/2026-11-29-unfolding-kernel-muse/artifacts/artifacts.md">its global page</a>.</p>
+</body></html>

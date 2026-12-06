@@ -11,9 +11,11 @@ builders; generated pages must not be edited by hand.
 The shared record shape follows Stream's tested Lab lifecycle: `lab.json`, a
 readable `README.md`, agent guidance, changed files or in-place paths,
 artifacts, recorded evidence, dated notes, and append-only status. A Lab names
-its question and exact base commit. `record.py` in a project repository owns
-creation, working copies, capture, test evidence, engagement, validation, and
-freezing. Site publishing does not change the source record.
+its question and exact base commit. Stream's `design/tools/record.py` is the
+reference implementation for creating working copies, capturing changes,
+recording test evidence, engagement, validation, and freezing. Other projects
+may use their own authoring workflow, provided it writes this portable record
+shape. Babb Home reads records and never writes back to a source repository.
 
 Babb Home adds the collection context and reading experience: one global
 directory at `/labs/`, grouped by product or standard; complete per-Lab pages

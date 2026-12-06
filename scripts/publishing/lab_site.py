@@ -175,7 +175,7 @@ def page(site: LabSite, current: str, body: str, depth: int = 1, heading: bool =
          title: str = "") -> str:
     """A complete Jekyll page. `depth` counts folders below the Lab's own."""
     labels = {key: label for key, label, _ in TABS}
-        name = title or (f"{site.title} ({site.collection_name} lab)" if current == "overview"
+    name = title or (f"{site.title} ({site.collection_name} lab)" if current == "overview"
                      else f"{labels[current]}: {site.title}")
     front = ("---\nlayout: catalog-section\n"
              f"title: {json.dumps(name, ensure_ascii=False)}\n"

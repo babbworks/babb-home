@@ -1,42 +1,8 @@
----
-layout: catalog-section
-title: "Record: Local worktree recovery index"
-catalog_id: stream
-catalog_section: labs
-render_with_liquid: false
----
-<link rel="stylesheet" href="/assets/css/stream-labs.css">
-<script src="/assets/js/stream-labs.js" defer></script>
-<div class="lab-site lab-page-record">
-<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/standards/stream/labs/">All labs</a></p><div class="lab-heading"><h1>Local worktree recovery index</h1><span class="lab-status is-open">Open</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../">Overview</a><a href="../standard/">In the standard</a><a href="../materials/">Materials <span class="lab-count">1</span></a><a href="../record/" aria-current="page">Record</a></nav></div></header>
-<div class="lab-shell lab-body">
-<div class="lab-columns is-reversed"><details class="lab-side" open><summary>On this page</summary><nav aria-label="Record sections"><ul><li><a href="#s-question">Question</a></li><li><a href="#s-what-was-done-what-was-learned">What was done, what was learned</a></li><li><a href="#s-files-changed-published-files-csv">Files changed (published files.csv)</a></li><li><a href="#s-artifacts">Artifacts</a></li><li><a href="#s-evidence">Evidence</a></li><li><a href="#s-notes-later-additions">Notes (later additions)</a></li><li><a href="#s-engages">Engages</a></li><li><a href="#s-decisions-from-chat">Decisions from chat</a></li></ul></nav></details><div class="lab-prose lab-record"><div class="banner" role="status"><p>Status: <span class="status-open">open</span> · by codex · 2026-12-06</p></div><h2 id="s-question">Question</h2>
-<p>Which uncommitted lab and experiment worktree artifacts can be preserved on main with complete provenance, without implying adoption into the canonical Stream design or implementation?</p><h2 id="s-what-was-done-what-was-learned">What was done, what was learned</h2>
-<h3>Question</h3>
-<p>Which uncommitted Stream worktree artifacts can be preserved with provenance without implying adoption into canonical design or implementation?</p>
-<h3>What was done</h3>
-<p>Created three focused recovery labs containing 470 modified, added, or untracked files from ten dirty source worktrees. Each snapshot is associated with its source branch, commit, repository-relative path, Git status, and SHA-256 hashes. Two Assemble worktrees share a basename; both versions are retained separately. The original worktrees remain untouched.</p>
-<ul><li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-06-assemble-worktree-recovery-codex/README.md">Assemble worktree recovery</a> — 362 files, including research traces and educational HTML.</li><li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-06-replay-experiment-worktree-recovery-codex/README.md">Replay experiment recovery</a> — 39 files covering Bundy and mixed synthetic workloads.</li><li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-06-reader-and-kernel-worktree-recovery-codex/README.md">Reader and kernel recovery</a> — 69 files covering headers, reader fixes, kernel hardening, and lab-revision drafts.</li></ul>
-<p>See <a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-06-local-worktree-recovery-codex/files/notes/recovery-overview.md">the recovery index</a> for the snapshot map. These are preservation artifacts, not adopted design or canonical implementation.</p>
-<h3>What was learned</h3>
-<p>The recovered files include overlapping work and alternative versions. Per-worktree snapshots and hashes retain their lineage for later review while leaving selection and adoption decisions open.</p>
-<h3>Continuing updates</h3>
-<p>This Lab’s question and published files are frozen. To add follow-up research without changing that record, append a dated note with <code>python3 design/tools/record.py lab note &lt;lab-id&gt; &quot;...&quot; --by &lt;author&gt;</code>. Then rebuild the site’s Stream pages. The note is additive; the original focus and file hashes remain fixed.</p><h2 id="s-files-changed-published-files-csv">Files changed (published files.csv)</h2>
-<div class="tscroll"><table><thead><tr><th>Path</th><th>Change</th><th>Hash</th><th>Base hash</th></tr></thead><tbody><tr><td><code>notes/recovery-overview.md</code></td><td>new</td><td><code>…</code></td><td><code>…</code></td></tr></tbody></table></div><h2 id="s-artifacts">Artifacts</h2>
-<p><em>No artifacts.</em></p><h2 id="s-evidence">Evidence</h2>
-<p><em>No recorded runs in evidence/runs.jsonl yet.</em></p><h3>Evidence files</h3><div class="tscroll"><table><thead><tr><th>File</th><th>Size (B)</th><th>SHA-256 (first 12)</th></tr></thead><tbody><tr><td><code>.gitkeep</code></td><td class="num">0</td><td><code>e3b0c44298fc…</code></td></tr></tbody></table></div><h2 id="s-notes-later-additions">Notes (later additions)</h2>
-<details><summary><code>20261206T080627054550Z.md</code> — 2026-12-06T08:06:27+00:00 · codex</summary>
-<p>2026-12-06T08:06:27+00:00 · codex</p>
-<p>This is the first append-only follow-up note. The published question and file snapshot stay fixed; later findings should be added as separate dated notes.</p></details>
-<details><summary><code>landing.md</code> — This is the map to the local Stream work recovered into main. Ten working trees contributed 470 changed or untracked files. Their snapshots are divided into thr</summary>
-<h2>Start here</h2>
-<p>This is the map to the local Stream work recovered into <code>main</code>. Ten working trees contributed 470 changed or untracked files. Their snapshots are divided into three focused labs so each has a clear subject and remains within the lab size limit. The source worktrees were left in place.</p>
-<h3>What we found</h3>
-<p>The captured material includes Assemble-on-Stream research and explainers, Bundy and mixed-workload experiments, and reader, kernel, authority, time-header, and lab-revision work. The separate manifests preserve each source branch, base commit, repository-relative path, worktree status, and SHA-256 values.</p>
-<h3>A path through the Lab</h3>
-<ol><li>Start with <a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-06-assemble-worktree-recovery-codex">Assemble research and explainers</a>.</li><li>Continue to <a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-06-replay-experiment-worktree-recovery-codex">replay experiments</a>.</li><li>Review <a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-06-reader-and-kernel-worktree-recovery-codex">reader and kernel work</a>.</li></ol>
-<p>The published focus and snapshot of each Lab are sealed. Follow-up findings can be added as dated files in <code>notes/</code>; each becomes a new materials page on the site without rewriting the original snapshot. The recovered code, proposals, and interpretations remain research, not adopted Stream behavior.</p></details><h2 id="s-engages">Engages</h2>
-<div class="tscroll"><table><thead><tr><th>Reference</th><th>How</th></tr></thead><tbody><tr><td><code>file:notes/recovery-overview.md</code></td><td>changes</td></tr></tbody></table></div><h2 id="s-decisions-from-chat">Decisions from chat</h2>
-<p><em>No decisions note filed yet.</em></p><footer><p class="meta">Built from the Lab folder; the website never edits a Lab. Base commit <code>fd397901e3c7e75f5221e66b6798571e46333c1e</code>. Status is the latest entry in the Lab's status record.</p></footer></div></div>
-</div>
-</div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=/labs/stream/2026-12-06-local-worktree-recovery-codex/record/">
+<link rel="canonical" href="/labs/stream/2026-12-06-local-worktree-recovery-codex/record/">
+<title>Local worktree recovery index</title></head><body>
+<p>This Lab moved to <a href="/labs/stream/2026-12-06-local-worktree-recovery-codex/record/">its global page</a>.</p>
+</body></html>

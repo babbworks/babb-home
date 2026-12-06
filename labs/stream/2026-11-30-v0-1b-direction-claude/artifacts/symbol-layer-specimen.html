@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STREAM v0.1b: symbol layer specimen</title>
+<style>
+@page { size: 420mm 297mm; margin: 0; }
+:root {
+  --ink: #000; --muted: #6b6b6b; --ring: #bdbdbd; --rule: #d6d6d6;
+  --tintL: #f1f1f1; --tintR: #fafafa; --move: #2438a6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; color: var(--ink); }
+body { font-family: "Linux Biolinum O", "Linux Biolinum", sans-serif; font-size: 9pt; line-height: 1.35; }
+.page { width: 420mm; height: 297mm; padding: 13mm 14mm 12mm 16mm; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; gap: 7mm; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.sym, .log td.g, .log td.body, .inv td.glyph, .braille { font-family: "DejaVu Sans", "Noto Sans Symbols2", "Noto Sans Math", sans-serif; }
+h1 { font-size: 21pt; font-weight: normal; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 11pt; font-weight: bold; margin-bottom: 2.5mm; }
+.lede { font-size: 10pt; max-width: 175mm; }
+.note { color: var(--muted); font-size: 8.5pt; }
+.agree { color: var(--move); }
+header { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; align-items: end; }
+
+/* log */
+table { border-collapse: collapse; }
+.log { width: 100%; }
+.log th { font-weight: normal; color: var(--muted); font-size: 9pt; text-align: left; padding: 0 2.4mm 1.6mm 0; border-bottom: 0.3mm solid var(--ink); }
+.log td { padding: 3mm 3mm 3mm 0; border-bottom: 0.15mm solid var(--rule); vertical-align: middle; white-space: nowrap; }
+.log td.g { font-size: 13pt; }
+.log td.b { font-size: 17pt; letter-spacing: 0.05em; }
+.log td.t4 { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; font-size: 9.4pt; color: var(--muted); }
+.log td.body { font-size: 11pt; }
+.log td.num, .log td.d { color: var(--muted); font-variant-numeric: tabular-nums; }
+.log td.idiom { font-size: 10.4pt; letter-spacing: 0.02em; }
+.log td.margin { font-size: 12pt; width: 6mm; }
+.log td.state { font-size: 12pt; }
+.log td.num, .log td.d, .log td.sym { font-size: 10pt; }
+.log tr.refused td { color: var(--muted); }
+.log tr.refused td.margin { color: var(--ink); }
+
+/* links */
+.links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6mm; }
+.link { display: flex; flex-direction: column; gap: 2mm; }
+.eq { display: flex; align-items: center; gap: 2mm; }
+.eq .op { color: var(--muted); font-size: 12pt; font-family: "DejaVu Sans", sans-serif; }
+.link .cap { font-size: 9.6pt; }
+.link .cap .sym { font-size: 11pt; }
+.link .rule { font-size: 8.8pt; color: var(--muted); }
+
+.agreeing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.agreeing div p { font-size: 9.6pt; }
+.agreeing .pair { font-family: "DejaVu Sans", sans-serif; font-size: 15pt; margin: 1mm 0; }
+
+/* page 2 */
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9mm; min-height: 0; }
+.inv { width: 100%; margin-bottom: 5mm; }
+.inv caption { text-align: left; font-weight: bold; font-size: 10pt; padding-bottom: 1mm; }
+.inv caption span { font-weight: normal; color: var(--muted); font-size: 8.4pt; display: block; }
+.inv td { padding: 1.5mm 2mm 1.5mm 0; font-size: 9.6pt; border-bottom: 0.15mm solid var(--rule); vertical-align: baseline; }
+.inv td.glyph { font-size: 14pt; width: 11mm; }
+.inv td.cp { color: var(--muted); font-size: 7.6pt; width: 15mm; white-space: nowrap; }
+.inv td.ascii { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; font-size: 8pt; color: var(--muted); white-space: nowrap; }
+.cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 2mm; margin-bottom: 5mm; }
+.cells .c { display: flex; gap: 2mm; align-items: center; font-size: 9.2pt; }
+.t4f { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; font-size: 8.4pt; white-space: pre-wrap; }
+#md { display: none; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header>
+    <div><h1>STREAM v0.1b<br>The symbol layer, one log in every view</h1></div>
+    <div>
+      <p class="lede">Ten lines from one log. Each line shows its header in Set A, Set B and compact text, then its body inside the envelope <span class="sym">⟦ ⟧</span>. Marks in blue agree: the same bit, shown in the header and on the body field it comes from. Line 50 shows what happens when they don’t.</p>
+    </div>
+  </header>
+
+  <table class="log" id="log">
+    <thead><tr>
+      <th></th><th>line</th><th>Δ</th><th>Set A</th><th>Set B</th><th>compact text</th><th>idiom</th><th>body</th><th>seal</th><th>state now</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <section>
+    <h2>A link is the difference of two addresses</h2>
+    <div class="links" id="links"></div>
+  </section>
+
+  <section>
+    <h2>Agreement: each derived bit appears where it comes from</h2>
+    <div class="agreeing" id="agreeing"></div>
+  </section>
+</section>
+
+<section class="page">
+  <header>
+    <div><h1>The inventory, one Unicode block per kind of thing</h1></div>
+    <div><p class="lede">Every symbol is in DejaVu Sans, none has the Unicode Emoji property, and each has an ASCII fallback. A bit that is 0, a field that is absent and a state that is ordinary draw nothing.</p></div>
+  </header>
+  <div class="cols" id="inventory"></div>
+</section>
+
+<pre id="md"></pre>
+
+<script>
+// ---------- model ----------
+const OPS = ["∈","≡","⊢","→"], STRUCK = ["∉","≢","⊬","↛"], REL = ["in","is","may","to"];
+const bit = (c, k) => (c >> k) & 1;
+const fields = c => ({ D: bit(c,0), R: (c >> 1) & 3, O: bit(c,3), M: bit(c,4), S: bit(c,5), F: bit(c,6) });
+const br = n => String.fromCodePoint(0x2800 + n);
+
+function setA(c, opens, closes) {
+  const f = fields(c);
+  let g = (f.D ? STRUCK : OPS)[f.R] + (f.O ? "†" : "");
+  if (f.M) g = "◇" + g;
+  if (f.S) g = "∎" + g;
+  if (f.F) g = "⟨" + g + "⟩";
+  return (opens ? "⌜" : "") + g + (closes ? "⌟" : "");
+}
+function byte2(L) {
+  const r = k => L.roles.includes(k) ? 1 : 0;
+  return (L.ext ? 1 : 0) << 7 | L.opens << 6 | L.closes << 5 | r("s") << 4 | r("o") << 3 | r("k") << 2 | r("m") << 1 | (L.est ? 1 : 0);
+}
+function t4c(L) {
+  const f = fields(L.c);
+  let s = REL[f.R] + (f.D ? "!" : "") + (f.F ? "+rep" : "") + (f.S ? "+res" : "") + (f.M ? "+pend" : "") + (f.O ? "+oth" : "");
+  const ph = L.opens && L.closes ? "i" : L.opens ? "b" : L.closes ? "e" : "s";
+  const roles = ["s","o","k","m"].map(k => L.roles.includes(k) ? k : "-").join("");
+  return `${s} ${ph} ${roles}${L.est ? " ~" : ""} d${L.d}`;
+}
+
+// The log. c is the stored position; the body fields are what F, S and O are derived from.
+const RES_KINDS = new Set(["kWh"]);              // kinds whose class is resource
+const LOG = [
+  { n:41, d:60,   c:70, opens:1, closes:1, roles:"sokm", idiom:"DEBITED",  s:"outside:EUR", o:"book:ops",  m:"500.00", k:"EUR", src:"bank-feed", rec:"actor:owner" },
+  { n:42, d:2,    c:6,  opens:1, closes:1, roles:"sokm", idiom:"SEND",     s:"outside:EUR", o:"book:ops",  m:"500.00", k:"EUR", rec:"actor:owner", links:[{kind:"records", to:41}] },
+  { n:43, d:4000, c:22, opens:1, closes:1, roles:"sokm", idiom:"HOLD",     s:"book:ops", o:"book:acme", m:"120.00", k:"EUR", rec:"actor:owner" },
+  { n:44, d:900,  c:6,  opens:1, closes:1, roles:"sokm", idiom:"SEND",     s:"book:ops", o:"book:acme", m:"120.00", k:"EUR", rec:"actor:owner", links:[{kind:"cites", to:43}] },
+  { n:45, d:30,   c:7,  opens:1, closes:1, roles:"sokm", idiom:"REVERSE",  s:"book:ops", o:"book:acme", m:"120.00", k:"EUR", rec:"actor:owner", links:[{kind:"cites", to:44}], reason:"duplicate" },
+  { n:46, d:10,   c:12, opens:1, closes:1, roles:"sok",  idiom:"GRANT",    s:"actor:bot", o:"ops:dispatch", k:"dispatch", absent:{m:"▣"}, ext:1, valid:"[12-01‥12-31)", uses:1, rec:"actor:owner", sOwner:"actor:bot" },
+  { n:47, d:5,    c:38, opens:1, closes:1, roles:"sokm", idiom:"DISPATCH", s:"book:plant", o:"site:b", m:"40", k:"kWh", rec:"actor:bot", links:[{kind:"under", to:46}] },
+  { n:48, d:20,   c:54, opens:1, closes:1, roles:"sokm", idiom:"RESERVE",  s:"book:plant", o:"site:c", m:"60", k:"kWh", rec:"actor:bot" },
+  { n:49, d:7200, c:54, opens:1, closes:1, roles:"",     idiom:"RESERVE",  rec:"actor:bot", links:[{kind:"retire", to:48}], reason:"timeout" },
+  { n:50, d:3,    c:6,  opens:1, closes:1, roles:"sokm", idiom:"SEND",     s:"outside:EUR", o:"book:ops", m:"500.00", k:"EUR", src:"bank-feed", rec:"actor:owner" },
+];
+const byN = Object.fromEntries(LOG.map(L => [L.n, L]));
+
+// Derivation (design note §2): F from src, S from the kind's class, O from the subject's owner.
+function derived(L) {
+  if (!L.roles.length) return null;                       // a retire line restates no slots
+  const owner = L.sOwner ?? (L.s && L.s.startsWith("book:") || L.s?.startsWith("outside:") ? L.rec : L.s);
+  return { F: L.src ? 1 : 0, S: RES_KINDS.has(L.k) ? 1 : 0, O: owner === L.rec ? 0 : 1 };
+}
+function verdict(L) {
+  const d = derived(L); if (!d) return { ok: true };
+  const f = fields(L.c);
+  const bad = ["F","S","O"].filter(b => d[b] !== f[b]);
+  return bad.length ? { ok: false, code: 500, bad } : { ok: true };
+}
+
+// Link contracts (design note §3.7): which dots the XOR may or must hold.
+const ARROW = { cites:"↶", records:"⇜", actuates:"⇝", anticipates:"⇢", under:"⊣", retire:"⊗" };
+function checkLink(L, lk) {
+  const T = byN[lk.to], x = L.c ^ T.c, fT = fields(T.c), fL = fields(L.c);
+  switch (lk.kind) {
+    case "cites":   return { x, ok: (x & ~(1|8|16)) === 0, rule: "only dots 1, 4, 5 (D, O, M) may differ" };
+    case "retire":  return { x, ok: x === 0 && fT.M === 1, rule: "same position as the pending item it closes" };
+    case "records": return { x, ok: fT.F === 1 && fL.F === 0 && fT.R === fL.R && fT.S === fL.S, rule: "dot 7 must flip from reported to enacted; R and S stay" };
+    case "under":   return { x, ok: fields(T.c).R === 2, rule: "cites a may line; R may differ" };
+  }
+}
+const NAMES = [["F",64,7],["S",32,6],["M",16,5],["O",8,4],["R",6,"2–3"],["D",1,1]];
+const maskWords = x => NAMES.filter(([, w]) => x & w).map(([n]) => n).join(" + ") || "none";
+
+// ---------- drawing ----------
+const SVGNS = "http://www.w3.org/2000/svg";
+const POS = {1:[0,0],2:[0,1],3:[0,2],7:[0,3],4:[1,0],5:[1,1],6:[1,2],8:[1,3]};
+function cell(byte, o = {}) {
+  const p = o.pitch ?? 3, r = o.r ?? p * 0.32, pad = p * 0.55, w = pad * 2 + p, h = pad * 2 + p * 3;
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("width", w + "mm"); s.setAttribute("height", h + "mm"); s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  [["var(--tintL)", 0], ["var(--tintR)", w / 2]].forEach(([fill, x]) => {
+    const rc = document.createElementNS(SVGNS, "rect");
+    rc.setAttribute("x", x); rc.setAttribute("y", 0); rc.setAttribute("width", w / 2); rc.setAttribute("height", h); rc.setAttribute("fill", fill); s.appendChild(rc);
+  });
+  for (let k = 1; k <= 8; k++) {
+    const [cx, cy] = POS[k], on = (byte >> (k - 1)) & 1, c = document.createElementNS(SVGNS, "circle");
+    c.setAttribute("cx", pad + cx * p); c.setAttribute("cy", pad + cy * p);
+    if (on) { c.setAttribute("r", r); c.setAttribute("fill", o.accent ? "var(--move)" : "var(--ink)"); }
+    else { c.setAttribute("r", r * 0.62); c.setAttribute("fill", "none"); c.setAttribute("stroke", "var(--ring)"); c.setAttribute("stroke-width", r * 0.24); }
+    s.appendChild(c);
+  }
+  return s;
+}
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const A = t => `<span class="agree">${t}</span>`;
+
+// Body text with agreement marks. plain=true gives the markdown/plain form.
+function body(L, plain = false) {
+  const a = plain ? (t => t) : A;
+  const f = fields(L.c), parts = [];
+  if (L.s) {
+    const op = OPS[f.R] === "→" ? "→" : OPS[f.R];
+    const sub = L.s + (f.O && derived(L)?.O ? a("†") : "");
+    if (f.R === 2) parts.push(`${sub} ⊢ ${L.o}`);
+    else parts.push(`${sub} ${op} ${L.o}`);
+  }
+  if (L.valid) parts.push(L.valid);
+  if (L.uses) parts.push("×" + L.uses);
+  if (L.m) parts.push(`${L.m} ${RES_KINDS.has(L.k) ? a("∎") : ""}${L.k}`);
+  if (L.absent) for (const [k, g] of Object.entries(L.absent)) parts.push(`${k}:${g}`);
+  if (L.src) parts.push(a(`⟨${L.src}⟩`));
+  for (const lk of L.links ?? []) {
+    const x = L.c ^ byN[lk.to].c;
+    parts.push(`${ARROW[lk.kind]}${lk.to}${plain ? br(x) : `<span class="agree">${br(x)}</span>`}`);
+  }
+  if (L.reason) parts.push(`“${L.reason}”`);
+  return `⟦ ${parts.join("  ")} ⟧`;
+}
+// Header Set A with the derived marks in the agreement colour.
+function setAHtml(L) {
+  const f = fields(L.c); let g = setA(L.c, L.opens, L.closes);
+  if (f.F) g = g.replace("⟨", A("⟨")).replace("⟩", A("⟩"));
+  if (f.S) g = g.replace("∎", A("∎"));
+  if (f.O) g = g.replace("†", A("†"));
+  return g;
+}
+// What the state margin shows now, from later lines.
+function stateNow(L) {
+  if ((L.links ?? []).some(lk => lk.kind === "retire")) return "";
+  for (const M of LOG) for (const lk of M.links ?? []) if (lk.to === L.n) {
+    if (lk.kind === "retire") return "⊗";
+    if (lk.kind === "records") return "⇜" + M.n;
+    if (lk.kind === "cites") { const x = M.c ^ L.c; if (x & 16) return "◆"; if (x & 1) return "↶" + M.n; }
+  }
+  return fields(L.c).M ? "◇" : "";
+}
+
+// ---------- page 1 ----------
+const tb = document.querySelector("#log tbody"), md = [];
+md.push("| | line | Δ | Set A | Set B | compact text | idiom | body | seal | state now |", "|---|---|---|---|---|---|---|---|---|---|");
+for (const L of LOG) {
+  const v = verdict(L), tr = el("tr", v.ok ? "" : "refused");
+  const B = br(L.c) + br(byte2(L)), margin = v.ok ? "│" : `╳${v.code}`;
+  const cells = [
+    ["margin sym", margin], ["num", L.n], ["d", "+" + L.d], ["g", setAHtml(L)], ["b braille", B], ["t4", t4c(L)],
+    ["idiom", L.idiom], ["body", body(L) + (v.ok ? "" : `  <span class="note">derived ${v.bad.join(", ")} = 1, stored 0</span>`)],
+    ["sym", "⊛" + L.rec], ["state sym", stateNow(L)],
+  ];
+  cells.forEach(([cls, h]) => tr.appendChild(el("td", cls, String(h))));
+  tb.appendChild(tr);
+  md.push(`| ${margin} | ${L.n} | +${L.d} | \`${setA(L.c, L.opens, L.closes)}\` | ${B} | \`${t4c(L)}\` | ${L.idiom} | ${body(L, true)}${v.ok ? "" : ` (derived ${v.bad.join(", ")} = 1, stored 0)`} | ⊛${L.rec} | ${stateNow(L)} |`);
+}
+
+const linksEl = document.getElementById("links"), mdLinks = ["", "## Links", "", "| link | cited c | citing c | XOR | cell | bits | contract | holds |", "|---|---|---|---|---|---|---|---|"];
+for (const L of LOG) for (const lk of L.links ?? []) {
+  const T = byN[lk.to], chk = checkLink(L, lk);
+  const box = el("div", "link"), eq = el("div", "eq");
+  eq.appendChild(cell(T.c, { pitch: 4 })); eq.appendChild(el("span", "op", "⊕"));
+  eq.appendChild(cell(L.c, { pitch: 4 })); eq.appendChild(el("span", "op", "="));
+  eq.appendChild(cell(chk.x, { accent: true, pitch: 4 }));
+  box.appendChild(eq);
+  box.appendChild(el("div", "cap", `line ${L.n} <b>${lk.kind}</b> ${lk.to}: <span class="sym">${ARROW[lk.kind]}${lk.to}${br(chk.x)}</span><br>${T.c} ⊕ ${L.c} = ${chk.x} · ${maskWords(chk.x)}`));
+  box.appendChild(el("div", "rule", `${chk.rule} · ${chk.ok ? "holds" : "fails"}`));
+  linksEl.appendChild(box);
+  mdLinks.push(`| ${L.n} ${lk.kind} ${lk.to} | ${T.c} | ${L.c} | ${chk.x} | ${ARROW[lk.kind]}${lk.to}${br(chk.x)} | ${maskWords(chk.x)} | ${chk.rule} | ${chk.ok ? "yes" : "no"} |`);
+}
+
+const agreeing = document.getElementById("agreeing");
+[
+  ["F, reported", "Derived from: the line carries a source.", `${A("⟨")}→${A("⟩")}  ⟷  ${A("⟨bank-feed⟩")}`, "Line 41 has both. Line 50 has the source but not the mark, so the reader refuses it (500)."],
+  ["S, resource", "Derived from: the kind’s class is resource.", `${A("∎")}→  ⟷  40 ${A("∎")}kWh`, "Lines 47–48: kWh is a resource kind, so the header and the kind both carry ∎."],
+  ["O, another’s", "Derived from: the subject isn’t owned by the recorder.", `⊢${A("†")}  ⟷  actor:bot${A("†")}`, "Line 46: the owner grants to the bot. In line 47 the bot acts as itself: no †."],
+].forEach(([t, from, pair, ex]) => {
+  const d = el("div"); d.appendChild(el("h2", "", t)); d.appendChild(el("p", "note", from));
+  d.appendChild(el("div", "pair", pair)); d.appendChild(el("p", "", ex)); agreeing.appendChild(d);
+});
+
+// ---------- page 2: inventory ----------
+const INV = [
+  ["Relations and marks", "Mathematical Operators. One operator per relation; one mark per 1 bit.", [
+    ["∈","2208","in: enclose","in"],["≡","2261","is: call","is"],["⊢","22A2","may: self-apply","may"],["→","2192","to: cross","to"],
+    ["∉ ≢ ⊬ ↛","","D, undo: the operator struck","!"],["†","2020","O, another’s","'"],["◇","25C7","M, pending","~p:"],["∎","220E","S, resource","*"],["⟨ ⟩","27E8","F, reported; also around the source","<obs …>"],
+  ]],
+  ["Phase and envelope", "Corners and brackets.", [
+    ["⌜","231C","opens (begin)","["],["⌟","231F","closes (end)","]"],["⌜ ⌟","","both: instant","[ ]"],["∶","2236","neither: sample",":"],["⟦ ⟧","27E6","one whole line: the bulla","[[ ]]"],
+  ]],
+  ["Links", "Arrows. Each link carries the XOR cell of the two positions.", [
+    ["↶","21B6","continuation (cites)","^"],["⇜","21DC","evidence: records","<~"],["⇝","21DD","evidence: actuates","~>"],["⇢","21E2","evidence: anticipates","->>"],["⊣","22A3","evidence: under (a grant)","-|"],["⊗","2297","retire a pending item","(x)"],
+  ]],
+  ["Absence", "Geometric shapes and punctuation, in place of the value. Code 0, present, draws the value.", [
+    ["…","2026","1 not yet","..."],["?","003F","2 unknown","?"],["▣","25A3","3 withheld","[#]"],["—","2014","4 not applicable","--"],["✕","2715","5 refused","x"],["∨","2228","6 ambiguous","v"],["⊘","2298","7 reserved: refused on read","(/)"],
+  ]],
+  ["Qualifiers", "Placed with the relation or link they belong to.", [
+    ["[ ‥ )","2025","valid: a half-open interval on a may line","[a..b)"],["×","00D7","uses","x1"],["✓ ✗","2713","outcome on an end","ok fail"],["≈","2248","estimate","~"],["≠","2260","adjust on a records link","!="],["∷","2237","batch","::"],["“ ”","201C","reason","\" \""],
+  ]],
+  ["Who, line class, margins", "Seal and box drawing.", [
+    ["⊛","229B","rec: the seal of the recording party","@"],["▸","25B8","for: acting on behalf of",">"],["⌐","2310","GENESIS, the first mark","-|"],["═","2550","time anchor (framing line)","=="],
+    ["│","2502","accepted","|"],["╳","2573","refused, with its code","X"],["◇ ◆","25C6","pending open · settled","<> <#>"],["⌜ ⌜⌟","","in progress · ended","[ []"],
+  ]],
+];
+const cols = document.getElementById("inventory"), colEls = [el("div"), el("div"), el("div")];
+colEls.forEach(c => cols.appendChild(c));
+const mdInv = ["", "## Inventory", ""];
+const place = [0, 0, 1, 1, 2, 2];
+INV.forEach(([title, sub, rows], i) => {
+  const t = el("table", "inv"); t.appendChild(el("caption", "", `${title}<span>${sub}</span>`));
+  mdInv.push(`### ${title}`, "", sub, "", "| glyph | code point | meaning | ASCII |", "|---|---|---|---|");
+  for (const [g, cp, m, a] of rows) {
+    const tr = el("tr");
+    tr.appendChild(el("td", "glyph", g)); tr.appendChild(el("td", "cp", cp ? "U+" + cp : ""));
+    tr.appendChild(el("td", "", m)); tr.appendChild(el("td", "ascii", a.replace(/</g, "&lt;")));
+    t.appendChild(tr);
+    mdInv.push(`| ${g} | ${cp ? "U+" + cp : ""} | ${m} | \`${a}\` |`);
+  }
+  mdInv.push("");
+  colEls[place[i]].appendChild(t);
+});
+
+// Continuation cells: all eight, in column 3.
+const cc = el("div"); cc.appendChild(el("h2", "", "The eight continuation cells"));
+cc.appendChild(el("p", "note", "A continuation may differ only in D, O and M, so its cell can only hold dots 1, 4 and 5."));
+const grid = el("div", "cells");
+const CONT = [[0,"same position: an end citing its begin"],[1,"undo"],[8,"other side"],[16,"settle"],[9,"undo, other side"],[17,"undo and settle"],[24,"settled by the other side"],[25,"all three"]];
+mdInv.push("### The eight continuation cells", "", "| cell | XOR | meaning |", "|---|---|---|");
+for (const [x, m] of CONT) {
+  const d = el("div", "c"); d.appendChild(cell(x, { accent: true, pitch: 2.6 })); d.appendChild(el("span", "", `<span class="braille">${br(x)}</span> ${m}`)); grid.appendChild(d);
+  mdInv.push(`| ${br(x)} | ${x} | ${m} |`);
+}
+cc.appendChild(grid);
+const L43 = byN[43], f43 = fields(L43.c);
+cc.appendChild(el("h2", "", "Line 43 in full text (T4f)"));
+const t4f = `v=0.1b c=${L43.c} F=${f43.F} S=${f43.S} M=${f43.M} O=${f43.O} R=${REL[f43.R]} D=${f43.D} phase=instant roles=s,o,k,m est=0 chg=0 ext=0 delta=${L43.d}`;
+cc.appendChild(el("div", "t4f", t4f));
+colEls[2].appendChild(cc);
+mdInv.push("", "### Line 43 in full text (T4f)", "", "```", t4f, "```");
+
+document.getElementById("md").textContent = md.concat(mdLinks, mdInv).join("\n");
+</script>
+</body>
+</html>
