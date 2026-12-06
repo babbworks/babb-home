@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 KNOWN = HERE / "site_links_known.txt"
 SKIP_PREFIXES = ("#", "mailto:", "tel:", "javascript:", "data:", "blob:", "//")
 # Must never be served; kept in the repository only (docs/site-inventory.md).
-UNPUBLISHED = ["scripts", "babb-new", "content-creation.md", "- MANAGEMENT", "package.json",
+UNPUBLISHED = ["scripts", "babb-new", "content-creation.md", "package.json",
                "package-lock.json", "node_modules", "docs", "imported-pages", "_drafts"]
 
 
