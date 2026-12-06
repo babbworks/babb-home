@@ -217,7 +217,7 @@ def status_banner(status: dict) -> str:
 
 
 def record_parts(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = None,
-                 site_layout: bool = False) -> list:
+                 site_layout: bool = False, site=None) -> list:
     """Body parts of the record page, without the document wrapper.
 
     `build_page` wraps these in a standalone document; the babb-home
@@ -255,7 +255,9 @@ def record_parts(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = Non
     # README (the readable account)
     readme = lab_dir / "README.md"
     if readme.is_file():
-        parts.append(section("What was done, what was learned", md_to_html(drop_title(read_text(readme)))))
+        parts.append(section("What was done, what was learned",
+                             site.markdown(drop_title(read_text(readme)), lab_dir) if site
+                             else md_to_html(drop_title(read_text(readme)))))
     else:
         parts.append(section("What was done, what was learned",
                              "<p><em>No README.md in this Lab.</em></p>"))
@@ -341,9 +343,10 @@ def record_parts(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = Non
         for nf in note_files:
             text = read_text(nf)
             summary = first_line_summary(text)
+            note_html = site.markdown(text, notes_dir) if site else md_to_html(text)
             blocks.append(
                 f"<details><summary><code>{html.escape(nf.name)}</code> — "
-                f"{html.escape(summary)}</summary>\n{md_to_html(text)}</details>")
+                f"{html.escape(summary)}</summary>\n{note_html}</details>")
         parts.append(section("Notes (later additions)", "\n".join(blocks)))
     else:
         parts.append(section("Notes (later additions)", "<p><em>No notes.</em></p>"))
@@ -594,7 +597,7 @@ def write_site(site, root, written):
     for number, material in enumerate(site.materials):
         pages[f"materials/{material.slug}/index.html"] = lab_site.material_page(site, number)
     pages["record/index.html"] = lab_site.record_page(site, record_parts(
-        site.lab_dir, out_dir / "record", artifacts_dir, site_layout=True))
+        site.lab_dir, out_dir / "record", artifacts_dir, site_layout=True, site=site))
     for name, text in pages.items():
         _emit(out_dir / name, text, written, root)
     # Artifacts, copied verbatim: the same list that publishing review covers.

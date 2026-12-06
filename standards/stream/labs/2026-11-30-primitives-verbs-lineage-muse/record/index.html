@@ -33,7 +33,7 @@ render_with_liquid: false
 <ol><li><strong>No connection is called lineage without evidence.</strong> A plausible resemblance is not evidence. A shared word is not evidence.</li><li><strong>Everything starts as resonance until proven otherwise.</strong> A new connection enters <code>lineage.csv</code> as RETROSPECTIVE RESONANCE (or RHYME ONLY, or NOT ASSESSED) by default. It moves up only on evidence, never on plausibility.</li><li><strong>Only Morgen can move a connection from resonance to in-purview.</strong> Only he knows what was in his purview when each STREAM element was made. No one else may assign DIRECT LINEAGE or IN PURVIEW.</li><li><strong>Dates decide what lineage cannot be.</strong> If the source postdates the STREAM element, the connection cannot be lineage — the arithmetic forbids it, whatever the resemblance. <code>lineage.csv</code> carries both dates on every row so this check is mechanical.</li><li><strong>Retractions stay on the record.</strong> An unearned projection that was made and withdrawn is logged in <code>provenance-log.md</code> and kept as a row with status <code>retracted</code>. It is never deleted, so it cannot quietly be re-made.</li></ol>
 <h3>Relationship taxonomy</h3>
 <p>Every row in <code>lineage.csv</code> carries exactly one relationship:</p>
-<div class="tscroll"><table><thead><tr><th>Relationship</th><th>Meaning</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Relationship</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>DIRECT LINEAGE</td><td>Documented influence: cited in a repo/design doc at the time, or a dated note showing the source was read before the element was written. Evidence required.</td></tr>
 <tr><td>IN PURVIEW</td><td>Morgen knew the source at the time, but it is not demonstrably the source of the element. Plausible influence, marked as such. Assigned by Morgen only.</td></tr>
 <tr><td>RETROSPECTIVE RESONANCE</td><td>Discovered after the fact. The STREAM element was built independently; the earlier work clarifies or corroborates but did not cause it.</td></tr>
@@ -41,7 +41,7 @@ render_with_liquid: false
 <tr><td>RHYME ONLY</td><td>A shared word or shape with no substantive connection. Recorded precisely so it is not upgraded later.</td></tr>
 <tr><td>UNEARNED PROJECTION</td><td>A claim that was made and retracted. Kept, not erased.</td></tr>
 <tr><td>NOT ASSESSED</td><td>No verdict yet — origin unknown, or the source not yet checked.</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <h3>Hard vs soft correlation to the living standard</h3>
 <ul><li><strong>Hard correlation</strong> — DIRECT LINEAGE or IN PURVIEW. It <em>constrains</em> what the standard may claim about its own origins. A hard correlation is a fact about the standard&#x27;s history.</li><li><strong>Soft correlation</strong> — RETROSPECTIVE RESONANCE, INDEPENDENT REINVENTION, or RHYME ONLY. It may <em>clarify</em> the standard (a better vocabulary, a sharper test, a prior-art warning) but it never justifies a claim about where the standard came from.</li></ul>
 <p>Nothing in this folder changes the standard itself. A hard correlation may constrain a claim the standard makes; a soft correlation may inform a design decision; neither edits the standard without a separate decision.</p>
@@ -65,7 +65,7 @@ render_with_liquid: false
 <h3>Exhibits — open these first</h3>
 <ul><li><strong>The verb table, all 128 positions, editable</strong> (<code>artifacts/verb-table-0-127.html</code>) — the Lab&#x27;s centre. Type your own verb on any position; the page keeps your edits.</li><li><strong>The coordinate</strong> (<code>artifacts/stream-coordinate.html</code>) — how <code>c</code> was generated, necessitated or constructed, with worked decodes.</li><li><strong>The derivation diagram</strong> (<code>artifacts/stream-derivation-diagram.html</code>) — steps 0–12 as one vertical flow, with the grades.</li><li><strong>Relation, Rule, Action…</strong> (<code>artifacts/relation-rule-action-activate-invoke-fresh-emit-retire.html</code>) — what the eight names actually do, and which are reconstruction.</li><li><strong>The lineage assessment</strong> (<code>notes/lineage-assessment.md</code>) — the authoritative record. The lineage page (<code>artifacts/stream-lineage.html</code>) is the pre-assessment first pass; read it as such.</li><li><strong>Claude&#x27;s update</strong> (<code>artifacts/logic-giving-shape-to-the-128.html</code> and <code>...-diagram.html</code>) and <strong>STREAM in Clay v1/v2</strong> (<code>artifacts/stream-in-clay-*.html</code>) — proposals, flagged.</li></ul>
 <h3>Where this touches the standard</h3>
-<p>See <code>standard-footprint.md</code> in this folder. Proposed mapping, to be confirmed by the owner: the Lab changes the coordinate and count elements of <code>relations-and-matrix</code>, uses the type space and the type byte, and tests whether all 128 positions can be inhabited.</p></details>
+<p>See <code>standard-footprint.md</code> in this folder. Proposed mapping, to be confirmed by the owner: the Lab changes the coordinate and count elements of <a href="/standards/stream/design/#relations-and-matrix"><code>relations-and-matrix</code></a>, uses the type space and the type byte, and tests whether all 128 positions can be inhabited.</p></details>
 <details><summary><code>lineage-assessment.md</code> — Status: research assessment, written before any HTML lineage page is built. Local-only.</summary>
 <h2>Lineage Assessment — STREAM&#x27;s Foundational Action Logic</h2>
 <p><strong>Status:</strong> research assessment, written before any HTML lineage page is built. Local-only. <strong>Date:</strong> 2026-11-29. <strong>Question:</strong> which other modern or ancient individuals or concepts — including ones with unknown creators — apply to STREAM&#x27;s foundational action logic? <strong>Method:</strong> web search to verify dates, attributions, and claims; nothing asserted from memory where a minute&#x27;s check was possible. Where a claim could not be verified in this pass it is flagged, not asserted.</p>
@@ -237,7 +237,7 @@ render_with_liquid: false
 <hr>
 <h3>3. Unknown creators — does authorlessness matter?</h3>
 <p>Several of the strongest precedents above have <strong>no single author</strong>:</p>
-<div class="tscroll"><table><thead><tr><th>Technology</th><th>Who made it</th><th>When</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Technology</th><th>Who made it</th><th>When</th></tr></thead><tbody>
 <tr><td>Sumerian tokens / bullae</td><td>unknown accountants, Mesopotamia</td><td>8000–3000 BCE</td></tr>
 <tr><td>Split tally sticks</td><td>unknown Exchequer clerks</td><td>c. 1100–1826 CE</td></tr>
 <tr><td>Double-entry bookkeeping</td><td>Genoese / Venetian / Florentine merchants, collectively</td><td>1250–1350</td></tr>
@@ -246,7 +246,7 @@ render_with_liquid: false
 <tr><td>Folk taxonomies of action</td><td>every language community</td><td>undated</td></tr>
 <tr><td>BPMN / ISO standards</td><td>committees (OMG, ISO)</td><td>2011 / ongoing</td></tr>
 <tr><td>FrameNet / VerbNet / PropBank</td><td>research teams (Fillmore et al.), institutionally authored</td><td>1997–present</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p><strong>Is the rhyme substantive or decorative?</strong> Substantive — and it cuts in two directions.</p>
 <p><strong>Direction one (in STREAM&#x27;s favour).</strong> STREAM&#x27;s authority gap — &quot;authority is supplied, not derived&quot; — is the normal condition of exactly these technologies. A split tally&#x27;s authority comes from the physical fit of the two halves, not from the clerk who cut it. Double-entry&#x27;s authority comes from the fact that the books balance, not from Pacioli, who merely wrote it down two centuries late. The Roman formula&#x27;s authority came from the praetor&#x27;s edict and from use, not from a theory. If STREAM&#x27;s authority comes from use — from the fact that the log seals, the books balance, and the services run — then it is in the same condition as every successful record technology in history, and the &quot;gap&quot; is not a defect to be closed but a property to be stated honestly. The page should say this. It is the best defence of the seed problem available, and it comes from the authorless half of the lineage, not from logic.</p>
 <p><strong>Direction two (against STREAM).</strong> These technologies earned their authority by <em>working at scale for centuries</em> before anyone theorised them. STREAM has the theory first and the use second — the reverse order. The rhyme is therefore also a warning: authorless technologies are authorless because they were <em>discovered in use</em>, not designed. A designed system that claims the authority of a discovered one is claiming something it has not yet earned. The honest statement is: &quot;STREAM&#x27;s authority will have to be earned the same way — by use — and until then the gap is real.&quot;</p>
@@ -254,7 +254,7 @@ render_with_liquid: false
 <p><strong>Verdict on the section: SUBSTANTIVE, with the two-direction statement above.</strong> This section belongs on the HTML page, and it is the section that most changes the tone of the page: it moves the lineage from &quot;a chain of great thinkers&quot; to &quot;a chain of great thinkers <em>and</em> a chain of anonymous record-keepers&quot;, and it gives the authority gap a home instead of leaving it as an unexplained embarrassment.</p>
 <hr>
 <h3>4. Closing table</h3>
-<div class="tscroll"><table><thead><tr><th>Concept</th><th>Dates</th><th>What STREAM takes</th><th>What it doesn&#x27;t cover</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Concept</th><th>Dates</th><th>What STREAM takes</th><th>What it doesn&#x27;t cover</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>Panini — karaka, six roles</td><td>5th c. BCE</td><td>Oldest systematic verb-argument system; roles around a verb; <em>vivaksha</em> (roles fixed by recorder&#x27;s intent)</td><td>No address, no counting, no conservation, no log</td><td><strong>APPLIES</strong></td></tr>
 <tr><td>Mohist Canons — names, <em>fa</em>, this/not-this</td><td>late 4th–mid 3rd c. BCE</td><td>Binary distinction (step 3); <em>fa</em> as standard for kind; name fits object by rule</td><td>No action theory, no conservation, no log</td><td><strong>APPLIES</strong></td></tr>
 <tr><td>Stoics — lekta, assent</td><td>c. 300 BCE –</td><td><em>Lekton</em> as subsisting proposition (is-relation/Register); assent as proposal → check → activation</td><td>No address, no counting, no conservation</td><td><strong>PARTIAL</strong></td></tr>
@@ -292,7 +292,7 @@ render_with_liquid: false
 <tr><td>Cybernetics — Wiener, Ashby, Bateson</td><td>1948 / 1956 / 1970s</td><td>Bateson&#x27;s difference = the mark (with a test: is every entry a difference that makes a difference?); Ashby&#x27;s requisite variety = the test for whether 128 suffices</td><td>No roles, no addresses, no conservation, no permission</td><td><strong>APPLIES</strong></td></tr>
 <tr><td>ZAKO codebook</td><td>undated / internal</td><td>Verb table&#x27;s provenance</td><td>Not assessable as a historical source; no public handle found</td><td><strong>NOT ASSESSABLE</strong></td></tr>
 <tr><td>Ibn Sina — action and the will</td><td>980–1037</td><td>—</td><td>Not verified in this pass</td><td><strong>NOT ASSESSED</strong></td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p><strong>Count:</strong> 9 APPLIES, ~12 PARTIAL, 3 DOES NOT APPLY, 1 NOT ASSESSABLE, 1 NOT ASSESSED. (Ancient: 5 APPLIES of 15; modern: 9 APPLIES of 16, counting Peirce&#x27;s graphs and category theory&#x27;s deflation.)</p>
 <hr>
 <h3>5. What the HTML lineage page should therefore include — and cut</h3>
@@ -315,25 +315,25 @@ render_with_liquid: false
 <h3>1. The primitives, restated</h3>
 <p>There are three primitives and four operations. The primitives are what the system is <em>made of</em>; the operations are what you <em>do</em> with them. Nothing else is primitive — everything else in STREAM is built from these by the thirteen steps in §2.</p>
 <h4>The three primitives</h4>
-<div class="tscroll"><table><thead><tr><th>Primitive</th><th>Plain words</th><th>What it assumes</th><th>What it produces</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Primitive</th><th>Plain words</th><th>What it assumes</th><th>What it produces</th></tr></thead><tbody>
 <tr><td><strong>boundary (distinction)</strong></td><td>A cut that separates an inside from an outside. To draw a boundary is to say: this side is marked, that side is not.</td><td>That there is something to cut — a domain of addressable positions or entities, Ω, supplied in advance. The cut does not create the domain.</td><td>The four relations, and direction into or out of.</td></tr>
 <tr><td><strong>next (succession)</strong></td><td>One thing after another. Before/after, first/second, counting.</td><td>That there is an order in which things can be placed — a sequence, not just a set.</td><td>Order, counting, addresses, quantities, phase.</td></tr>
 <tr><td><strong>same (equality)</strong></td><td>Two occurrences being the same one, or two different ones.</td><td>That occurrences can be told apart and identified again — identity precedes naming.</td><td>Identity; self versus other.</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p><strong>Chosen constants (stipulated, not derived):</strong> the character set (ASCII) and the hash (SHA-256). These are choices the seed makes; the derivation does not produce them.</p>
 <p>Two warnings from the Genesis notes, kept here because they bound everything below:</p>
 <ul><li>A pure distinction does not supply physical time. Re-entry is said to give time, but the Genesis grading calls that interpretive: a specific state transition and succession rule are still needed. <strong>Time in STREAM comes from <code>next</code> plus a clock declared in GENESIS, not from the mark alone.</strong></li><li>The minimum fixed reader needs a representation of input, a way to delimit an expression, operation dispatch, a rule for equality/normalisation, an outcome channel, and a trust profile. <strong>None of these follows from an unrepresented &quot;nothing.&quot;</strong> The seed is minimal, not nothing.</li></ul>
 <h4>The four operations</h4>
-<div class="tscroll"><table><thead><tr><th>Operation</th><th>Plain words</th><th>What it assumes</th><th>What it produces</th><th><em>Laws of Form</em> root</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Operation</th><th>Plain words</th><th>What it assumes</th><th>What it produces</th><th><em>Laws of Form</em> root</th></tr></thead><tbody>
 <tr><td><strong>cross</strong></td><td>Go from one side of a boundary to the other.</td><td>A boundary already drawn, with two sides.</td><td>A change of side; applied twice, you are back where you started.</td><td>Crossing twice returns you.</td></tr>
 <tr><td><strong>call</strong></td><td>Say which side: is, or is not.</td><td>A boundary already drawn, and something to say it about.</td><td>An assertion (is / is not); called twice, it is the same assertion.</td><td>Marking twice is marking once.</td></tr>
 <tr><td><strong>combine</strong></td><td>Take two distinctions together, side by side.</td><td>Two distinctions that can be held at once.</td><td>A product: the answers multiply. Two binary distinctions give four cells.</td><td>Marks side by side.</td></tr>
 <tr><td><strong>re-enter</strong></td><td>Apply a distinction to the space that contains it — draw the distinction inside its own domain.</td><td>A space that can contain a description of itself, and a state-update function that can apply a distinction to a state containing its own description.</td><td>Self-reference; oscillation; and, by the DIGEST&#x27;s claim, time.</td><td>Re-entry gives oscillation, and so time.</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p><strong>The recursion (stipulated as a design rule, not proved):</strong> every distinction is a boundary, so it begets its own into and out of. Applying one distinction to another begets a new distinction. This is the engine that makes the counts grow — but note what it does <em>not</em> say: it does not say the new distinction is <em>meaningful</em>. Meaning is attached afterwards, by the naming map. The Genesis notes put it plainly: &quot;n independent binary choices yield 2ⁿ leaves… This is a valid combinatorial derivation <strong>after</strong> the axes have been defined. The numbers do not determine the meanings.&quot;</p>
 <h4>The count table, steps 0–13</h4>
 <p>Step 0 is not in DIGEST §2 (which starts at step 1); it is in the 128-positions table. It is included here because the derivation needs a starting point, and the starting point is itself a choice.</p>
-<div class="tscroll"><table><thead><tr><th>Step</th><th>Operation</th><th>Applied to</th><th>Produces</th><th>Count</th><th>Grade</th><th>Why that grade</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Step</th><th>Operation</th><th>Applied to</th><th>Produces</th><th>Count</th><th>Grade</th><th>Why that grade</th></tr></thead><tbody>
 <tr><td>0</td><td>—</td><td>nothing</td><td>the unmarked state, S₀</td><td>1</td><td><strong>stipulated</strong></td><td>S₀ is a formal empty state defined inside the model, not a metaphysical nothing. We <em>declare</em> a starting point; the mark does not derive it.</td></tr>
 <tr><td>1</td><td>given</td><td>nothing</td><td>the mark: marked / unmarked</td><td>2</td><td><strong>forced</strong></td><td>Given a distinction, there are exactly two sides. Nothing else is possible.</td></tr>
 <tr><td>2</td><td>cross</td><td>the mark</td><td>direction: into, out of</td><td>2</td><td><strong>forced</strong></td><td>A boundary has two sides; crossing goes one way or the other.</td></tr>
@@ -348,7 +348,7 @@ render_with_liquid: false
 <tr><td>11</td><td>cross</td><td>each context line</td><td>crossings between rows: sensing, actuating, realising, anticipating, recording</td><td>+5 kinds</td><td><strong>strong</strong></td><td>Crossing a context line is a genuine operation, but the five kinds are a <em>list</em>, not a derivation — nothing in &quot;cross&quot; yields exactly these five. See §3.</td></tr>
 <tr><td>12</td><td>combine, inside a fact</td><td>direction × assertion</td><td>roles: subject, object, kind, measure</td><td>4 per fact</td><td><strong>strong</strong></td><td>Same combine as step 4, applied at a new level. The count (2 × 2 = 4) is forced; that the four cells are <em>these</em> four roles is stipulated. See §3.</td></tr>
 <tr><td>13</td><td>call, repeated</td><td>a kind</td><td>kind trees</td><td>as deep as needed</td><td><strong>strong</strong></td><td>Calling a kind repeatedly refines it. Assumes kinds can be subdivided without limit and that subdivision preserves the kind&#x27;s meaning.</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>2. Revisiting the assumptions, steps 0–12</h3>
 <p>For each step, the thing it takes for granted that no earlier step established.</p>
@@ -397,13 +397,13 @@ render_with_liquid: false
 <blockquote><p>A crossing is an event. An event needs someone who does it, something it is done to, a type that says what kind of event it is, and an extent that says how much of it there was. Those are subject, object, kind, measure. So a crossing <em>decomposes</em> into four roles, and the four roles are the inside of the crossing — the fact that records it.</p></blockquote>
 <p>That argument is plausible, but every step of it is an assumption. Unpacked:</p>
 <p><strong>What each crossing kind contributes to each role</strong> — on the reconstructed reading:</p>
-<div class="tscroll"><table><thead><tr><th>Crossing kind</th><th>Subject</th><th>Object</th><th>Kind</th><th>Measure</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Crossing kind</th><th>Subject</th><th>Object</th><th>Kind</th><th>Measure</th></tr></thead><tbody>
 <tr><td><strong>sensing</strong></td><td>the observer (who senses)</td><td>the observed (what is sensed)</td><td>the sense-type (what kind of sensing: sight, reading, measurement)</td><td>the reading (a quantity, text, or hash — the value observed)</td></tr>
 <tr><td><strong>actuating</strong></td><td>the actor (who acts)</td><td>the target (what is acted on)</td><td>the act-type (what kind of act)</td><td>the force / amount / duration (how much was done)</td></tr>
 <tr><td><strong>realising</strong></td><td>the realiser (who makes it real)</td><td>the claim or possibility (what becomes fact)</td><td>the realisation-type (what kind of making-real)</td><td>the evidence (what shows it became fact)</td></tr>
 <tr><td><strong>anticipating</strong></td><td>the anticipator (who anticipates)</td><td>the future state (what is anticipated)</td><td>the anticipation-type (what kind of anticipation)</td><td>the lead time / likelihood (how far ahead, how likely)</td></tr>
 <tr><td><strong>recording</strong></td><td>the recorder (who records)</td><td>the record (what is recorded)</td><td>the record-type (what kind of record)</td><td>the content / hash (what the record contains)</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p>Notice how uneven this table is. For sensing and actuating, all four roles are natural. For realising, &quot;measure as evidence&quot; is already a stretch — evidence is not a quantity in the way a reading is. For anticipating, &quot;measure as lead time or likelihood&quot; is two different things, and likelihood is not a quantity the Books can conserve. For recording, &quot;measure as content/hash&quot; makes measure a <em>payload</em>, not an amount — which is exactly what DIGEST §4 allows (&quot;measure: a quantity, text or hash, as the kind declares&quot;), but it shows that &quot;measure&quot; is doing three different jobs (amount, evidence, payload) under one name.</p>
 <h4>What is assumed</h4>
 <ol><li><strong>That a fact has a subject at all.</strong> Impersonal facts — &quot;it rained&quot;, &quot;the segment sealed&quot;, &quot;5 kg moved&quot; — have no obvious subject, yet the fact shape demands one. In the corpus the subject is usually the recorder (<code>rec</code>), which suggests the subject is often a <em>default</em> (the actor who recorded the fact) rather than a genuine participant. If the subject is a default, then step 12 does not derive four roles from a crossing; it <em>imposes</em> a four-role shape on crossings that may have three, or five.</li><li><strong>That kind and measure are separable.</strong> A kind is a code in a declared tree; a measure is a quantity/text/hash &quot;as the kind declares.&quot; But some kinds <em>are</em> their measure (&quot;a 5 kg weight&quot;, &quot;a 2-hour delay&quot;) — the kind is defined by the amount. And some measures are meaningless without the kind (5 — 5 what?). The separation is a design choice, not a derivation. DIGEST §8&#x27;s refinements admit this: &quot;Better roles needed for <code>equals</code>, <code>refused</code>, <code>class</code>&quot; — three cases where the four-role shape does not fit cleanly.</li><li><strong>That the four roles are exhaustive.</strong> No time role (phase handles time — but phase is a property of the <em>fact</em>, and a crossing that takes time needs a duration, which the corpus records as <code>dur_s</code>, listed in DIGEST §6 as &quot;not a field: the type or time&quot;). No location role (in handles location — but a crossing <em>between</em> boundaries needs both endpoints, and the fact shape gives only one object). No instrument role (with what was the act performed?). The claim &quot;four roles suffice&quot; is really the claim &quot;everything else is carried by the coordinate, the phase, or an attached fact&quot; — which is a claim about the <em>whole</em> fact shape (main fact plus attached facts), not about the four roles alone.</li><li><strong>That roles are a consequence of crossing, rather than a second combine.</strong> Step 12&#x27;s operation is <code>combine</code>, not <code>cross</code>. If the roles come from combining direction × assertion inside a fact, then step 11 is irrelevant to them — the sequence 11 → 12 is a presentation order, not a derivation. If instead the roles come from <em>decomposing</em> a crossing, then the operation should be stated as a decomposition, and <code>combine</code> is the wrong operation name. Either way, something is unstated: either 11 is decorative, or 12&#x27;s operation is mislabelled.</li></ol>
@@ -440,12 +440,12 @@ render_with_liquid: false
 <p><strong>Comparison with the existing name:</strong> SPLIT. The slot holds AMEND (ZAKO, unchanged), and the fresh analysis says AMEND is a <em>compound</em> act that straddles two positions. &quot;Amend&quot; as used in the corpus does two things at once: it withdraws the old claim (is · out of — this position) <em>and</em> asserts the new one (is · into — position 2). The out-of half is what this slot is: the old claim leaving current standing. The honest name for that half is SUPERSEDE (the old claim is displaced by a named successor) — or, for the pure case with no replacement, WITHDRAW (a candidate from file 08: a claim withdrawn from the active Register, not deleted, no longer current). AMEND-the-verb covers both halves and therefore belongs to neither position alone; it is a compound of c=3 (withdraw the old) + c=2 (assert the new).</p>
 <p><strong>Discriminator:</strong> a human correcting a ledger entry (SUPERSEDE: old text struck through, new text beside it, both visible) vs a human retracting a statement with no replacement (WITHDRAW: the statement leaves current standing and nothing takes its place). A machine amending a task with a <code>ref</code> to the earlier entry and a reason (SUPERSEDE — the corpus case) vs a machine withdrawing a certification with no replacement (WITHDRAW — no corpus entry yet). What would settle the split: a corpus entry that withdraws without replacing. If one appears, WITHDRAW earns its own standing and AMEND is confirmed as a compound; if none ever appears, SUPERSEDE is the slot&#x27;s name and AMEND is its common label. Either way, the position&#x27;s verb is about a claim <em>leaving</em> current standing while remaining in the record — never erased, which is the Register&#x27;s defining property (&quot;superseded, never erased&quot;).</p>
 <h4>Batch summary</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>0</td><td>frame · sign · fact · self · in · into</td><td>OPEN (ZAKO)</td><td>OPEN</td><td>AGREE</td></tr>
 <tr><td>1</td><td>frame · sign · fact · self · in · out of</td><td>COMMIT (ZAKO)</td><td>SEAL</td><td>AGREE IN BEHAVIOUR, DIFFER IN NAME</td></tr>
 <tr><td>2</td><td>frame · sign · fact · self · is · into</td><td>CREATE (ZAKO)</td><td>CREATE</td><td>AGREE</td></tr>
 <tr><td>3</td><td>frame · sign · fact · self · is · out of</td><td>AMEND (ZAKO)</td><td>SUPERSEDE (WITHDRAW for the pure case)</td><td>SPLIT — AMEND is a compound of c=3 + c=2</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p>Two of four agree cleanly. One agrees in behaviour but renames (SEAL for COMMIT — the act is sealing, the name says promising). One splits (AMEND is two acts in one verb). That is a useful result for a first batch: the ZAKO table is a good reference, but asking afresh already finds one rename and one compound in the first four positions — which is evidence that the remaining 124 positions should be asked the same way, four at a time, rather than assumed from the table.</p>
 <hr>
 <h3>Open items carried forward</h3>
@@ -502,9 +502,9 @@ render_with_liquid: false
 <p>How this Lab relates to the STREAM standard. Each row names a modular element of the standard (<code>design/register/elements.csv</code>) and the relation the Lab bears to it — what the Lab <em>did</em> to the element, not just that it is &quot;about&quot; it.</p>
 <p><strong>Status: proposed mapping, to be confirmed by the owner.</strong> This Lab was published with no engages recorded, so this footprint is stated here rather than read from the Lab&#x27;s record. Nothing in it is approved by the owner unless the owner confirms it.</p>
 <h3>Section rows (proposed)</h3>
-<ul><li><strong>changes</strong> <code>relations-and-matrix</code> — the verb table proposes names for the 128 positions.</li><li><strong>uses</strong> <code>verbs-and-phases</code> — the verbs inhabit this section&#x27;s type space.</li><li><strong>tests</strong> <code>unfolding-kernel</code> — the primitives restatement re-runs the derivation, steps 0–12, and states its gaps.</li><li><strong>uses</strong> <code>entry-grammar</code> — the coordinate is read as a grammar; the type byte is a verb index.</li><li><strong>uses</strong> <code>the-books</code> — conservation is carried into the bullae record grammar.</li></ul>
+<ul><li><strong>changes</strong> <a href="/standards/stream/design/#relations-and-matrix"><code>relations-and-matrix</code></a> — the verb table proposes names for the 128 positions.</li><li><strong>uses</strong> <a href="/standards/stream/design/#verbs-and-phases"><code>verbs-and-phases</code></a> — the verbs inhabit this section&#x27;s type space.</li><li><strong>tests</strong> <a href="/standards/stream/design/#unfolding-kernel"><code>unfolding-kernel</code></a> — the primitives restatement re-runs the derivation, steps 0–12, and states its gaps.</li><li><strong>uses</strong> <a href="/standards/stream/design/#entry-grammar"><code>entry-grammar</code></a> — the coordinate is read as a grammar; the type byte is a verb index.</li><li><strong>uses</strong> <a href="/standards/stream/design/#the-books"><code>the-books</code></a> — conservation is carried into the bullae record grammar.</li></ul>
 <h3>Element rows (proposed)</h3>
-<ul><li><strong>changes</strong> <code>relations-and-matrix-coordinate</code> — the 128-position coordinate: the Lab proposes the verbs that inhabit it.</li><li><strong>changes</strong> <code>relations-and-matrix-count</code> — counting the addresses: 128 = 51 ZAKO verbs + 35 proposed names + 42 open, before this Lab; the Lab fills the open cells.</li><li><strong>changes</strong> <code>relations-and-matrix-meaning</code> — interpreting a position: the Lab asks each position afresh and keeps the F/S/O question open (verb class vs operand relation, undecided).</li><li><strong>tests</strong> <code>relations-and-matrix-can-all-128-be-inhabited</code> — the afresh asking is the inhabitation test. The Lab&#x27;s answer: every position got a verb, but no world-half verb appears in the 75-entry corpus, so those verdicts rest on the coordinate and the earning rule, not observed behaviour.</li><li><strong>tests</strong> <code>relations-and-matrix-earn</code> — &quot;every bit must earn its place&quot;. The six forced re-asks (c=8, 6, 9, 21, 38, 7) and the three homonym decisions (ADMIT, ACCEPT, RELEASE) are the earning work still open.</li><li><strong>uses</strong> <code>verbs-and-phases-type-space</code> — the type space the 128 positions inhabit.</li><li><strong>uses</strong> <code>verbs-and-phases-do-64-verbs-cover-enough-domains</code> — the Lab&#x27;s 128 asks whether 64 cover enough. It does not answer it.</li><li><strong>uses</strong> <code>entry-grammar-type-byte</code> — the type byte is a verb index (0–63), not an R/D/M decomposition. The correction is recorded in the Lab&#x27;s Genesis-math page.</li><li><strong>uses</strong> <code>the-books-transformation</code> — a balanced transformation: the bullae v2 worked transfer (c=6/c=7, $250.00) is built on it.</li><li><strong>uses</strong> <code>the-books-balance-key</code> — balance, per book, account and unit: the canonical-unit rule the Lab relies on.</li></ul></details>
+<ul><li><strong>changes</strong> <a href="/standards/stream/design/#relations-and-matrix-coordinate"><code>relations-and-matrix-coordinate</code></a> — the 128-position coordinate: the Lab proposes the verbs that inhabit it.</li><li><strong>changes</strong> <a href="/standards/stream/design/#relations-and-matrix-count"><code>relations-and-matrix-count</code></a> — counting the addresses: 128 = 51 ZAKO verbs + 35 proposed names + 42 open, before this Lab; the Lab fills the open cells.</li><li><strong>changes</strong> <a href="/standards/stream/design/#relations-and-matrix-meaning"><code>relations-and-matrix-meaning</code></a> — interpreting a position: the Lab asks each position afresh and keeps the F/S/O question open (verb class vs operand relation, undecided).</li><li><strong>tests</strong> <a href="/standards/stream/design/#relations-and-matrix-can-all-128-be-inhabited"><code>relations-and-matrix-can-all-128-be-inhabited</code></a> — the afresh asking is the inhabitation test. The Lab&#x27;s answer: every position got a verb, but no world-half verb appears in the 75-entry corpus, so those verdicts rest on the coordinate and the earning rule, not observed behaviour.</li><li><strong>tests</strong> <a href="/standards/stream/design/#relations-and-matrix-earn"><code>relations-and-matrix-earn</code></a> — &quot;every bit must earn its place&quot;. The six forced re-asks (c=8, 6, 9, 21, 38, 7) and the three homonym decisions (ADMIT, ACCEPT, RELEASE) are the earning work still open.</li><li><strong>uses</strong> <a href="/standards/stream/design/#verbs-and-phases-type-space"><code>verbs-and-phases-type-space</code></a> — the type space the 128 positions inhabit.</li><li><strong>uses</strong> <a href="/standards/stream/design/#verbs-and-phases-do-64-verbs-cover-enough-domains"><code>verbs-and-phases-do-64-verbs-cover-enough-domains</code></a> — the Lab&#x27;s 128 asks whether 64 cover enough. It does not answer it.</li><li><strong>uses</strong> <a href="/standards/stream/design/#entry-grammar-type-byte"><code>entry-grammar-type-byte</code></a> — the type byte is a verb index (0–63), not an R/D/M decomposition. The correction is recorded in the Lab&#x27;s Genesis-math page.</li><li><strong>uses</strong> <a href="/standards/stream/design/#the-books-transformation"><code>the-books-transformation</code></a> — a balanced transformation: the bullae v2 worked transfer (c=6/c=7, $250.00) is built on it.</li><li><strong>uses</strong> <a href="/standards/stream/design/#the-books-balance-key"><code>the-books-balance-key</code></a> — balance, per book, account and unit: the canonical-unit rule the Lab relies on.</li></ul></details>
 <details><summary><code>stream-lab-page-routine.md</code> — Status: Proposal — for Morgen to approve, amend, or reject. Nothing here is decided.</summary>
 <h2>One page per Lab: resolving the Notes-vs-Labs conflict, and the routine that builds it</h2>
 <p><strong>Status:</strong> Proposal — for Morgen to approve, amend, or reject. Nothing here is decided. <strong>Prepared:</strong> 2026-11-29, from Morgen&#x27;s message of 13:38 EST and the Lab just created through the tool (<code>2026-11-29-unfolding-kernel-muse</code>, local copy at the local stream checkout, stream main <code>ccecd0d</code>).</p>
@@ -585,7 +585,7 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> FILLS OPEN SLOT. WITHHOLD (file 08, is·out·fact) is the fact twin; RETRACT is its rehearsal. The self/other pair: RETRACT here, DISAVOW at c=27.</p>
 <p><strong>Scene:</strong> pencilling &quot;to be struck&quot; beside a ledger line — the ink stays for now.</p>
 <h4>Batch summary, 12–19</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>12</td><td>fact · other · may · into</td><td>GRANT (ZAKO)</td><td>GRANT</td><td>AGREE — corpus-backed</td></tr>
 <tr><td>13</td><td>fact · other · may · out</td><td>REVOKE (ZAKO)</td><td>REVOKE</td><td>AGREE</td></tr>
 <tr><td>14</td><td>fact · other · to · into</td><td>— (open)</td><td>CREDIT</td><td>FILLS OPEN SLOT</td></tr>
@@ -594,7 +594,7 @@ render_with_liquid: false
 <tr><td>17</td><td>possible · self · in · out</td><td>— (open)</td><td>UNNEST</td><td>FILLS OPEN SLOT — prediction mapping corrected</td></tr>
 <tr><td>18</td><td>possible · self · is · into</td><td>PROPOSE (note 19 §8 only)</td><td>DECLARE</td><td>SPLIT — DECLARE vs PROPOSE by acceptance</td></tr>
 <tr><td>19</td><td>possible · self · is · out</td><td>— (open)</td><td>RETRACT</td><td>FILLS OPEN SLOT</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 20–27 — frame · sign · possible; self (20–23), other (24–27)</h3>
 <h4>Position 20 — c = 20 · frame · sign · possible · self · may · into</h4>
@@ -638,7 +638,7 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> FILLS OPEN SLOT. RETRACT (c=19) is the self twin (one&#x27;s own claim flagged for withdrawal); DISPUTE (c=11) is the fact twin — but DISPUTE is a <em>challenger</em> attacking another&#x27;s claim, while DISAVOW is the <em>maker</em> withdrawing support for their own claim about another. Different actor, different act.</p>
 <p><strong>Scene:</strong> crossing out a rumour you yourself wrote down — with your initials beside it.</p>
 <h4>Batch summary, 20–27</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>20</td><td>possible · self · may · into</td><td>— (open)</td><td>REQUEST</td><td>AGREE with file 08</td></tr>
 <tr><td>21</td><td>possible · self · may · out</td><td>EXPIRE (ZAKO)</td><td>EXPIRE</td><td>AGREE — passive ending, no actor</td></tr>
 <tr><td>22</td><td>possible · self · to · into</td><td>— (open)</td><td>RESERVE</td><td>AGREE with file 08</td></tr>
@@ -647,7 +647,7 @@ render_with_liquid: false
 <tr><td>25</td><td>possible · other · in · out</td><td>— (open)</td><td>SPLIT</td><td>AGREE with file 08</td></tr>
 <tr><td>26</td><td>possible · other · is · into</td><td>— (open)</td><td>ALLEGE</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>27</td><td>possible · other · is · out</td><td>— (open)</td><td>DISAVOW</td><td>FILLS OPEN SLOT</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 28–35 — possible·other (28–31, sign), fact·self (32–35, substance)</h3>
 <h4>Position 28 — c = 28 · frame · sign · possible · other · may · into</h4>
@@ -691,7 +691,7 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> SPLIT — the slot holds <strong>CALIBRATE</strong> (ZAKO, 0 corpus entries), and calibrating is a <em>compound</em> act like AMEND at c=3: it withdraws the old (wrong) reading (this position) <em>and</em> asserts the true one (CONFIGURE, c=34). The pure out-of half is UNSET. What would settle it: a corpus CALIBRATE entry — if it cites an old reading and a new one, the compound reading is confirmed.</p>
 <p><strong>Scene:</strong> striking a wrong gauge reading — the needle no longer claims what it claimed.</p>
 <h4>Batch summary, 28–35</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>28</td><td>possible · other · may · into</td><td>DELEGATE (ZAKO)</td><td>DELEGATE</td><td>AGREE — contingency earns the possible row</td></tr>
 <tr><td>29</td><td>possible · other · may · out</td><td>— (open)</td><td>RECALL</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>30</td><td>possible · other · to · into</td><td>— (open)</td><td>PLEDGE</td><td>FILLS OPEN SLOT</td></tr>
@@ -700,7 +700,7 @@ render_with_liquid: false
 <tr><td>33</td><td>substance · fact · self · in · out</td><td>SUSPEND (ZAKO)</td><td>SUSPEND</td><td>AGREE — work twin of SEAL</td></tr>
 <tr><td>34</td><td>substance · fact · self · is · into</td><td>MODE_CHANGE (ZAKO)</td><td>CONFIGURE</td><td>DIFFER — MODE_CHANGE is one kind under it</td></tr>
 <tr><td>35</td><td>substance · fact · self · is · out</td><td>CALIBRATE (ZAKO)</td><td>UNSET</td><td>SPLIT — CALIBRATE is a compound, like AMEND</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 36–43 — frame · substance · fact; self (36–39), other (40–43)</h3>
 <h4>Position 36 — c = 36 · frame · substance · fact · self · may · into</h4>
@@ -744,7 +744,7 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> FILLS OPEN SLOT. DISPUTE (c=11) is the sign twin (the record challenges a claim about another); DEGRADE is the work twin (the thing loses the property). The pair GRADE/DEGRADE mirrors ATTEST/DISPUTE exactly.</p>
 <p><strong>Scene:</strong> a beam failing inspection and losing its grade stamp — the stamp comes off.</p>
 <h4>Batch summary, 36–43</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>36</td><td>substance · fact · self · may · into</td><td>RESTORE (ZAKO)</td><td>REINSTATE</td><td>DIFFER IN NAME — RESTORE is the general verb</td></tr>
 <tr><td>37</td><td>substance · fact · self · may · out</td><td>GATE (ZAKO)</td><td>LOCK</td><td>DIFFER — GATE is the checkpoint, not the act</td></tr>
 <tr><td>38</td><td>substance · fact · self · to · into</td><td>POWER_CHANGE (ZAKO)</td><td>CHARGE</td><td>DIFFER IN NAME — POWER_CHANGE is a reading</td></tr>
@@ -753,7 +753,7 @@ render_with_liquid: false
 <tr><td>41</td><td>substance · fact · other · in · out</td><td>— (open)</td><td>RETURN</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>42</td><td>substance · fact · other · is · into</td><td>— (open)</td><td>GRADE</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>43</td><td>substance · fact · other · is · out</td><td>— (open)</td><td>DEGRADE</td><td>FILLS OPEN SLOT</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 44–51 — substance·fact·other (44–47), substance·possible·self (48–51)</h3>
 <h4>Position 44 — c = 44 · frame · substance · fact · other · may · into</h4>
@@ -797,7 +797,7 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> FILLS OPEN SLOT. RETRACT (c=19) is the sign twin (the record flags a claim for withdrawal); DEPRECATE is the work twin (the work&#x27;s own property is flagged). It differs from a mere plan: a deprecation is a public flag with a date, not a private intention.</p>
 <p><strong>Scene:</strong> stamping &quot;deprecated&quot; on an old procedure — still in use, already on its way out.</p>
 <h4>Batch summary, 44–51</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>44</td><td>substance · fact · other · may · into</td><td>— (open)</td><td>LICENCE</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>45</td><td>substance · fact · other · may · out</td><td>— (open)</td><td>FORBID</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>46</td><td>substance · fact · other · to · into</td><td>DRAW (note 19 §8 only)</td><td>DRAW</td><td>AGREE — source/destination ambiguity flagged</td></tr>
@@ -806,7 +806,7 @@ render_with_liquid: false
 <tr><td>49</td><td>substance · possible · self · in · out</td><td>— (open)</td><td>MOTHBALL</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>50</td><td>substance · possible · self · is · into</td><td>AUTOMATE (ZAKO)</td><td>AUTOMATE</td><td>AGREE — property asserted in advance</td></tr>
 <tr><td>51</td><td>substance · possible · self · is · out</td><td>— (open)</td><td>DEPRECATE</td><td>FILLS OPEN SLOT</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 52–59 — frame · substance · possible; self (52–55), other (56–59)</h3>
 <h4>Position 52 — c = 52 · frame · substance · possible · self · may · into</h4>
@@ -850,7 +850,7 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> FILLS OPEN SLOT. DISAVOW (c=27) is the sign twin (the record withdraws support for a claim); WAIVE is the work twin (a requirement is lifted before judgement). It differs from DEPRECATE (c=51, the self twin) in actor: a waiver lifts a requirement <em>on another&#x27;s</em> thing, a deprecation flags <em>one&#x27;s own</em> property for withdrawal.</p>
 <p><strong>Scene:</strong> waiving the paint requirement on a rush order — the steel ships bare, by permission.</p>
 <h4>Batch summary, 52–59</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>52</td><td>possible · self · may · into</td><td>— (open)</td><td>APPLY</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>53</td><td>possible · self · may · out</td><td>— (open)</td><td>LAPSE</td><td>FILLS OPEN SLOT — merge question vs EXPIRE</td></tr>
 <tr><td>54</td><td>possible · self · to · into</td><td>— (open)</td><td>ORDER</td><td>FILLS OPEN SLOT</td></tr>
@@ -859,7 +859,7 @@ render_with_liquid: false
 <tr><td>57</td><td>possible · other · in · out</td><td>— (open)</td><td>RECLAIM</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>58</td><td>possible · other · is · into</td><td>— (open)</td><td>SPECIFY</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>59</td><td>possible · other · is · out</td><td>— (open)</td><td>WAIVE</td><td>FILLS OPEN SLOT</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 60–63 — frame · substance · possible · other (may/to)</h3>
 <h4>Position 60 — c = 60 · frame · substance · possible · other · may · into</h4>
@@ -883,12 +883,12 @@ render_with_liquid: false
 <p><strong>Comparison:</strong> FILLS OPEN SLOT. ALLOT (c=31) is the sign twin (a quantity set aside for another&#x27;s spending); BILL is the work twin (a claim on another&#x27;s store). QUOTE (c=127, world twin) is the same act seen from the world side — a quote states what a quantity <em>would</em> cost, a bill states what <em>is</em> owed.</p>
 <p><strong>Scene:</strong> sending a bill for work done — the money is not here, the claim is.</p>
 <h4>Batch summary, 60–63</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>60</td><td>possible · other · may · into</td><td>— (open)</td><td>OFFER</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>61</td><td>possible · other · may · out</td><td>— (open)</td><td>WARN</td><td>FILLS OPEN SLOT — merge question vs RECALL</td></tr>
 <tr><td>62</td><td>possible · other · to · into</td><td>— (open)</td><td>TENDER</td><td>FILLS OPEN SLOT</td></tr>
 <tr><td>63</td><td>possible · other · to · out</td><td>— (open)</td><td>BILL</td><td>FILLS OPEN SLOT</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>5. Synthesis</h3>
 <h4>(a) The MAY/TO pattern as it continues</h4>
@@ -896,7 +896,7 @@ render_with_liquid: false
 <p>TO splits by <strong>booking vs movement vs plan</strong>. The sign row books the movement (CREDIT c=14, DISBURSE c=15, ACCEPT c=6, SPEND c=7); the substance row moves the thing (CHARGE c=38, DISCHARGE c=39, DRAW c=46, TAP c=47, SUPPLY&#x27;s twin); the possible row plans it (RESERVE c=22, BUDGET c=23, PLEDGE c=30, ALLOT c=31, ORDER c=54, PROJECT c=55, TENDER c=62, BILL c=63). Every TO position in the batch names its far end — recipient, sink, source, or supplier — and every possible-row TO verb creates an obligation or a plan, never a delta. That is the TO half of the rehearsal rule: a possible entry cannot move a book.</p>
 <h4>(b) What the sign (S) flip does to the verbs</h4>
 <p>Positions 32–63 are the substance twins of 0–31, and the flip is systematic — <strong>the same grid, with the work itself as the operand instead of the record</strong>. Every sign verb has a substance twin, and the twin is always the same act done to the thing rather than written about it:</p>
-<div class="tscroll"><table><thead><tr><th>Sign (0–31)</th><th>Substance (32–63)</th><th>What changes</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Sign (0–31)</th><th>Substance (32–63)</th><th>What changes</th></tr></thead><tbody>
 <tr><td>OPEN (0) — creates a record boundary</td><td>RESUME (32) — the work re-enters its boundary</td><td>record-act → work-act</td></tr>
 <tr><td>SEAL (1) — closes the record</td><td>SUSPEND (33) — the work pauses</td><td>closing a thing → pausing a thing</td></tr>
 <tr><td>CREATE (2) — new identity into the Register</td><td>CONFIGURE (34) — new property into the thing</td><td>identity → property</td></tr>
@@ -929,7 +929,7 @@ render_with_liquid: false
 <tr><td>RECALL (29) — revocation announced</td><td>WARN (61) — ending warned to the other</td><td>announcing → notifying</td></tr>
 <tr><td>PLEDGE (30) — quantity promised to another</td><td>TENDER (62) — quantity tendered at a price</td><td>promising → pricing</td></tr>
 <tr><td>ALLOT (31) — quantity set aside for another</td><td>BILL (63) — quantity claimed from another</td><td>setting aside → claiming</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p>The flip is uniform enough to be a rule for the remaining batches (64–127, the world row): <strong>the world twins of these verbs should be the same acts seen from the work&#x27;s side rather than the record&#x27;s</strong> — and the frame/world flip can now be predicted and tested the same way the sign/substance flip was. Two cautions: the twins are not synonyms — each differs in a calculable consequence (a booking vs a taking, an interval vs custody) — and four slots in the substance row carry ZAKO names that do <em>not</em> fit the twin pattern (MODE_CHANGE, CALIBRATE, GATE, POWER_CHANGE, ASSIGN_CLASS, RESTORE — six names, all reading as measurements, kinds, or general verbs rather than the work-act the position earns), which suggests the ZAKO substance names were placed by association rather than by the coordinate, and should be re-examined as a group.</p>
 <h4>(c) New split/merge questions this batch raises</h4>
 <ol><li><strong>Where does ACK live?</strong> (c=15) ACK&#x27;s behaviour — acknowledging receipt of a decision, carrying a digest — has no quantity and no book delta, so it cannot sit at a <code>to</code> position. Candidates: an <code>is</code> position (an attributed claim of receipt, near ATTEST c=10), or a sample-phase record of a MAY act. Open.</li><li><strong>CALIBRATE is a compound.</strong> (c=35) Like AMEND at c=3: withdrawing the old reading + asserting the true one. The pure out-of half is UNSET. A corpus CALIBRATE entry citing old and new readings would confirm the compound.</li><li><strong>LAPSE vs EXPIRE — one verb or two?</strong> (c=53 vs c=21) The split earns itself only through the sign/substance flip (a date passing vs an authority going). If a corpus entry uses either word across the flip, merge them.</li><li><strong>RECALL vs WARN — decision vs notice.</strong> (c=29 vs c=61) RECALL records the withdrawal decision; WARN delivers the notice. If one corpus entry does both, merge them.</li><li><strong>DRAW&#x27;s direction is ambiguous.</strong> (c=46) Note 19 §8 cites DRAW at 0x2E, but <code>model.py</code>&#x27;s POS map omits it — and &quot;draw&quot; can mean drawing <em>into</em> another&#x27;s boundary (this reading) or drawing <em>from</em> another&#x27;s store into one&#x27;s own (which would sit near CHARGE, c=38). Needs a typed signature. The PROPOSE/DRAW absence from <code>model.py</code> POS is itself a discrepancy to resolve: either the map is incomplete or note 19&#x27;s citations are stale.</li><li><strong>CONDITION vs DELEGATE.</strong> (c=28) A conditional grant that is not a delegation would split the slot: CONDITION names the condition, DELEGATE names the passing. No corpus evidence either way.</li><li><strong>ASSIGN_CLASS is misplaced.</strong> (c=39) An <code>is</code> act at a <code>to</code> position. Its natural home is the is family, near CONFIGURE (c=34) or GRADE (c=42) — it may be the substance twin of a classification act not yet named.</li><li><strong>MODE_CHANGE, GATE, POWER_CHANGE, RESTORE as a group.</strong> (c=34, 37, 38, 36) Four ZAKO substance names that name a kind, a checkpoint, a reading, or a general verb rather than the work-act the position earns. Worth re-examining together in the next batch rather than one at a time.</li><li><strong>The rehearsal prediction is confirmed — with a nuance.</strong> Batch 4–11 predicted the possible row as &quot;the same verbs in a rehearsal register.&quot; All 32 possible positions in this batch (16–31, 48–63) confirm it: every possible twin is a plan, promise, trial, draft, ask, or notice of its fact twin, and none of them mutates actual membership, permission, or books. The nuance: the rehearsal register is not one register — IN/IS-possible verbs are proposals (NEST, DECLARE, ALLEGE, SPECIFY), MAY-possible verbs are asks and notices (REQUEST, RECALL, WARN, APPLY, OFFER), TO-possible verbs are plans and obligations (RESERVE, BUDGET, PLEDGE, ALLOT, ORDER, PROJECT, TENDER, BILL). And the 16–19 prediction&#x27;s <em>mapping</em> was loose: five names for four slots, with REQUEST/CONDITION/RESERVE belonging to 20/28/22, not 16–19 — corrected in this batch (17 is UNNEST, not DECLARE).</li><li><strong>The frame/world flip is now predictable.</strong> The sign/substance flip proved uniform across 32 pairs. The same test should apply to the world row (64–127): each world verb should be the frame verb&#x27;s twin seen from the work&#x27;s side — e.g. the world twins of CREDIT/DISBURSE should already be visible in RECEIVE (c=78) and SEND (c=79).</li></ol>
@@ -997,7 +997,7 @@ render_with_liquid: false
 <p><strong>Playful association:</strong> a heckler in the gallery — or a customer disputing a bill at the till. The scene is a raised hand: &quot;that is not right,&quot; said out loud, in the record, by someone who did not make the claim.</p>
 <p><strong>Discriminator:</strong> correcting your own ledger entry (SUPERSEDE, c=3 — the old text is struck through, the new text stands beside it, both visible) vs disputing someone else&#x27;s charge (DISPUTE, c=11 — the charge is flagged, nothing replaces it, and it is not paid until resolved). A machine amending a task with a <code>ref</code> to the earlier entry vs a machine flagging a peer&#x27;s output as suspect. The first needs a successor; the second needs a challenger and a reason.</p>
 <h4>Batch summary</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>4</td><td>frame · sign · fact · self · may · into</td><td>— (open)</td><td>AUTHORISE</td><td>FILLS OPEN SLOT — self-permission, the root act</td></tr>
 <tr><td>5</td><td>frame · sign · fact · self · may · out of</td><td>— (open)</td><td>SURRENDER</td><td>FILLS OPEN SLOT — the holder closes the interval; REVOKE (c=13) is the granter&#x27;s act</td></tr>
 <tr><td>6</td><td>frame · sign · fact · self · to · into</td><td>BIND (ZAKO)</td><td>ACCEPT</td><td>AGREE IN BEHAVIOUR, DIFFER IN NAME — with a split flagged (quantity vs named pack)</td></tr>
@@ -1006,7 +1006,7 @@ render_with_liquid: false
 <tr><td>9</td><td>frame · sign · fact · other · in · out of</td><td>REMOVE (ZAKO)</td><td>RELEASE</td><td>DIFFER — extraction vs interval closing; no corpus evidence either way</td></tr>
 <tr><td>10</td><td>frame · sign · fact · other · is · into</td><td>ATTEST (ZAKO)</td><td>ATTEST</td><td>AGREE</td></tr>
 <tr><td>11</td><td>frame · sign · fact · other · is · out of</td><td>DISPUTE (ZAKO)</td><td>DISPUTE</td><td>AGREE</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p>Four of eight fill open slots, two agree cleanly, one renames with a split flagged, one differs. The pattern from batch 0–3 holds: asking afresh keeps finding structure the table alone does not state — here, the self/other split between constitutive acts (0–3) and relational acts (8–11), and the empty self-permission row.</p>
 <hr>
 <h3>5. Synthesis</h3>
@@ -1015,12 +1015,12 @@ render_with_liquid: false
 <p>The gap is as informative as the pattern: the self-row MAY slots (4, 5) are empty in the corpus, and the only recorded permission acts are other-directed (GRANT at c=12). The system&#x27;s own self-permission — the root authorising itself, the boundary permitting itself — is assumed and never recorded. For a service orchestrator that is a live question, not a detail: who authorises the authoriser, and where is that authorisation recorded? The root act (c=4) is the answer&#x27;s address.</p>
 <h4>(b) The self→other flip: constitutive vs relational</h4>
 <p>Positions 8–11 mirror 0–3 with one bit flipped (O: self→other), and the verbs change character, not just actor:</p>
-<div class="tscroll"><table><thead><tr><th>Self (0–3)</th><th>Other (8–11)</th><th>What changes</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Self (0–3)</th><th>Other (8–11)</th><th>What changes</th></tr></thead><tbody>
 <tr><td>OPEN — creates a boundary with its first member</td><td>ADMIT — a boundary admits another</td><td>creating → gatekeeping</td></tr>
 <tr><td>SEAL — closes a boundary&#x27;s contents</td><td>RELEASE — closes a membership interval</td><td>closing a thing → closing a relation</td></tr>
 <tr><td>CREATE — brings a new identity into the Register</td><td>ATTEST — asserts a claim about another, with evidence</td><td>asserting one&#x27;s own → vouching for another&#x27;s</td></tr>
 <tr><td>SUPERSEDE — replaces a claim of one&#x27;s own</td><td>DISPUTE — challenges a claim of another&#x27;s without replacing it</td><td>replacing → flagging</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p>The self-row verbs are <strong>constitutive</strong>: the recorder constitutes its own boundary and its own Register. The other-row verbs are <strong>relational</strong>: the recorder deals with another party, and every act carries its provenance — a decider, an attester, a challenger, evidence. That is a useful rule for the orchestrator: self-acts need no evidence beyond the act; other-acts always carry a witness.</p>
 <p>The possible-flip (M=1, positions 16–19) is still to come, and the pattern above predicts its shape: if the self→other flip changes constitutive to relational, the fact→possible flip should change <em>performance</em> to <em>rehearsal</em>. The candidates already waiting in file 08 fit that prediction — NEST (a proposed containment), DECLARE (a claim about a future state), REQUEST (a recorded ask, not a grant), CONDITION (a grant with a condition), RESERVE (a planned transfer). The prediction to test in the next batch: the possible twins are the same verbs in a rehearsal register — propose, promise, trial, draft — and the test is whether a possible entry can ever <em>mutate</em> actual membership, permission, or books. If it cannot, the rehearsal reading is confirmed; if it can, the fact/possible line is not a line at all.</p>
 <h4>(c) Other system elements worth including as the table grows</h4>
@@ -1061,7 +1061,7 @@ render_with_liquid: false
 <h4>Position 71 — c = 71 · world · sign · fact · self · to · out of — GIVE</h4>
 <p><strong>Fresh proposal: GIVE.</strong> The behaviour that earns it: a quantity leaves one&#x27;s own boundary to a named recipient, booked −q — the world&#x27;s handing-over; TEACH is the knowledge kind under it, a spend that does not deplete (see §5c). <strong>Existing:</strong> open — FILLS OPEN SLOT. <strong>Twin (c=7 SPEND):</strong> same verb in a different voice — SPEND is the book&#x27;s word for the outlay, GIVE the world&#x27;s word for the handing; same delta, same far end. <strong>Scene:</strong> handing a tool across the counter to someone who needs it. <strong>Rule:</strong> when a quantity is given from one&#x27;s own boundary, the system has to book −q and name the recipient — and refuse the gift if the balance does not cover it.</p>
 <h4>Batch summary, 64–71</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>64</td><td>fact · self · in · into</td><td>CAPTURE (ZAKO)</td><td>CAPTURE</td><td>AGREE</td><td>OPEN</td><td>different</td></tr>
 <tr><td>65</td><td>fact · self · in · out</td><td>DISCARD (prop.)</td><td>DISCARD</td><td>AGREE</td><td>SEAL</td><td>different</td></tr>
 <tr><td>66</td><td>fact · self · is · into</td><td>JOURNAL (ZAKO)</td><td>JOURNAL</td><td>AGREE</td><td>CREATE</td><td>different</td></tr>
@@ -1070,7 +1070,7 @@ render_with_liquid: false
 <tr><td>69</td><td>fact · self · may · out</td><td>RESTRICT (prop.)</td><td>RESTRICT</td><td>AGREE</td><td>SURRENDER</td><td>different</td></tr>
 <tr><td>70</td><td>fact · self · to · into</td><td>LEARN (ZAKO)</td><td>LEARN</td><td>AGREE</td><td>ACCEPT</td><td>different</td></tr>
 <tr><td>71</td><td>fact · self · to · out</td><td>— (open)</td><td>GIVE</td><td>FILLS OPEN SLOT</td><td>SPEND</td><td>same voice</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 72–79 — world · sign · fact · other</h3>
 <h4>Position 72 — c = 72 · world · sign · fact · other · in · into — JOIN</h4>
@@ -1090,7 +1090,7 @@ render_with_liquid: false
 <h4>Position 79 — c = 79 · world · sign · fact · other · to · out of — SEND</h4>
 <p><strong>Fresh proposal: SEND.</strong> The behaviour that earns it: a quantity is sent from another&#x27;s boundary — the world&#x27;s dispatch, booked −q, recipient named. <strong>Existing:</strong> SEND (ZAKO) — AGREE. Landmark answer: the fresh ask earns SEND — neither DISBURSE (the frame twin&#x27;s verb) nor ACK (a receipt act with no quantity; its likely home is the sample phase of RECEIVE, c=78 — see §5c). <strong>Twin (c=15 DISBURSE):</strong> same verb in a different voice — DISBURSE books the payment out, SEND is the world&#x27;s dispatch; same delta. <strong>Scene:</strong> posting a parcel — the handover is the send. <strong>Rule:</strong> when a quantity is sent from another&#x27;s boundary, the system has to book −q and name the recipient — and refuse the send if the balance does not cover it.</p>
 <h4>Batch summary, 72–79</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>72</td><td>fact · other · in · into</td><td>JOIN (ZAKO)</td><td>JOIN</td><td>AGREE</td><td>ADMIT</td><td>same voice</td></tr>
 <tr><td>73</td><td>fact · other · in · out</td><td>LEAVE (ZAKO)</td><td>LEAVE</td><td>AGREE</td><td>RELEASE</td><td>same voice</td></tr>
 <tr><td>74</td><td>fact · other · is · into</td><td>NOTE (ZAKO)</td><td>NOTE</td><td>AGREE</td><td>ATTEST</td><td>different</td></tr>
@@ -1099,7 +1099,7 @@ render_with_liquid: false
 <tr><td>77</td><td>fact · other · may · out</td><td>— (open)</td><td>BAR</td><td>FILLS OPEN SLOT</td><td>REVOKE</td><td>same voice</td></tr>
 <tr><td>78</td><td>fact · other · to · into</td><td>RECEIVE (ZAKO)</td><td>RECEIVE</td><td>AGREE</td><td>CREDIT</td><td>same voice</td></tr>
 <tr><td>79</td><td>fact · other · to · out</td><td>SEND (ZAKO)</td><td>SEND</td><td>AGREE</td><td>DISBURSE</td><td>same voice</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 80–87 — world · sign · possible · self</h3>
 <h4>Position 80 — c = 80 · world · sign · possible · self · in · into — STAGE</h4>
@@ -1119,7 +1119,7 @@ render_with_liquid: false
 <h4>Position 87 — c = 87 · world · sign · possible · self · to · out of — SAVE</h4>
 <p><strong>Fresh proposal: SAVE.</strong> The behaviour that earns it: a quantity is saved toward a named future outlay — set aside in the world, books unchanged until spent as GIVE (c=71). <strong>Existing:</strong> open — FILLS OPEN SLOT. <strong>Twin (c=23 BUDGET):</strong> different verb — BUDGET authorises a future outlay (it binds); SAVE sets the quantity aside (it accumulates); a budget without saving is permission without funds. <strong>Scene:</strong> coins in a jar labelled &quot;new saw&quot;. <strong>Rule:</strong> when a quantity is saved for a future outlay, the system may record the saving — amount and purpose named — and the later GIVE is judged against it.</p>
 <h4>Batch summary, 80–87</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>80</td><td>possible · self · in · into</td><td>— (open)</td><td>STAGE</td><td>FILLS OPEN SLOT</td><td>NEST</td><td>different</td></tr>
 <tr><td>81</td><td>possible · self · in · out</td><td>— (open)</td><td>PACK</td><td>FILLS OPEN SLOT</td><td>UNNEST</td><td>different</td></tr>
 <tr><td>82</td><td>possible · self · is · into</td><td>ESTIMATE (ZAKO)</td><td>ESTIMATE</td><td>AGREE</td><td>DECLARE</td><td>different</td></tr>
@@ -1128,7 +1128,7 @@ render_with_liquid: false
 <tr><td>85</td><td>possible · self · may · out</td><td>— (open)</td><td>EXPIRE</td><td>FILLS OPEN SLOT</td><td>EXPIRE</td><td>same voice</td></tr>
 <tr><td>86</td><td>possible · self · to · into</td><td>— (open)</td><td>EARMARK</td><td>FILLS OPEN SLOT</td><td>RESERVE</td><td>different</td></tr>
 <tr><td>87</td><td>possible · self · to · out</td><td>— (open)</td><td>SAVE</td><td>FILLS OPEN SLOT</td><td>BUDGET</td><td>different</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 88–95 — world · sign · possible · other</h3>
 <h4>Position 88 — c = 88 · world · sign · possible · other · in · into — SCHEDULE</h4>
@@ -1148,7 +1148,7 @@ render_with_liquid: false
 <h4>Position 95 — c = 95 · world · sign · possible · other · to · out of — REMIND</h4>
 <p><strong>Fresh proposal: REMIND.</strong> The behaviour that earns it: another is reminded of a quantity set aside or owed — the reminder names amount and purpose, creates nothing, books no delta. <strong>Existing:</strong> REMIND (ZAKO) — AGREE. <strong>Twin (c=31 ALLOT):</strong> different verb — ALLOT sets a quantity aside for another&#x27;s spending; REMIND tells them it is there. <strong>Scene:</strong> &quot;don&#x27;t forget the envelope on the shelf is yours&quot;. <strong>Rule:</strong> when another is reminded of a set-aside, the system has to record the reminder — and the reminder books no delta and creates no obligation.</p>
 <h4>Batch summary, 88–95</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>88</td><td>possible · other · in · into</td><td>SCHEDULE (ZAKO)</td><td>SCHEDULE</td><td>AGREE</td><td>INVITE</td><td>different</td></tr>
 <tr><td>89</td><td>possible · other · in · out</td><td>CANCEL (ZAKO)</td><td>CANCEL</td><td>AGREE</td><td>SPLIT</td><td>different</td></tr>
 <tr><td>90</td><td>possible · other · is · into</td><td>RECOMMEND (ZAKO)</td><td>RECOMMEND</td><td>AGREE</td><td>ALLEGE</td><td>different</td></tr>
@@ -1157,7 +1157,7 @@ render_with_liquid: false
 <tr><td>93</td><td>possible · other · may · out</td><td>DEFER (ZAKO)</td><td>DEFER</td><td>AGREE</td><td>RECALL</td><td>different</td></tr>
 <tr><td>94</td><td>possible · other · to · into</td><td>QUERY (ZAKO)</td><td>QUERY</td><td>AGREE</td><td>PLEDGE</td><td>different</td></tr>
 <tr><td>95</td><td>possible · other · to · out</td><td>REMIND (ZAKO)</td><td>REMIND</td><td>AGREE</td><td>ALLOT</td><td>different</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 96–103 — world · substance · fact · self</h3>
 <h4>Position 96 — c = 96 · world · substance · fact · self · in · into — ACT</h4>
@@ -1177,7 +1177,7 @@ render_with_liquid: false
 <h4>Position 103 — c = 103 · world · substance · fact · self · to · out of — EXPENSE</h4>
 <p><strong>Fresh proposal: EXPENSE.</strong> The behaviour that earns it: a quantity leaves the work&#x27;s own store as an expense — used up in the doing, booked −q, purpose named. <strong>Existing:</strong> EXPENSE (ZAKO) — AGREE. <strong>Twin (c=39 DISCHARGE):</strong> different verb — DISCHARGE books a quantity leaving the store to a recipient or sink; EXPENSE is the world&#x27;s using-up of it in work. <strong>Scene:</strong> fuel burning as the engine works. <strong>Rule:</strong> when a quantity is expended by the work, the system has to book −q and name the purpose — and refuse the expense if the balance does not cover it.</p>
 <h4>Batch summary, 96–103</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>96</td><td>fact · self · in · into</td><td>ACT (ZAKO)</td><td>ACT</td><td>AGREE</td><td>RESUME</td><td>different</td></tr>
 <tr><td>97</td><td>fact · self · in · out</td><td>— (open)</td><td>PAUSE</td><td>FILLS OPEN SLOT</td><td>SUSPEND</td><td>same voice</td></tr>
 <tr><td>98</td><td>fact · self · is · into</td><td>START (ZAKO)</td><td>START</td><td>AGREE</td><td>CONFIGURE</td><td>different</td></tr>
@@ -1186,7 +1186,7 @@ render_with_liquid: false
 <tr><td>101</td><td>fact · self · may · out</td><td>— (open)</td><td>TRIP</td><td>FILLS OPEN SLOT</td><td>LOCK</td><td>same voice</td></tr>
 <tr><td>102</td><td>fact · self · to · into</td><td>— (open)</td><td>LOAD</td><td>FILLS OPEN SLOT</td><td>CHARGE</td><td>different</td></tr>
 <tr><td>103</td><td>fact · self · to · out</td><td>EXPENSE (ZAKO)</td><td>EXPENSE</td><td>AGREE</td><td>DISCHARGE</td><td>different</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 104–111 — world · substance · fact · other</h3>
 <h4>Position 104 — c = 104 · world · substance · fact · other · in · into — ATTEND</h4>
@@ -1206,7 +1206,7 @@ render_with_liquid: false
 <h4>Position 111 — c = 111 · world · substance · fact · other · to · out of — PAY</h4>
 <p><strong>Fresh proposal: PAY.</strong> The behaviour that earns it: a quantity is paid out of another&#x27;s store — the payment booked −q, recipient and cause named. <strong>Existing:</strong> PAY (ZAKO) — AGREE. <strong>Twin (c=47 TAP):</strong> different verb — TAP draws a quantity from another&#x27;s store through a controlled outlet (the taker extracts); PAY is another paying out (the holder gives). <strong>Scene:</strong> coins counted out across the counter. <strong>Rule:</strong> when a quantity is paid from another&#x27;s store, the system has to book −q and name the recipient — and refuse the payment if the balance does not cover it.</p>
 <h4>Batch summary, 104–111</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>104</td><td>fact · other · in · into</td><td>ATTEND (ZAKO)</td><td>ATTEND</td><td>AGREE</td><td>INTAKE</td><td>different</td></tr>
 <tr><td>105</td><td>fact · other · in · out</td><td>— (open)</td><td>DEPART</td><td>FILLS OPEN SLOT</td><td>RETURN</td><td>different</td></tr>
 <tr><td>106</td><td>fact · other · is · into</td><td>INSPECT (ZAKO)</td><td>INSPECT</td><td>AGREE</td><td>GRADE</td><td>different</td></tr>
@@ -1215,7 +1215,7 @@ render_with_liquid: false
 <tr><td>109</td><td>fact · other · may · out</td><td>DENY (prop.)</td><td>DENY</td><td>AGREE</td><td>FORBID</td><td>same voice</td></tr>
 <tr><td>110</td><td>fact · other · to · into</td><td>ACCEPT (prop.)</td><td>ACCEPT</td><td>AGREE</td><td>DRAW</td><td>same voice</td></tr>
 <tr><td>111</td><td>fact · other · to · out</td><td>PAY (ZAKO)</td><td>PAY</td><td>AGREE</td><td>TAP</td><td>different</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 112–119 — world · substance · possible · self</h3>
 <h4>Position 112 — c = 112 · world · substance · possible · self · in · into — TRY</h4>
@@ -1235,7 +1235,7 @@ render_with_liquid: false
 <h4>Position 119 — c = 119 · world · substance · possible · self · to · out of — FORECAST</h4>
 <p><strong>Fresh proposal: FORECAST.</strong> The behaviour that earns it: a future outlay from the work&#x27;s own store is forecast in the world — amount and purpose named, no delta, binding nothing; the later EXPENSE (c=103) is judged against it. <strong>Existing:</strong> open — FILLS OPEN SLOT. <strong>Twin (c=55 PROJECT):</strong> same verb in a different voice — PROJECT is the record&#x27;s written projection, FORECAST the world&#x27;s spoken prediction; both predict, neither binds. <strong>Scene:</strong> the foreman eyeing the fuel gauge — &quot;we&#x27;ll need twice this next month&quot;. <strong>Rule:</strong> when a future outlay is forecast, the system may record the forecast — amount and purpose named — and the forecast binds nothing; only a BUDGET binds.</p>
 <h4>Batch summary, 112–119</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>112</td><td>possible · self · in · into</td><td>— (open)</td><td>TRY</td><td>FILLS OPEN SLOT</td><td>REHEARSE</td><td>same voice</td></tr>
 <tr><td>113</td><td>possible · self · in · out</td><td>— (open)</td><td>PARK</td><td>FILLS OPEN SLOT</td><td>MOTHBALL</td><td>different</td></tr>
 <tr><td>114</td><td>possible · self · is · into</td><td>AIM (prop.)</td><td>AIM</td><td>AGREE</td><td>AUTOMATE</td><td>different</td></tr>
@@ -1244,7 +1244,7 @@ render_with_liquid: false
 <tr><td>117</td><td>possible · self · may · out</td><td>— (open)</td><td>LAPSE</td><td>FILLS OPEN SLOT</td><td>LAPSE</td><td>same voice</td></tr>
 <tr><td>118</td><td>possible · self · to · into</td><td>— (open)</td><td>FETCH</td><td>FILLS OPEN SLOT</td><td>ORDER</td><td>different</td></tr>
 <tr><td>119</td><td>possible · self · to · out</td><td>— (open)</td><td>FORECAST</td><td>FILLS OPEN SLOT</td><td>PROJECT</td><td>same voice</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>Batch 120–127 — world · substance · possible · other</h3>
 <h4>Position 120 — c = 120 · world · substance · possible · other · in · into — BOOK</h4>
@@ -1264,7 +1264,7 @@ render_with_liquid: false
 <h4>Position 127 — c = 127 · world · substance · possible · other · to · out of — QUOTE</h4>
 <p><strong>Fresh proposal: QUOTE.</strong> The behaviour that earns it: a quantity&#x27;s price is quoted to another — amount and price named, no delta, no obligation; a later invoice may draw on it. <strong>Existing:</strong> QUOTE (ZAKO) — AGREE. <strong>Twin (c=63 BILL):</strong> different verb — BILL states what is owed (a claim); QUOTE states what it would cost (an estimate of a claim). <strong>Scene:</strong> &quot;that&#x27;ll be forty, if you want it&quot;. <strong>Rule:</strong> when a quantity is quoted to another, the system may record the quote — and the quote books no delta and creates no obligation.</p>
 <h4>Batch summary, 120–127</h4>
-<div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>c</th><th>Position</th><th>Existing name</th><th>Fresh proposal</th><th>Verdict</th><th>Twin (c−64)</th><th>Twin verdict</th></tr></thead><tbody>
 <tr><td>120</td><td>possible · other · in · into</td><td>BOOK (prop.)</td><td>BOOK</td><td>AGREE</td><td>TRIAL</td><td>different</td></tr>
 <tr><td>121</td><td>possible · other · in · out</td><td>RELEASE (prop.)</td><td>RELEASE</td><td>AGREE</td><td>RECLAIM</td><td>different</td></tr>
 <tr><td>122</td><td>possible · other · is · into</td><td>AGREE (ZAKO)</td><td>AGREE</td><td>AGREE</td><td>SPECIFY</td><td>different</td></tr>
@@ -1273,16 +1273,16 @@ render_with_liquid: false
 <tr><td>125</td><td>possible · other · may · out</td><td>DELEGATE_EVENT (ZAKO)</td><td>DELEGATE_EVENT</td><td>AGREE</td><td>WARN</td><td>different</td></tr>
 <tr><td>126</td><td>possible · other · to · into</td><td>INVOICE (ZAKO)</td><td>INVOICE</td><td>AGREE</td><td>TENDER</td><td>different</td></tr>
 <tr><td>127</td><td>possible · other · to · out</td><td>QUOTE (ZAKO)</td><td>QUOTE</td><td>AGREE</td><td>BILL</td><td>different</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <hr>
 <h3>5. Synthesis</h3>
 <h4>(a) The mirror verdict — counted</h4>
 <p>Across the 64 world positions, the twin comparison lands:</p>
-<div class="tscroll"><table><thead><tr><th>Twin verdict</th><th>Count</th><th>Positions</th></tr></thead><tbody>
+<div class="tscroll"><div class="tscroll"><table><thead><tr><th>Twin verdict</th><th>Count</th><th>Positions</th></tr></thead><tbody>
 <tr><td>Same verb in a different voice</td><td><strong>19</strong></td><td>71 GIVE/SPEND, 72 JOIN/ADMIT, 73 LEAVE/RELEASE, 76 ALLOW/GRANT, 77 BAR/REVOKE, 78 RECEIVE/CREDIT, 79 SEND/DISBURSE, 84 ASK/REQUEST, 85 EXPIRE/EXPIRE, 97 PAUSE/SUSPEND, 100 UNLOCK/REINSTATE, 101 TRIP/LOCK, 108 ADMIT/LICENCE, 109 DENY/FORBID, 110 ACCEPT/DRAW, 112 TRY/REHEARSE, 116 PETITION/APPLY, 117 LAPSE/LAPSE, 119 FORECAST/PROJECT</td></tr>
 <tr><td>Different verb</td><td><strong>45</strong></td><td>all the rest</td></tr>
 <tr><td>The twin&#x27;s inverse</td><td><strong>0</strong></td><td>—</td></tr>
-</tbody></table></div>
+</tbody></table></div></div>
 <p>No world verb is its frame twin&#x27;s inverse. That is itself a finding: the F bit never inverts. Inversion is the D bit&#x27;s job (into/out of); the frame/world flip changes sides — record vs work — not direction. The nearest thing to an opposition is DEFER (c=93) against RECALL (c=29): recall pulls an ending nearer, defer pushes it later — opposite effects on the end date, but DEFER does not undo a recall, so it is counted as different, not inverse.</p>
 <p>The same-voice verdicts cluster. The fact·other·sign row (72–79) is nearly all same-voice (6 of 8: JOIN, LEAVE, ALLOW, BAR, RECEIVE, SEND) — the record&#x27;s other-directed acts and the world&#x27;s other-directed acts are one act seen from two sides. The possible·other·substance row (120–127) is all different (0 of 8) — the world&#x27;s possible-other acts are entirely new verbs (BOOK, RELEASE, AGREE, COMPLETE, ASSIGN, DELEGATE_EVENT, INVOICE, QUOTE), the commercial/contract row the frame half never had. By batch: 64–71 same 1, 72–79 same 6, 80–87 same 2, 88–95 same 0, 96–103 same 3, 104–111 same 3, 112–119 same 4, 120–127 same 0. The possible row overall is mostly different (only 6 of 32 same), the fact row more same-voice (13 of 32 same): rehearsal in the world is a different kind of act than rehearsal in the record — stagings, packings, trial runs, fetches — while facts in the world are often the same facts the record books.</p>
 <p>Against the existing names: <strong>39 AGREE, 25 FILLS OPEN SLOT, 0 DIFFER, 0 RENAME, 0 SPLIT.</strong> That contrasts sharply with the frame half — especially the substance row, where six ZAKO names did not fit their positions (MODE_CHANGE, CALIBRATE, GATE, POWER_CHANGE, ASSIGN_CLASS, RESTORE). The world row&#x27;s ZAKO names survive fresh asking. The likely reason: the world names were taken from observed work-acts (SCHEDULE, PAY, INVOICE, ATTEND, INSPECT), while the frame substance names were placed by association. Two of the 39 agreements are narrow (RESCHEDULE c=91, a compound spanning 91+88; COMPLETE c=123, earning is·out only as the discharge of requirements), and one is strained (QUERY c=94, a question at a to-position, earning the slot only as the question <em>about</em> a quantity).</p>
