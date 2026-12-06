@@ -3771,5 +3771,82 @@
     "local_url": "/standards/zako/notes/ya-cat-s22-profile/",
     "source_path": "standards/zako/notes/ya-cat-s22-profile.md",
     "source_sha256": "07f58211836aaf2b670701613a450516ceaa0be8cf7bf2ff982c8c796808a14e"
+  },
+  {
+    "id": "bn-ff99dc743536",
+    "title": "Workwarrior and WebWarrior: comparative review and findings",
+    "excerpt": "A source-grounded review of Workwarrior and WebWarrior, their shared priorities, identity gaps, and lessons for Warrior.",
+    "section": "warrior",
+    "category": "making",
+    "tags": [
+      "review",
+      "workwarrior",
+      "webwarrior",
+      "local-first",
+      "identity"
+    ],
+    "date": "2026-12-06",
+    "telegraph_path": "Workwarrior-and-WebWarrior-comparative-review-and-findings-12-06",
+    "telegraph_url": "https://telegra.ph/Workwarrior-and-WebWarrior-comparative-review-and-findings-12-06",
+    "status": "live",
+    "word_count": 2439,
+    "series": "review",
+    "series_order": 21,
+    "source_path": "docs/foundations/2026-12-06-workwarrior-webwarrior-review.md",
+    "source_revision": "f0895779e8f8b3bdf94ff767d3272c4bc2879b54",
+    "source_url": "https://github.com/babbworks/warrior/blob/f0895779e8f8b3bdf94ff767d3272c4bc2879b54/docs/foundations/2026-12-06-workwarrior-webwarrior-review.md",
+    "sources": [
+      {
+        "repository": "babbworks/warrior",
+        "path": "docs/foundations/2026-12-06-workwarrior-webwarrior-review.md",
+        "revision": "f0895779e8f8b3bdf94ff767d3272c4bc2879b54",
+        "url": "https://github.com/babbworks/warrior/blob/f0895779e8f8b3bdf94ff767d3272c4bc2879b54/docs/foundations/2026-12-06-workwarrior-webwarrior-review.md",
+        "sha256": "51e051c7e9bbe62da911677cf3a8f1db62206238572db86c13eefc9be9608795"
+      }
+    ],
+    "creator": "OpenAI Codex",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "51e051c7e9bbe62da911677cf3a8f1db62206238572db86c13eefc9be9608795",
+    "source_sha256": "51e051c7e9bbe62da911677cf3a8f1db62206238572db86c13eefc9be9608795",
+    "content_hash": "155ef4656b1d0145fdcaef81b00cc53e1a7eae6bb08731576328a21cefcf4db5",
+    "snapshot_at": "2026-12-06T20:13:47.241425+00:00"
+  },
+  {
+    "id": "bn-6141a8b1f9a4",
+    "title": "Warrior: target-state product and architecture overview",
+    "excerpt": "A detailed target-state for Warrior as a local-first suite across CLI, TUI, desktop, browser, and mobile interfaces.",
+    "section": "warrior",
+    "category": "making",
+    "tags": [
+      "warrior",
+      "architecture",
+      "local-first",
+      "identity"
+    ],
+    "date": "2026-12-06",
+    "telegraph_path": "Warrior-target-state-product-and-architecture-overview-12-06",
+    "telegraph_url": "https://telegra.ph/Warrior-target-state-product-and-architecture-overview-12-06",
+    "status": "live",
+    "word_count": 2541,
+    "series": "warrior-foundations",
+    "series_order": 1,
+    "source_path": "docs/foundations/2026-12-06-warrior-target-state.md",
+    "source_revision": "f0895779e8f8b3bdf94ff767d3272c4bc2879b54",
+    "source_url": "https://github.com/babbworks/warrior/blob/f0895779e8f8b3bdf94ff767d3272c4bc2879b54/docs/foundations/2026-12-06-warrior-target-state.md",
+    "sources": [
+      {
+        "repository": "babbworks/warrior",
+        "path": "docs/foundations/2026-12-06-warrior-target-state.md",
+        "revision": "f0895779e8f8b3bdf94ff767d3272c4bc2879b54",
+        "url": "https://github.com/babbworks/warrior/blob/f0895779e8f8b3bdf94ff767d3272c4bc2879b54/docs/foundations/2026-12-06-warrior-target-state.md",
+        "sha256": "e569c43df5cae702c1b2d85a59e9b5ae8dea613f86724d2ad0a71b4bc5c95df2"
+      }
+    ],
+    "creator": "OpenAI Codex",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "e569c43df5cae702c1b2d85a59e9b5ae8dea613f86724d2ad0a71b4bc5c95df2",
+    "source_sha256": "e569c43df5cae702c1b2d85a59e9b5ae8dea613f86724d2ad0a71b4bc5c95df2",
+    "content_hash": "94ac67775164fd0ffe9d25bf984910f8e094d6eee5dc2d9babc74ac6c08843a1",
+    "snapshot_at": "2026-12-06T20:13:47.907525+00:00"
   }
 ]

@@ -53,7 +53,12 @@ series:
     name: Foundational Review Notes
     description: Reviews, questions, and working design explorations.
     category: making
-    sections: [stream]
+    sections: [stream, warrior]
+  - id: warrior-foundations
+    name: Warrior Foundations
+    description: Product and architecture foundations for Warrior.
+    category: making
+    sections: [warrior]
   - id: design-notes
     name: machine-flows Design Notes
     description: Generic write-ups of the reasoning behind the machine-flows folder.
@@ -91,6 +96,9 @@ tags:
 sections:
   stream:
     name: Stream
+    categories: [research, making, editorial]
+  warrior:
+    name: Warrior
     categories: [research, making, editorial]
   mach:
     name: mach

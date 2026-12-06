@@ -1,0 +1,136 @@
+---
+layout: catalog-section
+title: Warrior
+description: A local-first personal work suite connecting useful tools, records, and work across interfaces.
+nav_active: standards
+catalog_id: warrior
+catalog_section: start
+---
+<div class="shell section-start">
+
+  <!-- BLOCK: hero -->
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="warrior" %}</div>
+      <h1>Warrior<span class="punct">.</span></h1>
+      <p class="deck"><b>A local-first personal work suite that connects tasks, time, journals, ledgers, and related records across CLI, desktop, TUI, browser, and mobile, while preserving the tools and files that already hold them.</b></p>
+      <div class="bn-meta">
+        <span class="bn-chip">Foundations and evidence published</span>
+        <span class="bn-chip">Target state documented</span>
+        <span class="bn-chip">Implementation not started</span>
+      </div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="https://github.com/babbworks/warrior/blob/HEAD/docs/foundations/2026-12-06-warrior-target-state.md">Read the target-state overview</a>
+        <a class="bn-button" href="https://github.com/babbworks/warrior">Open the Warrior repository</a>
+        <a class="bn-button" href="/standards/warrior/notes/">Read Warrior notes</a>
+      </div>
+    </div>
+    <figure class="specimen" aria-label="Warrior target-state system map">
+      <span class="ent"><span class="verb">RECORDS</span> tasks · time · journals · ledgers</span>
+      <span class="ent"><span class="verb">IDENTITY</span> entity · native reference · provenance</span>
+      <span class="ent"><span class="verb">LOCAL FORMS</span> CLI · TUI · desktop · browser · mobile</span>
+      <figcaption>Target-state model from the Warrior product overview. It describes the intended architecture, not a running implementation.</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOCK: differentiation -->
+  <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
+    <header>
+      <h2 id="differentiation-h">One personal workspace can connect tools without replacing their native records.</h2>
+      <p class="lede">Warrior adds durable application identity, relationships, and local exchange around the tools and data formats the user already relies on. Its adapters preserve each storage system's contract while making the combined work easier to navigate.</p>
+    </header>
+    <figure class="anatomy" aria-label="Target-state record relationship">
+      <div class="line"><span>native record</span><span>Warrior identity + relation</span><span>local adapter / replica</span></div>
+      <div class="legend">
+        <div><b>native record</b>Taskwarrior, JRNL, hledger, and browser-local records remain owned by their appropriate tools.</div>
+        <div><b>Warrior identity</b>A portable entity reference relates records across profiles, interfaces, and copies.</div>
+        <div><b>local adapter</b>Each interface reads and writes locally; an explicit exchange reconciles independent copies.</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- BLOCK: overview -->
+  <section class="ssec" id="block-overview" aria-labelledby="overview-h">
+    <header>
+      <h2 id="overview-h">The suite joins familiar work domains through shared records and relationships.</h2>
+      <p class="lede">Workwarrior and WebWarrior provide current implementation evidence; Warrior's cross-platform model and portable identity are documented as the target state.</p>
+    </header>
+    <div class="spec spec-single">
+      <div class="col">
+        <h4>Domain and architecture</h4>
+        <div class="row"><span class="k">Tasks</span><span class="v">Plan work with projects, tags, priorities, dependencies, annotations, and durable references.</span></div>
+        <div class="row"><span class="k">Time</span><span class="v">Record and relate intervals to tasks, projects, and other work while retaining corrections and provenance.</span></div>
+        <div class="row"><span class="k">Journal + ledger</span><span class="v">Keep dated memory and double-entry records connected to the actions and projects they explain.</span></div>
+        <div class="row"><span class="k">Native adapters</span><span class="v">Use Workwarrior's integration pattern for established CLI tools and WebWarrior's local browser services where each fits.</span></div>
+        <div class="row"><span class="k">Portable identity</span><span class="v">Separate entity, native, event, actor, replica, and relation identities so local copies can recognize the same work.</span></div>
+        <div class="row"><span class="k">Local reconciliation</span><span class="v">Exchange changes explicitly, preview conflicts, preserve deletions, and recover from a mistaken merge.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: framing -->
+  <section class="ssec" id="block-framing" aria-labelledby="framing-h">
+    <header>
+      <h2 id="framing-h">Identity, adapters, history, and reconciliation are separate foundations.</h2>
+      <p class="lede">Keeping these responsibilities distinct lets Warrior connect different storage systems without forcing them into one representation.</p>
+    </header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">entity</span><h3>Stable identity</h3><p>Recognize the same logical record across edits, tools, profiles, and local copies.</p></article>
+      <article class="card"><span class="code">adapter</span><h3>Native respect</h3><p>Preserve the owning tool's file and command contracts while attaching app-level references as needed.</p></article>
+      <article class="card"><span class="code">history</span><h3>Explain changes</h3><p>Keep authorship, source, and revisions visible so current state and derived views can be understood.</p></article>
+      <article class="card"><span class="code">reconcile</span><h3>Resolve local copies</h3><p>Make repeated exchange safe, retain deletions, and show conflicts before user data is changed.</p></article>
+    </div>
+  </section>
+
+  <!-- BLOCK: builtness -->
+  <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
+    <header>
+      <h2 id="builtness-h">Warrior has a defined direction and an evidence base; implementation is ahead.</h2>
+      <p class="lede">The repository records the intended suite, compares Workwarrior and WebWarrior, and tracks the shared questions. It does not yet contain a Warrior application or an adopted data and sync specification.</p>
+    </header>
+    <div class="spec">
+      <div class="col">
+        <h4>Established</h4>
+        <div class="row"><span class="k">Source products</span><span class="v">Workwarrior and WebWarrior provide real CLI, native-tool, browser-storage, and cross-service patterns.</span></div>
+        <div class="row"><span class="k">Evidence</span><span class="v">Three CSV-backed landscape sets cover Workwarrior, WebWarrior, and Warrior's cross-product synthesis.</span></div>
+        <div class="row"><span class="k">Direction</span><span class="v">The target-state overview defines the local-first suite, identity boundaries, interfaces, and exchange experience.</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/warrior/blob/HEAD/docs/foundations/INDEX.md">Foundations and evidence index</a></div>
+      </div>
+      <div class="col">
+        <h4>To build</h4>
+        <div class="row"><span class="k">Identity</span><span class="v">Set contracts for non-task records, native mappings, profiles, actors, events, and replicas.</span></div>
+        <div class="row"><span class="k">Exchange</span><span class="v">Build a versioned local package and make import idempotent, inspectable, and recoverable.</span></div>
+        <div class="row"><span class="k">Reconciliation</span><span class="v">Specify history, deletion retention, conflict review, and safe merges across offline copies.</span></div>
+        <div class="col-footer"><a href="/standards/warrior/specification/">Warrior specification status</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK: reading -->
+  <section class="ssec" id="block-reading" aria-labelledby="reading-h">
+    <header>
+      <h2 id="reading-h">Read the source review and target-state vision.</h2>
+      <p class="lede">These documents are directly linked from the Warrior repository and collected below in one PDF.</p>
+    </header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="design-vision" href="https://github.com/babbworks/warrior/blob/HEAD/docs/foundations/2026-12-06-warrior-target-state.md">
+        <span class="kind">Target state</span><h4>Warrior product and architecture overview</h4><p>The intended local-first suite, shared model, native adapters, reconciliation, history, interfaces, and delivery path.</p>
+        <span class="meta"><span>Markdown · Warrior repository</span></span>
+      </a>
+      <a class="pcard" data-post-type="review" href="https://github.com/babbworks/warrior/blob/HEAD/docs/foundations/2026-12-06-workwarrior-webwarrior-review.md">
+        <span class="kind">Comparative review</span><h4>Workwarrior and WebWarrior findings</h4><p>Current implementation evidence, shared priorities, identity gaps, import behavior, and the journal portability slice.</p>
+        <span class="meta"><span>Markdown · Warrior repository</span></span>
+      </a>
+      <a class="pcard" data-post-type="review" href="/pdfs/warrior-foundations-review-and-target-state.pdf">
+        <span class="kind">PDF</span><h4>Review and target-state overview</h4><p>Both documents in a single printable edition.</p>
+        <span class="meta"><span>PDF · 06 December 2026</span></span>
+      </a>
+      <a class="pcard" data-post-type="note" href="https://github.com/babbworks/warrior/tree/HEAD/landscape">
+        <span class="kind">Evidence registers</span><h4>Workwarrior, WebWarrior, and Warrior landscape</h4><p>Source CSVs and generated master workbooks for the three-product comparison.</p>
+        <span class="meta"><span>CSV + XLSX · Warrior repository</span></span>
+      </a>
+    </div>
+    <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>
+  </section>
+
+</div>
