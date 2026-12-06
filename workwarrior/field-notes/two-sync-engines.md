@@ -9,7 +9,7 @@ excerpt: "Bugwarrior pulls issues in one way; github-sync keeps linked tasks cur
 category: making
 section: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-24</p><h1>Two Sync Engines, Two Different Jobs</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-24-two-sync-engines.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-24</p><h1>Two Sync Engines, Two Different Jobs</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-24-two-sync-engines.md">original source</a>.</p>
 
 Workwarrior ships two GitHub sync engines. They're complementary, not redundant, and understanding the distinction matters for how you configure each one.
 

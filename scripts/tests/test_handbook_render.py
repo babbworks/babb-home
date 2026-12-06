@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check Handbook links and required elements in a built Jekyll site."""
 import json
+import os
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -57,5 +58,5 @@ def main(site):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2: raise SystemExit('Usage: test_handbook_render.py SITE_DIRECTORY')
-    main(sys.argv[1])
+    if len(sys.argv) > 2: raise SystemExit('Usage: test_handbook_render.py [SITE_DIRECTORY]  (default: BABB_SITE, else _site)')
+    main(sys.argv[1] if len(sys.argv) == 2 else os.environ.get('BABB_SITE', '_site'))

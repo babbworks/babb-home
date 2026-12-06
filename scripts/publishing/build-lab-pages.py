@@ -288,7 +288,8 @@ def record_parts(lab_dir: Path, out_dir: Path = None, artifacts_base: Path = Non
     # artifacts
     art_dir = lab_dir / "artifacts"
     if art_dir.is_dir():
-        rows = inventory(art_dir)
+        # Dotfiles (.gitkeep) are never published, so a link to one would break.
+        rows = [r for r in inventory(art_dir) if not Path(r[0]).name.startswith(".")]
         if rows:
             items = []
             for path, size, h in rows:

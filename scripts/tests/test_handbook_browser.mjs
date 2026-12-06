@@ -1,10 +1,11 @@
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { strict as assert } from 'node:assert';
 
-const site = path.resolve(process.argv[2] || '_site');
+// Built site: argument, else BABB_SITE, else _site. Browser: CHROMIUM, else Playwright's own.
+const site = path.resolve(process.argv[2] || process.env.BABB_SITE || '_site');
 const handbook = JSON.parse(await readFile('_data/handbook/stream.json', 'utf8'));
 const mime = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png' };
 const server = createServer(async (req, res) => {
@@ -18,7 +19,7 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 let browser;
 try {
-  browser = await chromium.launch({headless:true, ...(process.env.HANDBOOK_BROWSER ? {executablePath:process.env.HANDBOOK_BROWSER} : {})});
+  browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {})});
   for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
     const context = await browser.newContext({viewport});
     await context.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', {value:{writeText:async text => { window.__handbookCopied = text; }}, configurable:true}); });

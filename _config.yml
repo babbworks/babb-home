@@ -53,7 +53,11 @@ exclude:
   # mini-site static assets — excluded from Jekyll processing
   - clark-report/README.md
   - clark-report/CNAME
-  - bitpadsdotorg/README.md
-  - bitpadsdotorg/CNAME
+  # repository tooling and internal notes — kept in the repo, not published (docs/site-inventory.md)
+  - scripts/
+  - babb-new
+  - content-creation.md
+  - package.json
+  - package-lock.json
   # old posts — not yet migrated to new dispatch format
  

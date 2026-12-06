@@ -90,7 +90,9 @@ test('an address names the viewer, an entry or a chain', () => {
   assert.equal(address('chain', 'a-b'), '#chain=a-b');
 });
 
-const built = new URL('../../_site/standards/stream/logic.json', import.meta.url);
+const built = process.env.BABB_SITE
+  ? new URL(`file://${process.env.BABB_SITE.replace(/\/$/, '')}/standards/stream/logic.json`)
+  : new URL('../../_site/standards/stream/logic.json', import.meta.url);
 test('the built Stream chains reach back to the two primitives', { skip: !existsSync(built) }, () => {
   const real = JSON.parse(readFileSync(built, 'utf8')).elements;
   const primitives = new Set(real.filter(item => !item.from.length).map(item => item.id));

@@ -45,7 +45,7 @@ These subjects have public overview material but are better treated as later, cl
 - **Telux and Outstack:** group identity, bounded authority, and power-aware isolation (`products/telux/index.html`, `products/outstack/index.html`). Label these as research/design proposals, not implemented properties.
 - **SIMBA and ZAKO:** long-lived system commitments and the proposed sovereign mobile system (`products/simba/index.html`, `products/zako/index.html`). Reconcile maturity, version, and scope claims before publication.
 - **Workpads Standard and BASICS:** interoperability and testable commitments (`workpads/standard.html`, `products/basics/index.html`, `docs/basics-concept-v1.html`). Verify current versions and conformance language against the maintained specifications.
-- **BitPads:** compact framing, enhancement grammar, and the protocol's relation to BitLedger (`products/bitpads/index.html`, `bitpads/`, `bitpadsdotorg/`). Treat the existing detail pages as source material; check versions against the current standard first.
+- **BitPads:** compact framing, enhancement grammar, and the protocol's relation to BitLedger (`products/bitpads/index.html`, `bitpads/`). Treat the existing detail pages as source material; check versions against the current standard first.
 
 ## Telegraph publication record
 

@@ -2,7 +2,7 @@
 // Run: bundle exec jekyll build && node --test scripts/tests/test_note_annotations.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { note, open as openPage, origin, skip } from './browser.mjs';
+import { note, open as openPage, origin, rows, skip } from './browser.mjs';
 
 const NOTE = `/standards/stream/notes/${note.id}/`;
 const HASH = `/standards/stream/notes/#${note.telegraph_path}`;
@@ -183,7 +183,11 @@ test('the Reader lists the newest note first, in series order', { skip }, async 
   const page = await open(t);
   await page.click('[data-reader-open]');
   await page.waitForSelector('.reader-content .reader-article-body p');
-  assert.equal(await page.$eval('[data-reader-note]', picker => picker.value), note.telegraph_path);
+  // Same order as stream-reader.js "newest": date, then series order, then title. Derived from the
+  // register so newly published notes do not break the test.
+  const [newest] = rows.filter(row => row.status === 'live' && row.source !== 'native')
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.series_order || 0) - (a.series_order || 0) || a.title.localeCompare(b.title));
+  assert.equal(await page.$eval('[data-reader-note]', picker => picker.value), newest.telegraph_path);
 });
 
 test('a highlight over two paragraphs keeps the page intact and survives a reload', { skip }, async t => {

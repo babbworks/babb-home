@@ -9,7 +9,7 @@ excerpt: "Everything in Workwarrior is a service — the dispatcher, the browser
 category: making
 section: workwarrior
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-29</p><h1>Services All the Way Down</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-29-services-all-the-way-down.md">original source</a>.</p>
+<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-29</p><h1>Services All the Way Down</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-29-services-all-the-way-down.md">original source</a>.</p>
 
 Everything in Workwarrior is a service. The CLI dispatcher (`bin/ww`) routes every command to a service script in `services/<category>/`. The browser UI is a service. The heuristic compiler is a service. Profile management is a service. Even the weapons are discovered and dispatched as services.
 

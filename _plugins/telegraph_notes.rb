@@ -30,6 +30,14 @@ module Jekyll
       "<#{tag}#{attrs}>#{Array(node['children']).map { |child| render_node(child) }.join}</#{tag}>"
     end
 
+    def moved_stub(site, dir, target, title)
+      stub = PageWithoutAFile.new(site, site.source, dir, 'index.html')
+      stub.data.merge!('layout' => nil, 'sitemap' => false, 'title' => title)
+      url = CGI.escapeHTML(site.config['baseurl'].to_s + target)
+      stub.content = %(<!doctype html><html lang="en"><head><meta charset="utf-8"><title>#{CGI.escapeHTML(title.to_s)}</title><meta http-equiv="refresh" content="0; url=#{url}"><link rel="canonical" href="#{url}"></head><body><p><a href="#{url}">This note has moved.</a></p></body></html>)
+      stub
+    end
+
     def generate(site)
       posts = site.data.dig('telegraph', 'posts') || []
       posts.each do |post|
@@ -39,8 +47,13 @@ module Jekyll
         file = File.join(site.source, '_telegraph', post['id'], 'page.json')
         next unless File.file?(file)
         snapshot = JSON.parse(File.read(file))
-        root_path = entry['path'].to_s.match?(%r{\A/(products|standards)/}) ? entry['path'] : "/#{entry['family'] == 'standard' ? 'standards' : 'products'}/#{entry['id']}/"
+        # Notes live under the entry's own section folder (e.g. /workwarrior/notes/<id>/).
+        # Entries whose path is a single page fall back to /products|standards/<id>/.
+        fallback = "/#{entry['family'] == 'standard' ? 'standards' : 'products'}/#{entry['id']}/"
+        root_path = entry['path'].to_s.end_with?('/') ? entry['path'] : fallback
         base_path = root_path.sub(%r{\A/}, '').sub(%r{/\z}, '')
+        # Notes for such entries were first published under the fallback; keep those URLs working.
+        site.pages << moved_stub(site, "#{fallback.sub(%r{\A/}, '')}notes/#{post['id']}", "/#{base_path}/notes/#{post['id']}/", post['title']) if root_path != fallback
         page = PageWithoutAFile.new(site, site.source, "#{base_path}/notes/#{post['id']}", 'index.html')
         page.data.merge!('layout' => 'catalog-section', 'title' => post['title'], 'catalog_id' => section, 'catalog_section' => 'notes', 'note_annotation' => true, 'note_post' => { 'id' => post['id'], 'path' => post['telegraph_path'], 'title' => post['title'], 'section' => section, 'tags' => post['tags'] || [], 'date' => post['date'] })
         article = Array(snapshot['content']).map { |node| render_node(node) }.join

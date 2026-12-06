@@ -4,23 +4,29 @@
 {% assign notes_path = catalog_entry.notes_path | default: "" %}
 {% if notes_path == "" %}{% assign notes_path = catalog_entry.path | append: "notes/" %}{% endif %}
 <nav class="stream-product-links" aria-label="{{ catalog_entry.name }} sections">
+  <span class="stream-nav-sections" data-section-tabs>
   <a href="{{ catalog_entry.path | relative_url }}"{% if page.catalog_section == "start" or page.url == catalog_entry.path %} aria-current="page"{% endif %}>Start</a>
-  {% unless catalog_entry.section_pages == false %}
-    {% assign tabs = "design:Design,handbook:Handbook,notes:Notes,code:Code,docs:Docs,specification:Spec,implementations:Implementations,labs:Labs" | split: "," %}
-    {% for tab in tabs %}
-      {% assign parts = tab | split: ":" %}
-      {% assign section = parts[0] %}
-      {% assign path_key = section | append: "_path" %}
-      {% assign section_path = catalog_entry[path_key] | default: "" %}
-      {% if section == "implementations" and section_path == "" %}{% continue %}{% endif %}
-      {% if catalog_entry.sections %}{% assign allowed_sections = catalog_entry.sections | split: "," %}{% assign allowed = false %}{% for s in allowed_sections %}{% assign s_clean = s | strip %}{% if s_clean == section %}{% assign allowed = true %}{% endif %}{% endfor %}{% unless allowed %}{% continue %}{% endunless %}{% endif %}
-      {% if section_path == "" %}{% assign section_path = catalog_entry.path | append: section | append: "/" %}{% endif %}
-      <a href="{{ section_path | relative_url }}"{% if page.catalog_section == section %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
-      {% if nav_catalog_id == 'stream' and section == 'handbook' %}<a href="{{ '/standards/stream/visuals/' | relative_url }}"{% if page.catalog_section == 'visuals' %} aria-current="page"{% endif %}>Visuals</a>{% endif %}
-      {% if nav_catalog_id == 'bitpads' and section == 'handbook' %}<a href="{{ '/products/bitpads/visuals/' | relative_url }}"{% if page.catalog_section == 'visuals' %} aria-current="page"{% endif %}>Visuals</a>{% endif %}
-    {% endfor %}
-    {% if nav_catalog_id == 'bitpads' %}<a href="{{ '/bitpads/' | relative_url }}"{% if page.url | slice: 0, 9 == '/bitpads/' %} aria-current="page"{% endif %}>Site</a>{% endif %}
-  {% endunless %}
+  {%- comment -%} Tabs come from _plugins/generate_catalog_sections.rb, which builds a page for each. {%- endcomment -%}
+  {% for link in catalog_entry.section_links %}
+    {% assign link_current = false %}
+    {% if page.catalog_section == link.id %}{% assign link_current = true %}{% endif %}
+    {% if link.id == "site" %}{% assign url_prefix = page.url | slice: 0, link.url.size %}{% if url_prefix == link.url %}{% assign link_current = true %}{% endif %}{% endif %}
+    <a href="{{ link.url | relative_url }}"{% if link_current %} aria-current="page"{% endif %}{% if link.standby %} class="is-standby" title="Not published yet"{% endif %}>{{ link.label }}</a>
+  {% endfor %}
+  </span>
+  <script>(function (strip) {
+    if (!strip) return;
+    var current = strip.querySelector('[aria-current]');
+    function edges() {
+      var more = strip.scrollWidth - strip.clientWidth;
+      strip.toggleAttribute('data-more-left', strip.scrollLeft > 2);
+      strip.toggleAttribute('data-more-right', more - strip.scrollLeft > 2);
+    }
+    if (current && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+    edges();
+    strip.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+  })(document.currentScript.previousElementSibling);</script>
   {% assign logic = site.data.design_pages[nav_catalog_id] %}
   <span class="stream-nav-tools">
     <!-- Placement rule: section-scoped module icons group together here, immediately left of Categories, inside .stream-nav-tools. -->

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Checks for the notes hub, the shared footer and native (on-site) notes.
 
-The built-site checks read _site: run `bundle exec jekyll build` first.
+The built-site checks read BABB_SITE (default _site): run `bundle exec jekyll build` first.
 """
 import contextlib
 import importlib.util
 import io
+import os
 import json
 import re
 import sys
@@ -18,7 +19,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = ROOT / "_site"
+SITE = Path(os.environ.get("BABB_SITE", str(ROOT / "_site"))).resolve()
 sys.path.insert(0, str(ROOT / "scripts" / "publishing"))
 import native_notes  # noqa: E402
 
