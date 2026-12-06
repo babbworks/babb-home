@@ -33,6 +33,7 @@ items:
     design_path: /workwarrior/design/
     handbook_path: /workwarrior/handbook/
     notes_path: /workwarrior/field-notes/
+    labs_path: /labs/workwarrior/
   - id: workpads
     name: Workpads
     family: product

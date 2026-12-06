@@ -19,14 +19,13 @@ permalink: /labs/
   {% for item in collections %}
     {% assign collection = item[1] %}
     {% assign records = collection.labs | sort: 'created' | reverse %}
-    {% if records.size > 0 %}
       <section class="global-labs-collection" id="{{ collection.id | escape }}" data-labs-collection>
         <div class="global-labs-collection-heading">
           <div><p class="global-labs-kicker">{{ collection.kind | capitalize | escape }}</p>
             <h2>{{ collection.name | escape }}</h2></div>
           {% if collection.summary != '' %}<p>{{ collection.summary | escape }}</p>{% endif %}
         </div>
-        <div class="global-lab-grid">
+        {% if records.size > 0 %}<div class="global-lab-grid">
           {% for lab in records %}
             <article class="global-lab-card" data-lab-card data-project="{{ collection.name | downcase | escape }}" data-search="{{ lab.title | escape }} {{ lab.question | escape }} {{ collection.name | escape }} {{ collection.kind | escape }} {{ lab.author | escape }} {{ lab.status | escape }}">
               <div class="global-lab-card-heading">
@@ -42,9 +41,8 @@ permalink: /labs/
               </ul>
             </article>
           {% endfor %}
-        </div>
+        </div>{% else %}<p>No published Labs in this collection yet.</p>{% endif %}
       </section>
-    {% endif %}
   {% endfor %}
 </div>
 <p class="global-labs-empty" data-labs-empty hidden>No Labs match that search.</p>

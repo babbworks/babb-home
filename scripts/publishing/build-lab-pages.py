@@ -657,7 +657,8 @@ def collection_index(collection, rows):
             '<header class="global-labs-heading"><p><a href="/labs/">All labs</a></p>'
             f'<h1>{html.escape(title)} Labs</h1><p>{html.escape(summary)}</p></header>\n'
             '<main class="global-labs-collections"><div class="global-lab-grid">'
-            + "".join(cards) + "</div></main>\n")
+            + ("".join(cards) if cards else '<p>No published Labs in this collection yet.</p>')
+            + "</div></main>\n")
 
 
 def catalogue_row(site) -> dict:

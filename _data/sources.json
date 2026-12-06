@@ -191,5 +191,25 @@
         "match": "*.md"
       }
     ]
+  },
+  "workwarrior-app": {
+    "repository": "babbworks/workwarrior",
+    "branch": "master",
+    "checkout_env": "WORKWARRIOR_REPO",
+    "checkout": "~/github/workwarrior",
+    "files": [],
+    "builders": [
+      "scripts/publishing/build-lab-pages.py"
+    ],
+    "labs": [],
+    "lab_root": "labs",
+    "lab_collection": {
+      "id": "workwarrior",
+      "name": "WorkWarrior",
+      "kind": "product",
+      "summary": "Experiments and investigations around the WorkWarrior product.",
+      "design_url": "/workwarrior/",
+      "legacy_root": ""
+    }
   }
 }
