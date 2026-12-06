@@ -1,0 +1,90 @@
+{
+  "path": "Outstacks-Linux-blueprint-is-still-a-proposal-12-06",
+  "url": "https://telegra.ph/Outstacks-Linux-blueprint-is-still-a-proposal-12-06",
+  "title": "Outstack's Linux blueprint is still a proposal",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "linux, alpine, architecture, implementation"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/RESEARCH/OUTSTACK/Outstack System.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/PROTOCOLS/Outstack-Protocol-v1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/zako-os-v1/system/README.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: zako-os-v1/system/README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The Outstack System document sketches a structured operating system based on Alpine Linux. It proposes keeping close to the upstream kernel while adding system-level ideas around default-deny behavior, isolation, attestation, and graceful degradation."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The document is an architecture proposal. Its follow-up work list still calls out areas such as the power daemon, ",
+        {
+          "tag": "code",
+          "children": [
+            "outstack-init"
+          ]
+        },
+        ", device-tree overlays, continuous integration, and attestation. The broader repository does contain an Outstack protocol v1 draft and power-daemon component work inside the ZAKO OS workspace. That is related implementation activity, but it does not establish that the standalone Alpine-derived system described here has been built or released."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "That distinction keeps the scope clear: the standalone blueprint offers a direction and constraints to investigate; the ZAKO protocol and code tree represent a related implementation track. The available sources do not yet show a release that integrates the blueprint's Alpine base with tested policy mechanisms on real hardware."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

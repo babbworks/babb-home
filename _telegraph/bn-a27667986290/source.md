@@ -1,0 +1,5 @@
+The Outstack System document sketches a structured operating system based on Alpine Linux. It proposes keeping close to the upstream kernel while adding system-level ideas around default-deny behavior, isolation, attestation, and graceful degradation.
+
+The document is an architecture proposal. Its follow-up work list still calls out areas such as the power daemon, `outstack-init`, device-tree overlays, continuous integration, and attestation. The broader repository does contain an Outstack protocol v1 draft and power-daemon component work inside the ZAKO OS workspace. That is related implementation activity, but it does not establish that the standalone Alpine-derived system described here has been built or released.
+
+That distinction keeps the scope clear: the standalone blueprint offers a direction and constraints to investigate; the ZAKO protocol and code tree represent a related implementation track. The available sources do not yet show a release that integrates the blueprint's Alpine base with tested policy mechanisms on real hardware.

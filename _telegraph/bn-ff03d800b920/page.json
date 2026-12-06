@@ -1,0 +1,145 @@
+{
+  "path": "Telux-Protocol-v1-makes-exchange-the-organizing-principle-12-06",
+  "url": "https://telegra.ph/Telux-Protocol-v1-makes-exchange-the-organizing-principle-12-06",
+  "title": "Telux Protocol v1 makes exchange the organizing principle",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "telux, exchange, transactions, system-architecture, group-identity"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/PROTOCOLS/Telux-Protocol-v1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/CORE/ZAKO-Standard-v1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/CORE/ZAKO-Standard-v1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/CORE/ZAKO-Infrastructure-Extension-Profile-v1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/CORE/ZAKO-Infrastructure-Extension-Profile-v1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The Telux Protocol v1.0 document is substantially more specific than the early Telux research summary. Dated June 1, 2026, it describes exchange as the system's primary goal and treats identity and the ledger as things needed to make exchange trustworthy. A device is modeled as a small sovereign network: local daemons, Islands, and sub-entities exchange records under the same protocol family used for device-to-device exchange."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "The-protocol&#39;s-named-parts"
+      },
+      "children": [
+        "The protocol's named parts"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The draft defines a W3C ",
+        {
+          "tag": "code",
+          "children": [
+            "did:key"
+          ]
+        },
+        " identity direction, hardware-backed key handling where available, Islands as local security and ledger boundaries, and capability grants for scoped access. Its exchange layer describes a SEND/RECEIVE cycle and bilateral conservation checks. Newgroups are modeled with a shared truth anchor and lifecycle; cross-network exchange extends the same record vocabulary across devices. Carriers such as SMS, QR, Bluetooth, and IP are treated as transport roads rather than the network's identity or authority layer."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "It also assigns responsibilities to a daemon triad: ",
+        {
+          "tag": "code",
+          "children": [
+            "telux-ledgerd"
+          ]
+        },
+        " for durable exchange records, ",
+        {
+          "tag": "code",
+          "children": [
+            "telux-identd"
+          ]
+        },
+        " for identity and capability work, and ",
+        {
+          "tag": "code",
+          "children": [
+            "telux-sharedb"
+          ]
+        },
+        " for carrier transport. This gives the design concrete interfaces to review, even though the source does not establish that every daemon or interaction is currently implemented."
+      ]
+    },
+    "\n",
+    {
+      "tag": "h3",
+      "attrs": {
+        "id": "Draft-status-and-evidence"
+      },
+      "children": [
+        "Draft status and evidence"
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The filename calls this Protocol v1.0, but a version label in a source document is not the same as a ratified standard or demonstrated conformance. The repository also contains a ZAKO implementation workspace with related C components and tests. Those files are evidence of implementation work; a release artifact, traceable protocol test report, and device-level exchange demonstration would be stronger evidence that the stated contracts are met."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The protocol's own conformance section should be read alongside the implementation tree and the CAT S22 profile. Some earlier research questions—especially the shape of authority across Islands and key recovery—may have proposals in v1 that were absent from the initial summary. Those are changes in the record and should be reviewed as design evolution, rather than blended into a single timeless description."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

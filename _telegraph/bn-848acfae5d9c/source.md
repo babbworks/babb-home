@@ -1,0 +1,5 @@
+Telux research describes a group as an identity-bearing object that can include people, devices, and other groups. The proposed `newgroup` operation is meant to create a durable group boundary; an Island is a group operating with its own sovereignty and local authority. Membership therefore does not automatically grant the right to represent the group or commit its resources.
+
+That distinction matters when groups interact. A member may participate in a group while a narrower set of keys, policies, or delegated roles authorizes actions on its behalf. The source material points toward this separation, but does not yet settle how membership changes, delegated authority, or recovery are represented.
+
+The early summary left several cases unresolved. The later Telux Protocol v1 adds a model for DIDs, capability grants, Islands, newgroup lifecycle, and exchange; those clauses should be treated as a more developed design generation. Key recovery, cross-Island trust, and the handling of offline revocation still deserve review against the protocol's exact rules.

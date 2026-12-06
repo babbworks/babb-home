@@ -1,0 +1,98 @@
+{
+  "path": "The-exchange-boundary-between-Telux-and-Outstack-remains-open-12-06",
+  "url": "https://telegra.ph/The-exchange-boundary-between-Telux-and-Outstack-remains-open-12-06",
+  "title": "The exchange boundary between Telux and Outstack remains open",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "exchange, transactions, outstack, architecture"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUX/Potential%20for%20Telux.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/RESEARCH/TELUX/Potential for Telux.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/PROTOCOLS/Telux-Protocol-v1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/PROTOCOLS/Outstack-Protocol-v1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/RESEARCH/OUTSTACK/Outstack System.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "The Telux material treats secure exchange and group authority as central concerns. Related Outstack writing explores control over system resources, including power and admission. Together, these ideas suggest a boundary where an authorized group action may request a resource change, while the local system retains the ability to enforce safety and availability constraints."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The June 2026 Telux and Outstack Protocol documents define pieces of this boundary: Telux names identity, capability, and ledger responsibilities; Outstack names power modes, process classes, and power records. The earlier research summary and standalone Alpine-derived Outstack blueprint describe a different framing, so the relationship between them still needs a canonical statement. Open questions include how a request is authenticated, how a resource decision is attributed, whether an Island can delegate limits, and what happens when remote authority is unavailable."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The protocol descriptions are specifications, not proof of a deployed integration. A useful next artifact would connect a request, local policy decision, durable record, and failure response for one concrete resource exchange, then test it against a named platform."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

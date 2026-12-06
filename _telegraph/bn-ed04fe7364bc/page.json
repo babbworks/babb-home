@@ -1,0 +1,98 @@
+{
+  "path": "Power-modes-meet-field-device-constraints-12-06",
+  "url": "https://telegra.ph/Power-modes-meet-field-device-constraints-12-06",
+  "title": "Power modes meet field-device constraints",
+  "description": "",
+  "author_name": "Babb",
+  "author_url": "https://www.babb.tel/",
+  "content": [
+    {
+      "tag": "aside",
+      "children": [
+        "power, field-devices, modes, hardware"
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md",
+            "target": "_blank"
+          },
+          "children": [
+            "Source: ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        "Outstack research explores operating modes that respond to available power and system conditions. Separate field-device analysis describes offline operation, local records, switched power rails, and the constraints of battery-powered equipment. It also cautions that Linux may not be the right control layer for every handheld device; a microcontroller and real-time operating system can be a better fit for low-power functions."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "This leaves an important platform question: should Outstack own the power policy, coordinate with firmware, or run only on a gateway that supervises simpler devices? The source set does not settle that choice. It does show that a mode transition needs to account for the hardware boundary and preserve safe local behavior when a network or higher-level service is absent."
+      ]
+    },
+    "\n",
+    {
+      "tag": "p",
+      "children": [
+        "The published mode examples are narrative scenarios, not executable tests. Their names and thresholds also differ from another Outstack article, so they should be treated as examples requiring reconciliation rather than normative limits."
+      ]
+    }
+  ],
+  "views": 0,
+  "can_edit": true
+}

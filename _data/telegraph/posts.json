@@ -3296,11 +3296,46 @@
       "authority"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "Teluxs-group-model-separates-membership-from-authority-12-06",
+    "telegraph_url": "https://telegra.ph/Teluxs-group-model-separates-membership-from-authority-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 160,
+    "source_path": "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUX/Telux%20and%20Outstack%20Summary.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUX/Telux%20and%20Outstack%20Summary.md",
+        "sha256": "9d1ea876a5bb82e48a9b705e26064ce9300cb7cadbe0a16d8d94847774de18c5"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+        "sha256": "8d39864a3ebcdd2e686ca0257ef02faaac89902f1a732f91e394a36e9bfba14e"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUX/Potential for Telux.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUX/Potential%20for%20Telux.md",
+        "sha256": "92d8323677f9ff282dace749404ad468d1c0eb773fb3890e582e198e2f1d1573"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "3b14c3c7f96c8e0cbf2a6aae50eb377f69e3fc999424d093311306969b6cf1ec",
+    "source_sha256": "9d1ea876a5bb82e48a9b705e26064ce9300cb7cadbe0a16d8d94847774de18c5",
+    "content_hash": "89b169804006b4470192a6cd97d5d2f2dc79d8b511ef303a7125700cf80802f6",
+    "snapshot_at": "2026-12-06T17:06:15.303157+00:00",
+    "source": "telegraph",
     "local_url": "/standards/telux/notes/group-model-and-authority/",
-    "source_path": "standards/telux/notes/group-model-and-authority.md",
-    "source_sha256": "b4a16bc2b7ea865eeb13dae88d2d4929a40b098cd59c64e2d68766713774c759"
+    "local_source_path": "standards/telux/notes/group-model-and-authority.md",
+    "local_source_sha256": "b4a16bc2b7ea865eeb13dae88d2d4929a40b098cd59c64e2d68766713774c759"
   },
   {
     "id": "bn-12e8ac8f4286",
@@ -3315,11 +3350,53 @@
       "architecture"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "The-exchange-boundary-between-Telux-and-Outstack-remains-open-12-06",
+    "telegraph_url": "https://telegra.ph/The-exchange-boundary-between-Telux-and-Outstack-remains-open-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 172,
+    "source_path": "ZAKO/RESEARCH/TELUX/Potential for Telux.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUX/Potential%20for%20Telux.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUX/Potential for Telux.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUX/Potential%20for%20Telux.md",
+        "sha256": "92d8323677f9ff282dace749404ad468d1c0eb773fb3890e582e198e2f1d1573"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+        "sha256": "8d39864a3ebcdd2e686ca0257ef02faaac89902f1a732f91e394a36e9bfba14e"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "sha256": "0dc8719ad16cb4f616793237d7b9a320b44a0390644f15e499218f32306b7206"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md",
+        "sha256": "5621e331a39a250d07fdbba892af69daac0905e841166257934f8b4c9b117da3"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "999c71408f23246b6b1d43b637db3ae37b777175e2affbed19837641ebc700c3",
+    "source_sha256": "92d8323677f9ff282dace749404ad468d1c0eb773fb3890e582e198e2f1d1573",
+    "content_hash": "207e8228c8ec57fdd6a2d1cbbaedd2be06510d5504287a109a8bfe823c0823d9",
+    "snapshot_at": "2026-12-06T17:06:18.644314+00:00",
+    "source": "telegraph",
     "local_url": "/standards/telux/notes/exchange-and-power-boundary/",
-    "source_path": "standards/telux/notes/exchange-and-power-boundary.md",
-    "source_sha256": "7833ccee302c32f4998156a1e763f69a5464279d74b802a56c83e20fedb9ff40"
+    "local_source_path": "standards/telux/notes/exchange-and-power-boundary.md",
+    "local_source_sha256": "7833ccee302c32f4998156a1e763f69a5464279d74b802a56c83e20fedb9ff40"
   },
   {
     "id": "bn-a27667986290",
@@ -3334,11 +3411,46 @@
       "implementation"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "Outstacks-Linux-blueprint-is-still-a-proposal-12-06",
+    "telegraph_url": "https://telegra.ph/Outstacks-Linux-blueprint-is-still-a-proposal-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 149,
+    "source_path": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md",
+        "sha256": "5621e331a39a250d07fdbba892af69daac0905e841166257934f8b4c9b117da3"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "sha256": "0dc8719ad16cb4f616793237d7b9a320b44a0390644f15e499218f32306b7206"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "zako-os-v1/system/README.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/zako-os-v1/system/README.md",
+        "sha256": "3ed555cd2db36a4a16ee30bbfc69fcb578229bb6bb4b4a69d44a9a9ad0a7c1e9"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "26895e690f878b9200917642acbfc62d3ca1ceb460532b5485093e688fa7a679",
+    "source_sha256": "5621e331a39a250d07fdbba892af69daac0905e841166257934f8b4c9b117da3",
+    "content_hash": "2d3815d356d3b6b79427bd2021050bb6a0cd0dbfecd2c9f450bc5fd9a5eff24b",
+    "snapshot_at": "2026-12-06T17:06:21.463446+00:00",
+    "source": "telegraph",
     "local_url": "/standards/outstack/notes/linux-blueprint-is-a-proposal/",
-    "source_path": "standards/outstack/notes/linux-blueprint-is-a-proposal.md",
-    "source_sha256": "61b71948dd358b0cb3ee1d6e262ebb108763666a616a224a8a3197af1db99e0d"
+    "local_source_path": "standards/outstack/notes/linux-blueprint-is-a-proposal.md",
+    "local_source_sha256": "61b71948dd358b0cb3ee1d6e262ebb108763666a616a224a8a3197af1db99e0d"
   },
   {
     "id": "bn-ed04fe7364bc",
@@ -3353,11 +3465,53 @@
       "hardware"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "Power-modes-meet-field-device-constraints-12-06",
+    "telegraph_url": "https://telegra.ph/Power-modes-meet-field-device-constraints-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 153,
+    "source_path": "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+        "sha256": "4e3b6c5ebd50c692c2b737189968512bc6ce4a74265d5556f5b62f11d67ddd46"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+        "sha256": "ff3e88391dbf00e9d043935f34fa75c3aa429893bdafcc9d3451358cab00af2f"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md",
+        "sha256": "9f08872790b49660b3453cfa6312f7e16d359859a6173ad220c45cb4ef19d9d1"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md",
+        "sha256": "e2393a9c3ce66db06db0a094dc87f76feddee352f9b2157e89a6451fbd445e05"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "5e17cd3124c635012e9aed373e6805b4aef686a69a0ed39f8032e269402dcbe1",
+    "source_sha256": "4e3b6c5ebd50c692c2b737189968512bc6ce4a74265d5556f5b62f11d67ddd46",
+    "content_hash": "b845bddfa3342278453b2863187ffa9487456cc2ba4752b378b687fba60c1861",
+    "snapshot_at": "2026-12-06T17:06:24.314843+00:00",
+    "source": "telegraph",
     "local_url": "/standards/outstack/notes/power-modes-and-field-constraints/",
-    "source_path": "standards/outstack/notes/power-modes-and-field-constraints.md",
-    "source_sha256": "7d1bcaa1f90473d8a48b5188fe14e03b18c5813a2a6b5b6cc88532b192dd99fc"
+    "local_source_path": "standards/outstack/notes/power-modes-and-field-constraints.md",
+    "local_source_sha256": "7d1bcaa1f90473d8a48b5188fe14e03b18c5813a2a6b5b6cc88532b192dd99fc"
   },
   {
     "id": "bn-ff03d800b920",
@@ -3366,14 +3520,53 @@
     "section": "telux",
     "category": "research",
     "tags": [
-      "system-architecture"
+      "telux",
+      "exchange",
+      "transactions",
+      "system-architecture",
+      "group-identity"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "Telux-Protocol-v1-makes-exchange-the-organizing-principle-12-06",
+    "telegraph_url": "https://telegra.ph/Telux-Protocol-v1-makes-exchange-the-organizing-principle-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 328,
+    "source_path": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Telux-Protocol-v1.md",
+        "sha256": "8d39864a3ebcdd2e686ca0257ef02faaac89902f1a732f91e394a36e9bfba14e"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/CORE/ZAKO-Standard-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/CORE/ZAKO-Standard-v1.md",
+        "sha256": "40906a6f1c5bd177f6f8666a1c901dfa43d9054ee47ffc4c080d3f6cd0d235ef"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/CORE/ZAKO-Infrastructure-Extension-Profile-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/CORE/ZAKO-Infrastructure-Extension-Profile-v1.md",
+        "sha256": "c2aa05170dda4378fd161328cbebd42c68d79f1785c95b28eb5128b62f35d448"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "432bea79f2cb9af0f4b7b8149f4b5285f072fb604a6718a7c93801ba006285b8",
+    "source_sha256": "8d39864a3ebcdd2e686ca0257ef02faaac89902f1a732f91e394a36e9bfba14e",
+    "content_hash": "6bc03180e2b2ff8b10f37acb89c66f37e24f5de19a55d847461777aea85e6105",
+    "snapshot_at": "2026-12-06T17:06:27.182327+00:00",
+    "source": "telegraph",
     "local_url": "/standards/telux/notes/telux-protocol-v1/",
-    "source_path": "standards/telux/notes/telux-protocol-v1.md",
-    "source_sha256": "078b37acfb5e104c5a6bc366893832f260c4cfb0be90cddabc70f40f622bfc3e"
+    "local_source_path": "standards/telux/notes/telux-protocol-v1.md",
+    "local_source_sha256": "e4ffe5a97641514a5c97cc47efb29c81622d6729da74ebb4c352e6bb5884583b"
   },
   {
     "id": "bn-a4c31d95ea9c",
@@ -3382,14 +3575,53 @@
     "section": "telux",
     "category": "research",
     "tags": [
-      "lab-note"
+      "telux",
+      "lab-note",
+      "hardware",
+      "prototyping",
+      "operating-systems"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "TeluxOS-has-two-prototype-tracks-and-a-hardware-assessment-12-06",
+    "telegraph_url": "https://telegra.ph/TeluxOS-has-two-prototype-tracks-and-a-hardware-assessment-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 278,
+    "source_path": "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-AOSP-Prototype.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-AOSP-Prototype.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-AOSP-Prototype.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-AOSP-Prototype.md",
+        "sha256": "85b4d7def6446f388828507972babdf1b93db42f49c01686c34df0a2967dff67"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-OpenHardware-Prototype.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-OpenHardware-Prototype.md",
+        "sha256": "dd6508719d8317f194f80fdce025713df5ff3a125b1f4f2bfd2cb50fc059ca57"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md",
+        "sha256": "af5748d7762b459aa7f717410e6cb6870f69d00904bd419e6039a7594e106612"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "22169421db3138087761abcafcd14512235a150c8013800417098db47fae7595",
+    "source_sha256": "85b4d7def6446f388828507972babdf1b93db42f49c01686c34df0a2967dff67",
+    "content_hash": "c5f5bf067a2252a85b79c1726b925862501cd9fd5835d6ba16117f7ca73948a2",
+    "snapshot_at": "2026-12-06T17:06:30.141107+00:00",
+    "source": "telegraph",
     "local_url": "/standards/telux/notes/teluxos-prototype-tracks/",
-    "source_path": "standards/telux/notes/teluxos-prototype-tracks.md",
-    "source_sha256": "be5d97baef072556fe4b562fdad77e518f48e9731c10ff24d54eea1bb2d3966a"
+    "local_source_path": "standards/telux/notes/teluxos-prototype-tracks.md",
+    "local_source_sha256": "642f3cedf004c824ea84cc89e1367377bb98e6470ada27c46fa8f6ab86921a04"
   },
   {
     "id": "bn-f8552e4647b8",
@@ -3398,14 +3630,53 @@
     "section": "outstack",
     "category": "research",
     "tags": [
-      "system-architecture"
+      "outstack",
+      "system-architecture",
+      "power-management",
+      "modes",
+      "process"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "Outstack-Protocol-v1-specifies-modes-classes-and-gates-12-06",
+    "telegraph_url": "https://telegra.ph/Outstack-Protocol-v1-specifies-modes-classes-and-gates-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 320,
+    "source_path": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "sha256": "0dc8719ad16cb4f616793237d7b9a320b44a0390644f15e499218f32306b7206"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md",
+        "sha256": "9f08872790b49660b3453cfa6312f7e16d359859a6173ad220c45cb4ef19d9d1"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md",
+        "sha256": "e2393a9c3ce66db06db0a094dc87f76feddee352f9b2157e89a6451fbd445e05"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "cc68f878e948685b330be8c45a951e22a6957153ad9593fae40037447aeca820",
+    "source_sha256": "0dc8719ad16cb4f616793237d7b9a320b44a0390644f15e499218f32306b7206",
+    "content_hash": "c46e87236308b5eb33a7e7badd38cae8d3b5554ed1b29c5d79e980ad5a25a31d",
+    "snapshot_at": "2026-12-06T17:06:32.939695+00:00",
+    "source": "telegraph",
     "local_url": "/standards/outstack/notes/outstack-protocol-v1/",
-    "source_path": "standards/outstack/notes/outstack-protocol-v1.md",
-    "source_sha256": "42076d9cad2220734ad292002a073c279a28dec54dd6ec0ff3dac7c325afd606"
+    "local_source_path": "standards/outstack/notes/outstack-protocol-v1.md",
+    "local_source_sha256": "018a9b33ba875e1b4793a0c5277e50bb62c124753ad15688cc4ccbb3131c2363"
   },
   {
     "id": "bn-f5ae324848a8",
@@ -3414,14 +3685,60 @@
     "section": "outstack",
     "category": "research",
     "tags": [
-      "hardware"
+      "outstack",
+      "hardware",
+      "field-devices",
+      "architecture",
+      "power"
     ],
     "date": "2026-12-06",
+    "telegraph_path": "Outstacks-enforcement-boundary-depends-on-the-platform-12-06",
+    "telegraph_url": "https://telegra.ph/Outstacks-enforcement-boundary-depends-on-the-platform-12-06",
     "status": "live",
-    "source": "native",
+    "word_count": 254,
+    "source_path": "ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+    "source_revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+    "source_url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+    "sources": [
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+        "sha256": "ff3e88391dbf00e9d043935f34fa75c3aa429893bdafcc9d3451358cab00af2f"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md",
+        "sha256": "5621e331a39a250d07fdbba892af69daac0905e841166257934f8b4c9b117da3"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+        "sha256": "4e3b6c5ebd50c692c2b737189968512bc6ce4a74265d5556f5b62f11d67ddd46"
+      },
+      {
+        "repository": "babbworks/mobileos",
+        "path": "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md",
+        "revision": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+        "url": "https://github.com/babbworks/mobileos/blob/bb4a90cd3ef2391d0d346bae15537a65055909df/ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md",
+        "sha256": "af5748d7762b459aa7f717410e6cb6870f69d00904bd419e6039a7594e106612"
+      }
+    ],
+    "creator": "unknown",
+    "publication_kind": "adaptation",
+    "post_source_sha256": "5b9c7a6e7e8a0b52cf7fe57720f7283b17664b9cb4157809c61f37209bd1f709",
+    "source_sha256": "ff3e88391dbf00e9d043935f34fa75c3aa429893bdafcc9d3451358cab00af2f",
+    "content_hash": "ae3cb4bfe9a048bee6691fa895f9a062ad1b8e5d631b611e32607ad629ed1c1f",
+    "snapshot_at": "2026-12-06T17:06:36.061849+00:00",
+    "source": "telegraph",
     "local_url": "/standards/outstack/notes/outstack-enforcement-boundaries/",
-    "source_path": "standards/outstack/notes/outstack-enforcement-boundaries.md",
-    "source_sha256": "e11847537d410893fda6d00e900a762058d76e658c2e71366e58b0955fdd50a8"
+    "local_source_path": "standards/outstack/notes/outstack-enforcement-boundaries.md",
+    "local_source_sha256": "c07717dcc1a6ca8c46f908cc0bcee748e88f08f902add5f024e6acda66579ba4"
   },
   {
     "id": "bn-d1d5fca9a782",
