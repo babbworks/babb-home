@@ -1,114 +1,73 @@
 ---
 layout: catalog-section
 title: Outstack
+description: Outstack is a research concept for power-aware resource control and system security.
 nav_active: standards
 catalog_id: outstack
 catalog_section: start
-product_id: outstack
-status: research
-status_label: Research · Architecture
 ---
+<!-- Start page. Outstack remains a research concept; these are proposed properties, not implemented guarantees. -->
+<div class="shell section-start">
 
-<div class="shell stream-section-content">
-
-  <section class="ptitle">
+  <section class="ptitle" id="block-hero">
     <div>
       <div class="kicker">{% include catalog-kicker.html catalog_id="outstack" %}</div>
       <h1>Outstack<span class="punct">.</span></h1>
-      <p class="deck">
-        <b>Security by physics, not by policy.</b>
-        An Alpine Linux derivative that unifies security and power management as expressions
-        of resource control. A component that cannot be power-gated is a component that cannot
-        be isolated during a security incident.
-      </p>
+      <p class="deck"><b>A research concept for power-aware system security.</b> Outstack explores how operating-system security and power management can share a resource-control model, including the ability to isolate a component by removing its power.</p>
+      <div class="bn-meta">
+        {% assign outstack_entry = site.data.catalog.items | where: "id", "outstack" | first %}{% assign outstack_status_label = outstack_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ outstack_status_label }}</span>
+        <span class="bn-chip bn-chip-test">Architecture research</span>
+        <span class="bn-chip">No conforming implementation documented</span>
+      </div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="/standards/outstack/notes/">Read the notes</a>
+        <a class="bn-button" href="/standards/telux/">Explore Telux</a>
+      </div>
     </div>
-    <div class="status" aria-label="Standard status">
-      {% assign outstack_entry = site.data.catalog.items | where: "id", "outstack" | first %}{% assign outstack_status_label = outstack_entry.status | split: "·" | first | strip %}<div class="row head"><span>Outstack &middot; status</span><span class="warn">{{ outstack_status_label | upcase }}</span></div>
-      <div class="row"><span class="k">Base</span><span class="v">Alpine Linux derivative &middot; no fork</span></div>
-      <div class="row"><span class="k">Targets</span><span class="v">x86_64 &middot; aarch64 &middot; armv7 &middot; RISC-V</span></div>
-      <div class="row"><span class="k">Power</span><span class="v"><code>outstack-powerd</code> &middot; five operating modes</span></div>
-      <div class="row"><span class="k">Companion</span><span class="v"><a href="/standards/telux/">Telux &rarr;</a></span></div>
-      <div class="cta">
-        <a href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28" class="dark">Overview article &rarr;</a>
-        <a href="/standards/telux/">Telux</a>
+    <figure class="specimen">
+      <span class="ent"><span class="ts">01</span> <span class="verb">RESOURCES</span> CPU · memory · network · power</span>
+      <span class="ent"><span class="ts">02</span> <span class="verb">POLICY</span> explicit grants · bounded execution</span>
+      <span class="ent"><span class="ts">03</span> <span class="verb">ISOLATION</span> software boundary · hardware boundary</span>
+      <figcaption>Working vocabulary for the proposal. Availability depends on platform support and a defined implementation.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="block-differentiation" aria-labelledby="outstack-differentiation-h">
+    <header>
+      <h2 id="outstack-differentiation-h">Treat power as part of the security boundary.</h2>
+      <p class="lede">Outstack proposes a system where resource access, execution policy, and power state are designed together, so a supported component could be isolated physically as well as logically.</p>
+    </header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">default</span><h3>Explicit access</h3><p>Capabilities and resource access begin from a restrictive baseline and are granted for a defined purpose.</p></article>
+      <article class="card"><span class="code">containment</span><h3>Layered isolation</h3><p>CPU, memory, network, and power boundaries are considered together; actual guarantees depend on the hardware and kernel.</p></article>
+      <article class="card"><span class="code">attestation</span><h3>Inspectable state</h3><p>The design aims to make running processes and resource use observable, with power state included in system evidence.</p></article>
+      <article class="card"><span class="code">admission</span><h3>Power-aware execution</h3><p>A proposed policy could use operating modes to constrain which workloads may start or continue.</p></article>
+    </div>
+  </section>
+
+  <section class="ssec" id="block-architecture" aria-labelledby="outstack-architecture-h">
+    <header><h2 id="outstack-architecture-h">The design has three areas to resolve.</h2><p class="lede">These are research directions, not claims that Outstack currently enforces them.</p></header>
+    <div class="spec">
+      <div class="col"><h4>System foundation</h4>
+        <div class="row"><span class="k">Base</span><span class="v">Alpine-based system concept; the upstream and maintenance model need to be specified.</span></div>
+        <div class="row"><span class="k">Integrity</span><span class="v">Boot trust, verified system state, and runtime protections remain design requirements.</span></div>
+        <div class="row"><span class="k">Isolation</span><span class="v">Kernel and hardware boundaries must be mapped for each supported platform.</span></div>
+      </div>
+      <div class="col"><h4>Power model</h4>
+        <div class="row"><span class="k">Modes</span><span class="v">Operating modes and their transition rules need a precise specification.</span></div>
+        <div class="row"><span class="k">Admission</span><span class="v">Workload classes and allowed actions need testable definitions.</span></div>
+        <div class="row"><span class="k">Hardware</span><span class="v">Power isolation is platform-dependent and requires board-level evidence.</span></div>
       </div>
     </div>
   </section>
 
-  <div class="smark"><span class="num">&sect; 01</span><span>Four tenets</span><span class="rule"></span><span>default deny &middot; isolation &middot; verifiable &middot; graceful</span></div>
-
-  <section class="feat">
-    <div class="cell">
-      <div class="num">01</div>
-      <h3>Default deny.</h3>
-      <p>Nothing runs, nothing has power, nothing has access unless explicitly granted. The default state is off. Every capability must be earned.</p>
-      <span class="tag">nothing by default</span>
+  <section class="ssec" id="block-reading" aria-labelledby="outstack-reading-h">
+    <header><h2 id="outstack-reading-h">Where to read next.</h2><p class="lede">The notes describe the concept and its relationship to Telux. Details remain proposals until specified and tested.</p></header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="design-vision" href="/standards/outstack/notes/"><span class="kind">Notes</span><h4>Outstack: what it is and why it exists</h4><p>Background, proposed architecture, and the open research direction.</p><span class="meta"><span>Outstack notes</span></span></a>
+      <a class="pcard" data-post-type="design-vision" href="/standards/telux/"><span class="kind">Related standard</span><h4>Telux</h4><p>The companion research concept for group identity, authority, and auditable exchange.</p><span class="meta"><span>Telux start</span></span></a>
     </div>
-    <div class="cell">
-      <div class="num">02</div>
-      <h3>Hierarchical isolation.</h3>
-      <p>CPU, memory, network, and power form independent containment boundaries. Compromise one and the others hold. Physical power isolation cannot be bypassed by software.</p>
-      <span class="tag">CPU &middot; memory &middot; network &middot; power</span>
-    </div>
-    <div class="cell">
-      <div class="num">03</div>
-      <h3>Verifiable state.</h3>
-      <p>At any moment, the system can attest exactly what is running and what is consuming power. Power state is included in attestation reports. No hidden processes.</p>
-      <span class="tag">attestation &middot; power-aware</span>
-    </div>
-    <div class="cell">
-      <div class="num">04</div>
-      <h3>Execution gating.</h3>
-      <p>At <code>exec()</code> time, Outstack checks whether the current power mode permits the new process. In EMERGENCY mode, only CRITICAL-class processes execute. A scheduling primitive, not a firewall rule.</p>
-      <span class="tag">exec-time checks &middot; 5 power modes</span>
-    </div>
-    <div class="cell">
-      <div class="num">05</div>
-      <h3>Power anomaly = security alert.</h3>
-      <p>Unexpected power draw from a subsystem may indicate compromise. A compromised peripheral can be physically power-killed &mdash; not just software-disabled. Physics, not policy.</p>
-      <span class="tag">power monitoring &middot; hardware kill</span>
-    </div>
-    <div class="cell">
-      <div class="num">06</div>
-      <h3>Aerospace heritage.</h3>
-      <p>Outstack&rsquo;s power model was inspired by RTG-powered spacecraft, where every milliwatt must be accounted across the mission lifetime. The same discipline for industrial tools, field devices, and eventually actual spacecraft.</p>
-      <span class="tag">RTG discipline &middot; mission-grade</span>
-    </div>
-  </section>
-
-  <div class="smark"><span class="num">&sect; 02</span><span>Architecture</span><span class="rule"></span><span>kernel &middot; security layers &middot; power modes</span></div>
-
-  <section class="spec">
-    <div class="col">
-      <h4>Security layers (boot to runtime)</h4>
-      <div class="row"><span class="k">Boot</span><span class="v">TPM/eFuse root of trust &middot; dm-verity kernel</span></div>
-      <div class="row"><span class="k">Runtime</span><span class="v">dm-verity root &middot; IMA/EVM &middot; encrypted /var</span></div>
-      <div class="row"><span class="k">MAC</span><span class="v">AppArmor + Landlock self-sandboxing</span></div>
-      <div class="row"><span class="k">Network</span><span class="v">nftables default-deny &middot; WireGuard only</span></div>
-      <div class="row"><span class="k">Kernel</span><span class="v">KSPP hardened &middot; no devmem/kexec</span></div>
-    </div>
-    <div class="col">
-      <h4>Five power modes</h4>
-      <div class="row"><span class="k">FULL</span><span class="v">External power / &gt;80% &middot; unrestricted</span></div>
-      <div class="row"><span class="k">NORMAL</span><span class="v">60&ndash;80% &middot; normal operation</span></div>
-      <div class="row"><span class="k">CONSERVE</span><span class="v">20&ndash;60% &middot; background limited</span></div>
-      <div class="row"><span class="k">CRITICAL</span><span class="v">5&ndash;20% &middot; critical tasks only</span></div>
-      <div class="row"><span class="k">EMERGENCY</span><span class="v">&lt;5% &middot; survival mode</span></div>
-    </div>
-  </section>
-
-  <div class="smark"><span class="num">&sect; 03</span><span>Where to find it</span><span class="rule"></span></div>
-
-  <section class="getit" id="get">
-    <div>
-      <h3>Outstack is in the design phase.</h3>
-      <p>Alpine Linux derivative. Documented architecture. The companion project is Telux.</p>
-      <p class="alt">
-        <a href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28">Outstack article &rarr;</a> &middot;
-        <a href="/standards/telux/">Telux &rarr;</a> &middot;
-        <a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Telux article &rarr;</a>
-      </p>
-    </div>
+    <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>
   </section>
 
 </div>

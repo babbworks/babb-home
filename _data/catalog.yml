@@ -61,19 +61,21 @@ items:
     code_url: https://github.com/babbworks/heybabb
     docs_url: https://github.com/babbworks/heybabb
   - id: telux
+    section_layout: catalog-section
     name: Telux
-    family: product
-    kind: System · research
-    status: Research
+    family: standard
+    kind: Standard · research concept
+    status: Research · architecture
     path: /standards/telux/
+    notes_path: /standards/outstack/notes/
     summary: A proposed system for group exchange, identity, and transactional security.
     docs_url: /standards/telux/
   - id: outstack
     section_layout: catalog-section
     name: Outstack
-    family: product
-    kind: System · research
-    status: Research
+    family: standard
+    kind: Standard · research concept
+    status: Research · architecture
     path: /standards/outstack/
     summary: A system concept for security, power management, and constrained operating environments.
     docs_url: /standards/outstack/

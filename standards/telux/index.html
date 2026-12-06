@@ -1,115 +1,113 @@
 ---
-layout: product
+layout: catalog-section
 title: Telux
+description: Telux explores group identity, authority, power budgets, and auditable exchange as system concepts.
 nav_active: standards
-product_id: telux
-status: research
-status_label: Research · Architecture
+catalog_id: telux
+catalog_section: start
 ---
+<div class="shell section-start">
 
-<div class="shell">
-  <div class="crumbs">
-    <a href="/">babb</a><span class="sep">/</span>
-    <a href="/products/">products</a><span class="sep">/</span>
-    <span class="here">telux</span>
-  </div>
-
-  <section class="ptitle">
+  <!-- BLOCK: hero -->
+  <section class="ptitle" id="block-hero">
     <div>
-      <div class="kicker"><span class="k1">System &middot; 08 / 12</span><span>Operating System</span></div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="telux" %}</div>
       <h1>Telux<span class="punct">.</span></h1>
-      <p class="deck">
-        <b>System for Group Exchange.</b>
-        A proposed operating system layer that unifies group identity, power management,
-        and transactional security into a single coherent primitive. No existing OS combines
-        all three. Telux does.
-      </p>
+      <p class="deck"><b>System for Group Exchange.</b> A research concept for making group identity, delegated authority, and auditable exchange part of the system model, including participants such as services, devices, and AI agents.</p>
+      <div class="bn-meta">
+        {% assign telux_entry = site.data.catalog.items | where: "id", "telux" | first %}{% assign telux_status_label = telux_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ telux_status_label }}</span>
+        <span class="bn-chip bn-chip-test">Architecture proposal</span>
+        <span class="bn-chip">No implementation documented here</span>
+      </div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Read the Telux article</a>
+        <a class="bn-button" href="/standards/outstack/">Explore Outstack</a>
+      </div>
     </div>
-    <div class="status" aria-label="Standard status">
-      {% assign telux_entry = site.data.catalog.items | where: "id", "telux" | first %}{% assign telux_status_label = telux_entry.status | split: "·" | first | strip %}<div class="row head"><span>Telux &middot; status</span><span class="warn">{{ telux_status_label | upcase }}</span></div>
-      <div class="row"><span class="k">Phase</span><span class="v">Architecture &middot; design documents</span></div>
-      <div class="row"><span class="k">Heritage</span><span class="v">Plan 9 &middot; seL4 &middot; CICS</span></div>
-      <div class="row"><span class="k">Identity</span><span class="v">W3C DIDs &middot; non-human first-class</span></div>
-      <div class="row"><span class="k">Companion</span><span class="v"><a href="/standards/outstack/">Outstack &rarr;</a></span></div>
-      <div class="cta">
-        <a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28" class="dark">Telux article &rarr;</a>
-        <a href="/standards/outstack/">Outstack</a>
+    <figure class="specimen" aria-label="Telux concept model">
+      <span class="ent"><span class="ts">MEMBERS</span> people · services · devices · agents</span>
+      <span class="ent"><span class="ts">AUTHORITY</span> group · Island · delegated capability</span>
+      <span class="ent"><span class="ts">EXCHANGE</span> attributed · recorded · visibility-scoped</span>
+      <figcaption>Concept vocabulary from the Telux research article. These are proposed system properties.</figcaption>
+    </figure>
+  </section>
+
+  <!-- BLOCK: differentiation -->
+  <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
+    <header>
+      <h2 id="differentiation-h">Give mixed groups an explicit authority boundary.</h2>
+      <p class="lede">Telux proposes groups that can include human and non-human members, with Islands as their security boundary and a named Sovereign responsible for group lifecycle and delegated authority.</p>
+    </header>
+    <figure class="anatomy" aria-label="Telux group authority model">
+      <div class="line"><span>participants</span><span>newgroup</span><span>Island</span><span>recorded exchange</span></div>
+      <div class="legend">
+        <div><b>Participants</b>People, services, commercial APIs, AI models, or connected physical systems.</div>
+        <div><b>newgroup</b>A proposed dynamic group, which may be permanent or temporary.</div>
+        <div><b>Island</b>The proposed security boundary; its Sovereign and delegated authority are explicit.</div>
+        <div><b>Exchange</b>Transactions are intended to be recorded, signed, and scoped to a visibility tier.</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- BLOCK: overview -->
+  <section class="ssec" id="block-overview" aria-labelledby="overview-h">
+    <header>
+      <h2 id="overview-h">Three layers connect group interaction to system controls.</h2>
+      <p class="lede">The research article describes a proposed architecture from member-facing activity down to kernel and hardware mechanisms.</p>
+    </header>
+    <div class="spec spec-single"><div class="col">
+      <h4>Proposed layers</h4>
+      <div class="row"><span class="k">Visible</span><span class="v">Group interaction, natural-language queries, and member-visible exchange records.</span></div>
+      <div class="row"><span class="k">Submerged</span><span class="v">Outstack services, sovereignty enforcement, permissioned logs, and power governance.</span></div>
+      <div class="row"><span class="k">Bedrock</span><span class="v">Proposed kernel security module, audit trail, protected key storage, and power gates.</span></div>
+      <div class="col-footer"><a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Source: Telux research article</a></div>
+    </div></div>
+  </section>
+
+  <!-- BLOCK: framing -->
+  <section class="ssec" id="block-framing" aria-labelledby="framing-h">
+    <header>
+      <h2 id="framing-h">The proposal joins three architectural traditions.</h2>
+      <p class="lede">These are influences named in the research article, not claims of equivalence or conformance.</p>
+    </header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">Plan 9</span><h3>Namespace isolation</h3><p>Per-process namespaces inform the idea of an Island as a constructed environment.</p></article>
+      <article class="card"><span class="code">seL4</span><h3>Capability security</h3><p>Capabilities inform the proposed control of membership, power delegation, and exchange authorization.</p></article>
+      <article class="card"><span class="code">CICS</span><h3>Transaction records</h3><p>Transaction orchestration informs the proposal to record an exchange before it completes.</p></article>
+    </div>
+  </section>
+
+  <!-- BLOCK: builtness -->
+  <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
+    <header>
+      <h2 id="builtness-h">The public material describes a proposal, with core rules still open.</h2>
+      <p class="lede">The current article gives the architecture direction and names unresolved areas; it does not document a conforming implementation or test results.</p>
+    </header>
+    <div class="spec">
+      <div class="col"><h4>Documented</h4>
+        <div class="row"><span class="k">Scope</span><span class="v">Group identity, Island sovereignty, transaction records, and power coordination.</span></div>
+        <div class="row"><span class="k">Model</span><span class="v">Visible, Submerged, and Bedrock layers are outlined as an architecture proposal.</span></div>
+        <div class="row"><span class="k">Limit</span><span class="v">The public material does not establish implementation or conformance.</span></div>
+        <div class="col-footer"><a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Read the research article</a></div>
+      </div>
+      <div class="col"><h4>Open questions</h4>
+        <div class="row"><span class="k">Accounting</span><span class="v">Notation format for exchange records.</span></div>
+        <div class="row"><span class="k">Identity</span><span class="v">Entity identity model for AI members.</span></div>
+        <div class="row"><span class="k">Succession</span><span class="v">Sovereignty succession rules.</span></div>
+        <div class="row"><span class="k">Federation</span><span class="v">Cross-Island protocol design.</span></div>
+        <div class="col-footer"><a href="/standards/outstack/">See the companion Outstack concept</a></div>
       </div>
     </div>
   </section>
 
-  <div class="smark"><span class="num">&sect; 01</span><span>Core concepts</span><span class="rule"></span><span>newgroup &middot; Islands &middot; Outstack</span></div>
-
-  <section class="feat">
-    <div class="cell">
-      <div class="num">01</div>
-      <h3>newgroup.</h3>
-      <p>An evolution of the Linux <code>group</code> primitive. A newgroup can contain human users, system services, commercial APIs, AI models, and IoT-connected physical systems. Dynamic, permanent or temporary.</p>
-      <span class="tag">humans &middot; agents &middot; services &middot; IoT</span>
+  <!-- BLOCK: reading -->
+  <section class="ssec" id="block-reading" aria-labelledby="reading-h">
+    <header><h2 id="reading-h">Where to read next.</h2><p class="lede">Start with the research article, then read the companion system concept.</p></header>
+    <div class="proof-grid">
+      <a class="pcard" data-post-type="design-vision" href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28"><span class="kind">Design vision</span><h4>Telux: what it is, how it works, and why it exists</h4><p>The concept, proposed architecture, research status, and open questions.</p><span class="meta"><span>Telux research article</span></span></a>
+      <a class="pcard" data-post-type="design-vision" href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28"><span class="kind">Related design vision</span><h4>Outstack</h4><p>The companion concept for power-aware resource control and system security.</p><span class="meta"><span>Outstack research article</span></span></a>
     </div>
-    <div class="cell">
-      <div class="num">02</div>
-      <h3>Islands.</h3>
-      <p>Sovereign containers. Every group belongs to an Island. Islands are the primary security boundary. Each must declare who or what is Sovereign over it. Sovereignty is hierarchical and grantable.</p>
-      <span class="tag">sovereignty &middot; security boundary</span>
-    </div>
-    <div class="cell">
-      <div class="num">03</div>
-      <h3>Three-layer architecture.</h3>
-      <p>Visible (group chat, NL query, exchange records), Submerged (daemon, sovereignty enforcer, power governor), Bedrock (LSM module, immutable audit, TPM/HSM keys, power gates).</p>
-      <span class="tag">visible &middot; submerged &middot; bedrock</span>
-    </div>
-    <div class="cell">
-      <div class="num">04</div>
-      <h3>Power as security.</h3>
-      <p>Islands receive electricity budgets. Exceeding that budget is a security event. At <code>exec()</code> time, Outstack checks whether the power budget permits the process. In EMERGENCY mode, only CRITICAL-class processes run.</p>
-      <span class="tag">power gating &middot; physics-based security</span>
-    </div>
-    <div class="cell">
-      <div class="num">05</div>
-      <h3>Transactional exchange.</h3>
-      <p>Every exchange between entities in a group is recorded before it completes. Hashed, signed, distributed to the appropriate visibility tier. The write-ahead log is the bedrock of trust.</p>
-      <span class="tag">write-ahead &middot; signed &middot; auditable</span>
-    </div>
-    <div class="cell">
-      <div class="num">06</div>
-      <h3>Non-human identity.</h3>
-      <p>AI models, IoT sensors, and automated services get first-class group membership with capabilities, power budgets, and auditable exchange records. W3C Decentralized Identifiers for all non-human members.</p>
-      <span class="tag">DIDs &middot; AI &middot; IoT &middot; first-class</span>
-    </div>
-  </section>
-
-  <div class="smark"><span class="num">&sect; 02</span><span>Architecture heritage</span><span class="rule"></span><span>three traditions, unified</span></div>
-
-  <section class="spec">
-    <div class="col">
-      <h4>Inherited from</h4>
-      <div class="row"><span class="k">Plan 9</span><span class="v">Per-process namespace isolation (Bell Labs, 1987)</span></div>
-      <div class="row"><span class="k">seL4</span><span class="v">Capability-based security (2009)</span></div>
-      <div class="row"><span class="k">CICS</span><span class="v">Transaction orchestration (IBM, 1960s)</span></div>
-      <div class="row"><span class="k">RTG</span><span class="v">Spacecraft power accounting discipline</span></div>
-    </div>
-    <div class="col">
-      <h4>Open questions</h4>
-      <div class="row"><span class="k">Accounting</span><span class="v">Notation format for exchange records</span></div>
-      <div class="row"><span class="k">AI identity</span><span class="v">Entity identity model for AI members</span></div>
-      <div class="row"><span class="k">Succession</span><span class="v">Sovereignty succession rules</span></div>
-      <div class="row"><span class="k">Federation</span><span class="v">Cross-Island protocol design</span></div>
-    </div>
-  </section>
-
-  <div class="smark"><span class="num">&sect; 03</span><span>Where to find it</span><span class="rule"></span></div>
-
-  <section class="getit" id="get">
-    <div>
-      <h3>Telux is in the research phase.</h3>
-      <p>Comprehensive design documents. Implementation probes for AOSP and open hardware. The companion project is Outstack.</p>
-      <p class="alt">
-        <a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Telux article &rarr;</a> &middot;
-        <a href="/standards/outstack/">Outstack &rarr;</a> &middot;
-        <a href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28">Outstack article &rarr;</a>
-      </p>
-    </div>
+    <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>
   </section>
 
 </div>
