@@ -133,6 +133,14 @@
         "editorial"
       ]
     },
+    "telux": {
+      "name": "Telux",
+      "categories": [
+        "research",
+        "making",
+        "editorial"
+      ]
+    },
     "workwarrior": {
       "name": "Workwarrior",
       "categories": [

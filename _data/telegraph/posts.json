@@ -1960,7 +1960,7 @@
     "id": "bn-d1addc275141",
     "title": "Telux — What It Is, How It Works, Why It Exists",
     "excerpt": "Telux is a proposed operating system layer unifying group identity, power management, and transactional security.",
-    "section": "outstack",
+    "section": "telux",
     "category": "editorial",
     "tags": [
       "telux",
@@ -3282,5 +3282,81 @@
     "source_sha256": "a27d6022738ddc333d042ac76d0cd61e031e02f47670edab43161167e54574ca",
     "content_hash": "905c5727a6afada07a21f2854cae7e184062061c7e2c10a80efff195d31e2f09",
     "snapshot_at": "2026-12-05T21:49:40.646087+00:00"
+  },
+  {
+    "id": "bn-848acfae5d9c",
+    "title": "Telux's group model separates membership from authority",
+    "excerpt": "Telux research distinguishes joining a group from gaining authority to act for it.",
+    "section": "telux",
+    "category": "research",
+    "tags": [
+      "group-identity",
+      "islands",
+      "sovereignty",
+      "authority"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/telux/notes/group-model-and-authority/",
+    "source_path": "standards/telux/notes/group-model-and-authority.md",
+    "source_sha256": "871b1995f3f2ac22785019acce257cef71cb8082958ae09c9a2beeeece7786f1"
+  },
+  {
+    "id": "bn-12e8ac8f4286",
+    "title": "The exchange boundary between Telux and Outstack remains open",
+    "excerpt": "The research connects identity, transactions, and resource control without fixing their interface.",
+    "section": "telux",
+    "category": "research",
+    "tags": [
+      "exchange",
+      "transactions",
+      "outstack",
+      "architecture"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/telux/notes/exchange-and-power-boundary/",
+    "source_path": "standards/telux/notes/exchange-and-power-boundary.md",
+    "source_sha256": "718f8034302adab3d2b1bc7c52d00e5df681b66d69c6dfb95f611d3cef504ce1"
+  },
+  {
+    "id": "bn-a27667986290",
+    "title": "Outstack's Linux blueprint is still a proposal",
+    "excerpt": "The architecture outlines an Alpine-derived system, but the repository does not document a working implementation.",
+    "section": "outstack",
+    "category": "research",
+    "tags": [
+      "linux",
+      "alpine",
+      "architecture",
+      "implementation"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/outstack/notes/linux-blueprint-is-a-proposal/",
+    "source_path": "standards/outstack/notes/linux-blueprint-is-a-proposal.md",
+    "source_sha256": "73835425278ef54e4cf32473e8a4c2a774a5154b2acdc28820b06354eefd9a12"
+  },
+  {
+    "id": "bn-ed04fe7364bc",
+    "title": "Power modes meet field-device constraints",
+    "excerpt": "Outstack mode concepts need to be reconciled with the hardware and firmware boundaries described for field devices.",
+    "section": "outstack",
+    "category": "research",
+    "tags": [
+      "power",
+      "field-devices",
+      "modes",
+      "hardware"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/outstack/notes/power-modes-and-field-constraints/",
+    "source_path": "standards/outstack/notes/power-modes-and-field-constraints.md",
+    "source_sha256": "7d1bcaa1f90473d8a48b5188fe14e03b18c5813a2a6b5b6cc88532b192dd99fc"
   }
 ]

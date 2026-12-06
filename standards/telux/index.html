@@ -17,7 +17,7 @@ catalog_section: start
       <div class="bn-meta">
         {% assign telux_entry = site.data.catalog.items | where: "id", "telux" | first %}{% assign telux_status_label = telux_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ telux_status_label }}</span>
         <span class="bn-chip bn-chip-test">Architecture proposal</span>
-        <span class="bn-chip">No implementation documented here</span>
+        <span class="bn-chip">Prototype probes mentioned; artifacts unlinked</span>
       </div>
       <div class="bn-actions">
         <a class="bn-button bn-button-primary" href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Read the Telux article</a>

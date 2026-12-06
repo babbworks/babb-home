@@ -67,7 +67,7 @@ items:
     kind: Standard · research concept
     status: Research · architecture
     path: /standards/telux/
-    notes_path: /standards/outstack/notes/
+    notes_path: /standards/telux/notes/
     summary: A proposed system for group exchange, identity, and transactional security.
     docs_url: /standards/telux/
   - id: outstack

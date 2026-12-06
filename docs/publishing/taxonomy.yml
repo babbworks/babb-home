@@ -101,6 +101,9 @@ sections:
   outstack:
     name: Outstack
     categories: [research, making, editorial]
+  telux:
+    name: Telux
+    categories: [research, making, editorial]
   workwarrior:
     name: Workwarrior
     categories: [research, making, editorial]

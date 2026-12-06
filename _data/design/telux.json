@@ -1,0 +1,55 @@
+{
+  "repo": "https://github.com/babbworks/mobileos",
+  "current": null,
+  "versions": [],
+  "sections": [
+    {
+      "id": "groups-and-islands",
+      "title": "Groups, Islands, and declared authority",
+      "state": "open",
+      "part": "genesis",
+      "basis": {"source": "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "quote": "A newgroup (the proposed primitive)"},
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c65",
+      "sources": ["ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "ZAKO/RESEARCH/TELUX/Potential for Telux.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft, synthesized from the Telux research corpus."}]
+    },
+    {
+      "id": "authority-and-enforcement",
+      "title": "Authority from userspace to the kernel boundary",
+      "state": "open",
+      "part": "fundamentals",
+      "basis": {"source": "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "quote": "Three implementation tiers proposed"},
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c65",
+      "sources": ["ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "ZAKO/RESEARCH/TELUX/Potential for Telux.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft; the enforcement route remains unselected."}]
+    },
+    {
+      "id": "exchange-and-power",
+      "title": "Exchange records and power as a governed resource",
+      "state": "open",
+      "part": "elements",
+      "basis": {"source": "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "quote": "a shorthand accounting notation (developed but not yet documented in these files)"},
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c65",
+      "sources": ["ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "ZAKO/RESEARCH/TELUX/Potential for Telux.md", "ZAKO/RESEARCH/OUTSTACK/Outstack System.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft; accounting format and power enforcement remain open."}]
+    },
+    {
+      "id": "open-boundaries",
+      "title": "Identity, succession, federation, and bootstrap",
+      "state": "open",
+      "part": "open",
+      "basis": {"source": "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "quote": "Open architectural questions (unresolved)"},
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c65",
+      "sources": ["ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "ZAKO/RESEARCH/TELUX/Potential for Telux.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft of the unresolved questions grouped by boundary."}]
+    }
+  ]
+}
