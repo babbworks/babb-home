@@ -33,10 +33,19 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Check Handbook data and authoring workflow
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/tests/requirements.txt
+
+      - run: python3 -m pip install --quiet -r scripts/tests/requirements.txt
+
+      - name: Check source data before building
         run: |
           scripts/babb-home --quiet handbook check stream
-          python3 -m unittest discover -s scripts/tests -p 'test_handbook.py'
+          scripts/babb-home note check
 
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
@@ -46,19 +55,23 @@ jobs:
       - name: Check sitewide links, titles and unpublished paths
         run: python3 scripts/tests/test_site_links.py _site --baseurl "${{ steps.pages.outputs.base_path }}"
 
-      - name: Check rendered Handbook links
-        run: python3 scripts/tests/test_handbook_render.py _site
+      - name: Run the Python test suite against the build
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+          python3 scripts/tests/test_handbook_render.py _site
 
-      - name: Setup Handbook browser checks
+      - name: Setup Node for browser checks
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
 
+      # Playwright drives the Chrome already installed on the runner; no browser download.
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - name: Check Handbook on desktop and mobile
-        run: node scripts/tests/test_handbook_browser.mjs _site
+      - name: Run browser checks on desktop and mobile
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+        run: node --test --test-concurrency=1 scripts/tests/test_*.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

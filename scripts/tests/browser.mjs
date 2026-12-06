@@ -1,14 +1,15 @@
 // A headless browser against the built site, for the note tests.
 // Needs playwright-core (set PLAYWRIGHT_CORE to its index.mjs if it is not
 // installed here) and Chromium or Chrome (CHROMIUM overrides the path).
+// The built site is BABB_SITE, else _site.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, resolve } from 'node:path';
 import { after, before } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-const site = join(root, '_site');
+const site = process.env.BABB_SITE ? resolve(process.env.BABB_SITE) : join(root, '_site');
 const executablePath = process.env.CHROMIUM
   || ['/usr/bin/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium-browser'].find(existsSync);
 let chromium;

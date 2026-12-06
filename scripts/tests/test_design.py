@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STREAM_REPO = Path(os.environ.get("STREAM_REPO", str(Path.home() / "make" / "stream")))
 INDEX = ROOT / "_data" / "design" / "stream.json"
-PAGE = ROOT / "_site" / "standards" / "stream" / "design" / "index.html"
+SITE = Path(os.environ.get("BABB_SITE", str(ROOT / "_site"))).resolve()
+PAGE = SITE / "standards" / "stream" / "design" / "index.html"
 PARTS = {"genesis", "fundamentals", "elements", "critical", "open"}
 VERSIONS = {"v0a", "adopted", None}
 STATES = {"open", "proposed", None}
