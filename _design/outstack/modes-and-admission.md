@@ -1,11 +1,11 @@
 ---
 ---
-Outstack's power-governance notes separate the device's current power condition from the importance of a process. A mode describes the system state; a process class describes work. A policy matrix should connect the two and decide what may run, defer, or stop. The research explores this model but does not provide one consistent, adopted set of names and thresholds.
+Outstack's power-governance notes separate the device's current power condition from the importance of a process. A mode describes the system state; a process class describes work. A policy matrix should connect the two and decide what may run, defer, or stop. Outstack Protocol v1 now defines one mode and class vocabulary, while the distribution profile supplies thresholds. Earlier examples use different names and values; the open issue is precedence and profile-level conformance, not the absence of a detailed model.
 {: .plain}
 
 ### Modes and process classes are different axes
 
-An early Outstack design sketch names five classes: Essential, Interactive, Background, Deferred, and Speculative or Opportunistic. The useful distinction is between work with a user-visible deadline, work that can wait for a while, and work that is purely optional. But the source calls the list a rough sketch and explicitly asks whether it needs four or five classes. Later examples use names such as CRITICAL, BACKGROUND, and OPPORTUNISTIC without establishing one canonical vocabulary.
+An early Outstack design sketch names five classes: Essential, Interactive, Background, Deferred, and Speculative or Opportunistic. The useful distinction is between work with a user-visible deadline, work that can wait for a while, and work that is purely optional. But the source calls the list a rough sketch and explicitly asks whether it needs four or five classes. The June 2026 protocol defines CRITICAL, INTERACTIVE, BACKGROUND, DEFERRED, and OPPORTUNISTIC. That is a later and more complete vocabulary than the early sketch, but the corpus should identify it as canonical and mark older names as superseded or historical.
 
 A class cannot determine whether a process runs on its own. A mode cannot determine whether a class is worth protecting. The intended policy is a matrix: for each mode, each class receives an action such as allow, defer, suspend, or deny. A critical mode might still allow user interaction, while an emergency mode might retain only essential system services. Those examples appear in design notes; the matrix and its exceptions are not a normative specification.
 
@@ -15,7 +15,7 @@ The February 2025 state-machine examples define these defaults: `STANDARD_FLOOR=
 
 The June 2026 Outstack article uses a different public model: FULL above 80%, NORMAL from 60–80%, CONSERVE from 20–60%, CRITICAL from 5–20%, and EMERGENCY below 5%. The state-machine document therefore does not match the published overview's numerical boundaries or some of its mode names. This is a design-generation difference, not a harmless wording choice: a process can be gated in one scheme and permitted in the other.
 
-The state-machine examples are also narrative test scenarios, not executable tests. They include corrections within the walkthroughs, such as revising which classes are gated in CRIT. Their transitions and threshold values are useful candidates for review, but should not be presented as validated implementation behavior until a single table and machine-readable cases agree.
+The state-machine examples are narrative scenarios, not executable tests. The implementation workspace separately reports host tests for Outstack components; those reports need to be linked to specific protocol cases and reproducible commands before they demonstrate conformance. They include corrections within the walkthroughs, such as revising which classes are gated in CRIT. Their transitions and threshold values are useful candidates for review, but should not be presented as validated implementation behavior until a single table and machine-readable cases agree.
 
 ### Admission has several candidate enforcement points
 
@@ -37,4 +37,4 @@ The early sketch differentiates deadline-bound Background work from more toleran
 
 #### What does a mode transition guarantee?
 
-The system could prevent new work only, suspend existing work at safe points, freeze whole cgroups, or terminate selected processes. These options differ in latency, data integrity, and availability. The research asks for reliable, fast enforcement but does not specify transition timing or recovery semantics.
+The protocol describes class-based gating, safe suspension expectations, gate and restoration records, and daemon transition sequencing. Remaining design work is platform-specific: define whether the profile prevents new work, freezes a cgroup, suspends at a checkpoint, or terminates a process, then specify latency, data integrity, and recovery behavior for that mechanism.

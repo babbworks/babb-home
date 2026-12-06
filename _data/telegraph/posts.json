@@ -3300,7 +3300,7 @@
     "source": "native",
     "local_url": "/standards/telux/notes/group-model-and-authority/",
     "source_path": "standards/telux/notes/group-model-and-authority.md",
-    "source_sha256": "871b1995f3f2ac22785019acce257cef71cb8082958ae09c9a2beeeece7786f1"
+    "source_sha256": "b4a16bc2b7ea865eeb13dae88d2d4929a40b098cd59c64e2d68766713774c759"
   },
   {
     "id": "bn-12e8ac8f4286",
@@ -3319,7 +3319,7 @@
     "source": "native",
     "local_url": "/standards/telux/notes/exchange-and-power-boundary/",
     "source_path": "standards/telux/notes/exchange-and-power-boundary.md",
-    "source_sha256": "718f8034302adab3d2b1bc7c52d00e5df681b66d69c6dfb95f611d3cef504ce1"
+    "source_sha256": "7833ccee302c32f4998156a1e763f69a5464279d74b802a56c83e20fedb9ff40"
   },
   {
     "id": "bn-a27667986290",
@@ -3338,7 +3338,7 @@
     "source": "native",
     "local_url": "/standards/outstack/notes/linux-blueprint-is-a-proposal/",
     "source_path": "standards/outstack/notes/linux-blueprint-is-a-proposal.md",
-    "source_sha256": "73835425278ef54e4cf32473e8a4c2a774a5154b2acdc28820b06354eefd9a12"
+    "source_sha256": "61b71948dd358b0cb3ee1d6e262ebb108763666a616a224a8a3197af1db99e0d"
   },
   {
     "id": "bn-ed04fe7364bc",
@@ -3358,5 +3358,101 @@
     "local_url": "/standards/outstack/notes/power-modes-and-field-constraints/",
     "source_path": "standards/outstack/notes/power-modes-and-field-constraints.md",
     "source_sha256": "7d1bcaa1f90473d8a48b5188fe14e03b18c5813a2a6b5b6cc88532b192dd99fc"
+  },
+  {
+    "id": "bn-ff03d800b920",
+    "title": "Telux Protocol v1 makes exchange the organizing principle",
+    "excerpt": "The June 2026 protocol draft connects identity, Islands, capabilities, carriers, and ledger operations around bilateral exchange.",
+    "section": "telux",
+    "category": "research",
+    "tags": [
+      "system-architecture"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/telux/notes/telux-protocol-v1/",
+    "source_path": "standards/telux/notes/telux-protocol-v1.md",
+    "source_sha256": "078b37acfb5e104c5a6bc366893832f260c4cfb0be90cddabc70f40f622bfc3e"
+  },
+  {
+    "id": "bn-a4c31d95ea9c",
+    "title": "TeluxOS has two prototype tracks and a hardware assessment",
+    "excerpt": "The repository contains substantial feasibility reports for an AOSP Cat S22 build and a more open hardware design, plus a separate bedrock assessment.",
+    "section": "telux",
+    "category": "research",
+    "tags": [
+      "lab-note"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/telux/notes/teluxos-prototype-tracks/",
+    "source_path": "standards/telux/notes/teluxos-prototype-tracks.md",
+    "source_sha256": "be5d97baef072556fe4b562fdad77e518f48e9731c10ff24d54eea1bb2d3966a"
+  },
+  {
+    "id": "bn-f8552e4647b8",
+    "title": "Outstack Protocol v1 specifies modes, classes, and gates",
+    "excerpt": "The protocol draft describes how battery and thermal signals lead to process admission, recorded transitions, and restoration.",
+    "section": "outstack",
+    "category": "research",
+    "tags": [
+      "system-architecture"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/outstack/notes/outstack-protocol-v1/",
+    "source_path": "standards/outstack/notes/outstack-protocol-v1.md",
+    "source_sha256": "42076d9cad2220734ad292002a073c279a28dec54dd6ec0ff3dac7c325afd606"
+  },
+  {
+    "id": "bn-f5ae324848a8",
+    "title": "Outstack's enforcement boundary depends on the platform",
+    "excerpt": "The source set spans Alpine, Android, kernel hooks, hardware power domains, and MCU-based field devices; they are not interchangeable implementations.",
+    "section": "outstack",
+    "category": "research",
+    "tags": [
+      "hardware"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/outstack/notes/outstack-enforcement-boundaries/",
+    "source_path": "standards/outstack/notes/outstack-enforcement-boundaries.md",
+    "source_sha256": "e11847537d410893fda6d00e900a762058d76e658c2e71366e58b0955fdd50a8"
+  },
+  {
+    "id": "bn-d1d5fca9a782",
+    "title": "ZAKO Standard v1.0 is the system-level referent",
+    "excerpt": "The June 2026 standard gathers records, service contracts, sovereignty, power governance, and distribution profiles under one system model.",
+    "section": "zako",
+    "category": "research",
+    "tags": [
+      "system-architecture"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/zako/notes/standard-v1-and-its-claims/",
+    "source_path": "standards/zako/notes/standard-v1-and-its-claims.md",
+    "source_sha256": "f827f1f113cce66cef0cfddc3ba7045c2bce2eb0093d5989fdf211328589b26a"
+  },
+  {
+    "id": "bn-a01ba1cbc1a6",
+    "title": "Ya on Cat S22 is a distribution profile, not the whole standard",
+    "excerpt": "The device profile binds ZAKO's broad contracts to a specific Android base, Qualcomm platform, carrier context, and constrained battery.",
+    "section": "zako",
+    "category": "research",
+    "tags": [
+      "hardware"
+    ],
+    "date": "2026-12-06",
+    "status": "live",
+    "source": "native",
+    "local_url": "/standards/zako/notes/ya-cat-s22-profile/",
+    "source_path": "standards/zako/notes/ya-cat-s22-profile.md",
+    "source_sha256": "07f58211836aaf2b670701613a450516ceaa0be8cf7bf2ff982c8c796808a14e"
   }
 ]

@@ -8,48 +8,118 @@
       "title": "Security and power as resource control",
       "state": "open",
       "part": "genesis",
-      "basis": {"source": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md", "quote": "Security and power management share the same principle: control over system resources."},
+      "basis": {
+        "source": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "quote": "Security and power management share the same principle: control over system resources."
+      },
       "published": false,
       "reviewed": "",
-      "commit": "8c33c65",
-      "sources": ["ZAKO/RESEARCH/OUTSTACK/Outstack System.md", "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft, with the distinction between the standalone OS and Telux service roles made explicit."}]
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": [
+        "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md",
+        "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-AOSP-Prototype.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-06",
+          "note": "First draft, with the distinction between the standalone OS and Telux service roles made explicit."
+        },
+        {
+          "date": "2026-12-06",
+          "note": "Updated against Outstack Protocol v1 and related ZAKO implementation and platform evidence."
+        }
+      ]
     },
     {
       "id": "modes-and-admission",
       "title": "Power modes, process classes, and admission",
       "state": "open",
       "part": "fundamentals",
-      "basis": {"source": "ZAKO/RESEARCH/OUTSTACK/Outstack Jan 23 aft 1.md", "quote": "The states and classes might be different things"},
+      "basis": {
+        "source": "ZAKO/RESEARCH/OUTSTACK/Outstack Jan 23 aft 1.md",
+        "quote": "The states and classes might be different things"
+      },
       "published": false,
       "reviewed": "",
-      "commit": "8c33c65",
-      "sources": ["ZAKO/RESEARCH/OUTSTACK/Outstack Jan 23 aft 1.md", "ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md", "ZAKO/RESEARCH/OUTSTACK/state_machine_register_mapping.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft; thresholds, class names, and enforcement are presented as proposals."}]
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": [
+        "ZAKO/RESEARCH/OUTSTACK/Outstack Jan 23 aft 1.md",
+        "ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md",
+        "ZAKO/RESEARCH/OUTSTACK/state_machine_register_mapping.md",
+        "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-06",
+          "note": "First draft; thresholds, class names, and enforcement are presented as proposals."
+        },
+        {
+          "date": "2026-12-06",
+          "note": "Updated against Outstack Protocol v1 and related ZAKO implementation and platform evidence."
+        }
+      ]
     },
     {
       "id": "platform-boundaries",
       "title": "Linux gateways and embedded field devices",
       "state": "open",
       "part": "critical",
-      "basis": {"source": "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md", "quote": "what architectural decisions does the hardware constrain?"},
+      "basis": {
+        "source": "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+        "quote": "what architectural decisions does the hardware constrain?"
+      },
       "published": false,
       "reviewed": "",
-      "commit": "8c33c65",
-      "sources": ["ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md", "ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md", "ZAKO/RESEARCH/OUTSTACK/deployment_scenarios_deep_dive.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft of the platform-fit analysis and the Linux versus MCU tension."}]
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": [
+        "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md",
+        "ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md",
+        "ZAKO/RESEARCH/OUTSTACK/deployment_scenarios_deep_dive.md",
+        "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-06",
+          "note": "First draft of the platform-fit analysis and the Linux versus MCU tension."
+        },
+        {
+          "date": "2026-12-06",
+          "note": "Updated against Outstack Protocol v1 and related ZAKO implementation and platform evidence."
+        }
+      ]
     },
     {
       "id": "implementation-questions",
       "title": "Implementation layers and unfinished work",
       "state": "open",
       "part": "open",
-      "basis": {"source": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md", "quote": "Follow-up Design Work Needed"},
+      "basis": {
+        "source": "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "quote": "Follow-up Design Work Needed"
+      },
       "published": false,
       "reviewed": "",
-      "commit": "8c33c65",
-      "sources": ["ZAKO/RESEARCH/OUTSTACK/Outstack System.md", "ZAKO/RESEARCH/OUTSTACK/state_machine_register_mapping.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft of implementation gaps and evidence required."}]
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": [
+        "ZAKO/RESEARCH/OUTSTACK/Outstack System.md",
+        "ZAKO/RESEARCH/OUTSTACK/state_machine_register_mapping.md",
+        "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md",
+        "zako-os-v1/system/prototyping-with-cat-s22.md"
+      ],
+      "changes": [
+        {
+          "date": "2026-12-06",
+          "note": "First draft of implementation gaps and evidence required."
+        },
+        {
+          "date": "2026-12-06",
+          "note": "Updated against Outstack Protocol v1 and related ZAKO implementation and platform evidence."
+        }
+      ]
     }
   ]
 }

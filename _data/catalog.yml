@@ -62,23 +62,31 @@ items:
     docs_url: https://github.com/babbworks/heybabb
   - id: telux
     section_layout: catalog-section
+    sections: design, notes, code, docs, specification
     name: Telux
     family: standard
-    kind: Standard · research concept
-    status: Research · architecture
+    kind: Standard · system protocol
+    status: Protocol v1 · prototype research
     path: /standards/telux/
+    code_url: https://github.com/babbworks/mobileos/tree/HEAD/zako-os-v1/system/components
     notes_path: /standards/telux/notes/
-    summary: A proposed system for group exchange, identity, and transactional security.
-    docs_url: /standards/telux/
+    docs_url: https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Telux-Protocol-v1.md
+    specification_path: https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Telux-Protocol-v1.md
+    summary: A protocol for group identity, Islands, capability authority, auditable exchange, and transport across local services and devices.
   - id: outstack
     section_layout: catalog-section
+    sections: design, notes, code, docs, specification
     name: Outstack
     family: standard
-    kind: Standard · research concept
-    status: Research · architecture
+    kind: Standard · power governance protocol
+    status: Protocol v1 · prototype research
     path: /standards/outstack/
-    summary: A system concept for security, power management, and constrained operating environments.
-    docs_url: /standards/outstack/
+    design_path: /standards/outstack/design/
+    notes_path: /standards/outstack/notes/
+    code_url: https://github.com/babbworks/mobileos/tree/HEAD/zako-os-v1/system/components
+    docs_url: https://github.com/babbworks/mobileos/tree/HEAD/ZAKO/PROTOCOLS
+    specification_path: https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md
+    summary: A power-governance protocol for mode transitions, process admission, power records, and platform-specific enforcement across constrained systems.
   - id: mach
     section_layout: catalog-section
     sections: design, handbook, notes, code, docs
@@ -163,13 +171,19 @@ items:
     code_url: https://github.com/babbworks/simba-standard
     docs_url: /products/simba/
   - id: zako
+    section_layout: catalog-section
+    sections: design, notes, code, docs, specification
     name: ZAKO
     family: standard
-    kind: Standard
-    status: Version label in existing materials; maturity review pending
-    path: /products/zako/
-    summary: A broad system concept connecting records, protocols, device sovereignty, and offline operation.
-    docs_url: /products/zako/
+    kind: Standard · system and distribution profile
+    status: Standard v1.0 document · implementation in progress
+    path: /standards/zako/
+    design_path: /standards/zako/design/
+    notes_path: /standards/zako/notes/
+    code_url: https://github.com/babbworks/mobileos/tree/HEAD/zako-os-v1/system
+    docs_url: https://github.com/babbworks/mobileos/tree/HEAD/ZAKO
+    specification_path: https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/CORE/ZAKO-Standard-v1.md
+    summary: A sovereign mobile-system standard that coordinates BitPads and BitLedger records, Telux identity and exchange, Outstack power governance, and device-specific distribution profiles.
   - id: workpads-standard
     name: Workpads Standard
     family: standard

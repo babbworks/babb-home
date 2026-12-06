@@ -13,11 +13,11 @@ catalog_section: start
     <div>
       <div class="kicker">{% include catalog-kicker.html catalog_id="outstack" %}</div>
       <h1>Outstack<span class="punct">.</span></h1>
-      <p class="deck"><b>A research concept for power-aware system security.</b> Outstack explores how operating-system security and power management can share a resource-control model, including the ability to isolate a component by removing its power.</p>
+      <p class="deck"><b>Power governance for constrained systems.</b> Outstack Protocol v1 specifies five operating modes, five process classes, transition records, workload gates, and a daemon contract. Research alongside it explores how those rules map onto Alpine, Android, Linux hardware controls, and low-power field devices.</p>
       <div class="bn-meta">
         {% assign outstack_entry = site.data.catalog.items | where: "id", "outstack" | first %}{% assign outstack_status_label = outstack_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ outstack_status_label }}</span>
         <span class="bn-chip bn-chip-test">Architecture research</span>
-        <span class="bn-chip">No conforming implementation documented</span>
+        <span class="bn-chip">Protocol v1 · prototype research and code</span>
       </div>
       <div class="bn-actions">
         <a class="bn-button bn-button-primary" href="/standards/outstack/notes/">Read the notes</a>
@@ -49,22 +49,43 @@ catalog_section: start
     <header><h2 id="outstack-architecture-h">The design has three areas to resolve.</h2><p class="lede">These are research directions, not claims that Outstack currently enforces them.</p></header>
     <div class="spec">
       <div class="col"><h4>System foundation</h4>
-        <div class="row"><span class="k">Base</span><span class="v">Alpine-based system concept; the upstream and maintenance model need to be specified.</span></div>
+        <div class="row"><span class="k">Base</span><span class="v">A standalone Alpine-derived OS blueprint and a ZAKO power-governance protocol are both documented; their relationship needs a canonical statement.</span></div>
         <div class="row"><span class="k">Integrity</span><span class="v">Boot trust, verified system state, and runtime protections remain design requirements.</span></div>
         <div class="row"><span class="k">Isolation</span><span class="v">Kernel and hardware boundaries must be mapped for each supported platform.</span></div>
       </div>
       <div class="col"><h4>Power model</h4>
-        <div class="row"><span class="k">Modes</span><span class="v">Operating modes and their transition rules need a precise specification.</span></div>
+        <div class="row"><span class="k">Modes</span><span class="v">Protocol v1 specifies five modes, process classes, profile thresholds, and hysteresis; earlier examples still need reconciliation.</span></div>
         <div class="row"><span class="k">Admission</span><span class="v">Workload classes and allowed actions need testable definitions.</span></div>
         <div class="row"><span class="k">Hardware</span><span class="v">Power isolation is platform-dependent and requires board-level evidence.</span></div>
       </div>
     </div>
   </section>
 
+  <section class="ssec" id="block-modes" aria-labelledby="outstack-modes-h">
+    <header><h2 id="outstack-modes-h">The v1 protocol defines a five-mode power policy.</h2><p class="lede">The names and allowed workload classes are defined in the protocol; battery thresholds are set by a distribution profile. This is not a device-specific threshold table.</p></header>
+    <div class="spec">
+      <div class="col"><h4>Modes and permitted classes</h4>
+        <div class="row"><span class="k">Full Power</span><span class="v">All classes: CRITICAL, INTERACTIVE, BACKGROUND, DEFERRED, OPPORTUNISTIC.</span></div>
+        <div class="row"><span class="k">Standard</span><span class="v">CRITICAL, INTERACTIVE, BACKGROUND, DEFERRED.</span></div>
+        <div class="row"><span class="k">Conservation</span><span class="v">CRITICAL and INTERACTIVE continue; BACKGROUND is deferred; lower classes wait.</span></div>
+        <div class="row"><span class="k">Critical Reserve</span><span class="v">CRITICAL and INTERACTIVE only, with limits on background work spawned by an interaction.</span></div>
+        <div class="row"><span class="k">Emergency</span><span class="v">CRITICAL only; the device prepares for loss of power.</span></div>
+      </div>
+      <div class="col"><h4>How a transition is meant to work</h4>
+        <div class="row"><span class="k">Observe</span><span class="v"><code>outstack-powerd</code> samples battery and thermal state and confirms a threshold crossing.</span></div>
+        <div class="row"><span class="k">Record</span><span class="v">The daemon emits a mode signal and writes a POWER_CHANGE record before services act.</span></div>
+        <div class="row"><span class="k">Gate</span><span class="v">Process classes are constrained through the capability and system-control mechanisms available on the platform.</span></div>
+        <div class="row"><span class="k">Restore</span><span class="v">Deferred work resumes according to safe checkpoints and profile policy.</span></div>
+        <div class="col-footer"><a href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md">Read the detailed v1 specification</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="ssec" id="block-reading" aria-labelledby="outstack-reading-h">
-    <header><h2 id="outstack-reading-h">Where to read next.</h2><p class="lede">The notes describe the concept and its relationship to Telux. Details remain proposals until specified and tested.</p></header>
+    <header><h2 id="outstack-reading-h">Where to read next.</h2><p class="lede">Read the detailed policy model, then compare its platform assumptions with the field-device research.</p></header>
     <div class="proof-grid">
-      <a class="pcard" data-post-type="design-vision" href="/standards/outstack/notes/"><span class="kind">Notes</span><h4>Outstack: what it is and why it exists</h4><p>Background, proposed architecture, and the open research direction.</p><span class="meta"><span>Outstack notes</span></span></a>
+      <a class="pcard" href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md"><span class="kind">Protocol v1.0</span><h4>Outstack Protocol</h4><p>Modes, process classes, gates, records, daemon behavior, and conformance clauses.</p><span class="meta"><span>Primary source</span></span></a>
+      <a class="pcard" href="/standards/outstack/notes/outstack-enforcement-boundaries/"><span class="kind">Research</span><h4>Enforcement boundaries</h4><p>How Linux, Android, hardware power domains, and MCU field devices differ.</p><span class="meta"><span>Notes</span></span></a>
       <a class="pcard" data-post-type="design-vision" href="/standards/telux/"><span class="kind">Related standard</span><h4>Telux</h4><p>The companion research concept for group identity, authority, and auditable exchange.</p><span class="meta"><span>Telux start</span></span></a>
     </div>
     <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>

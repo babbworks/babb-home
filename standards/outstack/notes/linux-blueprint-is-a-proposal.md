@@ -11,8 +11,8 @@ permalink: /standards/outstack/notes/linux-blueprint-is-a-proposal/
 
 The Outstack System document sketches a structured operating system based on Alpine Linux. It proposes keeping close to the upstream kernel while adding system-level ideas around default-deny behavior, isolation, attestation, and graceful degradation.
 
-The document is an architecture proposal. Its follow-up work list still calls out areas such as the power daemon, `outstack-init`, device-tree overlays, continuous integration, and attestation. The project repository does not currently document a built image or a tested implementation of those pieces, so the design should not be read as a released platform.
+The document is an architecture proposal. Its follow-up work list still calls out areas such as the power daemon, `outstack-init`, device-tree overlays, continuous integration, and attestation. The broader repository does contain an Outstack protocol v1 draft and power-daemon component work inside the ZAKO OS workspace. That is related implementation activity, but it does not establish that the standalone Alpine-derived system described here has been built or released.
 
-That distinction also helps keep the scope honest: the proposal offers a direction and a set of constraints to investigate. It does not yet establish which components exist, which are inherited from Alpine, or how the proposed policy mechanisms behave on real hardware.
+That distinction keeps the scope clear: the standalone blueprint offers a direction and constraints to investigate; the ZAKO protocol and code tree represent a related implementation track. The available sources do not yet show a release that integrates the blueprint's Alpine base with tested policy mechanisms on real hardware.
 
-Source: [Outstack System](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md).
+Sources: [Outstack System](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md), [Outstack Protocol v1.0](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md), and [ZAKO OS component workspace](https://github.com/babbworks/mobileos/tree/HEAD/zako-os-v1/system/components).

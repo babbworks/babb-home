@@ -13,14 +13,14 @@ catalog_section: start
     <div>
       <div class="kicker">{% include catalog-kicker.html catalog_id="telux" %}</div>
       <h1>Telux<span class="punct">.</span></h1>
-      <p class="deck"><b>System for Group Exchange.</b> A research concept for making group identity, delegated authority, and auditable exchange part of the system model, including participants such as services, devices, and AI agents.</p>
+      <p class="deck"><b>System for group identity and exchange.</b> Telux Protocol v1 describes identity, Islands, capability grants, bilateral exchange, newgroups, transport, and the local daemons that support them. Its design starts from a simple requirement: every exchange needs identifiable parties and a record both sides can verify.</p>
       <div class="bn-meta">
         {% assign telux_entry = site.data.catalog.items | where: "id", "telux" | first %}{% assign telux_status_label = telux_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ telux_status_label }}</span>
-        <span class="bn-chip bn-chip-test">Architecture proposal</span>
-        <span class="bn-chip">Prototype probes mentioned; artifacts unlinked</span>
+        <span class="bn-chip bn-chip-test">Protocol v1 · prototype research and code</span>
+        <span class="bn-chip">Device conformance not established</span>
       </div>
       <div class="bn-actions">
-        <a class="bn-button bn-button-primary" href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Read the Telux article</a>
+        <a class="bn-button bn-button-primary" href="/standards/telux/notes/">Read Telux notes</a>
         <a class="bn-button" href="/standards/outstack/">Explore Outstack</a>
       </div>
     </div>
@@ -30,6 +30,24 @@ catalog_section: start
       <span class="ent"><span class="ts">EXCHANGE</span> attributed · recorded · visibility-scoped</span>
       <figcaption>Concept vocabulary from the Telux research article. These are proposed system properties.</figcaption>
     </figure>
+  </section>
+
+  <section class="ssec" id="block-protocol" aria-labelledby="telux-protocol-h">
+    <header><h2 id="telux-protocol-h">The protocol carries one model from local services to other devices.</h2><p class="lede">Telux Protocol v1 treats each device as a network of identities and Islands. Carriers move messages; signed records, capabilities, and ledger rules define the exchange.</p></header>
+    <div class="spec">
+      <div class="col"><h4>Local authority</h4>
+        <div class="row"><span class="k">Identity</span><span class="v">DIDs identify Sovereigns, daemons, nodes, and other participants.</span></div>
+        <div class="row"><span class="k">Island</span><span class="v">A security and ledger context with a Sovereign and scoped access.</span></div>
+        <div class="row"><span class="k">Capability</span><span class="v">A grant gives a named entity bounded authority; it can be revoked or delegated under protocol rules.</span></div>
+        <div class="row"><span class="k">Newgroup</span><span class="v">A shared context with a lifecycle and truth anchor for multi-party activity.</span></div>
+      </div>
+      <div class="col"><h4>Exchange path</h4>
+        <div class="row"><span class="k">Prepare</span><span class="v">Identify counterparties, scope authority, and form the signed records.</span></div>
+        <div class="row"><span class="k">Transport</span><span class="v">Select SMS, QR, BLE, or IP according to availability and constraints.</span></div>
+        <div class="row"><span class="k">Settle</span><span class="v">Receive and verify the other side, apply conservation rules, and record the result.</span></div>
+        <div class="row"><span class="k">Persist</span><span class="v"><code>telux-ledgerd</code>, <code>telux-identd</code>, and <code>telux-sharedb</code> divide record, identity, and carrier roles.</span></div>
+      </div>
+    </div>
   </section>
 
   <!-- BLOCK: differentiation -->
@@ -60,7 +78,7 @@ catalog_section: start
       <div class="row"><span class="k">Visible</span><span class="v">Group interaction, natural-language queries, and member-visible exchange records.</span></div>
       <div class="row"><span class="k">Submerged</span><span class="v">Outstack services, sovereignty enforcement, permissioned logs, and power governance.</span></div>
       <div class="row"><span class="k">Bedrock</span><span class="v">Proposed kernel security module, audit trail, protected key storage, and power gates.</span></div>
-      <div class="col-footer"><a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Source: Telux research article</a></div>
+      <div class="col-footer"><a href="/standards/telux/notes/">Telux research and protocol notes</a></div>
     </div></div>
   </section>
 
@@ -80,31 +98,33 @@ catalog_section: start
   <!-- BLOCK: builtness -->
   <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
     <header>
-      <h2 id="builtness-h">The public material describes a proposal, with core rules still open.</h2>
-      <p class="lede">The current article gives the architecture direction and names unresolved areas; it does not document a conforming implementation or test results.</p>
+      <h2 id="builtness-h">The corpus includes a protocol draft, research tracks, and implementation work.</h2>
+      <p class="lede">These source files establish substantial design and engineering activity, but do not by themselves establish a released device or conformance result.</p>
     </header>
     <div class="spec">
       <div class="col"><h4>Documented</h4>
         <div class="row"><span class="k">Scope</span><span class="v">Group identity, Island sovereignty, transaction records, and power coordination.</span></div>
         <div class="row"><span class="k">Model</span><span class="v">Visible, Submerged, and Bedrock layers are outlined as an architecture proposal.</span></div>
-        <div class="row"><span class="k">Limit</span><span class="v">The public material does not establish implementation or conformance.</span></div>
-        <div class="col-footer"><a href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28">Read the research article</a></div>
+        <div class="row"><span class="k">Evidence</span><span class="v">Protocol v1, feasibility reports, and C component sources are present in the mobileos repository.</span></div>
+        <div class="row"><span class="k">Limit</span><span class="v">A reproducible device build and protocol conformance results are not established by those files alone.</span></div>
+        <div class="col-footer"><a href="/standards/telux/notes/">Read the Telux notes</a></div>
       </div>
       <div class="col"><h4>Open questions</h4>
         <div class="row"><span class="k">Accounting</span><span class="v">Notation format for exchange records.</span></div>
         <div class="row"><span class="k">Identity</span><span class="v">Entity identity model for AI members.</span></div>
         <div class="row"><span class="k">Succession</span><span class="v">Sovereignty succession rules.</span></div>
         <div class="row"><span class="k">Federation</span><span class="v">Cross-Island protocol design.</span></div>
-        <div class="col-footer"><a href="/standards/outstack/">See the companion Outstack concept</a></div>
+        <div class="col-footer"><a href="/standards/outstack/">See the companion Outstack standard</a></div>
       </div>
     </div>
   </section>
 
   <!-- BLOCK: reading -->
   <section class="ssec" id="block-reading" aria-labelledby="reading-h">
-    <header><h2 id="reading-h">Where to read next.</h2><p class="lede">Start with the research article, then read the companion system concept.</p></header>
+    <header><h2 id="reading-h">Where to read next.</h2><p class="lede">Start with the protocol, then follow the prototype research and implementation evidence.</p></header>
     <div class="proof-grid">
-      <a class="pcard" data-post-type="design-vision" href="/standards/outstack/notes/#Telux--What-It-Is-How-It-Works-Why-It-Exists-11-28"><span class="kind">Design vision</span><h4>Telux: what it is, how it works, and why it exists</h4><p>The concept, proposed architecture, research status, and open questions.</p><span class="meta"><span>Telux research article</span></span></a>
+      <a class="pcard" href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Telux-Protocol-v1.md"><span class="kind">Protocol v1.0</span><h4>Telux Protocol</h4><p>Identity, Islands, capabilities, exchange, carrier selection, and daemon contracts.</p><span class="meta"><span>Primary source</span></span></a>
+      <a class="pcard" href="/standards/telux/notes/teluxos-prototype-tracks/"><span class="kind">Research</span><h4>TeluxOS prototype tracks</h4><p>Feasibility reports for Android on the Cat S22 and an open-hardware route.</p><span class="meta"><span>Notes</span></span></a>
       <a class="pcard" data-post-type="design-vision" href="/standards/outstack/notes/#Outstack--What-It-Is-How-It-Works-Why-It-Exists-11-28"><span class="kind">Related design vision</span><h4>Outstack</h4><p>The companion concept for power-aware resource control and system security.</p><span class="meta"><span>Outstack research article</span></span></a>
     </div>
     <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>

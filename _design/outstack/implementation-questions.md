@@ -1,13 +1,13 @@
 ---
 ---
-The Outstack system document sketches a hardened Linux image, a power daemon, package tiers, and signed updates. Its own follow-up list says that core daemon behavior, initialization, board overlays, continuous integration, and attestation still need design work. The available research therefore describes architecture and probes, not a shipped operating system or a measured security guarantee.
+The Outstack system document sketches a hardened Linux image, a power daemon, package tiers, and signed updates. Its own follow-up list says that core daemon behavior, initialization, board overlays, continuous integration, and attestation still need design work. The source set now includes an Outstack Protocol v1, ZAKO daemon components, and host-test reports. These are specification and implementation evidence, not a shipped standalone Outstack operating system or measured device-level security guarantee.
 {: .plain}
 
 ### The daemon needs a narrow, testable contract
 
-The proposed `outstack-powerd` reads battery and thermal state, tracks power budgets, applies mode rules, and coordinates suspend and wake sources. The documents name powercap/RAPL, INA sensors, SoC PMICs, and Linux power-supply interfaces. The Android/QM215 notes map several concrete sysfs and cgroup paths for one platform. They also raise questions about battery calibration, thermal zones, CPU governors, radio control, and which layer can actually power down a device.
+The proposed `outstack-powerd` reads battery and thermal state, tracks power budgets, applies mode rules, and coordinates suspend and wake sources. The Outstack Protocol v1 names battery, thermal, CPU draw, and charging inputs and specifies a sampling loop. Earlier standalone-OS and field-device documents add powercap/RAPL, INA sensors, SoC PMICs, and Linux power-supply interfaces. The Android/QM215 notes map several concrete sysfs and cgroup paths for one platform. They also raise questions about battery calibration, thermal zones, CPU governors, radio control, and which layer can actually power down a device.
 
-Before implementation, the daemon needs an input model that distinguishes measured values, stale values, missing sensors, and impossible values. It needs a transition policy with hysteresis and thermal overrides, and an output contract that says which requested controls succeeded. A daemon restart should not accidentally restore a forbidden class or leave processes frozen forever. The research mentions durable records but does not specify startup reconciliation or crash recovery.
+The protocol now specifies a daemon role, inputs, sampling, hysteresis, thermal override, and transition records. The C workspace reports an Outstack component and host tests. Review should verify that implementation distinguishes measured, stale, missing, and impossible values; reports which controls succeeded; and reconciles gates after a daemon restart without restoring forbidden work or leaving processes frozen. The available sources do not yet establish the full crash-recovery contract.
 
 ### The OS plan combines several substantial systems
 
@@ -17,7 +17,7 @@ These components have dependencies. An A/B update needs a trusted signing key, b
 
 ### Evidence should be part of the design
 
-The current research includes architecture notes and platform mapping. It does not show a built Outstack image, daemon implementation, package repository, CI pipeline, attestation protocol, or conformance test suite. A useful first prototype could be narrowly scoped to one board and one power policy: read validated sensors, enter and exit a small number of states with hysteresis, freeze a declared process group, record each decision, and recover cleanly after reboot.
+The repository includes an Outstack daemon component and host-test reports, alongside the standalone OS blueprint and platform maps. The reviewed source set does not establish a built standalone Outstack image, integrated package repository, completed CI pipeline, or device-level conformance suite. A useful next prototype should be narrowly scoped to one board and one power policy: read validated sensors, enter and exit defined states with hysteresis, gate a declared process group, record each decision, and recover after reboot. This is a validation step for the existing protocol and component work, not a claim that no prototype exists.
 
 Such a probe would answer practical questions before claims become broad: Can the chosen sensors be read reliably? Does the process freezer behave as expected on the target kernel? How much energy does sampling and recording consume? Does the system restore services without violating policy? Can an administrator reconstruct the transition history after a forced power loss? These are proposed evaluation questions, not results already obtained.
 

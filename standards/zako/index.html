@@ -1,0 +1,77 @@
+---
+layout: catalog-section
+title: ZAKO
+description: ZAKO is a system standard for records, identity, exchange, power governance, and device distributions.
+nav_active: standards
+catalog_id: zako
+catalog_section: start
+---
+<div class="shell section-start">
+  <section class="ptitle" id="block-hero">
+    <div>
+      <div class="kicker">{% include catalog-kicker.html catalog_id="zako" %}</div>
+      <h1>ZAKO<span class="punct">.</span></h1>
+      <p class="deck"><b>A standard for a sovereign mobile system.</b> ZAKO connects a record format and conservation rules with identity, exchange, power governance, services, and hardware-specific distribution profiles. The standard describes the system contract; a distribution realizes it on a particular device.</p>
+      <div class="bn-meta">
+        <span class="bn-chip bn-chip-draft">Standard document v1.0 · June 2026</span>
+        <span class="bn-chip bn-chip-test">Implementation work in repository</span>
+        <span class="bn-chip">Device conformance not established here</span>
+      </div>
+      <div class="bn-actions">
+        <a class="bn-button bn-button-primary" href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/CORE/ZAKO-Standard-v1.md">Read ZAKO Standard v1.0</a>
+        <a class="bn-button" href="https://github.com/babbworks/mobileos/tree/HEAD/ZAKO/PROTOCOLS">Protocol specifications</a>
+      </div>
+    </div>
+    <figure class="specimen" aria-label="ZAKO architecture layers">
+      <span class="ent"><span class="ts">RECORD</span> BitPads · BitLedger · conservation</span>
+      <span class="ent"><span class="ts">SOVEREIGNTY</span> Telux · identity · Islands · exchange</span>
+      <span class="ent"><span class="ts">AVAILABILITY</span> Outstack · modes · process policy</span>
+      <figcaption>The standard coordinates these parts; their implementation and conformance must be assessed separately.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ssec" id="block-scope" aria-labelledby="zako-scope-h">
+    <header><h2 id="zako-scope-h">One system contract, several cooperating protocols.</h2><p class="lede">ZAKO v1.0 identifies itself as the referent for canonical records, service contracts, sovereignty, power governance, codebooks, and distribution behavior. The companion protocol files provide more detail for Telux and Outstack.</p></header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">01 · records</span><h3>BitPads and BitLedger</h3><p>BitPads frames carry records and signals. BitLedger specifies conserved quantities and a double-entry record model. The v1.0 standard assigns these to the wire and record foundation.</p></article>
+      <article class="card"><span class="code">02 · exchange</span><h3>Telux</h3><p>Telux describes identity, Islands, capability grants, exchange flows, ledgers, and transport across SMS, QR, Bluetooth, or IP.</p></article>
+      <article class="card"><span class="code">03 · availability</span><h3>Outstack</h3><p>Outstack describes operating modes, workload classes, gating, power records, daemon contracts, and distribution-level threshold profiles.</p></article>
+      <article class="card"><span class="code">04 · realization</span><h3>Distribution profile</h3><p>A distribution applies the standard to specific hardware. The Babb Cat / Cat S22 materials are a named profile, with device constraints and implementation work of their own.</p></article>
+    </div>
+  </section>
+
+  <section class="ssec" id="block-model" aria-labelledby="zako-model-h">
+    <header><h2 id="zako-model-h">The design ties events to accountable records.</h2><p class="lede">The source standard states that meaningful interactions are recorded, signed, and linked into a history; quantities use a conservation rule. These are normative statements in the document, not proof that a deployed device currently enforces them.</p></header>
+    <div class="spec">
+      <div class="col"><h4>Normative direction</h4>
+        <div class="row"><span class="k">Records</span><span class="v">Events are represented as BitPads frames in the relevant Island ledger.</span></div>
+        <div class="row"><span class="k">Correction</span><span class="v">A later record amends or supersedes an earlier one; history is not silently erased.</span></div>
+        <div class="row"><span class="k">Conservation</span><span class="v">Quantified exchanges must balance under the BitLedger model.</span></div>
+      </div>
+      <div class="col"><h4>Implementation evidence</h4>
+        <div class="row"><span class="k">Repository</span><span class="v">The mobileos repository contains a ZAKO OS v1 engineering tree and C components.</span></div>
+        <div class="row"><span class="k">Reported progress</span><span class="v">A June 2026 report describes host-side components and tests; this page does not independently reproduce its totals.</span></div>
+        <div class="row"><span class="k">Still required</span><span class="v">A reproducible build, device evidence, and a conformance report tied to a distribution profile.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ssec" id="block-status" aria-labelledby="zako-status-h">
+    <header><h2 id="zako-status-h">Keep the standard separate from the device claim.</h2><p class="lede">The source repository contains specification, research, prototype plans, and implementation artifacts. Its existence is evidence of work, but it does not by itself establish a conforming release or a complete mobile OS.</p></header>
+    <div class="proof-grid">
+      <a class="pcard" href="https://github.com/babbworks/mobileos/tree/HEAD/zako-os-v1/system/components"><span class="kind">Implementation</span><h4>ZAKO OS v1 components</h4><p>Libraries and daemon components in the engineering workspace.</p><span class="meta"><span>Source tree</span></span></a>
+      <a class="pcard" href="https://github.com/babbworks/mobileos/tree/HEAD/ZAKO/DISTRIBUTIONS"><span class="kind">Distribution</span><h4>Babb Cat profile</h4><p>Device-targeted distribution documentation, build notes, and known limitations.</p><span class="meta"><span>Profile documents</span></span></a>
+      <a class="pcard" href="https://github.com/babbworks/mobileos/tree/HEAD/ZAKO/RESEARCH/TELUXOS-PROBES"><span class="kind">Research</span><h4>TeluxOS prototype tracks</h4><p>Android and open-hardware feasibility tracks, with an explicit bedrock assessment.</p><span class="meta"><span>Research reports</span></span></a>
+    </div>
+  </section>
+
+  <section class="ssec" id="block-reading" aria-labelledby="zako-reading-h">
+    <header><h2 id="zako-reading-h">Read the standards in layers.</h2><p class="lede">Start with the system standard, then follow each protocol and distribution profile to the detail relevant to your question.</p></header>
+    <div class="typed-cards">
+      <a class="card" href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Telux-Protocol-v1.md"><span class="code">Protocol v1.0</span><h3>Telux</h3><p>Identity, Islands, capability grants, exchange, carriers, and daemon contracts.</p></a>
+      <a class="card" href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md"><span class="code">Protocol v1.0</span><h3>Outstack</h3><p>Power modes, process classes, gates, power ledger, daemon, and conformance clauses.</p></a>
+      <a class="card" href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/CORE/ZAKO-Infrastructure-Extension-Profile-v1.md"><span class="code">Extension profile</span><h3>Infrastructure</h3><p>Roles for hosted ledger nodes, synchronization, content, and published services.</p></a>
+    </div>
+    <p class="back"><a href="{{ '/standards/' | relative_url }}">Back to Standards and Protocols</a></p>
+  </section>
+</div>

@@ -13,6 +13,6 @@ Telux research describes a group as an identity-bearing object that can include 
 
 That distinction matters when groups interact. A member may participate in a group while a narrower set of keys, policies, or delegated roles authorizes actions on its behalf. The source material points toward this separation, but does not yet settle how membership changes, delegated authority, or recovery are represented.
 
-The unresolved cases are consequential: who can add or remove a member, how authority survives the loss of a key holder, and whether a group can recognize another Island without surrendering its own control. These are design questions, not established Telux behavior.
+The early summary left several cases unresolved. The later Telux Protocol v1 adds a model for DIDs, capability grants, Islands, newgroup lifecycle, and exchange; those clauses should be treated as a more developed design generation. Key recovery, cross-Island trust, and the handling of offline revocation still deserve review against the protocol's exact rules.
 
-Source: [Telux research summary](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/TELUX/Telux%20and%20Outstack%20Summary.md) and [Potential for Telux](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/TELUX/Potential%20for%20Telux.md).
+Sources: [Telux research summary](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/TELUX/Telux%20and%20Outstack%20Summary.md), [Potential for Telux](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/TELUX/Potential%20for%20Telux.md), and [Telux Protocol v1.0](https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Telux-Protocol-v1.md).

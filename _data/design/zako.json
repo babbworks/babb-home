@@ -1,0 +1,67 @@
+{
+  "repo": "https://github.com/babbworks/mobileos",
+  "current": null,
+  "versions": [],
+  "sections": [
+    {
+      "id": "system-contract",
+      "title": "ZAKO's system contract and boundaries",
+      "part": "genesis",
+      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "ZAKO is a sovereign operating system."},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/CORE/ZAKO-Architecture-and-Vision.md"],
+      "changes": [{"date": "2026-12-06", "note": "First synthesis of the system standard and architecture model; implementation claims kept separate."}]
+    },
+    {
+      "id": "records-and-conservation",
+      "title": "Records, wire formats, and conservation",
+      "part": "fundamentals",
+      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "Every record in ZAKO that involves a quantity"},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md", "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft of record and conservation contracts from the v1 source set."}]
+    },
+    {
+      "id": "telux-identity-and-exchange",
+      "title": "Telux identity and exchange within ZAKO",
+      "part": "elements",
+      "basis": {"source": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "quote": "A device is already a network"},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": ["ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "ZAKO/PACKAGES/zako-telux.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft connecting Telux's protocol roles to the ZAKO system model."}]
+    },
+    {
+      "id": "power-and-admission",
+      "title": "Outstack power governance and execution policy",
+      "part": "critical",
+      "basis": {"source": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md", "quote": "Outstack governs which processes may execute"},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": ["ZAKO/PROTOCOLS/Outstack-Protocol-v1.md", "ZAKO/PACKAGES/zako-outstack.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft; host protocol, distribution profile, and platform enforcement are distinguished."}]
+    },
+    {
+      "id": "distribution-and-conformance",
+      "title": "Distribution profiles, implementation, and conformance",
+      "part": "open",
+      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "The Standard does not change when the hardware changes."},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md", "zako-os-v1/system/prototyping-with-cat-s22.md"],
+      "changes": [{"date": "2026-12-06", "note": "First draft separates the standard's claims from profile targets and implementation evidence."}]
+    }
+  ]
+}

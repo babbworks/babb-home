@@ -7,13 +7,13 @@ The Telux research names unresolved questions at the places where authority must
 
 Non-human members include services, APIs, AI models, and physical devices. A stable identity lets a Sovereign grant authority to the intended entity; a credential proves control of that identity at a particular moment. A certificate, token, hardware key, or decentralized identifier can each fill part of that role, but they make different assumptions about issuer trust, key recovery, delegation, and offline operation.
 
-The research names W3C DIDs as an identity direction in the overview article, but a May 2026 analysis still lists the non-human identity model as unresolved. That difference should remain visible: a named candidate is not a complete system choice. The remaining question is which proof is accepted by which Island, and how a member rotates or recovers a key without silently acquiring new authority.
+The June 2026 Telux Protocol specifies W3C `did:key` as the default identity form and describes key rotation using signed BIND and ATTEST records. Earlier research still lists the non-human identity model as unresolved. That difference should remain visible: a later protocol has selected a concrete direction, but acceptance policy across Islands, recovery after key loss, hardware-backed versus software keys, and continuity after compromise remain questions for review.
 
 ### Authority needs succession and revocation rules
 
 The Sovereign controls group lifecycle and may delegate powers. If that authority is lost, expires, is compromised, or becomes unreachable, the system needs a safe continuation rule. Immediate freeze protects against an unauthorized successor but can strand valid work. Automatic succession preserves availability but requires a trusted and tamper-resistant succession policy. A quorum can avoid a single administrator but adds coordination and availability requirements.
 
-Revocation has a similar timing problem. A local device may be disconnected for hours or days. It can use the last verified grant until a lease expires, require local approval for a narrow set of operations, or fail closed when it cannot refresh authority. Each choice sets a bound on stale authority and a bound on offline availability. The source identifies succession and failure when a Sovereign dies or disconnects, but does not choose among these routes.
+Revocation has a similar timing problem. A local device may be disconnected for hours or days. It can use the last verified grant until a lease expires, require local approval for a narrow set of operations, or fail closed when it cannot refresh authority. Each choice sets a bound on stale authority and a bound on offline availability. The earlier research identifies succession and failure when a Sovereign dies or disconnects. Telux Protocol v1 adds lifecycle and capability operations, but the sources still need explicit rules for lost Sovereign keys, stale grants during disconnection, and succession across multiple devices.
 
 ### Federation needs shared time and record semantics
 
@@ -29,11 +29,11 @@ Every later capability chain depends on an initial root. The research asks who i
 
 #### How are records represented and corrected?
 
-The accounting notation is referenced but not available in the inspected source set. The format must represent exchange parties, authority, data or resource flow, power, and outcomes. Corrections should be new records that reference the earlier record, rather than edits that erase history; the exact rule is not written down.
+The early research says its shorthand accounting notation was not documented at that time. Later ZAKO Standard and BitLedger v3 documents provide a binary record model and conservation rules. Remaining review questions include canonical domain declarations, corrections that preserve provenance, and how to represent uncertainty or unavailable measurements.
 
 #### Who may inspect the Bedrock layer?
 
-The three-layer model places protected keys, kernel enforcement, and immutable audit in Bedrock. The sources ask who can reach it but do not say whether access belongs only to a platform service, a Sovereign, a recovery authority, or an auditor. Broad access can weaken isolation; no recovery access can make a device permanently unrecoverable.
+The three-layer model places protected keys, kernel enforcement, and audit mechanisms in Bedrock. The Bedrock Purity Assessment analyzes concrete CAT S22 capabilities and limitations. The remaining decision is which actors may inspect or operate each mechanism, and how a recovery authority avoids gaining silent access to Island data. Broad access can weaken isolation; no recovery access can make a device permanently unrecoverable.
 
 #### What remains available when authority is missing?
 
