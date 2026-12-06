@@ -4,5 +4,15 @@ title: Outstack · Design | Babb
 catalog_id: outstack
 catalog_section: design
 ---
-<div class="shell"><p class="lede">This Design page is being assembled from Outstack Protocol v1, the standalone OS blueprint, field-device analysis, and the ZAKO implementation track. Four source-linked sections are drafted in the repository; the site’s review rules keep them off the public Design index until each section has been read and accepted. Start with the <a href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md">protocol draft</a> and the <a href="/standards/outstack/notes/">Outstack Notes</a>.</p></div>
+<div class="shell">
+  <p class="lede">Four Design sections are drafted from Outstack Protocol v1, the standalone OS blueprint, field-device analysis, and the ZAKO implementation track. Their prose remains under review; this map shows the design record being prepared. Start with the <a href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md">protocol draft</a> and the <a href="/standards/outstack/notes/">Outstack Notes</a>.</p>
+  <section class="ssec"><header><h2>Draft section map</h2><p class="lede">These are the four subjects in the working Design record.</p></header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">01 · Genesis</span><h3>Security and power as resource control</h3><p>The relationship between permission, execution, power budgets, and physical isolation.</p><a href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/OUTSTACK/Outstack%20System.md">OS blueprint</a></article>
+      <article class="card"><span class="code">02 · Fundamentals</span><h3>Power modes and admission</h3><p>Five modes, five process classes, transitions, hysteresis, gates, and restoration.</p><a href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md">Protocol source</a></article>
+      <article class="card"><span class="code">03 · Critical aspects</span><h3>Linux gateways and embedded devices</h3><p>What Android, Alpine/Linux, SoC power domains, and MCU-based devices can enforce.</p><a href="https://github.com/babbworks/mobileos/blob/HEAD/ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md">Field-device source</a></article>
+      <article class="card"><span class="code">04 · Open directions</span><h3>Implementation layers and unfinished work</h3><p>Daemon behavior, recovery, packaging, attestation, tests, and evidence for conformance.</p><a href="https://github.com/babbworks/mobileos/tree/HEAD/zako-os-v1/system/components">Implementation source</a></article>
+    </div>
+  </section>
+</div>
 {% include design-page.html %}
