@@ -1,0 +1,23 @@
+---
+layout: catalog-section
+title: "In the standard: Bundy interval reconstruction"
+catalog_id: stream
+catalog_section: labs
+render_with_liquid: false
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<script src="/assets/js/stream-labs.js" defer></script>
+<div class="lab-site lab-page-standard">
+<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/standards/stream/labs/">All labs</a></p><div class="lab-heading"><h1>Bundy interval reconstruction</h1><span class="lab-status is-open">Open</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../">Overview</a><a href="../standard/" aria-current="page">In the standard</a><a href="../materials/">Materials <span class="lab-count">47</span></a><a href="../record/">Record</a></nav></div></header>
+<div class="lab-shell lab-body">
+<div class="lab-columns"><div class="lab-prose">
+<section><h2>Design sections</h2><p>This lab records no change to any of the 15 design sections. The Bundy lens is a draft for review, not an adopted method: the <a href="https://github.com/babbworks/stream/blob/main/spec/lenses/bundy/draft.md">lens draft</a> is unversioned, the interval formulas have not been adopted, and the method record from round 2 is historical, superseded as a reader reference by the round-14 compatibility check. The round-14 finding — that the reader should expose occurrence time separately from authority time — is a reader-interface finding; it proposes no change to the spec.</p></section>
+<section><h2>Recorded engagements</h2><ul>
+<li><strong>The Books: conservation, capacity, attribution — uses.</strong> The lab compared the candidate draft with the Rust span fold in <code>crates/stream-books</code> as implementation evidence. The span fold is a source of comparison, not a compatibility target.</li>
+<li><strong>Lens draft.</strong> The <a href="https://github.com/babbworks/stream/blob/main/spec/lenses/bundy/draft.md">Bundy draft</a> (<code>spec/lenses/bundy/draft.md</code>) is the method under study. Its interval-union method, pairing rules and open-span treatment are the lab&rsquo;s subject, not settled design.</li>
+<li><strong>Round-14 reader (r3) — compatibility target.</strong> The lab ran the Bundy experiment against the Python reference reader r3 at round 14 (<code>200385c</code>): 27/27 conformance vectors and 46/46 unit tests pass for the reader; the Bundy experiment passes 10/25 tests, with 15 time-dependent failures.</li>
+<li><strong>Workwarrior Operations method — prior art.</strong> The Workwarrior shell and Operations methods were compared as prior art. STREAM must specify the method it computes rather than inherit behavior merely because the name is Bundy; Workwarrior is optional prior art, not a compatibility target.</li>
+</ul></section>
+</div><aside class="lab-aside"><section><h2>Source</h2><ul><li><a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/">Lab folder on GitHub</a></li><li><a href="https://github.com/babbworks/stream/commit/2e8acaecd5c1be37bdad68f303e6ff434b730042">Base commit</a></li></ul><p class="lab-meta">Lab id <code>2026-12-01-bundy-interval-reconstruction-codex</code></p></section></aside></div>
+</div>
+</div>

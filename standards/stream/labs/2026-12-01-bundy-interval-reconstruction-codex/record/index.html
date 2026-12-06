@@ -1,0 +1,55 @@
+---
+layout: catalog-section
+title: "Record: Bundy interval reconstruction"
+catalog_id: stream
+catalog_section: labs
+render_with_liquid: false
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<script src="/assets/js/stream-labs.js" defer></script>
+<div class="lab-site lab-page-record">
+<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/standards/stream/labs/">All labs</a></p><div class="lab-heading"><h1>Bundy interval reconstruction</h1><span class="lab-status is-open">Open</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../">Overview</a><a href="../standard/">In the standard</a><a href="../materials/">Materials <span class="lab-count">47</span></a><a href="../record/" aria-current="page">Record</a></nav></div></header>
+<div class="lab-shell lab-body">
+<div class="lab-columns is-reversed"><details class="lab-side" open><summary>On this page</summary><nav aria-label="Record sections"><ul><li><a href="#s-question">Question</a></li><li><a href="#s-what-was-done-what-was-learned">What was done, what was learned</a></li><li><a href="#s-files-changed">Files changed</a></li><li><a href="#s-artifacts">Artifacts</a></li><li><a href="#s-evidence">Evidence</a></li><li><a href="#s-notes-later-additions">Notes (later additions)</a></li><li><a href="#s-start-here">Start here</a></li><li><a href="#s-engages">Engages</a></li><li><a href="#s-decisions-from-chat">Decisions from chat</a></li></ul></nav></details><div class="lab-prose lab-record"><div class="banner" role="status"><p>Status: <span class="status-open">open</span> · by codex · 2026-12-01</p></div><h2 id="s-question">Question</h2>
+<p>How should Bundy pair interval boundaries and report run time, actor time, wall coverage, concurrency, and incomplete evidence reproducibly?</p><h2 id="s-what-was-done-what-was-learned">What was done, what was learned</h2>
+<h3>Question</h3>
+<p>How should Bundy pair interval boundaries and report run time, actor time, wall coverage, concurrency, and incomplete evidence reproducibly?</p>
+<h3>What was done</h3>
+<p>Compared the candidate draft with the Workwarrior Operations method and the Rust span fold. Built the projection experiment, which replays a hand-worked fixture and two synthetic logs and projects explicit <code>is</code>/<code>activity</code> boundaries into candidate interval measures; the hand case matches its independent answer key. Worked all ten open questions to Exploring with evidence and stated proposals (round 2), implemented per-position refusal handling (round 3), and ran the experiment against the round-14 reader r3 for a compatibility check. Assembled a source pack of 78 curated snapshots with a pinned manifest and a searchable catalog of 135 items, plus a reading room with the Bundy results explorer.</p>
+<h3>What was learned</h3>
+<p>Open-span inclusion and duplicate-begin recovery differ across the sources, so the method needs explicit identities and distinguishing fixtures before a compatibility claim. Cites pairing is exact, so duplicate begins are two in-progress items, not an ambiguity. The Bundy actor is the kernel-derived actor, authority-backed by the 706 grant check. Reported (F=1) boundaries are silently included today and the method has not yet declared which part it reads. The adapter silently dropped zero-length intervals and open spans outside the window; both were fixed with a uniform disposition rule (every begin past the actor filter lands in exactly one of intervals, open spans, excluded) and a <code>summary</code> of counts. A journaled refusal carries code and digest only — the reason exists only at submission time. The round-14 check found the reader exposes only the anchor clock as <code>Item.time</code>; Bundy needs the per-entry occurrence-time coordinate to calculate interval duration and open age. A first test-discovery attempt ran from the wrong directory and is retained as failed evidence; the corrected recorded test passes.</p>
+<h3>Continuing updates</h3>
+<p>This Lab&rsquo;s question and published files are frozen. To add follow-up research without changing that record, append a dated note with <code>python3 design/tools/record.py lab note &lt;lab-id&gt; &quot;...&quot; --by &lt;author&gt;</code>. Then rebuild the site&rsquo;s Stream pages. The note is additive; the original focus and file hashes remain fixed.</p><h2 id="s-files-changed">Files changed</h2>
+<p>The lab has no published <code>files.csv</code>; its contents are the folders below, all under <a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/">the lab folder on GitHub</a>.</p>
+<ul>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/README.md"><code>README.md</code></a> — question, working documents, rounds, compatibility check.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/lab.json"><code>lab.json</code></a> — lab record: question, author, base commit, engagements.</li>
+<li><a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/notes/"><code>notes/</code></a> — 43 notes and one saved-view example, grouped by design question in <a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/notes/INDEX.md">the research paths index</a>.</li>
+<li><a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/experiments/bundy-projection/"><code>files/experiments/bundy-projection/</code></a> — the projection experiment: <code>bundy.py</code>, design notes, fixtures, checks. Suite now 25 tests, all passing.</li>
+<li><a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/reading-room/"><code>files/reading-room/</code></a> — the Lens Lab reading room: searchable catalog, paired-document links, comparison, Bundy results explorer.</li>
+<li><a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/"><code>files/references/</code></a> — the source pack: 78 curated snapshots with a pinned manifest, plus the 135-item catalog.</li>
+<li><a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/evidence/"><code>evidence/</code></a> — run records (<code>runs.jsonl</code>, <code>notes.jsonl</code>) and captured run output.</li>
+</ul><h2 id="s-artifacts">Artifacts</h2>
+<ul>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/reading-room/index.html">Reading room</a> — searchable source catalog and Bundy results explorer.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/experiments/bundy-projection/bundy.py">Projection experiment (<code>bundy.py</code>)</a> — interval projection over replayed fixtures, with answer keys.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/manifest.json">Source-pack manifest</a> — repository revisions and SHA-256 hashes for each snapshot.</li>
+</ul><h2 id="s-evidence">Evidence</h2>
+<h3>Evidence files</h3>
+<p>Run records live in <a href="https://github.com/babbworks/stream/tree/main/labs/2026-12-01-bundy-interval-reconstruction-codex/evidence/"><code>evidence/</code></a>: <code>runs.jsonl</code> and <code>notes.jsonl</code>, plus captured stdout/stderr from the 2 Dec 2026 runs. A first measurement attempt targeted the wrong working directory and remains recorded as a failed run; the corrected run passed.</p><h2 id="s-notes-later-additions">Notes (later additions)</h2>
+<p>None yet. Later additions arrive as dated notes in the lab&rsquo;s <code>notes/</code> directory.</p><h2 id="s-start-here">Start here</h2>
+<ul>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/notes/question-register.md">Question register</a> — status, evidence, and next steps.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/notes/lens-design-template.md">Candidate lens design template</a> — reusable questions about evidence, controls, operation, and verification.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-owner-review-worksheet.md">Bundy owner-review worksheet</a> — alternatives and consequences, with no choices selected.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-lab-synthesis-checklist.md">Bundy synthesis checklist</a> — findings, owner decisions, Reader dependencies, and possible follow-up.</li>
+</ul><h2 id="s-engages">Engages</h2>
+<ul>
+<li><code>file:crates/stream-books/src/lib.rs</code> — uses (Rust span fold compared as implementation evidence).</li>
+<li><code>lab:2026-12-01-bundy-interval-reconstruction-codex</code> — changes (the lab itself).</li>
+<li>Experiment files (<code>bundy.py</code>, fixtures, design notes, checks) — changes.</li>
+<li>Source-pack snapshots (v0.1b spec, lens register and draft, round-14 Reader files, synthetic-workload generators, Workwarrior prior art) — changes.</li>
+</ul><h2 id="s-decisions-from-chat">Decisions from chat</h2>
+<p>No decisions recorded in this lab. The owner decisions remain open per the <a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-owner-review-worksheet.md">owner-review worksheet</a>: the zero-length rule, the selector set, the basis-part declaration, the descriptor fields, the method-versioning path, adopting the per-position refusal handling, and the <code>records</code> promotion path.</p></div></div>
+</div>
+</div>
