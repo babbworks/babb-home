@@ -40,6 +40,7 @@ class LabSite:
     elements: dict = field(default_factory=dict)
     design_url: str = "/standards/stream/design/"
     repo_url: str = "https://github.com/babbworks/stream"
+    source_branch: str = "main"
     repo_root: Path = None
     lab_root: str = "labs"
     collection_id: str = "stream"
@@ -77,7 +78,7 @@ class LabSite:
 
     def source_url(self, source: Path) -> str:
         inside = source.relative_to(self.lab_dir).as_posix()
-        return f"{self.repo_url}/blob/main/{self.lab_root}/{self.lab_id}/{inside}"
+        return f"{self.repo_url}/blob/{self.source_branch}/{self.lab_root}/{self.lab_id}/{inside}"
 
     def file_url(self, target: Path) -> str:
         """Where a file the Lab text links to can be read, or "" if nowhere."""
@@ -88,7 +89,7 @@ class LabSite:
             if material.source == target:
                 return f"{self.global_url}materials/{material.slug}/"
         kind = "tree" if target.is_dir() else "blob"
-        return f"{self.repo_url}/{kind}/main/{target.relative_to(repo_root).as_posix()}"
+        return f"{self.repo_url}/{kind}/{self.source_branch}/{target.relative_to(repo_root).as_posix()}"
 
     def _repoint(self, page_html: str, folder: Path) -> str:
         """Rewrite links written relative to a source file in `folder`."""

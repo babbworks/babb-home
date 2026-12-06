@@ -123,6 +123,31 @@ def load_status(lab_dir: Path, lab_id: str) -> dict:
     }
 
 
+def verify_frozen_record(lab_dir: Path) -> None:
+    """Require an intact published.json snapshot before a Lab reaches the site."""
+    manifest = lab_dir / "published.json"
+    if not manifest.is_file() or manifest.is_symlink():
+        raise LabPageError("Lab has not been frozen with lab publish")
+    try:
+        data = json.loads(read_text(manifest))
+        expected = data["files"]
+        if not isinstance(expected, dict):
+            raise ValueError("files is not an object")
+    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+        raise LabPageError(f"published.json is invalid: {error}")
+    present = {path.relative_to(lab_dir).as_posix(): path
+               for path in lab_dir.rglob("*") if path.is_file() and path != manifest}
+    for relative, digest in expected.items():
+        path = present.get(relative)
+        if not isinstance(relative, str) or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise LabPageError("published.json has an invalid file hash entry")
+        if path is None or sha256_file(path) != digest:
+            raise LabPageError(f"published file changed or is missing: {relative}")
+    extra = [relative for relative in present if relative not in expected and not relative.startswith("notes/")]
+    if extra:
+        raise LabPageError("files were added after publication: " + ", ".join(sorted(extra)))
+
+
 def first_line_summary(md: str) -> str:
     for line in md.splitlines():
         s = line.strip()
@@ -556,6 +581,7 @@ def load_site(stream, lab_dir, source_entry, elements, sections) -> lab_site.Lab
     """One Lab folder, plus its related files, ready to be drawn."""
     lab = load_lab(lab_dir)
     repo_url = "https://github.com/" + source_entry["repository"]
+    source_branch = source_entry.get("branch", "main")
     collection = source_entry.get("lab_collection", {})
     collection_id = collection.get("id", "stream")
     lab_root = source_entry.get("lab_root", "labs")
@@ -570,7 +596,7 @@ def load_site(stream, lab_dir, source_entry, elements, sections) -> lab_site.Lab
                 related["title"], "Before the Lab", path))
         else:
             links.append((related["title"],
-                          related.get("site_url") or f"{repo_url}/blob/main/{path}"))
+                          related.get("site_url") or f"{repo_url}/blob/{source_branch}/{path}"))
     # "titles" replaces a heading the site should not repeat, such as one
     # that names the owner (Labs spec, section 4).
     titles = source_entry.get("titles", {}).get(lab["id"], {})
@@ -586,7 +612,8 @@ def load_site(stream, lab_dir, source_entry, elements, sections) -> lab_site.Lab
         author=lab_model.author_label(lab["author"]),
         footprint=lab_model.footprint(lab, lab_dir, sections, elements),
         materials=found, exhibits=shown, remarks=remarks, related_links=links,
-        elements=elements, repo_url=repo_url, repo_root=Path(stream), lab_root=lab_root,
+        elements=elements, repo_url=repo_url, source_branch=source_branch,
+        repo_root=Path(stream), lab_root=lab_root,
         collection_id=collection_id,
         collection_name=collection.get("name", collection_id.replace("-", " ").title()),
         collection_kind=collection.get("kind", "product"),
@@ -712,6 +739,7 @@ def build_labs(stream, root, source_entry):
     for lab_id in lab_ids:
         try:
             lab_dir = sources.source_file(stream, f"{lab_root}/{lab_id}")
+            verify_frozen_record(lab_dir)
             if load_lab(lab_dir)["id"] != lab_id:
                 raise LabPageError("folder holds another Lab")
             site = load_site(stream, lab_dir, source_entry, elements, sections)
