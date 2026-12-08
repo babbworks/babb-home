@@ -49,7 +49,7 @@
 }
 .sysbar .site-explore summary::-webkit-details-marker { display: none; }
 .sysbar .site-explore summary:hover, .sysbar .site-explore[open] summary { border-color: var(--ink-2); color: var(--ink); }
-.sysbar .site-explore summary:focus-visible { outline: 1px solid var(--ink-2); outline-offset: 1px; }
+.sysbar .site-explore summary:focus-visible { outline: 2px solid var(--focus-ring, #2c79c7); outline-offset: 2px; }
 .site-explore-panel {
   position: absolute; z-index: 300; top: calc(100% + 8px); right: 0;
   width: 340px; max-width: calc(100vw - 24px); max-height: 70vh; overflow: auto;
@@ -63,7 +63,8 @@
 .site-explore-group h3 { margin: 10px 8px 4px; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .site-explore-group a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 8px; color: var(--ink); text-decoration: none; font-size: 13px; }
 .site-explore-group a small { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
-.site-explore-group a:hover, .site-explore-group a:focus { background: var(--bg, #f4f3ee); outline: none; }
+.site-explore-group a:hover, .site-explore-group a:focus-visible { background: var(--bg, #f4f3ee); }
+.site-explore-group a:focus-visible { outline-offset: -2px; }
 .site-explore-group[hidden], .site-explore-group a[hidden] { display: none; }
 .site-explore-none { margin: 10px 8px; color: var(--muted); font-size: 12px; }
 /* Below 820px Explore sits mid-bar, so a panel hung from it runs off the left edge. */
@@ -162,7 +163,7 @@ footer.colophon {
 }
 .to-top[hidden] { display: none; }
 .to-top:hover { border-color: #172333; }
-.to-top:focus-visible { outline: 2px solid #2c79c7; outline-offset: 2px; }
+.to-top:focus-visible { outline: 2px solid var(--focus-ring, #2c79c7); outline-offset: 2px; }
 body:has(.note-comment-fab) .to-top { bottom: 84px; }
 @media (max-width: 520px) { .to-top { right: 16px; bottom: 16px; } }
 @media print { .to-top { display: none; } }

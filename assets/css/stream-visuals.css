@@ -11,7 +11,7 @@
 .stream-visual-surface{position:relative}
 .stream-visual-fullscreen{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #cbd5cf;border-radius:50%;background:#fff;color:#263e34;box-shadow:0 3px 14px #0002;cursor:pointer}
 .stream-visual-fullscreen[hidden],.stream-visual-fullscreen svg[hidden]{display:none}
-.stream-visual-fullscreen:focus-visible{outline:2px solid #42625a;outline-offset:3px}
+.stream-visual-fullscreen:focus-visible{outline: 2px solid var(--focus-ring, #2c79c7);outline-offset: 2px}
 .stream-visual-surface:fullscreen,.stream-visual-surface.is-window-fullscreen{box-sizing:border-box;width:100%;height:100%;overflow:auto;background:#fff}
 .stream-visual-surface.is-window-fullscreen{position:fixed;inset:0;z-index:10000}
 .stream-visual-surface:fullscreen .stream-visual-stage,.stream-visual-surface.is-window-fullscreen .stream-visual-stage{min-height:100vh;padding:20px}
@@ -25,7 +25,7 @@
 .stream-visual-card>a:hover{text-decoration:underline}
 .stream-visual-preview{display:inline-flex;align-items:center;justify-content:center;padding:2px;border:0;background:transparent;color:inherit;cursor:pointer}
 .stream-visual-preview[hidden]{display:none}
-.stream-visual-preview:focus-visible{outline:2px solid #42625a;outline-offset:3px}
+.stream-visual-preview:focus-visible{outline: 2px solid var(--focus-ring, #2c79c7);outline-offset: 2px}
 .stream-visual-list small{grid-column:1/-1;color:#6c7972;line-height:1.4}
 .stream-visual-modal{box-sizing:border-box;width:min(96vw,1600px);max-width:none;height:94vh;height:94dvh;max-height:none;padding:0;border:1px solid #ccd5cf;border-radius:10px;background:#fff;color:#20272a;box-shadow:0 20px 70px #0005}
 .stream-visual-modal[open]{display:flex;flex-direction:column}

@@ -5,7 +5,7 @@
 .site-foot .foot-wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
 .site-foot a { color: var(--ink); text-decoration: none; text-underline-offset: 4px; border: 0; background: none; }
 .site-foot a:hover { color: #a94f34; text-decoration: underline; }
-.site-foot a:focus-visible { outline: 3px solid #a94f34; outline-offset: 3px; }
+.site-foot a:focus-visible { outline: 2px solid var(--focus-ring, #2c79c7); outline-offset: 2px; }
 .site-foot ul { margin: 0; padding: 0; list-style: none; }
 .site-foot h2 { margin: 0; color: var(--ink); font: 400 19px/1.3 Georgia, "Times New Roman", serif; letter-spacing: -.02em; text-transform: none; border: 0; padding: 0; }
 .site-foot p { margin: 0; }
