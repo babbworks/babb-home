@@ -4,7 +4,7 @@ are shown first in their own row, and the rest below. With dots=true, each card 
 {% endcomment %}{% assign entries = site.data.catalog.items | where: "family", include.family %}
 {% if include.pinned %}
   {% assign pinned_entries = "" | split: "" %}{% assign other_entries = "" | split: "" %}
-  {% for item in entries %}{% assign st = item.status | downcase %}{% if st contains "in use" or st contains "published" %}{% assign pinned_entries = pinned_entries | push: item %}{% else %}{% assign other_entries = other_entries | push: item %}{% endif %}{% endfor %}
+  {% for item in entries %}{% capture row_state %}{% include status-state.html status=item.status %}{% endcapture %}{% if row_state == "in-use" %}{% assign pinned_entries = pinned_entries | push: item %}{% else %}{% assign other_entries = other_entries | push: item %}{% endif %}{% endfor %}
   {% if pinned_entries.size > 0 %}
   <section class="catalog-row catalog-row-pinned" aria-labelledby="catalog-row-in-use">
     <h2 class="catalog-row-label" id="catalog-row-in-use">In use</h2>

@@ -1,6 +1,6 @@
-{% comment %}
-Status dots, shared by the sysbar and catalogue cards. Mirrors status_dots() in scripts/babb-home.py.
-First dot: family (green product, blue standard or protocol). Second dot from the status text:
-in use or published: none; research, draft, unreleased: red; development, in progress, working, beta, alpha, active, early: yellow.
-Params: family, status.
-{% endcomment %}{% assign sd_status = include.status | downcase %}{% assign sd_family = include.family | default: "product" %}<span class="stream-status-dots" aria-label="{{ sd_family }} status: {{ include.status | escape }}">{% if sd_family == "product" %}<i class="green"></i>{% else %}<i class="blue"></i>{% endif %}{% unless sd_status contains "in use" or sd_status contains "published" %}{% if sd_status contains "unreleased" or sd_status contains "research" or sd_status contains "draft" %}<i class="red"></i>{% elsif sd_status contains "development" or sd_status contains "in progress" or sd_status contains "working" or sd_status contains "beta" or sd_status contains "alpha" or sd_status contains "active" or sd_status contains "early" %}<i class="yellow"></i>{% endif %}{% endunless %}</span>
+{%- comment -%}
+Status dots, shared by the sysbar and catalogue cards. First dot: family (green product, blue standard or
+protocol). Second dot: yellow developing, red research; see status-state.html. Params: family, status.
+{%- endcomment -%}
+{%- capture sd_state -%}{%- include status-state.html status=include.status -%}{%- endcapture -%}
+<span class="stream-status-dots" aria-label="{{ include.family | default: 'product' }} status: {{ include.status | escape }}">{% if include.family == nil or include.family == "product" %}<i class="green"></i>{% else %}<i class="blue"></i>{% endif %}{% if sd_state == "research" %}<i class="red"></i>{% elsif sd_state == "developing" %}<i class="yellow"></i>{% endif %}</span>

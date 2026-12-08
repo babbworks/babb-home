@@ -66,8 +66,9 @@
 .site-explore-group a:hover, .site-explore-group a:focus { background: var(--bg, #f4f3ee); outline: none; }
 .site-explore-group[hidden], .site-explore-group a[hidden] { display: none; }
 .site-explore-none { margin: 10px 8px; color: var(--muted); font-size: 12px; }
-@media (max-width: 520px) {
-  .site-explore-panel { position: fixed; top: 44px; left: 12px; right: 12px; width: auto; max-width: none; max-height: calc(100vh - 64px); }
+/* Below 820px Explore sits mid-bar, so a panel hung from it runs off the left edge. */
+@media (max-width: 820px) {
+  .site-explore-panel { position: fixed; top: 50px; left: 12px; right: 12px; width: auto; max-width: 420px; margin-inline: auto; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
 }
 @media (max-width: 820px) {
   .sysbar .row { flex-wrap: wrap; }
@@ -146,3 +147,22 @@ footer.colophon {
 .smark .num  { color: var(--ink); font-weight: 600; }
 .smark .rule { flex: 1; height: 1px; background: var(--hair); }
 .smark .meta { color: var(--muted); }
+
+/* ─── A long section name shortens instead of pushing the bar off-screen ─── */
+.sysbar .sysbar-section-brand { flex: 0 1 auto; min-width: 0; }
+.sysbar-section-brand > a, .sysbar-section-brand .ascii, .sysbar-section-brand .stream-status-dots { flex: none; }
+.sysbar-section-brand .sysbar-section-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+
+/* ─── Back to top ─── */
+.to-top {
+  position: fixed; z-index: 18; right: 24px; bottom: 24px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px;
+  border: 1px solid #d3d6cc; border-radius: 999px; background: #fff; color: #172333;
+  font: 600 13px/1 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(23, 35, 51, .14); cursor: pointer;
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { border-color: #172333; }
+.to-top:focus-visible { outline: 2px solid #2c79c7; outline-offset: 2px; }
+body:has(.note-comment-fab) .to-top { bottom: 84px; }
+@media (max-width: 520px) { .to-top { right: 16px; bottom: 16px; } }
+@media print { .to-top { display: none; } }

@@ -6,7 +6,7 @@
   {% assign sysbar_section_name = include.section_name | default: sysbar_catalog.name %}
   {% assign sysbar_status = sysbar_catalog.status | downcase %}
   <div class="shell row">
-    {% if sysbar_section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name">{{ sysbar_section_name }}</span>{% include status-dots.html family=sysbar_family status=sysbar_catalog.status %}</div>{% else %}<div class="sysbar-brand sysbar-home-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-tagline"><span class="sysbar-tagline-full">Tools for the frontier.</span><span class="sysbar-tagline-short">Tools.</span></span><span class="stream-status-dots" aria-label="Product and standard status"><i class="green"></i><i class="blue"></i></span></div>{% endif %}
+    {% if sysbar_section_name %}<div class="sysbar-brand sysbar-section-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-section-name" title="{{ sysbar_section_name | escape }}">{{ sysbar_section_name }}</span>{% include status-dots.html family=sysbar_family status=sysbar_catalog.status %}</div>{% else %}<div class="sysbar-brand sysbar-home-brand"><a href="{{ '/' | relative_url }}" aria-label="Babb home">{% include babb-logo.html %}</a><span class="ascii"> / </span><span class="sysbar-tagline"><span class="sysbar-tagline-full">Tools for the frontier.</span><span class="sysbar-tagline-short">Tools.</span></span><span class="stream-status-dots" aria-label="Product and standard status"><i class="green"></i><i class="blue"></i></span></div>{% endif %}
     <div class="sysbar-menu">
       <button type="button" class="sysbar-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sysbar-navigation"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
       <nav class="sysbar-nav" id="sysbar-navigation" aria-label="Babb navigation">
@@ -35,7 +35,6 @@
           <h3>Sites</h3>
           <a href="/basics/" data-search="basics site"><span>BASICS</span><small>Site</small></a>
           <a href="/bitpads/" data-search="bitpads site"><span>BitPads</span><small>Site</small></a>
-          <a href="/clark/" data-search="clark report site"><span>Clark Report</span><small>Site</small></a>
           <a href="/workpads/" data-search="workpads site"><span>Workpads</span><small>Site</small></a>
           <a href="/workwarrior/" data-search="workwarrior site"><span>Workwarrior</span><small>Site</small></a>
           <a href="/works-app/" data-search="works app site"><span>Works</span><small>Site</small></a>
@@ -95,6 +94,7 @@
   document.addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false; });
 })();
 </script>
+{% include back-to-top.html %}
 {% include stream-reader.html %}
 
 <img id="mascot"       src="/assets/img/mascot.png"       alt="mascot" style="cursor:pointer;">
