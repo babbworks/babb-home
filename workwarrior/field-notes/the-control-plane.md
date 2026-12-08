@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "The Control Plane: What ww/system Actually Is · Workwarrior Field Note"
 date: 2026-04-25
 permalink: /workwarrior/field-notes/the-control-plane.html
@@ -8,9 +8,16 @@ note_title: "The Control Plane: What ww/system Actually Is"
 excerpt: "The directory that doesn't ship — the internal coordination layer that keeps the codebase coherent."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-25-the-control-plane.md\">original source</a>."
+note_post:
+  id: bn-c3f66088e436
+  path: /workwarrior/field-notes/the-control-plane.html
+  title: "The Control Plane: What ww/system Actually Is"
+  section: workwarrior
+  date: "2026-04-25"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-25</p><h1>The Control Plane: What ww/system Actually Is</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-25-the-control-plane.md">original source</a>.</p>
-
 `ww/system` is the directory that doesn't ship. It's the project's internal coordination layer — planning documents, task boards, fragility registers, agent role definitions, gate contracts. Users never see it. But it's the reason the codebase is coherent.
 
 Describing it as "documentation" is underselling it. It's an operating model for a codebase that's complex enough to need one.
@@ -55,4 +62,3 @@ The same agent model — Orchestrator, Builder, Verifier, Docs — is available 
 This means the system is self-demonstrating. The development process produces a tool that implements the development process. Users who want to bring the same coordination model to their own projects can deploy it directly.
 
 It's a strange loop. The cleaner we keep `ww/system`, the better the tool that comes out of it.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

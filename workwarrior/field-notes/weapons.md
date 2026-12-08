@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Weapons: Gun, Sword, and the Philosophy of Task Manipulation · Workwarrior Field Note"
 date: 2026-04-23
 permalink: /workwarrior/field-notes/weapons.html
@@ -8,9 +8,16 @@ note_title: "Weapons: Gun, Sword, and the Philosophy of Task Manipulation"
 excerpt: "Tools that manipulate profile data in special ways — creating, slicing, and packaging tasks beyond what direct TaskWarrior commands produce."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-23-weapons-gun-sword-and-task-manipulation.md\">original source</a>."
+note_post:
+  id: bn-07149789b8ea
+  path: /workwarrior/field-notes/weapons.html
+  title: "Weapons: Gun, Sword, and the Philosophy of Task Manipulation"
+  section: workwarrior
+  date: "2026-04-23"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-23</p><h1>Weapons: Gun, Sword, and the Philosophy of Task Manipulation</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-23-weapons-gun-sword-and-task-manipulation.md">original source</a>.</p>
-
 Weapons are tools that manipulate profile data in special ways — creating, slicing, and packaging tasks beyond what direct TaskWarrior commands produce. They're called weapons because they're more powerful than a standard command and require more care.
 
 The current set: Gun, Sword, Next, Schedule. The roadmap: Bat, Fire, Slingshot (purposes TBD). They appear in the browser sidebar as a weapons bar.
@@ -74,4 +81,3 @@ All weapons follow the same rules:
 The weapons bar in the browser UI shows icons for each weapon. Clicking opens a panel that exposes the weapon's parameters as a form, so you don't have to remember the CLI syntax.
 
 The planned weapons — Bat, Fire, Slingshot — don't have specified purposes yet. The naming scheme is intentional: tools that cut, split, and shape task data. What they shape is still being figured out.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

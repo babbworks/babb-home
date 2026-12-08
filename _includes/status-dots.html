@@ -1,0 +1,6 @@
+{%- comment -%}
+Status dots, shared by the sysbar and catalogue cards. First dot: family (green product, blue standard or
+protocol). Second dot: yellow developing, red research; see status-state.html. Params: family, status.
+{%- endcomment -%}
+{%- capture sd_state -%}{%- include status-state.html status=include.status -%}{%- endcapture -%}
+<span class="stream-status-dots" aria-label="{{ include.family | default: 'product' }} status: {{ include.status | escape }}">{% if include.family == nil or include.family == "product" %}<i class="green"></i>{% else %}<i class="blue"></i>{% endif %}{% if sd_state == "research" %}<i class="red"></i>{% elsif sd_state == "developing" %}<i class="yellow"></i>{% endif %}</span>

@@ -1,0 +1,12 @@
+{%- comment -%}
+The one status rule: prints "in-use", "research", "developing" or "stable" for a catalogue status.
+Used by status dots, catalogue cards and the footer; status_state() in scripts/babb-home.py mirrors it.
+In use means the status STARTS with "In use" or "Published", so "Foundations published · implementation
+not started" does not count. "stable" is a status with no signal word.
+{%- endcomment -%}
+{%- assign ss = include.status | downcase | strip -%}
+{%- assign ss_use = ss | slice: 0, 6 -%}{%- assign ss_pub = ss | slice: 0, 9 -%}
+{%- if ss_use == "in use" or ss_pub == "published" -%}in-use
+{%- elsif ss contains "unreleased" or ss contains "research" or ss contains "draft" or ss contains "not started" -%}research
+{%- elsif ss contains "development" or ss contains "progress" or ss contains "working" or ss contains "under way" or ss contains "design" or ss contains "beta" or ss contains "alpha" or ss contains "active" or ss contains "early" -%}developing
+{%- else -%}stable{%- endif -%}

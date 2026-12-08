@@ -91,7 +91,7 @@ module Jekyll
       page = PageWithoutAFile.new(site, site.source, "#{base}/#{id}", "index.html")
       page.data.merge!(
         "layout" => (entry["section_layout"] == "catalog-section" ? "catalog-section" : "babb-narrative"),
-        "title" => "#{entry['name']} · #{section['label']} | Babb",
+        "title" => "#{entry['name']} · #{section['label']}",
         "description" => "#{section['label']} for #{entry['name']}.",
         "catalog_id" => entry["id"],
         "catalog_section" => id,

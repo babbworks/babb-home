@@ -44,3 +44,9 @@ h1,h2,h3,h4 {
 .em-alt { color: var(--alt); }
 .small  { font-size: 11px; color: var(--muted); }
 .ruler  { height: 1px; background: var(--hair); margin: 48px 0; }
+
+/* ─── Keyboard focus: one ring for the whole site ───
+   Dark surfaces set --focus-ring to a pale colour. Don't add per-component colours. */
+:root { --focus-ring: #2c79c7; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.site-foot .foot-base { --focus-ring: #f0d49a; }

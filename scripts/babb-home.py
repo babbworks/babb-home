@@ -48,16 +48,24 @@ def catalog_entries():
     return {entry["id"]: entry for entry in entries}
 
 
+def status_state(status):
+    # Mirrors _includes/status-state.html.
+    status = status.lower().strip()
+    if status.startswith(("in use", "published")):
+        return "in-use"
+    if any(term in status for term in ("unreleased", "research", "draft", "not started")):
+        return "research"
+    if any(term in status for term in ("development", "progress", "working", "under way", "design", "beta", "alpha", "active", "early")):
+        return "developing"
+    return "stable"
+
+
 def status_dots(entry):
     route = entry.get("path", "")
     family = "standard" if route.startswith("/standards/") else entry.get("family", "product")
     dots = ["blue" if family in {"standard", "protocol"} else "green"]
-    status = entry.get("status", "").lower()
-    if any(term in status for term in ("unreleased", "research", "draft")):
-        dots.append("red")
-    elif any(term in status for term in ("development", "in progress", "working")):
-        dots.append("yellow")
-    return dots
+    second = {"research": "red", "developing": "yellow"}.get(status_state(entry.get("status", "")))
+    return dots + [second] if second else dots
 
 
 def status_label(entry):
@@ -254,7 +262,7 @@ def scaffold(entry, section, path):
     name = "Spec" if section == "specification" else SECTION_NAMES[section]
     universal = entry.get("section_layout") == "catalog-section" or section == "labs"
     frontmatter = ["---", f"layout: {'catalog-section' if universal else 'babb-narrative'}",
-                   f"title: {entry['name']} · {name} | Babb", f"description: {name} materials for {entry['name']}.",
+                   f"title: {entry['name']} · {name}", f"description: {name} materials for {entry['name']}.",
                    f"catalog_id: {entry['id']}", f"catalog_section: {section}", f"section_heading: {name}", "---"]
     body = "{% include section-placeholder.html %}"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -488,7 +496,7 @@ def command_design_scaffold(catalog_id, entries):
     page = route_for(entry, "design")
     if not page.exists():
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text("\n".join(["---", "layout: catalog-section", f"title: {entry['name']} · Design | Babb",
+        page.write_text("\n".join(["---", "layout: catalog-section", f"title: {entry['name']} · Design",
             f"catalog_id: {catalog_id}", "catalog_section: design", "---", "{% include design-page.html %}", ""]), encoding="utf-8")
         print(f"Created {page.relative_to(ROOT)}")
     if use_section_layout(catalog_id):

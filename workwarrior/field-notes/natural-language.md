@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "627 Rules and the Case Against Always Needing AI · Workwarrior Field Note"
 date: 2026-04-21
 permalink: /workwarrior/field-notes/natural-language.html
@@ -8,9 +8,16 @@ note_title: "627 Rules and the Case Against Always Needing AI"
 excerpt: "A heuristic-first command layer makes routine interactions work without a model call."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-21-627-rules-and-the-case-against-always-needing-ai.md\">original source</a>."
+note_post:
+  id: bn-25fe827a649d
+  path: /workwarrior/field-notes/natural-language.html
+  title: "627 Rules and the Case Against Always Needing AI"
+  section: workwarrior
+  date: "2026-04-21"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-21</p><h1>627 Rules and the Case Against Always Needing AI</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-21-627-rules-and-the-case-against-always-needing-ai.md">original source</a>.</p>
-
 The heuristic engine came from a simple question: how many natural language command phrasings can you handle with regex before you need a language model? The answer turned out to be: most of them.
 
 627 compiled rules. 19 command domains. 6 phrasing variations per command. No network. No latency. No API key. You type "add a task to review the budget due friday" and the rule for imperative task creation with a date expression fires in microseconds.
@@ -71,5 +78,3 @@ Input
 The error message on a heuristic miss is explicit: "No matching rule. Try the full ww command or enable AI mode." That's better than silently failing or silently sending data to an API.
 
 AI is an option, not a requirement. Most commands go through heuristics. The engine gets better over time. The AI dependency decreases.
-
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>
