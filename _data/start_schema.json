@@ -135,8 +135,20 @@
       }
     },
     {
-      "id": "reading",
+      "id": "lens-research",
       "order": 6,
+      "required": false,
+      "claims": false,
+      "display_name": "Lens research",
+      "purpose": "A direct path into the STREAM lens register and the worked Bundy Lens documents. Make the draft and exploratory status explicit.",
+      "contract": [
+        "links · direct links to the technical overview and vision in Markdown and PDF, plus the lens register and method draft",
+        "status · identify Bundy as an unversioned research draft, not an adopted STREAM method"
+      ]
+    },
+    {
+      "id": "reading",
+      "order": 7,
       "required": true,
       "claims": false,
       "display_name": "Reading",

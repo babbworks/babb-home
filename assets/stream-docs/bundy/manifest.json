@@ -1,0 +1,14 @@
+{
+  "source_repository": "babbworks/stream",
+  "source_revision": "fe49233d087bc484e2f37112532e2db27700bc0d",
+  "files": [
+    {
+      "path": "output/pdf/bundy-technical-overview.pdf",
+      "sha256": "42f87765aa681f6cfb9587b636418eafe40f3c662305918183636e7fb62ce475"
+    },
+    {
+      "path": "output/pdf/bundy-vision.pdf",
+      "sha256": "fdcc0187a96d0fccae2460c1909dedd9faa9dee158249cce20bd185632a94b42"
+    }
+  ]
+}
