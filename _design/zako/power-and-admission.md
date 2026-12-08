@@ -1,28 +1,54 @@
 ---
 ---
-Outstack places power state in the system's execution policy. ZAKO's Outstack Protocol describes five modes, five workload classes, recorded transitions, and a daemon that coordinates admission with platform controls.
+Outstack makes available energy part of the system's execution policy. The Outstack Protocol defines power modes, workload classes, admission gates, records for state changes, and service behavior under constrained conditions. A distribution supplies hardware-specific thresholds and actuators; the protocol's mode names alone cannot guarantee a device's runtime or enforce a process boundary.
 {: .plain}
 
-### Power availability is a governed resource
+### Modes describe a changing service budget
 
-The protocol argues that a mobile device cannot promise availability while treating battery as an uncoordinated application concern. It defines modes from Full Power through Emergency. Each mode permits a different set of process classes, while distribution profiles set thresholds and charging behavior. Thermal state may trigger an override, and hysteresis is intended to prevent rapid transitions near a boundary.
+The [Outstack Protocol v1](https://github.com/babbworks/mobileos/blob/8c33c650e8090e810324d35d0ecf1c5f12319082/ZAKO/PROTOCOLS/Outstack-Protocol-v1.md) defines five operating modes: Full Power, Standard, Conservation, Critical Reserve, and Emergency. As conditions worsen, the distribution is expected to preserve increasingly smaller sets of work. The protocol considers battery state alongside temperature, CPU draw, and charging state; it also describes a thermal override and a sampling loop in `outstack-powerd`.
 
-The proposed mode transition records an event before services react to it. `outstack-powerd` samples battery and thermal inputs, confirms significant transitions, emits a system signal, writes a POWER_CHANGE record, updates its state, and enforces gates. Services are expected to declare a class and honor the corresponding contract. Work in progress should reach safe checkpoints, preserve staged records, and resume when constraints relax.
+Mode changes should use thresholds and hysteresis so a device does not repeatedly switch states when a sensor fluctuates near a boundary. Thresholds, sampling intervals, battery capacity, and charging behavior belong to a performance index or distribution profile. The [Performance Constants Index](https://github.com/babbworks/mobileos/blob/8c33c650e8090e810324d35d0ecf1c5f12319082/ZAKO/CORE/ZAKO-Performance-Constants-Index-v1.md) collects candidate values; the Ya / Cat S22 profile provides its own operating table. Neither should be presented as a universal threshold for every device.
 
-This model links availability, power accounting, and process authority. It also makes Outstack more than a battery interface: the proposal tries to define which work may be initiated, continued, delayed, or interrupted at each resource state.
+### Classes describe workload expectations
 
-### Enforcement depends on a particular platform
+The protocol names five process classes: CRITICAL, INTERACTIVE, BACKGROUND, DEFERRED, and OPPORTUNISTIC. A class expresses what service behavior is expected as the mode changes. CRITICAL work must remain available; interactive work may be reduced or delayed under tighter modes; background and deferred work can be held; opportunistic work is suitable only when resources are available. The detailed service contracts in Outstack specify startup, suspension, restoration, and response expectations for each class.
 
-The protocol sits above existing operating-system power management, while related reports explore kernel hooks, cgroups, SELinux, hardware power domains, and an MCU/RTOS boundary. Those mechanisms provide different strengths. A userspace daemon can coordinate but may fail or be bypassed by privileged code. Kernel gating is more direct but raises compatibility and maintenance costs. A switched hardware domain can physically remove peripheral power only when the board exposes it. An always-on processor may help, but the Cat S22's Qualcomm RPM is not programmable by the project, according to the bedrock assessment.
+A class declaration is a policy input, not enforcement by itself. The system must decide who is allowed to declare CRITICAL, validate that claim, and apply it to the running process. SIMBA says external services cannot claim the CRITICAL class. A distribution profile may need a signed service manifest, a process supervisor, cgroups or equivalent controls, and platform hooks that prevent a process from bypassing admission rules.
 
-The standalone Alpine-derived OS blueprint is another design generation, not automatically the implementation of the ZAKO protocol. The field-device research also questions whether Linux should govern every low-power sensor and handheld function. A platform profile must therefore name which mechanism enforces each rule and which guarantees are unavailable.
+### Admission and restoration form a lifecycle
+
+When Outstack closes a gate, it may delay a launch, freeze or stop a workload, reduce a service's resource access, or apply platform-specific controls. When a mode improves, restoration must preserve state and avoid launching all deferred work at once. The protocol describes a gate record and restoration behavior; the exact mechanisms vary with operating system and available kernel controls.
+
+The design should distinguish policy from actuator. The mode and process matrix states which work ought to run. A daemon can request that work be suspended. A cgroup or framework can apply a soft limit. A kernel hook can reject execution at a defined boundary. Hardware power gating may remove power from a component, but only where the board exposes a controllable domain. These controls have different bypass resistance and different failure modes; they should not all be described simply as “enforced.”
+
+### Power changes are recorded events
+
+Outstack models mode transitions and selected power observations as records in a power ledger. The record trail can explain why the system admitted or delayed a class of work and can support later tuning. The daemon's startup, sampling, thermal override, and shutdown sequences are specified as part of the protocol. Telux ledger durability and signing are intended to carry these records through the same record architecture as other services.
+
+This creates a reliability dependency: the power controller needs enough execution budget to record a transition and notify services during a low-power event. The protocol assigns important work to high-priority classes, but every dependency also consumes energy. A profile should identify the minimum reserve for ledger writes, key operations, radio standby, and telephony, then test that reserve on its target device.
+
+### Profiles connect policy to hardware
+
+The [Outstack package configuration](https://github.com/babbworks/mobileos/blob/8c33c650e8090e810324d35d0ecf1c5f12319082/ZAKO/PACKAGES/zako-outstack.md) describes distribution-supplied mode thresholds, governors, core parking, display timeouts, radio behavior, and ledger settings. CatFlip working notes add process-class assignments, power-mode configuration, and a tuning log. The broader Outstack research compares approaches from embedded and automotive systems, explores deployment scenarios, and maps candidate state transitions to the QM215 platform.
+
+These sources provide a rich design space, not a single tested hardware contract. A Cat S22 profile can specify intended thresholds and targets, but those values need measured current draw, temperature behavior, transition latency, and survival time across real workloads. A different battery, SoC, modem, kernel, or charging circuit requires a separately justified profile.
+
+The current source tree contains C files and test programs for `outstack-powerd`. The engineering inventory also contains an earlier status table that lists the daemon as “specified, no code.” The discrepancy likely reflects different project stages; it must be resolved against dated commits and test evidence before the site states implementation maturity.
 
 ### Open questions
 
-#### Which mode and class vocabulary is canonical?
+#### Which controls are hard guarantees?
 
-Early research examples, the protocol v1 mode table, and the Ya-CatS22 profile differ in names and thresholds. The protocol's profile model may explain some differences, but the source set needs a precedence rule and conformance tests.
+The protocol and research material discuss daemon policy, cgroups, kernel hooks, SELinux, and hardware controls. A distribution should map each rule to its actual enforcement point and document what remains bypassable when a component is compromised.
 
-#### What happens when the governor fails?
+#### What workload must survive Emergency mode?
 
-Startup before services, daemon crash, corrupted battery readings, thermal emergencies, and power loss during a ledger write need defined safe behavior. These are part of the contract, not implementation details.
+The profile should name the minimum service set, its power reserve, and how telephony, emergency signaling, identity signing, ledger writes, and pending exchange recovery interact. A mode table without an agreed priority policy cannot determine that trade-off.
+
+#### How are transitions measured and tuned?
+
+The sources propose sampling and hysteresis. Reproducible profile evidence needs the battery and thermal sensors used, charging conditions, workloads, transition timing, false-trigger rate, and power consumed by measurement and record keeping.
+
+#### What is the normative boundary with Telux?
+
+Telux Protocol v1 assigns a class to each daemon in its service descriptions, while Outstack owns the process-class model. The two protocols need one authority for priority assignments and a versioned mechanism for a service to declare and revise its class.

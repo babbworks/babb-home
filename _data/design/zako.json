@@ -7,49 +7,73 @@
       "id": "system-contract",
       "title": "ZAKO's system contract and boundaries",
       "part": "genesis",
-      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "ZAKO is a sovereign operating system."},
+      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "This document is the referent. Distributions are its expressions."},
       "state": "open",
       "published": false,
       "reviewed": "",
-      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
-      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/CORE/ZAKO-Architecture-and-Vision.md"],
-      "changes": [{"date": "2026-12-06", "note": "First synthesis of the system standard and architecture model; implementation claims kept separate."}]
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/CORE/ZAKO-Architecture-and-Vision.md", "ZAKO/OUTPUT/zako-technical-overview.md", "ZAKO/zako-article-outline"],
+      "changes": [{"date": "2026-12-07", "note": "Expanded as a system-standard synthesis; separated the standard, its protocols, and device-specific implementations."}]
     },
     {
       "id": "records-and-conservation",
       "title": "Records, wire formats, and conservation",
       "part": "fundamentals",
-      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "Every record in ZAKO that involves a quantity"},
+      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "for every batch of records, the sum of all signed flows must equal zero."},
       "state": "open",
       "published": false,
       "reviewed": "",
-      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
-      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md", "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft of record and conservation contracts from the v1 source set."}]
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md", "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md", "ZAKO/CORE/ZAKO-Pictography-Standard-v1.md", "ZAKO/ACCOUNTING/BitPads-as-ZAKO-Accounting-Core.md", "ZAKO/ACCOUNTING/BitPads-Native-ZAKO-Record-Architecture.md", "zako-os-v1/system/protocol-deviations.md"],
+      "changes": [{"date": "2026-12-07", "note": "Joined ZAKO's framing with the separate BitPads and BitLedger protocol sources; recorded format and implementation discrepancies for review."}]
     },
     {
       "id": "telux-identity-and-exchange",
-      "title": "Telux identity and exchange within ZAKO",
+      "title": "Telux identity, authority, and exchange",
       "part": "elements",
-      "basis": {"source": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "quote": "A device is already a network"},
+      "basis": {"source": "ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "quote": "A device is already a network."},
       "state": "open",
       "published": false,
       "reviewed": "",
-      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
-      "sources": ["ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "ZAKO/PACKAGES/zako-telux.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft connecting Telux's protocol roles to the ZAKO system model."}]
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "ZAKO/PACKAGES/zako-telux.md", "ZAKO/RESEARCH/TELUX/Potential for Telux.md", "ZAKO/RESEARCH/TELUX/Telux and Outstack Summary.md", "CatFlip/zako/telux/identity-setup.md", "CatFlip/zako/telux/exchange-flow.md", "CatFlip/zako/telux/transport-selection.md", "CatFlip/zako/telux/carriers.md", "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md"],
+      "changes": [{"date": "2026-12-07", "note": "Connected the protocol model to its package configuration, field flows, carrier choices, and hardware research."}]
+    },
+    {
+      "id": "services-and-infrastructure",
+      "title": "Services, admission, and infrastructure",
+      "part": "elements",
+      "basis": {"source": "ZAKO/PROTOCOLS/SIMBA-Standard-v1.md", "quote": "Inside HOME there is one process model, one record format, one power governor, and one design language."},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/PROTOCOLS/SIMBA-Standard-v1.md", "ZAKO/SERVICES/PADS-Service-Specification-v1.md", "ZAKO/SERVICES/Health-Service-Specification-v1.md", "ZAKO/SERVICES/Academy-Service-Specification-v1.md", "ZAKO/SERVICES/Agreements-Service-Specification-v1.md", "ZAKO/CORE/ZAKO-Infrastructure-Extension-Profile-v1.md", "ZAKO/PACKAGES/zako-pads.md", "ZAKO/PACKAGES/zako-simba.md", "CatFlip/zako/services-manifest.md", "CatFlip/zako/pads/active-record-types.md", "CatFlip/zako/pads/field-worker-flows.md"],
+      "changes": [{"date": "2026-12-07", "note": "Added service specifications and infrastructure roles, while flagging the HOME-to-ZAKO terminology boundary."}]
     },
     {
       "id": "power-and-admission",
       "title": "Outstack power governance and execution policy",
       "part": "critical",
-      "basis": {"source": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md", "quote": "Outstack governs which processes may execute"},
+      "basis": {"source": "ZAKO/PROTOCOLS/Outstack-Protocol-v1.md", "quote": "Outstack treats the power budget as a ledger."},
       "state": "open",
       "published": false,
       "reviewed": "",
-      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
-      "sources": ["ZAKO/PROTOCOLS/Outstack-Protocol-v1.md", "ZAKO/PACKAGES/zako-outstack.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft; host protocol, distribution profile, and platform enforcement are distinguished."}]
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/PROTOCOLS/Outstack-Protocol-v1.md", "ZAKO/CORE/ZAKO-Performance-Constants-Index-v1.md", "ZAKO/PACKAGES/zako-outstack.md", "ZAKO/RESEARCH/OUTSTACK/Outstack System.md", "ZAKO/RESEARCH/OUTSTACK/Outstack Jan 23 aft 1.md", "ZAKO/RESEARCH/OUTSTACK/Overview of Project Options.md", "ZAKO/RESEARCH/OUTSTACK/deployment_scenarios_deep_dive.md", "ZAKO/RESEARCH/OUTSTACK/embedded_field_device_architecture.md", "ZAKO/RESEARCH/OUTSTACK/embedded_system_approaches.md", "ZAKO/RESEARCH/OUTSTACK/state_machine_examples.md", "ZAKO/RESEARCH/OUTSTACK/state_machine_register_mapping.md", "CatFlip/zako/outstack/power-modes.md", "CatFlip/zako/outstack/process-classes.md", "CatFlip/zako/outstack/tuning-log.md"],
+      "changes": [{"date": "2026-12-07", "note": "Expanded the model with mode logic, service contracts, field scenarios, and profile-specific tuning inputs."}]
+    },
+    {
+      "id": "sovereignty-and-security-boundaries",
+      "title": "Sovereignty, security boundaries, and trust",
+      "part": "critical",
+      "basis": {"source": "ZAKO/CORE/ZAKO-Standard-v1.md", "quote": "A ZAKO user is the Sovereign of their device."},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/PROTOCOLS/Telux-Protocol-v1.md", "ZAKO/PROTOCOLS/SIMBA-Standard-v1.md", "ZAKO/DISTRIBUTIONS/BASE/os/security-model.md", "ZAKO/DISTRIBUTIONS/BASE/os/de-googling.md", "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-Bedrock-Purity-Assessment.md", "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-AOSP-Prototype.md", "ZAKO/RESEARCH/TELUXOS-PROBES/TeluxOS-OpenHardware-Prototype.md", "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md"],
+      "changes": [{"date": "2026-12-07", "note": "Separated architectural sovereignty goals from the limits imposed by keys, firmware, kernels, radios, and external services."}]
     },
     {
       "id": "distribution-and-conformance",
@@ -59,9 +83,21 @@
       "state": "open",
       "published": false,
       "reviewed": "",
-      "commit": "bb4a90cd3ef2391d0d346bae15537a65055909df",
-      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md", "zako-os-v1/system/prototyping-with-cat-s22.md"],
-      "changes": [{"date": "2026-12-06", "note": "First draft separates the standard's claims from profile targets and implementation evidence."}]
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["ZAKO/CORE/ZAKO-Standard-v1.md", "ZAKO/DISTRIBUTIONS/PROFILES/Ya-CatS22.md", "ZAKO/DISTRIBUTIONS/distribution-profile-template.md", "ZAKO/DISTRIBUTIONS/distribution-checklist.md", "ZAKO/DISTRIBUTIONS/BASE/README.md", "ZAKO/DISTRIBUTIONS/BASE/briefings/01-vision-template.md", "ZAKO/DISTRIBUTIONS/BASE/build/build-environment.md", "ZAKO/DISTRIBUTIONS/BASE/os/security-model.md", "ZAKO/DISTRIBUTIONS/BASE/os/de-googling.md", "ZAKO/DISTRIBUTIONS/BASE/project/contributor-guide.md", "ZAKO/DISTRIBUTIONS/BASE/project/test-plan-template.md", "ZAKO/DISTRIBUTIONS/BASE/project/known-issues.md", "ZAKO/DISTRIBUTIONS/BASE/project/regression-log.md", "ZAKO/DISTRIBUTIONS/BASE/project/release-process.md", "ZAKO/BabbCat-Implementation-Plan.md", "zako-os-v1/system/prototyping-with-cat-s22.md", "zako-os-v1/system/02-language-research.md", "zako-os-v1/system/03-aosp-linkage-points.md"],
+      "changes": [{"date": "2026-12-07", "note": "Mapped the standard-to-profile-to-build path and treated the Cat S22 values as targets unless tied to reproducible device tests."}]
+    },
+    {
+      "id": "implementation-evidence-and-open-questions",
+      "title": "Implementation evidence, discrepancies, and open questions",
+      "part": "open",
+      "basis": {"source": "zako-os-v1/system/protocol-deviations.md", "quote": "Log of every change, deviation, interpretation decision, or type widening applied to normative protocol specifications during ZAKO implementation."},
+      "state": "open",
+      "published": false,
+      "reviewed": "",
+      "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+      "sources": ["zako-os-v1/system/README.md", "zako-os-v1/system/00-project-plan.md", "zako-os-v1/system/01-component-inventory.md", "zako-os-v1/system/protocol-deviations.md", "zako-os-v1/system/prototyping-with-cat-s22.md", "zako-os-v1/system/components/"],
+      "changes": [{"date": "2026-12-07", "note": "Added a source-based implementation status and made discrepancies between planning, code, and protocol documents explicit."}]
     }
   ]
 }
