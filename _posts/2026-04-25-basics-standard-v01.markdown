@@ -15,4 +15,4 @@ The reference implementation for v0.1.0 is Workpads, which stress-tests the fram
 
 ---
 
-[BASICS releases](/basics/releases/) · [All releases](/categories/releases/) · [BASICS dispatches](/categories/basics/)
+[BASICS](/products/basics/) · [Babb Notes](/notes/)

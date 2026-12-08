@@ -25,21 +25,14 @@ the site loads). Untracked and ignored on 2026-12-06; `npm ci` installs Playwrig
 
 ## 2. Older site material: candidates for removal after review
 
-Published and reachable, but from the pre-redesign site. Most of the broken links the
-link check tolerates come from here (see `scripts/tests/site_links_known.txt`).
+Published, but from the pre-redesign site.
 
 | URL | Source | Inbound | Notes |
 | --- | --- | ---: | --- |
-| `/places/`, `/places/hamilton-steel-mill/` | `places/`, `_places/hamilton-steel-mill.html` | 0 | Demo "Place" page; 20 broken links to angles, dailies, people and other places that were never built |
-| `/worlds/` | `worlds/` | 2 | Linked from the Places demo and `/products/workpads/` |
-| `/updates/` | `pages/updates.md` | 16 | Old posts index; links to `/updates/email/` (missing) |
 | `/2026/06/12/what-is-*.html` | `_posts/2026-06-1*-what-is-*.md` | 11 | "What is X" explainers; three link to `/updates/what-is-*/` (missing) |
 | `/2026/06/18/ecosystem-as-a-service.html` | `_posts/` | — | Same series |
 | `/releases/<product>/2026/04/25/*` | `_posts/2026-04-25-*-v01.markdown` | 8 | v0.1 release notes; each links to a `/<product>/releases/` page that does not exist |
-| `/categories/*` | `_plugins/generate_categories.rb` | 5 | Category pages for the old posts |
-| `/dispatch/`, `/dispatches/` | `dispatch/`, `dispatches/` | 0 | Superseded by Notes |
 | `/documentation/` | `documentation/` | 1 | Old link hub (from `/workpads/`); the only way in to `/flow/` and `/clark/` |
-| `/feed/` | `feed/` | 0 | Old feed page; `/feed.xml` is the live feed |
 | `/pdfs/` | `pdfs/` | 0 | |
 | `/about/` | `about/` | 345 | **Live** — in the main nav. Listed only because the page dates from 2026-06; review its copy |
 
@@ -49,7 +42,7 @@ Already excluded from the build, kept for reference: `imported-pages/` (54 files
 
 ## 3. Copies of former standalone product and standards sites: retain
 
-These are retained copies of sites that used to stand alone. Keep them; review only
+**Owner rule (2026-12-08): never remove the old standalone sites.** These are retained copies of sites that used to stand alone. Keep them; review only
 whether each copy should stay *published*.
 
 | URL | Source | Inbound | Origin and state |
@@ -62,11 +55,9 @@ whether each copy should stay *published*.
 | `/app/works-standard/`, `/works-app/` | `app/works-standard/`, `pages/works.md` | 0 | Works-Standard protocol page |
 | `/app/workwarrior/`, `/workwarrior-app/` | `app/workwarrior/`, `pages/workwarrior.md` | 0 | Workwarrior draft WW-DRAFT-04 |
 | `/basics/` | `basics/` | 18 | BASICS standard page; linked from the homepage and the BitPads copy. Live |
-| `/clark/` | `pages/clark-report.md` | 1 | Full-frame wrapper for `/clark-report/index.html`, which is **empty**: `clark-report` is a git submodule entry with no `.gitmodules`, so nothing is checked out and `/clark/` shows a blank frame |
 
 Recommendations for the review:
 
-- `clark-report`: restore it as a real submodule (add `.gitmodules`) or copy its files in, as was done for `bitpadsdotorg`. Until then `/clark/` is blank.
 - `/app/bitpads/` and the `*-app` frame pages: older standalone sites with no inbound links; decide whether they stay published.
 
 ## Removed 2026-12-06 (duplicates and junk; recover from git history if needed)
@@ -80,3 +71,14 @@ Recommendations for the review:
 | `cname` | Same content as `CNAME` |
 | `104.18.32.47:https`, `172.64.151.40:https` | Empty files from a mistyped shell command |
 | `- MANAGEMENT/` (10 of 11 files) | Empty placeholders from 2025-07. The eleventh, `Top Pages` (an outline of the old top navigation), moved to `docs/legacy/top-pages-outline-2025-07.md` for review |
+
+## Removed 2026-12-08 (old-design pages, owner request; recover from git history)
+
+| Path | Why |
+| --- | --- |
+| `/places/`, `/dispatch/`, `/clark/`, `feed/telemetry.json` | Old design or blank. `/feed.xml` is the live feed and stays; so do the `/dispatches/` redirects to Notes |
+| `/worlds/` | Linked only by the Places demo and a Workpads block of the same era, removed with it |
+| `/updates/`, `/categories/*` | Linked only by old posts; the posts stay and now link to Notes and their product pages |
+| Layouts `place`, `world`, `updates`, `newspaper`, `home` | No page uses them any more |
+
+The `clark-report` submodule pointer stays: it is the only record of where that standalone site lived.

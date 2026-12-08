@@ -88,4 +88,4 @@ The aerospace heritage is deliberate. Outstack's power model was inspired by RTG
 ## Where to find it
 
 - Research corpus: ZAKO research folder (Outstack)
-- Related: [Telux](/updates/what-is-telux/) (the OS that Outstack serves)
+- Related: [Telux](/2026/06/12/what-is-telux.html) (the OS that Outstack serves)
