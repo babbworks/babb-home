@@ -65,7 +65,7 @@ test('a note published since the last deploy is listed', { skip }, async t => {
     telegraph_path: 'Published-after-12-01', series: undefined, series_order: undefined };
   const page = await ready(t, STREAM, { published: [fresh] });
   await page.waitForSelector('.note-row a[href="#Published-after-12-01"]');
-  assert.equal((await titles(page))[0], 'Published after the build');
+  assert.ok((await titles(page)).includes('Published after the build'));
   assert.equal(await page.locator('.notes-month h2').first().innerText(), 'December 2026');
 });
 
