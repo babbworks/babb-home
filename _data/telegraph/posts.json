@@ -3848,5 +3848,41 @@
     "source_sha256": "e569c43df5cae702c1b2d85a59e9b5ae8dea613f86724d2ad0a71b4bc5c95df2",
     "content_hash": "94ac67775164fd0ffe9d25bf984910f8e094d6eee5dc2d9babc74ac6c08843a1",
     "snapshot_at": "2026-12-06T20:13:47.907525+00:00"
+  },
+  {
+    "id": "bn-d8f3cda34261",
+    "title": "Bundy Lens: Technical Overview",
+    "excerpt": "A research synthesis of Bundy interval reconstruction, Reader dependencies, result measures, controls, and resource tradeoffs in STREAM.",
+    "section": "stream",
+    "category": "research",
+    "tags": [
+      "bundy",
+      "lenses",
+      "reader",
+      "interval-reconstruction"
+    ],
+    "date": "2026-12-06",
+    "telegraph_path": "Bundy-Lens-Technical-Overview-12-08",
+    "telegraph_url": "https://telegra.ph/Bundy-Lens-Technical-Overview-12-08",
+    "status": "live",
+    "word_count": 2491,
+    "source_path": "docs/lenses/bundy/technical-overview.md",
+    "source_revision": "fe49233d087bc484e2f37112532e2db27700bc0d",
+    "source_url": "https://github.com/babbworks/stream/blob/fe49233d087bc484e2f37112532e2db27700bc0d/docs/lenses/bundy/technical-overview.md",
+    "creator": "Codex, at the owner direction",
+    "publication_kind": "verbatim",
+    "post_source_sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959",
+    "source_sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959",
+    "sources": [
+      {
+        "repository": "babbworks/stream",
+        "path": "docs/lenses/bundy/technical-overview.md",
+        "revision": "fe49233d087bc484e2f37112532e2db27700bc0d",
+        "url": "https://github.com/babbworks/stream/blob/fe49233d087bc484e2f37112532e2db27700bc0d/docs/lenses/bundy/technical-overview.md",
+        "sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959"
+      }
+    ],
+    "content_hash": "97bf23f54cbbefb54581013f98a7fe209496b0803a10f214ff6f9d75349202ed",
+    "snapshot_at": "2026-12-08T06:35:51.592510+00:00"
   }
 ]
