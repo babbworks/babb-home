@@ -15,4 +15,4 @@ BitLedger is an open standard under the same governance model as BASICS and BitP
 
 ---
 
-[BitLedger releases](/bitledger/releases/) · [All releases](/categories/releases/) · [BitLedger dispatches](/categories/bitledger/)
+[BitLedger](/products/bitledger/) · [Babb Notes](/notes/)
