@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Adding a Service in 20 Lines · Workwarrior Field Note"
 date: 2026-04-26
 permalink: /workwarrior/field-notes/adding-a-service-in-20-lines.html
@@ -8,9 +8,16 @@ note_title: "Adding a Service in 20 Lines"
 excerpt: "A new service is an executable script in services/<category>/ — no registration step, no config update."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-26-adding-a-service-in-20-lines.md\">original source</a>."
+note_post:
+  id: bn-2edda99a2343
+  path: /workwarrior/field-notes/adding-a-service-in-20-lines.html
+  title: "Adding a Service in 20 Lines"
+  section: workwarrior
+  date: "2026-04-26"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-26</p><h1>Adding a Service in 20 Lines</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-26-adding-a-service-in-20-lines.md">original source</a>.</p>
-
 The service architecture is designed to be extended. A new service is an executable script in `services/<category>/`. The `ww` dispatcher discovers it by scanning for executables. No registration step. No config update. Write the script, make it executable, it's available as `ww <category>`.
 
 Here's a minimal service in full:
@@ -80,4 +87,3 @@ The architecture is a consequence of the profile model. Because everything resol
 This is also why services are safe to contribute. A new service in `services/my-extension/` touches nothing that already exists. It can't break the sync engine. It can't break the browser UI. It can't break the CLI dispatcher (unless it introduces a naming conflict, which the dispatcher checks for at startup).
 
 The extension surface is designed to be safe. Build services. Build weapons. Build profile-level customizations. The architecture gets out of the way.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

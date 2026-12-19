@@ -1,0 +1,12 @@
+{% comment %}One catalogue card. The title link covers the card; small section links and the source icon sit above it.
+Extras are data-driven: Design and Handbook when _data/design/<id>.json or _data/handbook/<id>.json exists,
+Notes when the section has live Telegraph posts, the GitHub icon when the entry has code_url.{% endcomment %}{% assign card = include.item %}{% capture card_state %}{% include status-state.html status=card.status %}{% endcapture %}{% assign card_base = card.path %}{% assign card_design = card_base | append: "design/" %}{% if card.design_path %}{% assign card_design = card.design_path %}{% endif %}{% assign card_notes = site.data.telegraph.posts | where: "section", card.id | where: "status", "live" %}{% assign card_notes_path = card.notes_path | default: "" %}{% if card_notes_path == "" %}{% assign card_notes_path = card_base | append: "notes/" %}{% endif %}
+<article class="bn-card catalog-card is-{{ card_state }}">
+    <div class="bn-card-meta"><span>{% if include.dots %}{% include status-dots.html family=card.family status=card.status %} {% endif %}{{ card.kind }}</span><span class="bn-chip bn-chip-status">{{ card.status }}</span></div>
+    <h3><a class="catalog-card-link" href="{{ card.path | relative_url }}">{{ card.name }}<span class="punct">.</span></a></h3>
+    <p>{{ card.summary }}</p>
+    <footer class="catalog-card-foot">
+      <span class="catalog-card-sections">{% if site.data.design[card.id] %}<a href="{{ card_design | relative_url }}">Design</a>{% endif %}{% if site.data.handbook[card.id] %}<a href="{{ card_base | append: 'handbook/' | relative_url }}">Handbook</a>{% endif %}{% if card_notes.size > 0 %}<a href="{{ card_notes_path | relative_url }}" title="{{ card_notes.size }} published notes"><span class="catalog-card-glyph" aria-hidden="true">¶</span>{{ card_notes.size }} {% if card_notes.size == 1 %}note{% else %}notes{% endif %}</a>{% endif %}</span>
+      {% if card.code_url %}<a class="catalog-card-source" href="{{ card.code_url }}" aria-label="{{ card.name }} source on GitHub" title="Source on GitHub"><span class="icon icon--github" aria-hidden="true">{% include icon-github.svg %}</span></a>{% endif %}
+    </footer>
+  </article>

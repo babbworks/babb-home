@@ -10,7 +10,7 @@ section's notes, filtered by category and series. Filtering is assets/js/notes-i
     <h1>Notes</h1>
     <div class="notes-tools">
       {% if scope %}<a href="{{ '/notes/' | relative_url }}">All Babb notes</a>{% endif %}
-      {% if listed.size > 0 %}<input type="search" data-notes-search placeholder="Search notes" aria-label="Search notes" autocomplete="off">{% endif %}
+      {% if listed.size > 0 %}<select class="notes-when" data-notes-when aria-label="Filter notes by date"><option value="">Any time</option><option value="7d">Past 7 days</option><option value="30d">Past 30 days</option><option value="90d">Past 90 days</option><option value="year">This year</option></select><input type="search" data-notes-search placeholder="Search notes" aria-label="Search notes" autocomplete="off">{% endif %}
     </div>
   </header>
   {% if listed.size > 0 %}

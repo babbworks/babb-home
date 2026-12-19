@@ -77,7 +77,6 @@
   border-right: none;
   padding: 8px 12px;
   color: var(--ink);
-  outline: none;
   min-width: 0;
   &::placeholder { color: var(--muted); }
   &:focus { border-color: var(--alt); }

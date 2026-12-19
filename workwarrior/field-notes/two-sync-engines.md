@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Two Sync Engines, Two Different Jobs · Workwarrior Field Note"
 date: 2026-04-24
 permalink: /workwarrior/field-notes/two-sync-engines.html
@@ -8,9 +8,16 @@ note_title: "Two Sync Engines, Two Different Jobs"
 excerpt: "Bugwarrior pulls issues in one way; github-sync keeps linked tasks current both ways."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-24-two-sync-engines.md\">original source</a>."
+note_post:
+  id: bn-d7764115dd33
+  path: /workwarrior/field-notes/two-sync-engines.html
+  title: "Two Sync Engines, Two Different Jobs"
+  section: workwarrior
+  date: "2026-04-24"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-24</p><h1>Two Sync Engines, Two Different Jobs</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-24-two-sync-engines.md">original source</a>.</p>
-
 Workwarrior ships two GitHub sync engines. They're complementary, not redundant, and understanding the distinction matters for how you configure each one.
 
 **Bugwarrior** — one-way pull from 20+ issue tracking services into TaskWarrior.  
@@ -71,4 +78,3 @@ The intended workflow:
 3. Work normally. `i pull` refreshes the full issue list. `ww issues sync` keeps your linked tasks bidirectionally current.
 
 The Bugwarrior-created tasks and the github-sync-linked tasks can coexist in the same TaskWarrior profile. Bugwarrior stamps its tasks with the `[github]` source badge on the UDA. github-sync manages its own state file. They don't interfere with each other.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

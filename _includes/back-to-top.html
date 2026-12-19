@@ -1,0 +1,19 @@
+<button type="button" class="to-top" data-to-top hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 9 5-5 5 5M8 4v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Top</span></button>
+<script>
+(function(){
+  const button = document.querySelector("[data-to-top]");
+  // Appears after two screens of reading, on any page long enough to need it.
+  const update = () => { button.hidden = window.scrollY < window.innerHeight * 2; };
+  button.setAttribute("aria-label", "Back to top");
+  button.addEventListener("click", () => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const far = window.scrollY > window.innerHeight * 12;
+    window.scrollTo({ top: 0, behavior: still || far ? "instant" : "smooth" });
+    const home = document.querySelector(".sysbar-brand a");
+    if (home) home.focus({ preventScroll: true });
+  });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>

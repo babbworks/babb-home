@@ -1,0 +1,23 @@
+---
+layout: catalog-section
+---
+{% comment %}
+A note that lives on this site (source: native in _data/telegraph/posts.json), in the same frame as
+Telegraph-backed notes from _plugins/telegraph_notes.rb: category kicker, title, body, and the
+highlights / comments / discussion rail. Front matter: category, note_title (or title), catalog_id,
+catalog_section: notes, note_annotation: true, note_post {id, path, title, section, tags, date},
+optional note_source (one line of provenance, HTML allowed).
+{% endcomment %}
+{%- assign nn_labels = "research:Research,making:Making,editorial:Story" | split: "," -%}
+{%- assign nn_label = page.category | capitalize -%}
+{%- for pair in nn_labels -%}{%- assign kv = pair | split: ":" -%}{%- if kv[0] == page.category -%}{%- assign nn_label = kv[1] -%}{%- endif -%}{%- endfor -%}
+<article class="shell stream-article">
+  <div class="stream-article-reading">
+    {% if nn_label != "" %}<p class="note-category-kicker">{{ nn_label }}</p>{% endif %}
+    <h1>{{ page.note_title | default: page.title }}</h1>
+    <div class="stream-article-body">
+{{ content }}
+    </div>
+    {% if page.note_source %}<p class="note-source">{{ page.note_source }}</p>{% endif %}
+  </div>
+</article>

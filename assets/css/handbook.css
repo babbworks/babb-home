@@ -14,5 +14,5 @@
 .handbook-section .handbook-verification-note{margin:0;padding:0 18px 14px;font-size:12px;line-height:1.5;color:#68786c}
 .handbook-links{display:flex;flex-wrap:wrap;gap:8px}.handbook-links a{padding:9px 12px;border:1px solid #d8e0d8;border-radius:5px;text-decoration:none;color:#315a40;font-size:13px}
 .handbook-revision{font-size:12px;color:#78877d}
-.handbook-page :is(a,button):focus-visible{outline:2px solid #315a40;outline-offset:3px}
+.handbook-page :is(a,button):focus-visible{outline: 2px solid var(--focus-ring, #2c79c7);outline-offset: 2px}
 @media(max-width:760px){.handbook-hero{grid-template-columns:1fr;gap:20px}.handbook-hero-aside{max-width:400px}.handbook-paths{grid-template-columns:1fr}.handbook-paths a{min-height:0;border-right:0;border-bottom:1px solid #d7ded9}.handbook-paths a:last-child{border-bottom:0}.handbook-columns{grid-template-columns:1fr;gap:24px;margin-top:50px}.handbook-contents{position:static}.handbook-contents ol{display:flex;flex-wrap:wrap;gap:0 16px}}

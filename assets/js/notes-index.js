@@ -1,11 +1,13 @@
 /* Every Notes page: filter and search the list already in the page, so it reads in
    full without this script. The choice is kept in the address, so a filtered view
-   can be shared (?section=stream, ?category=making, ?series=creation, ?tag=, ?q=). */
+   can be shared (?section=stream, ?category=making, ?series=creation, ?tag=, ?q=,
+   ?when=7d|30d|90d|year|YYYY-MM). */
 (() => {
   const hub = document.querySelector('[data-notes-hub]');
   if (!hub) return;
   const search = hub.querySelector('[data-notes-search]');
   if (!search) return;
+  const when = hub.querySelector('[data-notes-when]');
   const scope = hub.dataset.scope;
   const list = hub.querySelector('.notes-months');
   const status = hub.querySelector('[data-notes-status]');
@@ -50,6 +52,36 @@
   if (key) Object.assign(state, {key, value: asked[key]});
   search.value = params.get('q') || '';
 
+  // Date filter: relative periods plus one option per month that has notes.
+  const today = new Date().toISOString().slice(0, 10);
+  const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const addMonths = () => {
+    if (!when) return;
+    const have = new Set([...when.options].map(o => o.value));
+    const months = [...new Set(rows().map(row => row.dataset.date.slice(0, 7)))].sort().reverse();
+    let group = when.querySelector('optgroup');
+    if (!group) { group = document.createElement('optgroup'); group.label = 'Month'; when.append(group); }
+    months.filter(m => !have.has(m)).forEach(m => {
+      const option = document.createElement('option');
+      option.value = m;
+      option.textContent = monthName(`${m}-01`);
+      group.append(option);
+    });
+  };
+  const inPeriod = date => {
+    const period = when ? when.value : '';
+    if (!period) return true;
+    if (/^\d{4}-\d{2}$/.test(period)) return date.startsWith(period);
+    if (period === 'year') return date.slice(0, 4) === today.slice(0, 4);
+    const days = parseInt(period, 10);
+    return days ? date >= daysAgo(days) : true;
+  };
+  addMonths();
+  if (when) {
+    const asked = params.get('when') || '';
+    if ([...when.options].some(o => o.value === asked)) when.value = asked;
+  }
+
   const apply = () => {
     arrange(state.key === 'series' ? state.value : '');
     const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -58,7 +90,8 @@
     rows().forEach(row => {
       const match = (!state.key || row.dataset[state.key] === state.value)
         && (!tag || row.dataset.tags.split('|').includes(tag))
-        && words.every(word => row.dataset.search.includes(word));
+        && words.every(word => row.dataset.search.includes(word))
+        && inPeriod(row.dataset.date);
       row.hidden = !match;
       if (match) shown += 1;
     });
@@ -75,13 +108,14 @@
     tagLine.hidden = !state.tag;
     tagLine.querySelector('strong').textContent = state.tag;
     status.textContent = !shown ? 'No notes match.'
-      : (state.key || state.tag || words.length) ? `${shown} ${shown === 1 ? 'note' : 'notes'}` : '';
+      : (state.key || state.tag || words.length || (when && when.value)) ? `${shown} ${shown === 1 ? 'note' : 'notes'}` : '';
     hub.dispatchEvent(new CustomEvent('babb:notes', {detail: {query: words.join(' ')}}));
   };
 
   const remember = () => {
     const url = new URL(location.href);
-    ['section', 'product', 'subject', 'category', 'series', 'tag', 'q'].forEach(name => url.searchParams.delete(name));
+    ['section', 'product', 'subject', 'category', 'series', 'tag', 'q', 'when'].forEach(name => url.searchParams.delete(name));
+    if (when && when.value) url.searchParams.set('when', when.value);
     if (state.key) url.searchParams.set(state.key, state.value);
     if (state.tag) url.searchParams.set('tag', state.tag);
     if (search.value.trim()) url.searchParams.set('q', search.value.trim());
@@ -95,12 +129,13 @@
     event.preventDefault();
     const all = filter.dataset.key === 'all';
     Object.assign(state, {key: all ? '' : filter.dataset.key, value: all ? '' : filter.dataset.value});
-    if (all) state.tag = '';
+    if (all) { state.tag = ''; if (when) when.value = ''; }
     remember();
     apply();
   });
   tagLine.querySelector('button').addEventListener('click', () => { state.tag = ''; remember(); apply(); });
   search.addEventListener('input', () => { remember(); apply(); });
+  if (when) when.addEventListener('change', () => { remember(); apply(); });
 
   // Notes published since this page was built. Built with text only, never markup.
   const add = notes => {
@@ -129,6 +164,7 @@
       list.append(row);
     });
     if (!notes.length) return;
+    addMonths();
     filters.forEach(filter => {
       const name = filter.dataset.key;
       const total = rows().filter(row => name === 'all' || row.dataset[name] === filter.dataset.value).length;

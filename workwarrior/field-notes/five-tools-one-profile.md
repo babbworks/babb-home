@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Five Tools, One Profile, Zero Leakage · Workwarrior Field Note"
 date: 2026-04-20
 permalink: /workwarrior/field-notes/five-tools-one-profile.html
@@ -8,9 +8,16 @@ note_title: "Five Tools, One Profile, Zero Leakage"
 excerpt: "How the profile boundary made the rest of Workwarrior possible."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-20-five-tools-one-profile-zero-leakage.md\">original source</a>."
+note_post:
+  id: bn-8ec7a8f4d98f
+  path: /workwarrior/field-notes/five-tools-one-profile.html
+  title: "Five Tools, One Profile, Zero Leakage"
+  section: workwarrior
+  date: "2026-04-20"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-20</p><h1>Five Tools, One Profile, Zero Leakage</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-20-five-tools-one-profile-zero-leakage.md">original source</a>.</p>
-
 The design decision that made everything else possible was profile isolation. It sounds simple and it is — one directory per work context, environment variables to activate it, every tool reads those variables automatically. But getting that right was the thing that unlocked the rest of the system.
 
 The problem we were solving was context leakage. Work tasks showing up in personal task lists. Client time tracking mixed with personal project hours. A journal search for one project surfacing entries from another. These aren't hypothetical problems. They happen immediately the moment you use the same tools for more than one work context.
@@ -65,5 +72,3 @@ The `p-<name>` aliases are shell functions injected at init by `ww-init.sh`. The
 Nothing in the system hardcodes paths. Everything resolves through the five environment variables. Every service, every lib function, every shell wrapper reads `$WORKWARRIOR_BASE` or the tool-specific variables. A service that hardcodes a path is a bug.
 
 This is also why profile removal works cleanly — `ww remove work` scrubs the profile from config, state, aliases, and templates. There are no hardcoded references to hunt down.
-
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

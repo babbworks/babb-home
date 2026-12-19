@@ -63,7 +63,7 @@
 .pp-search { display: flex; gap: 6px; padding: 12px; border-bottom: 1px solid var(--hair-2); }
 .pp-search input {
   flex: 1; font: inherit; border: 1px solid var(--hair); padding: 7px 10px;
-  background: var(--paper); color: var(--ink); outline: none; font-size: 13px;
+  background: var(--paper); color: var(--ink); font-size: 13px;
 }
 .pp-search input:focus { border-color: var(--ink); }
 .pp-section {

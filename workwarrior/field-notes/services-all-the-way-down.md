@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "Services All the Way Down · Workwarrior Field Note"
 date: 2026-04-29
 permalink: /workwarrior/field-notes/services-all-the-way-down.html
@@ -8,9 +8,16 @@ note_title: "Services All the Way Down"
 excerpt: "Everything in Workwarrior is a service — the dispatcher, the browser, the compiler, profile management, even the weapons."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-29-services-all-the-way-down.md\">original source</a>."
+note_post:
+  id: bn-f6efb4cc211e
+  path: /workwarrior/field-notes/services-all-the-way-down.html
+  title: "Services All the Way Down"
+  section: workwarrior
+  date: "2026-04-29"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-29</p><h1>Services All the Way Down</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-29-services-all-the-way-down.md">original source</a>.</p>
-
 Everything in Workwarrior is a service. The CLI dispatcher (`bin/ww`) routes every command to a service script in `services/<category>/`. The browser UI is a service. The heuristic compiler is a service. Profile management is a service. Even the weapons are discovered and dispatched as services.
 
 This architecture wasn't a design decision made upfront. It emerged from the requirement that the system be extensible — that adding a new capability shouldn't require touching core files.
@@ -55,4 +62,3 @@ New weapons are services. New data integrations are services. New export formats
 The service architecture is not a framework. There's no base class to inherit, no decorator to register. It's a filesystem convention and a contract. Conventions are simpler than frameworks, break less often, and are easier to reason about when something goes wrong.
 
 Everything is a service. When in doubt, make it a service.
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>

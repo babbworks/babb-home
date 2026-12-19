@@ -1,5 +1,5 @@
 ---
-layout: babb-narrative
+layout: native-note
 title: "The Browser UI: No npm Required · Workwarrior Field Note"
 date: 2026-04-22
 permalink: /workwarrior/field-notes/browser-ui.html
@@ -8,9 +8,16 @@ note_title: "The Browser UI: No npm Required"
 excerpt: "A local interface built around the Python standard library and a bounded command surface."
 category: making
 section: workwarrior
+catalog_section: notes
+note_annotation: true
+note_source: "Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href=\"https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-22-the-browser-ui-no-npm-required.md\">original source</a>."
+note_post:
+  id: bn-c6395c7f53de
+  path: /workwarrior/field-notes/browser-ui.html
+  title: "The Browser UI: No npm Required"
+  section: workwarrior
+  date: "2026-04-22"
 ---
-<div class="bn-wrap ww-site" markdown="1"><article class="ww-essay" markdown="1"><p class="bn-eyebrow">Babb Notes · Workwarrior · Archived Field Note · Originally published 2026-04-22</p><h1>The Browser UI: No npm Required</h1><p class="ww-source">Carried forward from the former Workwarrior site. Text retained from its public archive; see the <a href="https://github.com/babbworks/Workwarrior-Dot-Org/blob/HEAD/_posts/2026-04-22-the-browser-ui-no-npm-required.md">original source</a>.</p>
-
 The browser UI is Python 3 stdlib only. No npm. No node_modules. No build step. No webpack, no bundler, no transpiler. If you can run Python 3, you can run `ww browser`.
 
 That constraint — no external dependencies — shaped everything. It's not a limitation we worked around; it's a design requirement we built from.
@@ -66,5 +73,3 @@ The SSE channel pushes profile switch events. Switch profiles from the CLI — t
 No npm means no React, no Vue, no TypeScript. The app.js is vanilla JavaScript. For 15+ panels with real-time updates and a command routing layer, that's manageable. It's not a framework — it's a single-page app written carefully in the language that runs in every browser without installation.
 
 The performance is fine. The bundle size is zero. The install step for the browser UI is "you already have Python."
-
-<p class="ww-source">Continue: <a href="{{ '/workwarrior/field-notes/' | relative_url }}">Workwarrior Field Notes</a> · <a href="{{ '/workwarrior/' | relative_url }}">Workwarrior overview</a></p></article></div>
