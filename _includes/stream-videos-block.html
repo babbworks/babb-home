@@ -1,7 +1,12 @@
 {%- comment -%}
   Stream videos block. Renders from _data/stream_videos.json only.
   Privacy: youtube-nocookie embed, loading=lazy, no autoplay, referrerpolicy
-  strict-origin-when-cross-origin. Videos are hosted on YouTube; nothing
+  strict-origin-when-cross-origin. Embed params rel=0&playsinline=1&
+  iv_load_policy=3 (in _data/stream_videos.json); per-video embeds are
+  standalone (no list=) so each card is a plain player, not playlist mode.
+  Control-bar fading is YouTube-player-internal: autohide/modestbranding are
+  deprecated and have no effect, and no overlay/CSS/JS here sits over the
+  iframe. Videos are hosted on YouTube; nothing
   video-sized ever enters this repo. Include with variant="start" (playlist
   embed + list) or variant="page" (per-video embeds).
 {%- endcomment -%}
