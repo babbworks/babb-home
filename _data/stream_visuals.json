@@ -1,172 +1,1265 @@
 [
   {
+    "id": "gen-spec-2-splashsheet",
+    "title": "Gen-spec-2 splashsheet (GS2-01)",
+    "group": "Current spec & identity",
+    "type": "image",
+    "section": "visuals",
+    "status": "Current — gen-spec-2, December 2026",
+    "description": "Tabloid splashsheet for the adopted gen-spec-2: kernel, acts, authority and waivers at a glance.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/Gen-spec-2 splashsheet.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Gen-spec-2%20splashsheet.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/visuals/Gen-spec-2%20splashsheet.png",
+    "thumb": "thumbs/gen-spec-2-splashsheet.jpg",
+    "variants": [],
+    "file": "thumbs/gen-spec-2-splashsheet.jpg"
+  },
+  {
+    "id": "babb-wordmark-aqua",
+    "title": "Babb wordmark — black on aqua",
+    "group": "Current spec & identity",
+    "type": "image",
+    "section": "visuals",
+    "status": "Identity artwork, December 2026",
+    "description": "Pastel 'babb' wordmark, black on aqua ground.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/babb-pastel-black-on-aqua.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/babb-pastel-black-on-aqua.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/visuals/babb-pastel-black-on-aqua.png",
+    "thumb": "thumbs/babb-wordmark-aqua.jpg",
+    "variants": [],
+    "file": "thumbs/babb-wordmark-aqua.jpg"
+  },
+  {
+    "id": "babb-wordmark-purple",
+    "title": "Babb wordmark — purple on white",
+    "group": "Current spec & identity",
+    "type": "image",
+    "section": "visuals",
+    "status": "Identity artwork, December 2026",
+    "description": "Pastel 'babb' wordmark, purple on white ground.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/babb-pastel-purple-on-white.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/babb-pastel-purple-on-white.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/visuals/babb-pastel-purple-on-white.png",
+    "thumb": "thumbs/babb-wordmark-purple.jpg",
+    "variants": [],
+    "file": "thumbs/babb-wordmark-purple.jpg"
+  },
+  {
+    "id": "sixteen-stems-128",
+    "title": "The 16 stems of the 128-state space",
+    "group": "Current spec & identity",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical — STREAM v0.1c coordinates",
+    "description": "Grid of the 16 stems by fixed coordinates (F,S,R) over varying (M,O,D), with stem names and position ranges.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/exec-9ff31773-0abd-488f-ba99-b2a0ae863609.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/exec-9ff31773-0abd-488f-ba99-b2a0ae863609.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/visuals/exec-9ff31773-0abd-488f-ba99-b2a0ae863609.png",
+    "thumb": "thumbs/sixteen-stems-128.jpg",
+    "variants": [],
+    "file": "thumbs/sixteen-stems-128.jpg"
+  },
+  {
+    "id": "sixteen-stems-seven-cube",
+    "title": "The 16 stems of the seven-cube (Gemini-generated)",
+    "group": "Current spec & identity",
+    "type": "image",
+    "section": "visuals",
+    "status": "AI-generated exploration — verify every number before use",
+    "description": "Gemini-generated chart decomposing the 128-state space into 16 seven-cube stems. Generated imagery; not checked against the kernel.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/Gemini_Generated_Image_sdl7dgsdl7dgsdl7.jpeg",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Gemini_Generated_Image_sdl7dgsdl7dgsdl7.jpeg",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/visuals/Gemini_Generated_Image_sdl7dgsdl7dgsdl7.jpeg",
+    "thumb": "thumbs/sixteen-stems-seven-cube.jpg",
+    "variants": [],
+    "file": "thumbs/sixteen-stems-seven-cube.jpg"
+  },
+  {
+    "id": "seed-01-ladder",
+    "title": "Seed math 01 — From nothing to the kernel's tables",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/01-ladder.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/01-ladder.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/01-ladder.png",
+    "thumb": "thumbs/seed-01-ladder.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/01-ladder-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/01-ladder-hires.png"
+      },
+      {
+        "path": "visuals/01-ladder.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/01-ladder.png"
+      },
+      {
+        "path": "visuals/01-ladder-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/01-ladder-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-01-ladder.jpg"
+  },
+  {
+    "id": "seed-02-first-distinction",
+    "title": "Seed math 02 — The first distinction and what follows from it",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/02-first-distinction.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/02-first-distinction.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/02-first-distinction.png",
+    "thumb": "thumbs/seed-02-first-distinction.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/02-first-distinction-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/02-first-distinction-hires.png"
+      },
+      {
+        "path": "visuals/02-first-distinction.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/02-first-distinction.png"
+      },
+      {
+        "path": "visuals/02-first-distinction-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/02-first-distinction-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-02-first-distinction.jpg"
+  },
+  {
+    "id": "seed-03-positions",
+    "title": "Seed math 03 — 128 positions: six axes in one number",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/03-positions.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/03-positions.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/03-positions.png",
+    "thumb": "thumbs/seed-03-positions.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/03-positions-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/03-positions-hires.png"
+      },
+      {
+        "path": "visuals/03-positions.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/03-positions.png"
+      },
+      {
+        "path": "visuals/03-positions-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/03-positions-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-03-positions.jpg"
+  },
+  {
+    "id": "seed-04-moves-on-a-stem",
+    "title": "Seed math 04 — Three moves, one stem",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/04-moves-on-a-stem.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/04-moves-on-a-stem.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/04-moves-on-a-stem.png",
+    "thumb": "thumbs/seed-04-moves-on-a-stem.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/04-moves-on-a-stem-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/04-moves-on-a-stem-hires.png"
+      },
+      {
+        "path": "visuals/04-moves-on-a-stem.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/04-moves-on-a-stem.png"
+      },
+      {
+        "path": "visuals/04-moves-on-a-stem-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/04-moves-on-a-stem-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-04-moves-on-a-stem.jpg"
+  },
+  {
+    "id": "seed-05-monoid",
+    "title": "Seed math 05 — The monoid: eight ways to move",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/05-monoid.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/05-monoid.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/05-monoid.png",
+    "thumb": "thumbs/seed-05-monoid.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/05-monoid-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/05-monoid-hires.png"
+      },
+      {
+        "path": "visuals/05-monoid.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/05-monoid.png"
+      },
+      {
+        "path": "visuals/05-monoid-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/05-monoid-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-05-monoid.jpg"
+  },
+  {
+    "id": "seed-06-named-grid",
+    "title": "Seed math 06 — 128 positions, named",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/06-named-grid.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/06-named-grid.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/06-named-grid.png",
+    "thumb": "thumbs/seed-06-named-grid.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/06-named-grid-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/06-named-grid-hires.png"
+      },
+      {
+        "path": "visuals/06-named-grid.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/06-named-grid.png"
+      },
+      {
+        "path": "visuals/06-named-grid-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/06-named-grid-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-06-named-grid.jpg"
+  },
+  {
+    "id": "seed-07-bytes-and-seal",
+    "title": "Seed math 07 — 3,517 bytes, one seal",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/07-bytes-and-seal.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/07-bytes-and-seal.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/07-bytes-and-seal.png",
+    "thumb": "thumbs/seed-07-bytes-and-seal.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/07-bytes-and-seal-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/07-bytes-and-seal-hires.png"
+      },
+      {
+        "path": "visuals/07-bytes-and-seal.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/07-bytes-and-seal.png"
+      },
+      {
+        "path": "visuals/07-bytes-and-seal-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/07-bytes-and-seal-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-07-bytes-and-seal.jpg"
+  },
+  {
+    "id": "seed-08-stipulations",
+    "title": "Seed math 08 — What could not be derived",
+    "group": "Seed math series (A1)",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "A1 seed-math sheet: the kernel derived step by step from a first distinction.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/08-stipulations.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/08-stipulations.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/seed-math/08-stipulations.png",
+    "thumb": "thumbs/seed-08-stipulations.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/seed-math/08-stipulations-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/08-stipulations-hires.png"
+      },
+      {
+        "path": "visuals/08-stipulations.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/08-stipulations.png"
+      },
+      {
+        "path": "visuals/08-stipulations-hires.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/08-stipulations-hires.png"
+      }
+    ],
+    "file": "thumbs/seed-08-stipulations.jpg"
+  },
+  {
+    "id": "genesis-architecture",
+    "title": "Genesis architecture (tabloid)",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/genesis-architecture-tabloid.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/genesis-architecture-tabloid.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/genesis-architecture-tabloid.png",
+    "thumb": "thumbs/genesis-architecture.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/diagrams/genesis-architecture-tabloid.pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/genesis-architecture-tabloid.pdf"
+      },
+      {
+        "path": "design/visual-reference/diagrams/genesis-architecture-tabloid-variant.pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/genesis-architecture-tabloid-variant.pdf"
+      },
+      {
+        "path": "visuals/Genesis architecture (tabloid)@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Genesis%20architecture%20%28tabloid%29%402x.png"
+      },
+      {
+        "path": "visuals/Genesis architecture (tabloid).pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Genesis%20architecture%20%28tabloid%29.pdf"
+      },
+      {
+        "path": "visuals/Genesis architecture (tabloid) (1).pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Genesis%20architecture%20%28tabloid%29%20%281%29.pdf"
+      }
+    ],
+    "file": "thumbs/genesis-architecture.jpg"
+  },
+  {
+    "id": "kernel-nucleus",
+    "title": "Kernel nucleus — one mark, four relations, 128 cells",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/kernel-nucleus.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/kernel-nucleus.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/kernel-nucleus.png",
+    "thumb": "thumbs/kernel-nucleus.jpg",
+    "variants": [
+      {
+        "path": "design/visual-reference/diagrams/kernel-nucleus.pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/kernel-nucleus.pdf"
+      },
+      {
+        "path": "visuals/Kernel nucleus (1080 square)@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Kernel%20nucleus%20%281080%20square%29%402x.png"
+      },
+      {
+        "path": "visuals/Kernel nucleus (1080 square).pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Kernel%20nucleus%20%281080%20square%29.pdf"
+      }
+    ],
+    "file": "thumbs/kernel-nucleus.jpg"
+  },
+  {
+    "id": "kernel-nucleus-simple",
+    "title": "Kernel nucleus, simple",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/kernel-nucleus-simple.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/kernel-nucleus-simple.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/kernel-nucleus-simple.png",
+    "thumb": "thumbs/kernel-nucleus-simple.jpg",
+    "variants": [
+      {
+        "path": "visuals/Kernel nucleus, simple (1080 square)@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Kernel%20nucleus%2C%20simple%20%281080%20square%29%402x.png"
+      },
+      {
+        "path": "visuals/Kernel nucleus, simple (1080 square)@2x (1).png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Kernel%20nucleus%2C%20simple%20%281080%20square%29%402x%20%281%29.png"
+      }
+    ],
+    "file": "thumbs/kernel-nucleus-simple.jpg"
+  },
+  {
+    "id": "architecture-overview",
+    "title": "STREAM architecture: from prime distinction to append-only reality",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/stream-architecture-diagram-overview.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/stream-architecture-diagram-overview.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/stream-architecture-diagram-overview.png",
+    "thumb": "thumbs/architecture-overview.jpg",
+    "variants": [],
+    "file": "thumbs/architecture-overview.jpg"
+  },
+  {
+    "id": "hexagram-cell-act",
+    "title": "Hexagram, cell, act",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/hexagram-cell-act.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/hexagram-cell-act.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/hexagram-cell-act.png",
+    "thumb": "thumbs/hexagram-cell-act.jpg",
+    "variants": [
+      {
+        "path": "visuals/Hexagram, Cell, Act@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/Hexagram%2C%20Cell%2C%20Act%402x.png"
+      }
+    ],
+    "file": "thumbs/hexagram-cell-act.jpg"
+  },
+  {
+    "id": "chart-of-acts-and-phases",
+    "title": "The chart of acts and phases",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/chart-of-acts-and-phases.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/chart-of-acts-and-phases.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/chart-of-acts-and-phases.png",
+    "thumb": "thumbs/chart-of-acts-and-phases.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Chart of Acts and Phases@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Chart%20of%20Acts%20and%20Phases%402x.png"
+      }
+    ],
+    "file": "thumbs/chart-of-acts-and-phases.jpg"
+  },
+  {
+    "id": "periodic-table-of-acts",
+    "title": "The periodic table of acts",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/periodic-table-of-acts.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/periodic-table-of-acts.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/periodic-table-of-acts.png",
+    "thumb": "thumbs/periodic-table-of-acts.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Periodic Table of Acts@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Periodic%20Table%20of%20Acts%402x.png"
+      }
+    ],
+    "file": "thumbs/periodic-table-of-acts.jpg"
+  },
+  {
+    "id": "transit-map-of-acts",
+    "title": "The transit map of acts",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/transit-map-of-acts.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/transit-map-of-acts.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/transit-map-of-acts.png",
+    "thumb": "thumbs/transit-map-of-acts.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Transit Map of Acts@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Transit%20Map%20of%20Acts%402x.png"
+      }
+    ],
+    "file": "thumbs/transit-map-of-acts.jpg"
+  },
+  {
+    "id": "seven-cube",
+    "title": "The seven-cube",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/seven-cube.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/seven-cube.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/seven-cube.png",
+    "thumb": "thumbs/seven-cube.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Seven-Cube@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Seven-Cube%402x.png"
+      }
+    ],
+    "file": "thumbs/seven-cube.jpg"
+  },
+  {
+    "id": "string-art-of-the-768",
+    "title": "String art of the 768",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/string-art-of-the-768.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/string-art-of-the-768.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/string-art-of-the-768.png",
+    "thumb": "thumbs/string-art-of-the-768.jpg",
+    "variants": [
+      {
+        "path": "visuals/String Art of the 768@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/String%20Art%20of%20the%20768%402x.png"
+      }
+    ],
+    "file": "thumbs/string-art-of-the-768.jpg"
+  },
+  {
+    "id": "monoid-of-moves",
+    "title": "The monoid of moves",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/monoid-of-moves.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/monoid-of-moves.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/monoid-of-moves.png",
+    "thumb": "thumbs/monoid-of-moves.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Monoid of Moves@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Monoid%20of%20Moves%402x.png"
+      }
+    ],
+    "file": "thumbs/monoid-of-moves.jpg"
+  },
+  {
+    "id": "log-as-cloth",
+    "title": "The log as cloth",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/log-as-cloth.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/log-as-cloth.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/log-as-cloth.png",
+    "thumb": "thumbs/log-as-cloth.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Log as Cloth@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Log%20as%20Cloth%402x.png"
+      },
+      {
+        "path": "visuals/The Log as Cloth@2x (1).png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Log%20as%20Cloth%402x%20%281%29.png"
+      }
+    ],
+    "file": "thumbs/log-as-cloth.jpg"
+  },
+  {
+    "id": "log-as-a-ribbon",
+    "title": "The log as a ribbon",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/log-as-a-ribbon.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/log-as-a-ribbon.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/log-as-a-ribbon.png",
+    "thumb": "thumbs/log-as-a-ribbon.jpg",
+    "variants": [
+      {
+        "path": "visuals/The Log as a Ribbon@2x.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/The%20Log%20as%20a%20Ribbon%402x.png"
+      }
+    ],
+    "file": "thumbs/log-as-a-ribbon.jpg"
+  },
+  {
+    "id": "trigram",
+    "title": "Trigram — the eight roots",
+    "group": "Kernel & architecture posters",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Poster-scale diagram from the November 2026 visual archive.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/trigram.png",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/trigram.png",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/diagrams/trigram.png",
+    "thumb": "thumbs/trigram.jpg",
+    "variants": [
+      {
+        "path": "visuals/trigram.png",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/trigram.png"
+      }
+    ],
+    "file": "thumbs/trigram.jpg"
+  },
+  {
     "id": "kernel-1",
     "title": "Kernel v1: the text descriptor (as built)",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-1.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-1.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-1.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-1.mmd",
+    "thumb": "thumbs/kernel-1.svg",
+    "variants": [],
+    "file": "diagrams/kernel-1.mmd"
   },
   {
     "id": "kernel-2",
     "title": "Iteration 2: a kernel that unfolds itself from a node tree",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-2.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-2.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-2.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-2.mmd",
+    "thumb": "thumbs/kernel-2.svg",
+    "variants": [],
+    "file": "diagrams/kernel-2.mmd"
   },
   {
     "id": "kernel-3",
     "title": "Iteration 3: unfolding from the zero byte (32 positions)",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-3.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-3.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-3.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-3.mmd",
+    "thumb": "thumbs/kernel-3.svg",
+    "variants": [],
+    "file": "diagrams/kernel-3.mmd"
   },
   {
     "id": "kernel-4",
     "title": "Current architecture: seed, segment 0, label packs, logs, the four containers",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-4.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-4.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-4.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-4.mmd",
+    "thumb": "thumbs/kernel-4.svg",
+    "variants": [],
+    "file": "diagrams/kernel-4.mmd"
   },
   {
     "id": "kernel-5",
     "title": "Current: anatomy of one entry (a tool call ending)",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-5.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-5.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-5.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-5.mmd",
+    "thumb": "thumbs/kernel-5.svg",
+    "variants": [],
+    "file": "diagrams/kernel-5.mmd"
   },
   {
     "id": "kernel-6",
     "title": "Current: how the model multiplies from one boundary",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-6.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-6.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-6.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-6.mmd",
+    "thumb": "thumbs/kernel-6.svg",
+    "variants": [],
+    "file": "diagrams/kernel-6.mmd"
   },
   {
     "id": "kernel-7",
     "title": "Current: the loading sequence, step by step",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-7.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-7.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-7.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-7.mmd",
+    "thumb": "thumbs/kernel-7.svg",
+    "variants": [],
+    "file": "diagrams/kernel-7.mmd"
   },
   {
     "id": "kernel-8",
     "title": "Comparing the iterations",
-    "group": "Kernel architecture",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/kernel-8.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/kernel-model/DIAGRAMS.md",
+    "section": "visuals",
     "status": "Historical design exploration, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/kernel-8.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-8.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/kernel-8.mmd",
+    "thumb": "thumbs/kernel-8.svg",
+    "variants": [],
+    "file": "diagrams/kernel-8.mmd"
   },
   {
     "id": "one-log-architecture",
     "title": "One Log architecture",
-    "group": "Stream overviews",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/one-log-architecture.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/one-log.md",
+    "section": "visuals",
     "status": "Historical overview, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/one-log-architecture.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/one-log-architecture.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/one-log-architecture.mmd",
+    "thumb": "thumbs/one-log-architecture.svg",
+    "variants": [],
+    "file": "diagrams/one-log-architecture.mmd"
   },
   {
     "id": "stream-overview-architecture",
     "title": "Stream overview architecture",
-    "group": "Stream overviews",
+    "group": "Architecture diagrams",
     "type": "diagram",
-    "file": "diagrams/stream-overview-architecture.mmd",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/stream-overview.md",
+    "section": "visuals",
     "status": "Historical overview, November 2026",
-    "section": "visuals"
+    "description": "Mermaid architecture diagram (rendered on the detail page).",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/diagrams/stream-overview-architecture.mmd",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/stream-overview-architecture.mmd",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/diagrams/stream-overview-architecture.mmd",
+    "thumb": "thumbs/stream-overview-architecture.svg",
+    "variants": [],
+    "file": "diagrams/stream-overview-architecture.mmd"
   },
   {
     "id": "now-agent-operator",
     "title": "Now: agent operator",
-    "group": "Interface mock-ups",
+    "group": "Interface & infographic",
     "type": "embed",
-    "file": "embeds/now-agent-operator.html",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/interface/now-agent-operator.dc.html",
+    "section": "visuals",
     "status": "Static rendering of the original canvas mock-up",
-    "section": "visuals"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/embeds/now-agent-operator.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/embeds/now-agent-operator.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/embeds/now-agent-operator.html",
+    "thumb": "thumbs/now-agent-operator.svg",
+    "variants": [],
+    "file": "embeds/now-agent-operator.html"
   },
   {
     "id": "the-64-acts",
     "title": "The 64 acts",
-    "group": "Interface mock-ups",
+    "group": "Interface & infographic",
     "type": "embed",
-    "file": "embeds/the-64-acts.html",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/overview/interface/the-64-acts.dc.html",
+    "section": "visuals",
     "status": "Static rendering of the original canvas mock-up",
-    "section": "visuals"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/embeds/the-64-acts.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/embeds/the-64-acts.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/embeds/the-64-acts.html",
+    "thumb": "thumbs/the-64-acts.svg",
+    "variants": [],
+    "file": "embeds/the-64-acts.html"
   },
   {
     "id": "stream-bitpack-header-lab",
     "title": "Bitpack header lab",
     "group": "Interactive labs",
     "type": "embed",
-    "file": "embeds/stream-bitpack-header-lab.html",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-bitpack-header-lab.html",
+    "section": "labs",
     "status": "Experimental prototype; not a frozen specification",
-    "section": "labs"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "docs/labs/stream-bitpack-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-bitpack-header-lab.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-bitpack-header-lab.html",
+    "thumb": "thumbs/stream-bitpack-header-lab.svg",
+    "variants": [],
+    "file": "embeds/stream-bitpack-header-lab.html"
   },
   {
     "id": "stream-caps-header-lab",
     "title": "Caps header lab",
     "group": "Interactive labs",
     "type": "embed",
-    "file": "embeds/stream-caps-header-lab.html",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-caps-header-lab.html",
+    "section": "labs",
     "status": "Experimental prototype; not a frozen specification",
-    "section": "labs"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "docs/labs/stream-caps-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-caps-header-lab.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-caps-header-lab.html",
+    "thumb": "thumbs/stream-caps-header-lab.svg",
+    "variants": [],
+    "file": "embeds/stream-caps-header-lab.html"
   },
   {
     "id": "stream-grammar-header-lab",
     "title": "Grammar header lab",
     "group": "Interactive labs",
     "type": "embed",
-    "file": "embeds/stream-grammar-header-lab.html",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-grammar-header-lab.html",
+    "section": "labs",
     "status": "Experimental prototype; not a frozen specification",
-    "section": "labs"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "docs/labs/stream-grammar-header-lab.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-grammar-header-lab.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-grammar-header-lab.html",
+    "thumb": "thumbs/stream-grammar-header-lab.svg",
+    "variants": [],
+    "file": "embeds/stream-grammar-header-lab.html"
   },
   {
     "id": "stream-views-time-slider-demo",
     "title": "Views time slider",
     "group": "Interactive labs",
     "type": "embed",
-    "file": "embeds/stream-views-time-slider-demo.html",
-    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-views-time-slider-demo.html",
+    "section": "labs",
     "status": "Experimental prototype; not a frozen specification",
-    "section": "labs"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "docs/labs/stream-views-time-slider-demo.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-views-time-slider-demo.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/docs/labs/stream-views-time-slider-demo.html",
+    "thumb": "thumbs/stream-views-time-slider-demo.svg",
+    "variants": [],
+    "file": "embeds/stream-views-time-slider-demo.html"
   },
   {
     "id": "unfolding-the-kernel",
     "title": "Unfolding the Kernel",
-    "group": "Infographic",
+    "group": "Interface & infographic",
     "type": "embed",
-    "file": "embeds/unfolding-the-kernel.html",
+    "section": "visuals",
     "status": "Historical infographic export, November 2026",
-    "source_label": "Local HTML export of the referenced Claude artifact",
-    "section": "visuals"
+    "description": "Static HTML visual, shown in a sandboxed frame on the detail page.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "visuals/embeds/unfolding-the-kernel.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/embeds/unfolding-the-kernel.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/visuals/embeds/unfolding-the-kernel.html",
+    "thumb": "thumbs/unfolding-the-kernel.svg",
+    "variants": [],
+    "file": "embeds/unfolding-the-kernel.html"
+  },
+  {
+    "id": "verb-logic",
+    "title": "STREAM verb logic",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/stream-verb-logic.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/stream-verb-logic.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/stream-verb-logic.html",
+    "thumb": "thumbs/verb-logic.svg",
+    "variants": [
+      {
+        "path": "design/visual-reference/symbol-layer/stream-verb-logic.md",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/stream-verb-logic.md"
+      }
+    ],
+    "file": "thumbs/verb-logic.svg"
+  },
+  {
+    "id": "stream-in-clay",
+    "title": "STREAM in Clay v2 — a complete record grammar",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/stream-in-clay-v2.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/stream-in-clay-v2.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/stream-in-clay-v2.html",
+    "thumb": "thumbs/stream-in-clay.svg",
+    "variants": [],
+    "file": "thumbs/stream-in-clay.svg"
+  },
+  {
+    "id": "braille-impressions",
+    "title": "Set B — the 128 as Braille impressions",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/set-b-128-braille-impressions.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/set-b-128-braille-impressions.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/set-b-128-braille-impressions.html",
+    "thumb": "thumbs/braille-impressions.svg",
+    "variants": [],
+    "file": "thumbs/braille-impressions.svg"
+  },
+  {
+    "id": "line-types",
+    "title": "Line types (v0.1b)",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/line-types.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/line-types.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/line-types.html",
+    "thumb": "thumbs/line-types.svg",
+    "variants": [
+      {
+        "path": "design/visual-reference/symbol-layer/line-types_files/impressions.js",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/line-types_files/impressions.js"
+      },
+      {
+        "path": "design/visual-reference/symbol-layer/line-types_files/splashsheet.css",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/line-types_files/splashsheet.css"
+      }
+    ],
+    "file": "thumbs/line-types.svg"
+  },
+  {
+    "id": "symbol-layer-specimen",
+    "title": "Symbol layer specimen (v0.1b)",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/symbol-layer-specimen.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/symbol-layer-specimen.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/symbol-layer-specimen.html",
+    "thumb": "thumbs/symbol-layer-specimen.svg",
+    "variants": [],
+    "file": "thumbs/symbol-layer-specimen.svg"
+  },
+  {
+    "id": "symbol-layer",
+    "title": "The symbol layer (v0.1b)",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/symbol-layer.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/symbol-layer.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/symbol-layer.html",
+    "thumb": "thumbs/symbol-layer.svg",
+    "variants": [],
+    "file": "thumbs/symbol-layer.svg"
+  },
+  {
+    "id": "verb-table-0-63",
+    "title": "The verb table — first half, positions 0–63",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/symbol-layer/verb-table-0-63.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/verb-table-0-63.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/symbol-layer/verb-table-0-63.html",
+    "thumb": "thumbs/verb-table-0-63.svg",
+    "variants": [],
+    "file": "thumbs/verb-table-0-63.svg"
+  },
+  {
+    "id": "sumer-geometric-language",
+    "title": "The geometric language of ancient Sumer",
+    "group": "Symbol layer & Sumer",
+    "type": "embed",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/sumer/sumer.html",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/sumer/sumer.html",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/sumer/sumer.html",
+    "thumb": "thumbs/sumer-geometric-language.svg",
+    "variants": [],
+    "file": "thumbs/sumer-geometric-language.svg"
+  },
+  {
+    "id": "token-to-proto-cuneiform",
+    "title": "Tokens → bulla → tablet → proto-cuneiform",
+    "group": "Symbol layer & Sumer",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Symbol-layer / Sumer reference visual from the November 2026 archive; opened from its canonical Stream source.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/sumer/token-to-proto-cuneiform.svg",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/sumer/token-to-proto-cuneiform.svg",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/sumer/token-to-proto-cuneiform.svg",
+    "thumb": "thumbs/token-to-proto-cuneiform.svg",
+    "variants": [],
+    "file": "thumbs/token-to-proto-cuneiform.svg"
+  },
+  {
+    "id": "stream-from-nothing",
+    "title": "Stream from nothing (video, 2:22)",
+    "group": "Motion",
+    "type": "video",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Motion piece; full media streams from the canonical Stream source, only the poster thumbnail is copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/motion/stream-from-nothing.mp4",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/motion/stream-from-nothing.mp4",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/motion/stream-from-nothing.mp4",
+    "thumb": "thumbs/stream-from-nothing.jpg",
+    "variants": [],
+    "file": "thumbs/stream-from-nothing.jpg"
+  },
+  {
+    "id": "the-token-case",
+    "title": "The Token Case (video, 1:24)",
+    "group": "Motion",
+    "type": "video",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Motion piece; full media streams from the canonical Stream source, only the poster thumbnail is copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/motion/the-token-case.mp4",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/motion/the-token-case.mp4",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/motion/the-token-case.mp4",
+    "thumb": "thumbs/the-token-case.jpg",
+    "variants": [],
+    "file": "thumbs/the-token-case.jpg"
+  },
+  {
+    "id": "the-token-case-ii",
+    "title": "The Token Case II — the receipt (video, 2:34)",
+    "group": "Motion",
+    "type": "video",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Motion piece; full media streams from the canonical Stream source, only the poster thumbnail is copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/motion/the-token-case-ii-the-receipt.mp4",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/motion/the-token-case-ii-the-receipt.mp4",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/motion/the-token-case-ii-the-receipt.mp4",
+    "thumb": "thumbs/the-token-case-ii.jpg",
+    "variants": [],
+    "file": "thumbs/the-token-case-ii.jpg"
+  },
+  {
+    "id": "stream-nucleus-motion",
+    "title": "Stream nucleus (animation, 24s)",
+    "group": "Motion",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Motion piece; full media streams from the canonical Stream source, only the poster thumbnail is copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/motion/stream-nucleus.gif",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/motion/stream-nucleus.gif",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/motion/stream-nucleus.gif",
+    "thumb": "thumbs/stream-nucleus-motion.jpg",
+    "variants": [
+      {
+        "path": "visuals/stream-nucleus.gif",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/stream-nucleus.gif"
+      }
+    ],
+    "file": "thumbs/stream-nucleus-motion.jpg"
+  },
+  {
+    "id": "stream-seven-cube-motion",
+    "title": "Stream seven-cube (animation, 18s)",
+    "group": "Motion",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Motion piece; full media streams from the canonical Stream source, only the poster thumbnail is copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/motion/stream-seven-cube.gif",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/motion/stream-seven-cube.gif",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/motion/stream-seven-cube.gif",
+    "thumb": "thumbs/stream-seven-cube-motion.jpg",
+    "variants": [
+      {
+        "path": "visuals/stream-seven-cube.gif",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/stream-seven-cube.gif"
+      }
+    ],
+    "file": "thumbs/stream-seven-cube-motion.jpg"
+  },
+  {
+    "id": "stream-ribbon-domino",
+    "title": "Stream ribbon domino (animation, 74s)",
+    "group": "Motion",
+    "type": "image",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Motion piece; full media streams from the canonical Stream source, only the poster thumbnail is copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/motion/stream-ribbon-domino.gif",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/motion/stream-ribbon-domino.gif",
+    "full_url": "https://raw.githubusercontent.com/babbworks/stream/HEAD/design/visual-reference/motion/stream-ribbon-domino.gif",
+    "thumb": "thumbs/stream-ribbon-domino.jpg",
+    "variants": [
+      {
+        "path": "visuals/stream-ribbon-domino.gif",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/stream-ribbon-domino.gif"
+      }
+    ],
+    "file": "thumbs/stream-ribbon-domino.jpg"
+  },
+  {
+    "id": "seed-math-a1-pdf",
+    "title": "Seed math A1 (print PDF)",
+    "group": "Documents & print masters",
+    "type": "document",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Document / print master; linked at its canonical Stream source, not copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/seed-math/stream-a1-seed-math.pdf",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/stream-a1-seed-math.pdf",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/seed-math/stream-a1-seed-math.pdf",
+    "thumb": "thumbs/seed-math-a1-pdf.jpg",
+    "variants": [
+      {
+        "path": "visuals/stream-a1-seed-math.pdf",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/stream-a1-seed-math.pdf"
+      },
+      {
+        "path": "visuals/stream-a1-seed-math-hires-png.zip",
+        "source": "https://github.com/babbworks/stream/blob/HEAD/visuals/stream-a1-seed-math-hires-png.zip"
+      }
+    ],
+    "file": "thumbs/seed-math-a1-pdf.jpg"
+  },
+  {
+    "id": "amendments-claude-2026-11-29",
+    "title": "Amendments — Claude, 2026-11-29 (PDF)",
+    "group": "Documents & print masters",
+    "type": "document",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Document / print master; linked at its canonical Stream source, not copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/documents/amendments-claude-2026-11-29.pdf",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/documents/amendments-claude-2026-11-29.pdf",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/documents/amendments-claude-2026-11-29.pdf",
+    "thumb": "thumbs/amendments-claude-2026-11-29.jpg",
+    "variants": [],
+    "file": "thumbs/amendments-claude-2026-11-29.jpg"
+  },
+  {
+    "id": "km02-tactile-print",
+    "title": "KM02 tactile print (PDF)",
+    "group": "Documents & print masters",
+    "type": "document",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Document / print master; linked at its canonical Stream source, not copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/diagrams/stream-km02-tactile-print.pdf",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/stream-km02-tactile-print.pdf",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/diagrams/stream-km02-tactile-print.pdf",
+    "thumb": "thumbs/km02-tactile-print.jpg",
+    "variants": [],
+    "file": "thumbs/km02-tactile-print.jpg"
+  },
+  {
+    "id": "stream-work-plan-2026-11-29",
+    "title": "Stream work plan, 2026-11-29",
+    "group": "Documents & print masters",
+    "type": "document",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Document / print master; linked at its canonical Stream source, not copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/documents/stream-work-plan-2026-11-29.md",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/documents/stream-work-plan-2026-11-29.md",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/documents/stream-work-plan-2026-11-29.md",
+    "thumb": "thumbs/stream-work-plan-2026-11-29.svg",
+    "variants": [],
+    "file": "thumbs/stream-work-plan-2026-11-29.svg"
+  },
+  {
+    "id": "stream-default-export-2026-12-06",
+    "title": "Stream default export, 2026-12-06 (JSON)",
+    "group": "Documents & print masters",
+    "type": "document",
+    "section": "visuals",
+    "status": "Historical design exploration, November 2026 — not normative; gen-spec-2 governs",
+    "description": "Document / print master; linked at its canonical Stream source, not copied to the site.",
+    "licence": "not-stated-in-source (owner to state a licence)",
+    "canonical_path": "design/visual-reference/documents/stream-default-export-2026-12-06.json",
+    "source": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/documents/stream-default-export-2026-12-06.json",
+    "full_url": "https://github.com/babbworks/stream/blob/HEAD/design/visual-reference/documents/stream-default-export-2026-12-06.json",
+    "thumb": "thumbs/stream-default-export-2026-12-06.svg",
+    "variants": [],
+    "file": "thumbs/stream-default-export-2026-12-06.svg"
   }
 ]

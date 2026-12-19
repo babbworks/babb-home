@@ -105,6 +105,17 @@ def build(stream, root, source_entry):
     rows.append({'id':'unfolding-the-kernel','title':'Unfolding the Kernel','group':'Infographic','type':'embed','file':'embeds/unfolding-the-kernel.html','status':'Historical infographic export, November 2026','source_label':'Local HTML export of the referenced Claude artifact'})
     for row in rows:
         row['section'] = 'labs' if row['group'] == 'Interactive labs' else 'visuals'
+    # The gallery catalogue (2026-12-19) is the catalogue of record: rows
+    # already in _data/stream_visuals.json (thumbnails, standing, licence,
+    # variants) are preserved verbatim and in order; this builder only
+    # refreshes the displayed diagram/embed copies and adds any catalogue
+    # row not already present. Regenerating the gallery itself is a
+    # separate, deliberate step (see docs/stream-visuals.md).
+    existing_path = root / '_data/stream_visuals.json'
+    if existing_path.is_file():
+        existing = json.loads(existing_path.read_text())
+        known = {row['id'] for row in existing}
+        rows = existing + [row for row in rows if row['id'] not in known]
     emit(root / '_data/stream_visuals.json', json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
     for row in rows:
         emit(root / 'standards/stream' / row['section'] / row['id'] / 'index.html', '---\nlayout: stream-visual\ntitle: '+json.dumps(row['title'],ensure_ascii=False)+'\ncatalog_id: stream\ncatalog_section: '+row['section']+'\nvisual_id: '+row['id']+'\n---\n')
@@ -121,6 +132,10 @@ def drift(stream, root, source_entry):
     root = Path(root)
     with tempfile.TemporaryDirectory() as temp:
         fresh = Path(temp)
+        catalogue = root / '_data/stream_visuals.json'
+        if catalogue.is_file():
+            (fresh / '_data').mkdir(parents=True, exist_ok=True)
+            (fresh / '_data/stream_visuals.json').write_bytes(catalogue.read_bytes())
         problems = []
         for name in build(stream, fresh, source_entry):
             copy = root / name

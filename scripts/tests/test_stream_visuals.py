@@ -14,7 +14,7 @@ class StreamVisualsTest(unittest.TestCase):
         self.rows = json.loads((ROOT / '_data/stream_visuals.json').read_text())
 
     def test_every_visual_has_unique_page_and_asset(self):
-        self.assertEqual(len(self.rows), 17)
+        self.assertEqual(len(self.rows), 64)
         self.assertEqual(len({row['id'] for row in self.rows}), len(self.rows))
         self.assertEqual(sum(row['section'] == 'labs' for row in self.rows), 4)
         for row in self.rows:
@@ -23,6 +23,12 @@ class StreamVisualsTest(unittest.TestCase):
                 self.assertIn('visual_id: ' + row['id'], page.read_text())
                 self.assertIn('catalog_section: ' + row['section'], page.read_text())
                 self.assertTrue((ROOT / 'assets/stream-visuals' / row['file']).is_file())
+                thumb = ROOT / 'assets/stream-visuals' / row['thumb']
+                self.assertTrue(thumb.is_file(), row['id'])
+                self.assertLess(thumb.stat().st_size, 65536, row['id'])
+                self.assertNotEqual(row['licence'], 'unknown-third-party')
+                self.assertTrue(row['canonical_path'])
+                self.assertTrue(row['source'].startswith('https://github.com/babbworks/stream/'))
                 if row['section'] == 'labs':
                     legacy = ROOT / 'standards/stream/visuals' / row['id'] / 'index.html'
                     self.assertIn('/standards/stream/labs/' + row['id'] + '/', legacy.read_text())
@@ -44,3 +50,19 @@ class StreamVisualsTest(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+class StreamVisualsGalleryTest(unittest.TestCase):
+    def setUp(self):
+        self.rows = json.loads((ROOT / '_data/stream_visuals.json').read_text())
+    def test_groups_and_withheld(self):
+        from collections import Counter
+        groups = Counter(r['group'] for r in self.rows if r['section'] == 'visuals')
+        self.assertEqual(groups, {'Current spec & identity':5,'Seed math series (A1)':8,
+          'Kernel & architecture posters':14,'Architecture diagrams':10,'Interface & infographic':3,
+          'Symbol layer & Sumer':9,'Motion':6,'Documents & print masters':5})
+        blob = json.dumps(self.rows)
+        for held in ('78uv10k3','HZGWo9jX','HZPRcCjb','KS-mut0u','kuh0WDRy'):
+            self.assertNotIn(held, blob)
+    def test_no_duplicate_canonical_except_named_pair(self):
+        paths = [r['canonical_path'] for r in self.rows]
+        self.assertEqual(len(paths), len(set(paths)))

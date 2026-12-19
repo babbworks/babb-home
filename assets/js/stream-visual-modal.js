@@ -67,6 +67,20 @@
       } catch {
         if (request === current && dialog.open) status.textContent = 'The preview could not be loaded. Open the standalone page to try again.';
       }
+    } else if (visual.type === 'image') {
+      const img = document.createElement('img'); img.className = 'stream-visual-modal-image';
+      img.src = visual.full_url; img.alt = visual.title; content.append(img);
+    } else if (visual.type === 'video') {
+      const video = document.createElement('video'); video.controls = true; video.preload = 'metadata';
+      video.poster = dialog.dataset.assetsBase + visual.thumb; video.src = visual.full_url; content.append(video);
+    } else if (visual.type === 'document') {
+      const p = document.createElement('p'); p.setAttribute('role', 'status');
+      const a = document.createElement('a'); a.href = visual.source; a.textContent = 'Open the document at its canonical source ↗';
+      p.append(a); content.append(p);
+    } else if ((visual.canonical_path || '').includes('design/visual-reference')) {
+      const p = document.createElement('p'); p.setAttribute('role', 'status');
+      const a = document.createElement('a'); a.href = visual.source; a.textContent = 'Open this visual at its canonical source ↗';
+      p.append(a); content.append(p);
     } else {
       const frame = document.createElement('iframe'); frame.title = visual.title; frame.src = asset;
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
