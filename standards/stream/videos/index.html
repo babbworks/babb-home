@@ -1,0 +1,16 @@
+---
+layout: catalog-section
+title: Stream videos
+catalog_id: stream
+catalog_section: videos
+---
+<!--
+  Videos subsection. Renders from _data/stream_videos.json via
+  _includes/stream-videos-block.html. Videos are hosted on YouTube
+  (privacy-enhanced youtube-nocookie embeds); this repo carries metadata,
+  posters and transcripts only, never video files.
+-->
+<div class="shell section-videos">
+  {% include stream-videos-block.html variant="page" %}
+  <p class="back"><a href="{{ site.data.stream_videos.playlist.url }}">Full playlist on YouTube</a> · <a href="{{ '/standards/stream/visuals/' | relative_url }}">Diagrams and visuals</a></p>
+</div>

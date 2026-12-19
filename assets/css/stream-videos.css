@@ -1,0 +1,8 @@
+.stream-video-start{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:20px;align-items:start}
+.stream-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.stream-video-frame{position:relative;aspect-ratio:16/9;background:#101613;border-radius:8px;overflow:hidden}
+.stream-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stream-video-list{margin:0;padding-left:22px;display:grid;gap:10px}
+.stream-video-meta{color:#66716c;font-size:13px}
+.stream-video-card h3{margin:10px 0 4px}
+@media(max-width:700px){.stream-video-start{grid-template-columns:1fr}}

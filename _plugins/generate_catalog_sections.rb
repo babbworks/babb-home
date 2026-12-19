@@ -17,6 +17,7 @@ module Jekyll
       { "id" => "design", "label" => "Design" },
       { "id" => "handbook", "label" => "Handbook" },
       { "id" => "visuals", "label" => "Visuals", "when" => "path" },
+      { "id" => "videos", "label" => "Videos", "when" => "path" },
       { "id" => "notes", "label" => "Notes" },
       { "id" => "code", "label" => "Code" },
       { "id" => "docs", "label" => "Docs" },
