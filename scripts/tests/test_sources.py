@@ -246,7 +246,7 @@ class VisualTests(unittest.TestCase):
 
     def test_source_links_follow_the_default_branch(self):
         links = [row["source"] for row in self.rows if "source" in row]
-        self.assertEqual(len(links), 16)
+        self.assertEqual(len(links), 64)
         for link in links:
             self.assertTrue(link.startswith("https://github.com/babbworks/stream/blob/HEAD/"), link)
 

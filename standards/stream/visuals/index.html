@@ -6,11 +6,11 @@ catalog_section: visuals
 ---
 <link rel="stylesheet" href="{{ '/assets/css/stream-visuals.css' | relative_url }}">
 <div class="stream-visual-page stream-visual-index">
-  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Visuals</h1><p>Diagrams, interface studies, and infographics.</p></div></header>
+  <header class="stream-visual-heading"><div><p>STREAM</p><h1>Visuals</h1><p>Posters, diagrams, symbol studies and motion pieces, organised by kind. Most are historical design exploration (November 2026) and are not normative — where a visual disagrees with gen-spec-2, the spec governs. Full-size files live in the Stream repository; this page carries thumbnails only. Five third-party reference scans of unknown licence are withheld from republication.</p></div></header>
   {% assign visuals = site.data.stream_visuals | where: 'section', 'visuals' %}
   {% assign groups = visuals | group_by: 'group' %}
   {% for group in groups %}
-    <section class="stream-visual-group"><h2>{{ group.name | escape }}</h2><div class="stream-visual-list">
+    <section class="stream-visual-group"><h2>{{ group.name | escape }} ({{ group.items | size }})</h2><div class="stream-visual-list">
       {% for visual in group.items %}{% include stream-visual-card.html visual=visual %}{% endfor %}
     </div></section>
   {% endfor %}
