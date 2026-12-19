@@ -1,16 +1,19 @@
 {
   "title": "The Stream handbook",
-  "intro": "A practical guide to trying the current Stream implementation, reading a log, and understanding what its tools do.",
-  "status": "Working implementation · Rust CLI and browser demo",
+  "intro": "A practical guide to gen-spec-2 (adopted and frozen at f43a4b4), reading a log, and understanding what its tools do. Adopted is not full conformance; waivers stay public.",
+  "status": "gen-spec-2 adopted · frozen f43a4b4 · waivers public",
   "source_repo": "https://github.com/babbworks/stream",
-  "source_revision": "850c32cba8b2add29fbb75fd301d7791cd770398",
+  "source_revision": "f43a4b4ca72077f70c79d09838e2fc431224122d",
   "source_files": [
     "README.md",
     "web/README.md",
     "crates/stream-cli/src/main.rs",
     "spec/kernel.descriptor",
     "docs/overview/current-design-vision.md",
-    "spec/conformance/README.md"
+    "spec/conformance/README.md",
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/README.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
   ],
   "routes": [
     {
@@ -100,6 +103,43 @@
       "audience": "People exploring Stream",
       "task": "Run and explore the browser demo.",
       "standing": "implemented"
+    },
+    {
+      "id": "gen-spec-2",
+      "title": "gen-spec-2 routes",
+      "label": "gen-spec-2",
+      "lead": "Read the gen-spec-2 reference pack first. Capture with facets and partial receipts; verify typed digests and log replay. Sensitivity is a facet plus envelope policy, not legality.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "128 positions: 96 directly initiable, 32 secondary-reachable citing a live antecedent. Typed digests are sha256:<64 lowercase hex>; bare digests refuse. Data splits kernel_checked / bridge_envelope / provenance_policy; undeclared fields refuse at bridge census."
+        },
+        {
+          "type": "paragraph",
+          "text": "A bridge is a declared purpose-to-Stream compilation record with declared loss; dozens are expected, and implementation scripts are governed by the bridge record. sector_profile is board law; operator_stance is switchable posture and grants nothing. Registry files come first and discovery grants nothing."
+        },
+        {
+          "type": "notice",
+          "text": "Facet assertion acts in Assemble are not yet live: the kind bridge is blocked (define_kind 712, ASM-F-001) pending re-pin against this freeze. Do not claim facet acts live in Assemble or Bonjour yet."
+        }
+      ],
+      "sources": [
+        {
+          "label": "gen-spec-2 spec",
+          "path": "spec/versions/gen-spec-2.md"
+        },
+        {
+          "label": "Reference pack",
+          "path": "design/gen-spec-2-reference-pack/README.md"
+        },
+        {
+          "label": "Freeze and waivers",
+          "path": "design/gen-spec-2-reference-pack/FREEZE.md"
+        }
+      ],
+      "audience": "New readers",
+      "task": "Read gen-spec-2 and its waivers.",
+      "standing": "reference"
     },
     {
       "id": "first-log",

@@ -19,8 +19,8 @@ catalog_section: start
       <p class="deck"><b>One append-only log of acts by people, machines and AI agents, with what each act consumed.</b> Balances, boards, traces and the applications themselves are functions of that log.</p>
       <div class="bn-meta">
         {% assign stream_entry = site.data.catalog.items | where: "id", "stream" | first %}{% assign stream_status_label = stream_entry.status | split: "·" | first | strip %}<span class="bn-chip bn-chip-draft">{{ stream_status_label }}</span>
-        <span class="bn-chip bn-chip-test">6 crates · 21 tests</span>
-        <span class="bn-chip">kernel sha256:fed5b36e…</span>
+        <span class="bn-chip bn-chip-test">gen-spec-2 · 214 + 214 tests</span>
+        <span class="bn-chip">freeze f43a4b4 · spec sha256:e1e5531a…</span>
       </div>
       <div class="bn-actions">
         <a class="bn-button bn-button-primary" href="https://github.com/babbworks/stream/blob/HEAD/spec/kernel.descriptor">Read the kernel</a>
@@ -33,6 +33,24 @@ catalog_section: start
       <span class="ent"><span class="ts">1752300060</span> <span class="verb">R:ACT</span><span class="mark-end">)</span> task-42 {"actor":"agent:claude-07","pool":"host:build-01","ps":2,"run":"k42","use":{"J":"610","xs":"41.0"}}</span>
       <figcaption>As submitted in the README quick start: a grant, then the start and end of one agent task. The journal sets <code>rec</code> from the authenticated submitter.</figcaption>
     </figure>
+  </section>
+
+
+  <!-- BLOCK: gen-spec-2 -->
+  <section class="ssec" id="block-gen-spec-2" aria-labelledby="gen-spec-2-h">
+    <header>
+      <h2 id="gen-spec-2-h">gen-spec-2 is adopted and frozen.</h2>
+      <p class="lede">Frozen at Stream main <code>f43a4b4</code> (PR #147). Adopted is not full conformance: residual waivers stay public in the reference pack.</p>
+    </header>
+    <div class="typed-cards">
+      <article class="card"><span class="code">128 positions</span><h3>96 + 32 secondary</h3><p>96 positions are directly initiable; 32 secondary-reachable positions (M=1, D=1) cite a live antecedent. Direct initiation of a secondary position refuses.</p></article>
+      <article class="card"><span class="code">digest</span><h3>Typed digests</h3><p>Digests are <code>sha256:&lt;64 lowercase hex&gt;</code>; bare digests refuse. No silent normalisation.</p></article>
+      <article class="card"><span class="code">data</span><h3>Three buckets</h3><p><code>kernel_checked</code> / <code>bridge_envelope</code> / <code>provenance_policy</code>. Undeclared fields refuse at bridge census.</p></article>
+      <article class="card"><span class="code">kind · facets</span><h3>Singular kind, facet acts</h3><p>One kernel kind per act; topic/service/sensitivity facets are separate assertion acts with declared vocabularies. JSON batch frames expand to separate acts; partial outcomes are honest by default, atomic only where declared.</p></article>
+      <article class="card"><span class="code">sector_profile</span><h3>Board law vs stance</h3><p><code>sector_profile</code> is board law; <code>operator_stance</code> is switchable posture and grants nothing. Bare “profile” is banned in schemas.</p></article>
+      <article class="card"><span class="code">registry · board</span><h3>Discovery grants nothing</h3><p>Registry files first (ID/version/hash/staleness); discovery grants no authority. One shared Babb work board first, breakout boards for bounded work.</p></article>
+    </div>
+    <p class="back">Reference pack: <a href="https://github.com/babbworks/stream/tree/f43a4b4ca72077f70c79d09838e2fc431224122d/design/gen-spec-2-reference-pack">design/gen-spec-2-reference-pack</a> · Spec SHA-256 <code>e1e5531a…3758ef7</code>. Facet assertion acts in Assemble are not yet live: the kind bridge remains blocked (define_kind 712, ASM-F-001) pending re-pin.</p>
   </section>
 
   <!-- BLOCK: differentiation -->

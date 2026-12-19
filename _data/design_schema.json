@@ -46,6 +46,10 @@
     "After the owner decides, edit the section; update reviewed, commit, sources and basis; add a dated change note. Only the owner changes a version or a state."
   ],
   "versions": {
+    "gen-spec-2": [
+      "gen-spec-2",
+      "The adopted gen-spec-2 specification, frozen at the revision recorded in the reference pack. Shown as gen-spec-2 ⟶ once a later version is current and this still holds."
+    ],
     "v0a": [
       "v0a",
       "A letter names an alternative to what exists. Shown as v0a ⟶ once a later version is current and this still holds."
