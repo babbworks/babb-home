@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-17-kernel-v3-category",
+ "title": "Kernel v3 \u2014 category wiring lab (proposal/lab, nothing adopted)",
+ "question": "TODO owner/lab author: state question in one line",
+ "author": "TODO",
+ "created": "2026-12-17",
+ "kind": "changes",
+ "base": {
+  "commit": "TODO-verify-40hex-base-at-creation",
+  "from": null
+ },
+ "removed": [],
+ "engages": [
+  {
+   "ref": "file:spec/versions/gen-spec-2.md",
+   "how": "tests"
+  }
+ ]
+}

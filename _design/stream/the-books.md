@@ -107,11 +107,11 @@ With output per unit of input, these are the figures that let the people running
 ### Open questions
 
 #### One person on two machines at once
-{: #one-person-on-two-machines-at-once data-state="open" data-from="pairing,allotment"}
+{: #one-person-on-two-machines-at-once data-state="open" data-from="pairing,allotment" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Overlapping capacity can be split between the machines or flagged as counted twice. The recommendation is to flag it unless a declared rule says how to split, because splitting silently invents an allocation. Flagging makes someone decide, and leaves totals over-attributed until they do.
 
 #### Closing without replaying everything
-{: #closing-without-replaying-everything data-state="open" data-from="close-hash"}
+{: #closing-without-replaying-everything data-state="open" data-from="close-hash" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 The 24 November Rust build verifies a Close by recomputing from the start of the log. Verifying from a checkpoint would bound the cost and requires the checkpoint itself to be trusted.

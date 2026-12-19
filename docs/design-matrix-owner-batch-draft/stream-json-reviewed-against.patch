@@ -1,0 +1,152 @@
+--- a/design/stream.json
++++ b/design/stream.json
+@@ -82,7 +82,8 @@
+      "date": "2026-11-28",
+      "note": "First version."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "one-log",
+@@ -111,7 +112,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "relativity-of-data",
+@@ -148,7 +150,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "kernel-identity",
+@@ -175,7 +178,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "entry-grammar",
+@@ -212,7 +216,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "verbs-and-phases",
+@@ -242,7 +247,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "authority-and-packs",
+@@ -271,7 +277,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "the-books",
+@@ -300,7 +307,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "integrity-and-replay",
+@@ -328,7 +336,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "text-wire-header",
+@@ -356,7 +365,8 @@
+      "date": "2026-11-28",
+      "note": "First version."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "people-and-agents",
+@@ -380,7 +390,8 @@
+      "date": "2026-11-28",
+      "note": "First version."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "unfolding-kernel",
+@@ -410,7 +421,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "relations-and-matrix",
+@@ -439,7 +451,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "loom",
+@@ -467,7 +480,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   },
+   {
+    "id": "persistent-questions",
+@@ -495,7 +509,8 @@
+      "date": "2026-12-01",
+      "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
+     }
+-   ]
++   ],
++   "reviewed_against": "gen-spec-2"
+   }
+  ]
+ }

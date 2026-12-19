@@ -1,0 +1,25 @@
+---
+layout: catalog-section
+title: "Handoff for the wire-pricing lane (facts, parameters, divergences, file references): F-bit variants and monotonicity catalogue: F stored, derived, dropped; derived-state operations under correction"
+catalog_id: stream
+catalog_section: labs
+render_with_liquid: false
+---
+<link rel="stylesheet" href="/assets/css/stream-labs.css">
+<script src="/assets/js/stream-labs.js" defer></script>
+<div class="lab-site lab-page-materials">
+<header class="lab-masthead is-compact"><div class="lab-shell"><p class="lab-crumb"><a href="/standards/stream/labs/">All labs</a></p><div class="lab-heading"><p class="lab-name"><a href="../../">F-bit variants and monotonicity catalogue: F stored, derived, dropped; derived-state operations under correction</a></p><span class="lab-status is-closed">Closed</span></div><nav class="lab-tabs" aria-label="Lab sections"><a href="../../">Overview</a><a href="../../standard/">In the standard</a><a href="../../materials/" aria-current="page">Materials <span class="lab-count">1</span></a><a href="../../record/">Record</a></nav></div></header>
+<div class="lab-shell lab-body">
+<div class="lab-columns is-reversed"><details class="lab-side" open><summary>All materials</summary><nav aria-label="Materials"><p>Notes</p><ul><li><a href="../notes-handoff-codex-f-bit-wire/" aria-current="page">Handoff for the wire-pricing lane (facts, parameters, divergences, file references)</a></li></ul></nav></details><article class="lab-prose lab-material"><h1>Handoff for the wire-pricing lane (facts, parameters, divergences, file references)</h1><p class="lab-meta"><code>handoff-codex-f-bit-wire.md</code> <a href="https://github.com/babbworks/stream/blob/main/labs/2026-12-13-f-bit-variants-and-monotonicity-catalogue-f-stored-derived-dropped-derived-state-operations-under-correction-claude/notes/handoff-codex-f-bit-wire.md">View the source file</a></p><p>Facts for the driver to route. These are facts, not instructions; registration is not adoption and nothing here is adopted.</p>
+<h3>Facts about F on the v0.1c wire</h3>
+<ul><li>F is <code>[src present]</code> (d-040; v0.1c 13.2 line <code>F = [src present]</code>). The stored bit repeats it.</li><li>A header is two bytes (v0.1c 2.5): byte 1 = a lead 0 and seven bits of c (F S M O R D), byte 2 = phase 2, estimate 1, role presence 4, a reserved bit that must be 0 (122). With F: 14 bits in use. Without F: 13. Both are two bytes, so F costs no byte; its price in bytes is 0 (v0.1c section 5).</li><li><code>src</code> is an extra (X flag): a register reference. It is the only wire-visible mark of &quot;reported&quot;. Extras come last in a fact, after the header and carried values.</li></ul>
+<h3>Parameters for pricing</h3>
+<ul><li>Pricing an entry with F dropped changes no header size in the byte-aligned format. A saving needs a compact profile (d-024 option b, 6 stored bits) and is then a profile question, not an F question.</li><li>A reader that has no F bit and no board path learns an entry&#x27;s stratum only after decoding extras.</li><li>Counts for weighting: 15,532 F-against-src comparisons over the judged entries of this lab&#x27;s three sets (139 vectors, 8,129 probes, 7,264 corpora); 3,233 stratum-frame checks (continuations).</li></ul>
+<h3>Divergences from v0.1c (variants b and c)</h3>
+<ul><li>10 entries of 15,756 surveyed (160 vector, 8,129 probe, 7,467 corpus; 1 vector, 9 corpus, 0 probe): stored F disagrees with src. v0.1c refuses them (nine 701, one 500); b and c accept. See README section 1 and FND-115.</li><li>Measured consequence: a reported grant that loses its src becomes live enacted authority.</li></ul>
+<h3>Not evidence</h3>
+<ul><li>The board stratum is a lab stand-in field (<code>board_stratum</code>); no board-path layout or byte cost is implied. No beta-two layout is used or invented.</li><li>A flip of the F bit in an unsealed tail was not measured.</li></ul>
+<h3>File references (in this lab)</h3>
+<ul><li><code>files/experiments/fbit-variants/fbit_classify.py</code> (verdict counts per variant), <code>fbit_attacks.py</code> (attack cases), <code>survey_f.py</code> (F against src and cited item), <code>fbit-monotonicity-results.json</code> (all numbers), <code>legal_core.py</code> (<code>F_VARIANT</code> switch).</li><li>Wire text: <code>spec/versions/v0.1c.md</code> sections 2.4, 2.5, 5, 13.2; design note <code>design/kernel-explorations/notes/f1f2-fbit-test-design.md</code>.</li></ul><nav class="lab-steps" aria-label="Materials in order"></nav></article></div>
+</div>
+</div>

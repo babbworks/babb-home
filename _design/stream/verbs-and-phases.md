@@ -21,7 +21,7 @@ $$
 $$
 {: #type-space data-kind="math" data-name="The type space" data-from="entry-grammar-type-byte"}
 
-Four phases over 64 verbs give 256 types, exactly one byte. The verb is itself structured as $$v = 8 \cdot \mathrm{block} + \mathrm{index}$$.
+Four phases over the earlier 64 verbs gave 256 types, exactly one byte <!-- retain-historical: pre-gen-spec-2 -->. Gen-spec-2 has 128 positions (96 initiable + 32 secondary); this section is reviewed against gen-spec-2 with the block table retained as design history. The verb is itself structured as $$v = 8 \cdot \mathrm{block} + \mathrm{index}$$.
 
 | Block | Covers | Verbs |
 | --- | --- | --- |
@@ -72,17 +72,17 @@ The Rust kernel implements the byte as `phase << 6 | code` and the type token as
 
 ### Open questions
 
-#### Do 64 verbs cover enough domains?
-{: #do-64-verbs-cover-enough-domains data-state="open" data-from="type-space"}
+#### Do 128 positions cover enough domains?
+{: #do-64-verbs-cover-enough-domains data-state="open" data-from="type-space" data-disposition="superseded" data-citation="128 positions 96+32 gen-spec-2; rewrite question to 128 coverage"}
 
 Whether the verbs cover domains beyond those tried is listed as unproven. Growing the verb list keeps acts comparable and changes a vocabulary the kernel names. Growing profiles keeps the kernel stable and risks dialects that no shared view can compare.
 
 #### Which further families deserve a letter?
-{: #which-further-families-deserve-a-letter data-state="open" data-from="profile"}
+{: #which-further-families-deserve-a-letter data-state="open" data-from="profile" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Candidates raised include waiting, commitment, power, identity, hand-off, verification and output. A family needs a claim that views select as a group, a shared replay behaviour, and context the letter implies. Several candidates rediscover ZAKO's own blocks, which argues for a single namespace and exposes letter collisions with Workwarrior.
 
 #### Should case say how a value is known?
-{: #should-case-say-how-a-value-is-known data-state="open" data-from="type-space"}
+{: #should-case-say-how-a-value-is-known data-state="open" data-from="type-space" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 One proposal used uppercase for observed and lowercase for derived at no cost in size. The kernel instead has distinct verbs such as MEASURE and ESTIMATE and a `~` marker on quantities, and its profiles are uppercase only.

@@ -1,0 +1,446 @@
+{
+ "current": "gen-spec-2",
+ "note": "Draft dispositions for owner batch taps; silence is not adoption. Tier A core 13 = 2026-12-13 (7)+12-17 (5)+12-18 (1); 12-15/16 four are A2 (audit list totalled 17).",
+ "labs": {
+  "2026-11-24-rust-kernel-peers8862": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-11-28-header-labs-peers8862": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-11-28-mark-boundary-peers8862": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-11-29-unfolding-kernel-muse": {
+   "tier": "synced",
+   "disposition": "historical",
+   "standing": "historical-superseded-in-part",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-11-29-unfolding-replies-peers8862": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-11-30-primitives-verbs-lineage-muse": {
+   "tier": "synced",
+   "disposition": "historical",
+   "standing": "historical-superseded-in-part",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-11-30-v0-1b-direction-claude": {
+   "tier": "synced",
+   "disposition": "historical",
+   "standing": "historical-superseded-in-part",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-01-assemble-on-stream-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-01-bundy-interval-reconstruction-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-01-mixed-synthetic-stream-workload-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-01-v0-1b-reader-authority-fix-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-01-v0-1b-reference-reader-claude": {
+   "tier": "synced",
+   "disposition": "historical",
+   "standing": "historical-superseded-in-part",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-02-f3-f4-probe-muse": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-03-stream-launch-paths-muse": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-04-initialization-logic-and-ledger-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-05-initialization-synthesis-and-session-robotics-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-06-assemble-worktree-recovery-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-06-initialization-context-and-readiness-probe-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-06-local-worktree-recovery-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-06-reader-and-kernel-worktree-recovery-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-06-replay-experiment-worktree-recovery-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-07-initialization-research-roundup-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-08-v0-1c-prerequisites-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-08-v0-1c-reader-unsupported-entries-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-08-v0-1c-resource-class-and-account-pair-review-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-08-v0-1c2-seed-math-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-09-abstract-organization-rule-language-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-09-lean-v0-1c-verification-preparation-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-09-pairs-and-flow-archetypes-crosswalk-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-09-reader-crosswalk-completion-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-10-qualified-research-keys-in-concordance-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-10-stream-research-coordination-and-scenario-index-codex": {
+   "tier": "C",
+   "disposition": "link-only",
+   "standing": "operational-record",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "operational/coordination record"
+  },
+  "2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-12-trace-diagram-origami-muse": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-12-unique-target-and-board-wire-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-12-wire-cost-shared-fold-codex": {
+   "tier": "B",
+   "disposition": "historical",
+   "standing": "historical",
+   "reviewed_against": null,
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "historical/design record, label spec-at-time"
+  },
+  "2026-12-13-f-bit-variants-and-monotonicity-catalogue-f-stored-derived-dropped-derived-state-operations-under-correction-claude": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-13-gen-spec-kernel-prototype-strict-legal-default-own-effect-fold-end-state-2-digests-in-rule-c-and-auto-accept-scope-ported-vectors-reliability-claude": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-13-laws-first-generator-gen-2-positions-stems-continuations-and-the-phase-category-from-stated-laws-earn-its-bit-per-axis-claude": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-13-legal-terminal-sample-fix-axes-and-roles-minimality-deferred-o-s-f-consequences-with-in-rule-c-and-auto-accept-phase-pairings-one-by-one-canonical-end-state-candidate-and-refusal-to-clause-map-claude": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-13-wire-sequence-cost-codex": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-15-codex-113-f1-fixtures-against-the-gen-spec-kernel-prototype-legal-executions-illegal-probe-verdicts-centre-versus-annotation-digests-unmodelled-shapes-check-discipline-claude": {
+   "tier": "A2",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "recent evidence, formal-ready check"
+  },
+  "2026-12-16-board-lifecycle-authority-muse": {
+   "tier": "A2",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "recent evidence, formal-ready check"
+  },
+  "2026-12-16-lifecycle-validation-o-scope-codex": {
+   "tier": "A2",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "recent evidence, formal-ready check"
+  },
+  "2026-12-16-reader-semantic-topology-codex": {
+   "tier": "A2",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "recent evidence, formal-ready check"
+  },
+  "2026-12-17-aud-fuzz": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-17-category-algebra": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-17-gen-spec-2-kernel-v2": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-17-kernel-v3-category": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-17-signature-census-pairs": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "lab-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  },
+  "2026-12-18-kernel-holes-fix": {
+   "tier": "A",
+   "disposition": "publish",
+   "standing": "adopted-evidence",
+   "reviewed_against": "gen-spec-2",
+   "owner_gate": "draft-batch-tap-required",
+   "reason": "Tier A gen-spec-2 evidence"
+  }
+ }
+}

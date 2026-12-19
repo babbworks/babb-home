@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-17-gen-spec-2-kernel-v2",
+ "title": "STREAM gen-spec-2 lab kernel v2 \u2014 staged local, not pushed",
+ "question": "TODO owner/lab author: state question in one line",
+ "author": "TODO",
+ "created": "2026-12-17",
+ "kind": "changes",
+ "base": {
+  "commit": "TODO-verify-40hex-base-at-creation",
+  "from": null
+ },
+ "removed": [],
+ "engages": [
+  {
+   "ref": "file:spec/versions/gen-spec-2.md",
+   "how": "tests"
+  }
+ ]
+}

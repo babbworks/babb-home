@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-18-kernel-holes-fix",
+ "title": "Kernel holes fix \u2014 2026-12-18",
+ "question": "TODO owner/lab author: state question in one line",
+ "author": "TODO",
+ "created": "2026-12-18",
+ "kind": "changes",
+ "base": {
+  "commit": "ddc065509a083446414c2e104a5d0e4613fac172",
+  "from": null
+ },
+ "removed": [],
+ "engages": [
+  {
+   "ref": "file:spec/versions/gen-spec-2.md",
+   "how": "tests"
+  }
+ ]
+}

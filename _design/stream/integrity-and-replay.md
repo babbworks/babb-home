@@ -82,16 +82,16 @@ There is one writer per log directory. The full Register and index are held in m
 ### Open questions
 
 #### Who witnesses the chain?
-{: #who-witnesses-the-chain data-state="open" data-from="chain,tamper"}
+{: #who-witnesses-the-chain data-state="open" data-from="chain,tamper" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 A chain shows that bytes match a chain value. Someone who can rewrite the whole log can also recompute the chain. Signing seals, publishing chain values or exchanging them between parties each add a witness, at the cost of keys or counterparties. Initial trust and integrity profiles are listed as contracts still to be written.
 
 #### More than one writer
-{: #more-than-one-writer data-state="open" data-from="address"}
+{: #more-than-one-writer data-state="open" data-from="address" data-disposition="open" data-citation="one-writer-per-board standing; multi-writer unproved"}
 
 A single writer gives a total order for free. Several writers need either coordination before append or separate logs reconciled afterwards, which raises the questions of causality across logs.
 
 #### Verifying a long history cheaply
-{: #verifying-a-long-history-cheaply data-state="open" data-from="apply"}
+{: #verifying-a-long-history-cheaply data-state="open" data-from="apply" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Recomputing from the start is simple and complete. Checkpoints bound the work and become something that must itself be verified.
