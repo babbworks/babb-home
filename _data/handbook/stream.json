@@ -200,13 +200,14 @@
         {
           "type": "code",
           "language": "text",
-          "text": "<time> [P:]VERB[phase] <object> <canonical JSON payload>",
+          "text": "coordinate c VERB[phase] roles s/o/k/m bucketed data tagged digest",
           "verification": "untested"
         },
         {
           "type": "list",
           "items": [
-            "A profile is an optional uppercase letter before the verb.",
+            "The coordinate is one of 128 positions (96 initiable + 32 secondary-reachable); the verb name is its case-insensitive label.",
+            "Roles s/o/k/m are explicit as the position requires; data is bucketed (kernel_checked / bridge_envelope / provenance_policy) and typed digests are sha256:-tagged.",
             "A phase mark identifies a begin (, end ), or sample *; no mark means an instant.",
             "The log records who submitted an entry, and a receipt reports whether the submission was accepted, duplicated or refused."
           ]
