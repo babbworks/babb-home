@@ -44,7 +44,7 @@ $$
 | end | 10 | `)` | That act has finished; its entry can carry `use` |
 | sample | 11 | `*` | One reading in a regular series |
 
-The 64 verbs form eight blocks of eight: System, Identity, Structural, Exchange, Work, Observe, Schedule and Learning. ATTEND with phase begin is `0x76`; QUERY with phase end is `0xB8`; MEASURE with phase sample is `0xEC`.
+The earlier design inquiry had 64 verbs in eight blocks of eight <!-- retain-historical: pre-gen-spec-2 type byte -->. Gen-spec-2 current law is 128 positions: 96 initiable plus 32 secondary-reachable (M=1,D=1, paired citing a live antecedent).
 
 Making the phase its own dimension separates two statements that paired words blur. An ATTEND end says an interval of presence ended. A FINISH instant says a work item was completed. The paired verbs START and FINISH remain instant claims about a lifecycle.
 
@@ -144,7 +144,7 @@ That example comes from the reference trial and uses its earlier letter-and-acti
 ### Open questions
 
 #### Where do implementation limits belong?
-{: #where-do-implementation-limits-belong data-state="open" data-from="canonical,primitives"}
+{: #where-do-implementation-limits-belong data-state="open" data-from="canonical,primitives" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Making the 24 November Rust build raised limits the page does not mention, such as integer size and nesting depth. A second reader built from the page alone would have to choose its own, which makes this a question about what a kernel should say.
 
@@ -153,16 +153,16 @@ Making the 24 November Rust build raised limits the page does not mention, such 
 - **Declare them implementation-defined.** Keeps the page short and gives up agreement at the edges.
 
 #### Which characters are spaces?
-{: #which-characters-are-spaces data-state="open" data-from="line"}
+{: #which-characters-are-spaces data-state="open" data-from="line" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 The 24 November Rust build rejects any Unicode whitespace or control character in an object. The set of such characters is defined by Unicode, not by the descriptor. Listing the excluded code points fixes behaviour across Unicode versions at the cost of length. Restricting objects to ASCII is simplest and excludes names in most writing systems.
 
 #### How will other spellings be framed on the wire?
-{: #how-will-other-spellings-be-framed-on-the-wire data-state="open" data-from="line"}
+{: #how-will-other-spellings-be-framed-on-the-wire data-state="open" data-from="line" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Existing device specifications define the control-character grid in three different ways, and these must be reconciled before wire framing is chosen.
 
 #### What replaces SHA-256?
-{: #what-replaces-sha-256 data-state="open" data-from="primitives"}
+{: #what-replaces-sha-256 data-state="open" data-from="primitives" data-disposition="open" data-citation="typed sha256: digest adopted Card 1; migration still open"}
 
 The recommended default is SHA-256 with a rule in the kernel allowing a later hash to be introduced by AMEND. The descriptor writes hashes as `sha256`, so the mechanics of that transition remain to be specified.

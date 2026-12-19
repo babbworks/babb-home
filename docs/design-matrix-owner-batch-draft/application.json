@@ -1,0 +1,471 @@
+{
+ "standing": "DRAFT owner batch application \u2014 not applied upstream; only owner changes version/state",
+ "reviewed_against": "gen-spec-2",
+ "sections": [
+  {
+   "id": "starting-inquiry",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "one-log",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "relativity-of-data",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "proposed",
+   "current_version": null,
+   "current_state": "proposed",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "kernel-identity",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "entry-grammar",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "verbs-and-phases",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "authority-and-packs",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "the-books",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "integrity-and-replay",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "v0a",
+   "current_state": null,
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "text-wire-header",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": "adopted",
+   "current_state": "open",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "people-and-agents",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "proposed",
+   "current_version": null,
+   "current_state": "proposed",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "unfolding-kernel",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": null,
+   "current_state": "open",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "relations-and-matrix",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": null,
+   "current_state": "open",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "loom",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "proposed",
+   "current_version": null,
+   "current_state": "proposed",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  },
+  {
+   "id": "persistent-questions",
+   "draft_reviewed_against": "gen-spec-2",
+   "draft_version": "gen-spec-2",
+   "draft_state": "open",
+   "current_version": null,
+   "current_state": "open",
+   "sources_add": [
+    "spec/versions/gen-spec-2.md",
+    "design/gen-spec-2-reference-pack/FREEZE.md"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "section": "starting-inquiry",
+   "question": "Do shorter spellings cost fewer tokens?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "starting-inquiry",
+   "question": "What does native parsing cost?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "starting-inquiry",
+   "question": "Which source definition wins where specifications disagree?",
+   "draft_disposition": "answered",
+   "citation": "gen-spec-2 adopted/frozen f43a4b4 is current; cite spec"
+  },
+  {
+   "section": "one-log",
+   "question": "How is a view declared so that it can be checked?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "one-log",
+   "question": "How does state beyond one log work?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "relativity-of-data",
+   "question": "Do the shared verbs reach other domains?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "relativity-of-data",
+   "question": "Does a larger frame pay off for readers?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "relativity-of-data",
+   "question": "Which applications are not folds?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "kernel-identity",
+   "question": "How does a running log move to a new kernel?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "kernel-identity",
+   "question": "Is the page sufficient on its own?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "entry-grammar",
+   "question": "Where do implementation limits belong?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "entry-grammar",
+   "question": "Which characters are spaces?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "entry-grammar",
+   "question": "How will other spellings be framed on the wire?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "entry-grammar",
+   "question": "What replaces SHA-256?",
+   "draft_disposition": "open",
+   "citation": "typed sha256: digest adopted Card 1; migration still open"
+  },
+  {
+   "section": "verbs-and-phases",
+   "question": "Do 64 verbs cover enough domains?",
+   "draft_disposition": "superseded",
+   "citation": "128 positions 96+32 gen-spec-2; rewrite question to 128 coverage"
+  },
+  {
+   "section": "verbs-and-phases",
+   "question": "Which further families deserve a letter?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "verbs-and-phases",
+   "question": "Should case say how a value is known?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "authority-and-packs",
+   "question": "Should acting as root need more than one root?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "authority-and-packs",
+   "question": "How is a recorder authenticated?",
+   "draft_disposition": "open",
+   "citation": "Bonjour signed session prototype; provider ingress unqualified"
+  },
+  {
+   "section": "authority-and-packs",
+   "question": "Should pack conflicts always refuse?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "the-books",
+   "question": "One person on two machines at once",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "the-books",
+   "question": "Closing without replaying everything",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "integrity-and-replay",
+   "question": "Who witnesses the chain?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "integrity-and-replay",
+   "question": "More than one writer",
+   "draft_disposition": "open",
+   "citation": "one-writer-per-board standing; multi-writer unproved"
+  },
+  {
+   "section": "integrity-and-replay",
+   "question": "Verifying a long history cheaply",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "text-wire-header",
+   "question": "What happens when the time difference overflows?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "text-wire-header",
+   "question": "How does a header announce its version?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "text-wire-header",
+   "question": "Which control-character grid is right?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "people-and-agents",
+   "question": "How is an approval tied to exactly what it approved?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "people-and-agents",
+   "question": "How do independent organisations reconcile?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "people-and-agents",
+   "question": "How can people contest a record about them?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "unfolding-kernel",
+   "question": "Is recursion worth its engine?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "unfolding-kernel",
+   "question": "When may absence support a conclusion?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "unfolding-kernel",
+   "question": "What is the smallest bootstrap grammar?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "unfolding-kernel",
+   "question": "Which mechanisms are fixed?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "relations-and-matrix",
+   "question": "Can all 128 be inhabited?",
+   "draft_disposition": "open",
+   "citation": "96 initiable + 32 secondary; inhabitation evidence partial"
+  },
+  {
+   "section": "relations-and-matrix",
+   "question": "Can the stored bits recover the context?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "relations-and-matrix",
+   "question": "What happens across row boundaries?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "relations-and-matrix",
+   "question": "How do Pairs' account relations map?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "loom",
+   "question": "Where do rules run?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "loom",
+   "question": "How much general programming?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "loom",
+   "question": "Who may adopt an application?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "persistent-questions",
+   "question": "What stays fixed?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "persistent-questions",
+   "question": "Does one vocabulary cover real work?",
+   "draft_disposition": "open",
+   "citation": "regrade against 128/96+32, still empirical"
+  },
+  {
+   "section": "persistent-questions",
+   "question": "Is the economy real for readers?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "persistent-questions",
+   "question": "What does a record establish about the world?",
+   "draft_disposition": "open",
+   "citation": "draft: regrade against gen-spec-2, owner tap"
+  },
+  {
+   "section": "persistent-questions",
+   "question": "Which bookkeeping entries can be continued?",
+   "draft_disposition": "open",
+   "citation": "regrade vs accounting kernel/books fold gen-spec-2"
+  }
+ ],
+ "stale_term_actions": "64-verbs sections rewrite to 128 positions 96 initiable+32 secondary; v0.1/version-1 retain-historical markers; Start catalog row rewrite"
+}

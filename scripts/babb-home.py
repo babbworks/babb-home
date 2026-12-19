@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "publishing"))
 import sources  # noqa: E402
 import handbook as handbook_support  # noqa: E402
+import spec_update  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "_data" / "catalog.yml"
@@ -551,6 +552,10 @@ def command_brief(args, entries):
         print(f"\nRules for a page: scripts/babb-home brief {catalog_id} design  (or start or handbook)")
         return
     print()
+    if getattr(args, "since", None):
+        report = spec_update.build_report(ROOT, catalog_id, args.since, "HEAD")
+        print(spec_update.render_markdown(report))
+        return
     command_guide(argparse.Namespace(page=page, catalog_id=catalog_id, block=args.block))
 
 
@@ -666,6 +671,7 @@ def main():
     brief = commands.add_parser("brief", help="Files, rules and current state to read before working on a section")
     brief.add_argument("catalog_id", nargs="?"); brief.add_argument("page", nargs="?", choices=["start", "design", "handbook"])
     brief.add_argument("--block", help="one Start-page block's contract, by id")
+    brief.add_argument("--since", help="spec-update coverage since this revision (design page)")
     guide = commands.add_parser("guide", help="Older form of brief: page rules without the section's state")
     guide.add_argument("page", nargs="?", choices=["start", "design"], default="start")
     guide.add_argument("catalog_id", nargs="?", help="with `design`: also print that standard's index")
@@ -694,6 +700,12 @@ def main():
     add_link = elsewhere_commands.add_parser("add"); add_link.add_argument("catalog_id"); add_link.add_argument("section", choices=ELSEWHERE_SCOPES); add_link.add_argument("--label", default="Link"); add_link.add_argument("--url", required=True); add_link.add_argument("--kind", default="link", choices=["demo", "interactive", "video", "media", "link"]); add_link.add_argument("--key")
     remove_link = elsewhere_commands.add_parser("remove"); remove_link.add_argument("catalog_id"); remove_link.add_argument("section", choices=ELSEWHERE_SCOPES); remove_link.add_argument("key")
     show_links = elsewhere_commands.add_parser("show"); show_links.add_argument("catalog_id")
+    specupd = commands.add_parser("spec-update", help="Semantic currency gate: coverage matrix, stale terms, dispositions")
+    specupd.add_argument("catalog_id"); specupd.add_argument("--from", dest="from_rev", required=True)
+    specupd.add_argument("--to", dest="to_rev", required=True); specupd.add_argument("--upstream")
+    specupd.add_argument("--changed-file", action="append", default=[])
+    specupd.add_argument("--waiver", action="append", default=[], help="id=reason owner waiver row")
+    specupd.add_argument("--out"); specupd.add_argument("--json", action="store_true")
     sync = commands.add_parser("sync", add_help=False, help="Pull content from the repository that owns it (see _data/sources.json)")
     sync.add_argument("sync_args", nargs=argparse.REMAINDER)
     review = commands.add_parser("review", add_help=False, help="Read Lab artifacts before they are published")
@@ -713,6 +725,17 @@ def main():
         parser.error(f"unrecognized arguments: {' '.join(extra)}")
     if not args.quiet and args.command not in ("brief", "guide"):
         print(BANNER, file=sys.stderr)
+    if args.command == "spec-update":
+        waivers = dict(w.split("=", 1) for w in args.waiver)
+        changed = list(args.changed_file)
+        if args.upstream:
+            changed += spec_update.changed_paths(args.upstream, args.from_rev, args.to_rev)
+        report = spec_update.build_report(ROOT, args.catalog_id, args.from_rev, args.to_rev, changed, waivers, upstream=args.upstream)
+        rendered = spec_update.render_markdown(report)
+        if args.out:
+            Path(args.out).write_text(rendered, encoding="utf-8")
+        print(json.dumps(report, indent=1) if args.json else rendered)
+        raise SystemExit(1 if report["errors"] else 0)
     if args.command == "guide":
         command_guide(args)
         return

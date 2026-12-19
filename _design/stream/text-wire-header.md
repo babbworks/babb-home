@@ -62,10 +62,10 @@ A control character never adds a second meaning. It is a structural boundary, or
 
 A control byte with flag bits set can equal a printable character or a UTF-8 continuation byte, so flagged bytes belong only in binary frames at declared positions. Controls pay off in device and wire frames, help somewhat between machines, and are wrong for the readable log, where they are invisible and break everyday tools.
 
-### The compact header, draft v0.1
+### The compact header, draft v0.1 <!-- retain-historical: header draft, not gen-spec-2 wire freeze -->
 {: data-version="adopted" data-state="open"}
 
-A fixed-width header sits in front of a payload so a reader can decide from the header bits whether a line can match a query, and skip the payload unread. It is a working draft adopted on 27 November 2026 and not frozen. It is not the version 1 kernel and not a wire-format freeze.
+A fixed-width header sits in front of a payload so a reader can decide from the header bits whether a line can match a query, and skip the payload unread. It is a working draft adopted on 27 November 2026 and not frozen. It is not the version 1 kernel and not a wire-format freeze. <!-- retain-historical -->
 
 The alphabet is `A-Z a-z 0-9 - _`, six bits per character, most significant bit first.
 
@@ -91,7 +91,7 @@ One fact has exactly one header. A different packing of the same fact would hash
 
 The check bits are an XOR fold, which catches single-character errors and can miss compensating ones. Short headers carry no check and rest on the segment seal. The three reference encodings are `QToB4`, `UpgALACAHT` and `I5wlhYAADe`.
 
-The header's first field is a 7-bit position in a 128-position map, with modality, direction and role presence beside the phase. The version 1 kernel instead names one of 64 verbs with a phase. The header draft carries the vocabulary of the newer design inquiry, and how the two correspond is a live part of the design.
+The header's first field is a 7-bit position in a 128-position map, with modality, direction and role presence beside the phase. The version 1 kernel instead named one of 64 verbs with a phase. <!-- retain-historical: gen-spec-2 is 128 positions --> The header draft carries the vocabulary of the newer design inquiry, and how the two correspond is a live part of the design.
 
 It freezes only after an independent Rust decoder agrees on every vector, the full vector set including invalid headers is published, a filter test runs on a real log, versioning is answered in writing, and the time unit and overflow rule are fixed.
 {: #freeze-gates data-kind="logic" data-name="Gates before freezing" data-from="header-canonical,absence"}
@@ -107,16 +107,16 @@ Either must remain canonical, filterable without decoding the payload, typed in 
 ### Open questions
 
 #### What happens when the time difference overflows?
-{: #what-happens-when-the-time-difference-overflows data-state="open" data-from="short-header"}
+{: #what-happens-when-the-time-difference-overflows data-state="open" data-from="short-header" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Twelve bits cover about 68 minutes at one second per unit. Rejecting, saturating, wrapping, extending the header, writing an absolute time in the payload or opening a new segment each trade width against simplicity.
 
 #### How does a header announce its version?
-{: #how-does-a-header-announce-its-version data-state="open" data-from="short-header"}
+{: #how-does-a-header-announce-its-version data-state="open" data-from="short-header" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 There is no version field. Reserving bits costs capacity in every header; relying on log-level declaration saves the bits and makes a header meaningless out of context.
 
 #### Which control-character grid is right?
-{: #which-control-character-grid-is-right data-state="open" data-from="control-rule"}
+{: #which-control-character-grid-is-right data-state="open" data-from="control-rule" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Three existing definitions disagree about positions, slot counts and the room left for a control's identity. They must be reconciled, with ASCII meanings restored, before wire framing is built.

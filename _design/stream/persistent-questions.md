@@ -62,26 +62,26 @@ A test would need to show that a claim holds, not only that an example works. Ex
 ### Open questions
 
 #### What stays fixed?
-{: #what-stays-fixed data-state="open" data-from="kernel-identity-core-rules"}
+{: #what-stays-fixed data-state="open" data-from="kernel-identity-core-rules" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Every guarantee depends on something a reader must already have. A small fixed kernel is easy to audit and slow to change. A reader that learns its vocabulary changes easily and moves trust into activation and governance.
 
 #### Does one vocabulary cover real work?
-{: #does-one-vocabulary-cover-real-work data-state="open" data-from="verbs-and-phases-type-space"}
+{: #does-one-vocabulary-cover-real-work data-state="open" data-from="verbs-and-phases-type-space" data-disposition="open" data-citation="regrade against 128/96+32, still empirical"}
 
 The central bet is that people, machines and agents can be recorded in one grammar. The proposed tests are to map outside domains and to build an application purely as a view. Failure would show as domain dialects multiplying until no shared view can compare them.
 
 #### Is the economy real for readers?
-{: #is-the-economy-real-for-readers data-state="open" data-from="relativity-of-data-entry-cost"}
+{: #is-the-economy-real-for-readers data-state="open" data-from="relativity-of-data-entry-cost" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Byte savings are shown in trial. Tokens, parse cost, human review and recovery from error are the costs that matter to people and agents, and cost per accepted outcome is the proposed measure.
 
 #### What does a record establish about the world?
-{: #what-does-a-record-establish-about-the-world data-state="open" data-from="people-and-agents-distinctions"}
+{: #what-does-a-record-establish-about-the-world data-state="open" data-from="people-and-agents-distinctions" data-disposition="open" data-citation="draft: regrade against gen-spec-2, owner tap"}
 
 Acceptance shows that an entry met the rules, not that it is true. Which claims need witnesses, signatures or confirmation by another party, and how disagreement is kept visible, bear on everything built above the log.
 
 #### Which bookkeeping entries can be continued?
-{: #bookkeeping-continuations data-state="open" data-from="authority-and-packs-pack-identity,integrity-and-replay-chain"}
+{: #bookkeeping-continuations data-state="open" data-from="authority-and-packs-pack-identity,integrity-and-replay-chain" data-disposition="open" data-citation="regrade vs accounting kernel/books fold gen-spec-2"}
 
-Section 6 of v0.1c lets a root or the anchor grant's granter reverse a wrong time anchor with a move record (μ). It says nothing about the other bookkeeping entries (pack binds, peer pins, issuer declarations), or about ν or a `cites` link on any of them. Proposed default (Claude, 2026-12-09), as the two kernels now behave: only μ alone on a live time anchor is a continuation, and every other move or citation of a bookkeeping entry is refused (601). An issuer is already withdrawn by a declaration with value 0. A pack bind or peer pin would need its own reversal rule, because entries after it may depend on it. The owner's reading (2026-12-08) is that binds and pins act as seals against change, which can help exchanges between parties: once written they stand, and a correction is a later bind or pin. This is recorded as d-093 (open), and the refusal stays meanwhile. Marking the entries after a reversed anchor as **unsupported** is decided (d-092): the Reader does it when it builds a view, and the kernel keeps its verdicts.
+Section 6 of v0.1c <!-- retain-historical --> lets a root or the anchor grant's granter reverse a wrong time anchor with a move record (μ). It says nothing about the other bookkeeping entries (pack binds, peer pins, issuer declarations), or about ν or a `cites` link on any of them. Proposed default (Claude, 2026-12-09), as the two kernels now behave: only μ alone on a live time anchor is a continuation, and every other move or citation of a bookkeeping entry is refused (601). An issuer is already withdrawn by a declaration with value 0. A pack bind or peer pin would need its own reversal rule, because entries after it may depend on it. The owner's reading (2026-12-08) is that binds and pins act as seals against change, which can help exchanges between parties: once written they stand, and a correction is a later bind or pin. This is recorded as d-093 (open), and the refusal stays meanwhile. Marking the entries after a reversed anchor as **unsupported** is decided (d-092): the Reader does it when it builds a view, and the kernel keeps its verdicts.

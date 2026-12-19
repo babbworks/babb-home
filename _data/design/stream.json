@@ -75,14 +75,17 @@
       "sources": [
         "docs/creation/analysis/01-origin.md",
         "docs/creation/analysis/02-journal-draft-and-trial.md",
-        "docs/creation/analysis/03-the-act-and-the-byte-budget.md"
+        "docs/creation/analysis/03-the-act-and-the-byte-budget.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
           "date": "2026-11-28",
           "note": "First version."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "one-log",
@@ -100,7 +103,9 @@
       "sources": [
         "docs/overview/stream-overview.md",
         "docs/creation/analysis/14-everything-is-an-entry.md",
-        "README.md"
+        "README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -111,7 +116,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "relativity-of-data",
@@ -133,7 +139,9 @@
         "README.md",
         "crates/stream-books/src/lib.rs",
         "crates/stream-books/tests/books.rs",
-        "crates/stream-log/src/lib.rs"
+        "crates/stream-log/src/lib.rs",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -148,7 +156,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "kernel-identity",
@@ -164,7 +173,9 @@
       "reviewed": "",
       "commit": "3fd0deb",
       "sources": [
-        "spec/kernel.descriptor"
+        "spec/kernel.descriptor",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -175,7 +186,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "entry-grammar",
@@ -197,7 +209,9 @@
         "crates/stream-kernel/src/verb.rs",
         "docs/overview/stream-overview.md",
         "README.md",
-        "spec/conformance/README.md"
+        "spec/conformance/README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -212,7 +226,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "verbs-and-phases",
@@ -231,7 +246,9 @@
         "docs/creation/analysis/04-verbs-as-the-type.md",
         "docs/creation/analysis/08-single-letters-and-profiles.md",
         "docs/creation/analysis/10-verbs-and-phases.md",
-        "README.md"
+        "README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -242,7 +259,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "authority-and-packs",
@@ -260,7 +278,9 @@
       "sources": [
         "docs/overview/stream-overview.md",
         "spec/loom/LOOM-PACK-FORMAT.md",
-        "README.md"
+        "README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -271,7 +291,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "the-books",
@@ -289,7 +310,9 @@
       "sources": [
         "docs/creation/analysis/12-the-books.md",
         "docs/overview/the-log-and-the-books.md",
-        "README.md"
+        "README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -300,7 +323,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "integrity-and-replay",
@@ -317,7 +341,9 @@
       "commit": "3fd0deb",
       "sources": [
         "spec/kernel.descriptor",
-        "spec/conformance/README.md"
+        "spec/conformance/README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -328,7 +354,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "text-wire-header",
@@ -349,14 +376,17 @@
         "spec/loom/LOOM-RUN-FORM.md",
         "docs/creation/analysis/09-ascii-and-control-characters.md",
         "docs/labs/",
-        "docs/compact-header/bitpack-header-draft-v0.1.md"
+        "docs/compact-header/bitpack-header-draft-v0.1.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
           "date": "2026-11-28",
           "note": "First version."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "people-and-agents",
@@ -373,14 +403,17 @@
       "commit": "3fd0deb",
       "sources": [
         "docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
-        "docs/creation/analysis/17-interface-design.md"
+        "docs/creation/analysis/17-interface-design.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
           "date": "2026-11-28",
           "note": "First version."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "unfolding-kernel",
@@ -399,7 +432,9 @@
         "docs/overview/current-design-vision.md",
         "docs/creation/review/15-candidate-seed-language-and-activation.md",
         "docs/creation/review/16-foundational-design-synthesis.md",
-        "docs/creation/review/18-seed-reduction-against-the-transcript.md"
+        "docs/creation/review/18-seed-reduction-against-the-transcript.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -410,7 +445,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "relations-and-matrix",
@@ -428,7 +464,9 @@
       "sources": [
         "docs/kernel-model/DIGEST.md",
         "docs/creation/review/19-generative-world-model-and-matrix.md",
-        "docs/kernel-model/README.md"
+        "docs/kernel-model/README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -439,7 +477,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "loom",
@@ -456,7 +495,9 @@
       "commit": "3fd0deb",
       "sources": [
         "docs/loom/LOOM-DESIGN-v0.1.md",
-        "docs/loom/README.md"
+        "docs/loom/README.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -467,7 +508,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     },
     {
       "id": "persistent-questions",
@@ -484,7 +526,9 @@
       "sources": [
         "docs/overview/stream-overview.md",
         "docs/creation/review/17-conversation-coverage-and-open-obligations.md",
-        "docs/labs/v0.2-exploration.md"
+        "docs/labs/v0.2-exploration.md",
+        "spec/versions/gen-spec-2.md",
+        "design/gen-spec-2-reference-pack/FREEZE.md"
       ],
       "changes": [
         {
@@ -495,7 +539,8 @@
           "date": "2026-12-01",
           "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
-      ]
+      ],
+      "reviewed_against": "gen-spec-2"
     }
   ]
 }
