@@ -31,6 +31,46 @@ def _norm(text):
     return re.sub(r"\s+([()])", r"\1", text)
 
 
+PHASE_NAMES = {1: "end", 2: "begin", 3: "instant"}
+
+
+def _flatten_data(data, prefix=""):
+    out = []
+    for key in sorted(data):
+        value, path = data[key], f"{prefix}{key}"
+        if isinstance(value, dict):
+            if set(value) == {"$open"}:
+                continue
+            out += _flatten_data(value, path + ".")
+        elif isinstance(value, list):
+            out.append(f"{path}={','.join(str(x) for x in value)}")
+        elif value is not None:
+            out.append(f"{path}={value}")
+    return out
+
+
+def _role_value(value):
+    if isinstance(value, dict):
+        if value.get("type") == "void":
+            return "void"
+        if value.get("type") == "digest":
+            return "digest:" + value["value"][:19] + "\u2026"
+        return json.dumps(value, sort_keys=True)
+    return str(value)
+
+
+def compact_line(vector):
+    """Derived shorthand for one judged vector, recomputed from its
+    canonical form. Display only; the canonical JSON line is the log form."""
+    c = vector["canonical"]
+    roles = " ".join(f"{k}={_role_value(c['roles'][k])}" for k in sorted(c["roles"]))
+    data = " ".join(_flatten_data(c["data"]))
+    cites = " cites=" + ",".join(x[:12] + "\u2026" for x in c["cites"]) if c["cites"] else ""
+    return (f"c{c['c']}\u00b7{PHASE_NAMES.get(c['phase'], c['phase'])} kind={c['kind']} "
+            f"actor={c['actor']} board={c['board']} grant={c['grant']}{cites} "
+            f"roles{{{roles}}} data{{{data}}} #{vector['digest'][:12]}")
+
+
 def build_example_report(root, catalog_id, current, waivers=None):
     root, waivers = Path(root), waivers or {}
     start_rel = f"standards/{catalog_id}/index.html"
@@ -38,7 +78,7 @@ def build_example_report(root, catalog_id, current, waivers=None):
     start = start_path.read_text(encoding="utf-8", errors="ignore") if start_path.exists() else ""
     reg_path = root / "_data" / "example_vectors.json"
     blocks = re.findall(r"<!-- BLOCK: ([\w-]+) -->", start)
-    specimens = re.findall(r'class="specimen"', start)
+    specimens = re.findall(r'class="specimen[ "]', start)
     imgs = re.findall(r'<img[^>]+src="([^"]+)"', start)
     if not reg_path.exists():
         if specimens or blocks:
@@ -86,7 +126,8 @@ def build_example_report(root, catalog_id, current, waivers=None):
         if ex.get("disposition") not in DISPOSITIONS:
             errors.append(f"example {eid} disposition {ex.get('disposition')!r}")
         src = root / ex.get("source", start_rel)
-        src_norm = _norm(src.read_text(encoding="utf-8", errors="ignore")) if src.exists() else page_norm
+        src_raw = src.read_text(encoding="utf-8", errors="ignore") if src.exists() else start
+        src_norm = _norm(src_raw)
         for line in ex.get("display", []):
             if _norm(line) not in src_norm:
                 errors.append(f"example {eid} display line not on page: {line[:80]}")
@@ -100,6 +141,22 @@ def build_example_report(root, catalog_id, current, waivers=None):
                     errors.append(f"example {eid} vector {v.get('id')} digest != sha256(canonical_bytes)")
                 if not (v.get("verdict") or {}).get("accepted"):
                     errors.append(f"example {eid} vector {v.get('id')} verdict not accepted")
+        vectors = ex.get("vectors", [])
+        for form in ex.get("display_forms", []):
+            fid = form.get("id")
+            lines = form.get("lines", [])
+            for line in lines:
+                if line not in src_raw and _norm(line) not in src_norm:
+                    errors.append(f"example {eid} form {fid} line not on page: {line[:80]}")
+            if fid == "canonical-json" and lines != [v.get("canonical_bytes") for v in vectors]:
+                errors.append(f"example {eid} canonical-json form != vectors canonical_bytes")
+            if fid == "compact" and lines != [compact_line(v) for v in vectors]:
+                errors.append(f"example {eid} compact form != derived compact_line(vectors)")
+            if form.get("digests") != [f"sha256:{v.get('digest')}" for v in vectors]:
+                errors.append(f"example {eid} form {fid} digests != sha256: vector digests")
+            for d in form.get("digests", []):
+                if d not in src_raw:
+                    errors.append(f"example {eid} form {fid} digest not on page: {d[:40]}")
     # assets / OCR
     assets = reg.get("assets", [])
     by_path = {a.get("path"): a for a in assets}
