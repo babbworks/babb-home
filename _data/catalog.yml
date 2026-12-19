@@ -223,9 +223,9 @@ items:
     name: Stream
     family: standard
     kind: Standard
-    status: In development · unreleased
+    status: gen-spec-2 adopted · frozen f43a4b4
     path: /standards/stream/
     visuals_path: /standards/stream/visuals/
     notes_path: /standards/stream/notes/
     code_path: /standards/stream/code/
-    summary: A Babb standard in development.
+    summary: Append-only log of acts; gen-spec-2 adopted and frozen, waivers public.
