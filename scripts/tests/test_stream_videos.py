@@ -42,6 +42,31 @@ class StreamVideosTest(unittest.TestCase):
         self.assertNotIn("autoplay;", block)
         self.assertNotIn("autoplay=", block)
 
+    def test_embed_params_no_overlay(self):
+        # Control-bar fading is player-internal; autohide/modestbranding are
+        # deprecated no-ops and must not creep back in as cargo cult.
+        urls = [self.data["playlist"]["embed_url"]] + [
+            v["embed_url"] for v in self.data["videos"]
+        ]
+        for url in urls:
+            for param in ("rel=0", "playsinline=1", "iv_load_policy=3"):
+                self.assertIn(param, url)
+            self.assertNotIn("autohide", url)
+            self.assertNotIn("modestbranding", url)
+            self.assertNotIn("controls=0", url)
+        # Per-video cards are standalone players, not playlist mode.
+        for v in self.data["videos"]:
+            self.assertNotIn("list=", v["embed_url"])
+        self.assertIn("list=PLDSKtkoosqTo", self.data["playlist"]["embed_url"])
+        # Nothing may sit over the iframe and keep the player in hover state.
+        css = (ROOT / "assets/css/stream-videos.css").read_text()
+        self.assertIn("aspect-ratio:16/9", css)
+        self.assertNotIn("pointer-events", css)
+        self.assertNotIn("::after", css)
+        self.assertNotIn("::before", css)
+        self.assertIn("box-shadow:none", css)
+        self.assertNotIn("gradient", css)
+
     def test_no_video_files_in_repo(self):
         for v in self.data["videos"]:
             self.assertIsNone(v["poster"])  # placeholder until hash-reviewed local poster
