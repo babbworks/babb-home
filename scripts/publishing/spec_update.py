@@ -170,7 +170,7 @@ def build_report(root, catalog_id, from_rev, to_rev, changed=None, waivers=None,
     for hit in stale:
         errors.append(f"stale term {hit['term']} at {hit['path']}:{hit['line']} disposition {hit['disposition']}")
     tabs = {tab: {"disposition": "review", "waiver": waivers.get(f"tab:{tab}")}
-            for tab in ("Start", "Design", "Handbook", "Notes", "Code", "Specification", "Visuals", "Labs", "Docs")}
+            for tab in ("Start", "Design", "Handbook", "Notes", "Code", "Specification", "Visuals", "Videos", "Labs", "Docs")}
     labs = []
     if upstream:
         labs, lab_errors = build_labs_report(root, catalog_id, upstream, current, waivers)

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Stream videos block. Renders from _data/stream_videos.json only.
+  Privacy: youtube-nocookie embed, loading=lazy, no autoplay, referrerpolicy
+  strict-origin-when-cross-origin. Videos are hosted on YouTube; nothing
+  video-sized ever enters this repo. Include with variant="start" (playlist
+  embed + list) or variant="page" (per-video embeds).
+{%- endcomment -%}
+{%- assign vids = site.data.stream_videos -%}
+<link rel="stylesheet" href="{{ '/assets/css/stream-videos.css' | relative_url }}">
+<section class="ssec stream-videos" id="block-videos" aria-labelledby="videos-h">
+  <header>
+    <h2 id="videos-h">Watch Stream.</h2>
+    <p class="lede">Four short videos on the {{ vids.playlist.channel }} YouTube channel, as one playlist. Hosted on YouTube; this site carries only the metadata.</p>
+  </header>
+  {%- if include.variant == "page" -%}
+  <div class="stream-video-grid">
+    {%- for video in vids.videos %}
+    <article class="stream-video-card">
+      <div class="stream-video-frame">
+        <iframe src="{{ video.embed_url }}" title="{{ video.title | escape }} (YouTube)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <h3>{{ video.title | escape }}</h3>
+      <p class="stream-video-meta">{{ video.duration }} · <a href="{{ video.url }}">Watch on YouTube</a>{% if video.transcript %} · <a href="{{ video.transcript }}">Transcript</a>{% endif %}</p>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- else -%}
+  <div class="stream-video-start">
+    <div class="stream-video-frame">
+      <iframe src="{{ vids.playlist.embed_url }}" title="Stream playlist (YouTube)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <ol class="stream-video-list">
+      {%- for video in vids.videos %}
+      <li><a href="{{ video.url }}">{{ video.title | escape }}</a> <span class="stream-video-meta">{{ video.duration }}</span></li>
+      {%- endfor %}
+    </ol>
+  </div>
+  <p class="back"><a href="{{ '/standards/stream/videos/' | relative_url }}">All Stream videos</a> · <a href="{{ vids.playlist.url }}">Playlist on YouTube</a></p>
+  {%- endif -%}
+</section>
