@@ -15,4 +15,4 @@ Weapons — the specialized task manipulation tools (Gun for bulk series generat
 
 ---
 
-[Workwarrior releases](/workwarrior/releases/) · [All releases](/categories/releases/) · [Workwarrior dispatches](/categories/workwarrior/)
+[Workwarrior](/workwarrior/) · [Babb Notes](/notes/)

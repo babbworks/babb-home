@@ -17,9 +17,6 @@ plugins:
 
 # Collections
 collections:
-  places:
-    output: true
-    permalink: /places/:name/
   people:
     output: true
     permalink: /people/:name/

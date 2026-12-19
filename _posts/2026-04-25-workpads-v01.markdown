@@ -15,4 +15,4 @@ Workpads v0.1.0 is BASICS Core-conformant. The framework's constraint that recor
 
 ---
 
-[Workpads releases](/workpads/releases/) · [All releases](/categories/releases/) · [Workpads dispatches](/categories/workpads/)
+[Workpads](/products/workpads/) · [Babb Notes](/notes/)

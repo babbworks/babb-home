@@ -65,5 +65,5 @@ Telux also exists because the working world is increasingly populated by non-hum
 ## Where to find it
 
 - Research corpus: ZAKO research folder (Telux, Outstack, TeluxOS-Probes)
-- Related: [Outstack](/updates/what-is-outstack/) (the power/security bedrock)
-- Related: [BitPads](/updates/what-is-bitpads/) (the record encoding layer)
+- Related: [Outstack](/2026/06/12/what-is-outstack.html) (the power/security bedrock)
+- Related: [BitPads](/2026/06/12/what-is-bitpads.html) (the record encoding layer)

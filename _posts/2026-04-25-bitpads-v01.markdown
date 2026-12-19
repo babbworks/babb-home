@@ -15,4 +15,4 @@ BitPads is an open standard — freely implementable, no license fees, maintaine
 
 ---
 
-[BitPads releases](/bitpads/releases/) · [All releases](/categories/releases/) · [BitPads dispatches](/categories/bitpads/)
+[BitPads](/products/bitpads/) · [Babb Notes](/notes/)
