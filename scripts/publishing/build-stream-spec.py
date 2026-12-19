@@ -13,6 +13,7 @@ import csv
 import hashlib
 import html
 import json
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -68,7 +69,28 @@ def _is_prose(line):
     return bool(stripped) and not PROSE_NO.match(stripped) and not line.startswith(" ")
 
 
-def markdown_version(text, prefix):
+HREF = re.compile(r'href="([^"]+)"')
+
+
+def _rewrite_relative_links(body, repo, source):
+    """Relative links in a spec text point at repository files, not site paths."""
+    base = posixpath.dirname(source)
+
+    def replace(match):
+        href = match.group(1)
+        if href.startswith(("#", "/", "http://", "https://", "mailto:")):
+            return match.group(0)
+        path, _, fragment = href.partition("#")
+        resolved = posixpath.normpath(posixpath.join(base, path))
+        if resolved.startswith("../") or resolved == "..":
+            return match.group(0)
+        suffix = f"#{fragment}" if fragment else ""
+        return f'href="{repo}/blob/HEAD/{resolved}{suffix}"'
+
+    return HREF.sub(replace, body)
+
+
+def markdown_version(text, prefix, repo="", source=""):
     """(contents, html) for a Markdown spec: `#` title, `##` parts, `###` and `####` below."""
     lines = text.splitlines()
     taken, parts, current = set(), [], None
@@ -93,6 +115,8 @@ def markdown_version(text, prefix):
             parts[-1]["children"].append(entry)
             current = entry
     body = md_to_html("\n".join(lines[1:] if lines and lines[0].startswith("# ") else lines))
+    if repo and source:
+        body = _rewrite_relative_links(body, repo, source)
     ids = iter(_ids_in_order(parts))
 
     def put_id(match):
@@ -188,7 +212,10 @@ def compose(checkout, source_entry):
             raise sources.Refused(f"{v['id']}: missing source {v['source']}")
         raw = origin.read_bytes()
         text = raw.decode("utf-8")
-        contents, body = (markdown_version if v["format"] == "markdown" else text_version)(text, v["id"])
+        if v["format"] == "markdown":
+            contents, body = markdown_version(text, v["id"], repo, v["source"])
+        else:
+            contents, body = text_version(text, v["id"])
         lab_rows = []
         for lab_id in v["labs"]:
             row = labs.get(lab_id, {})
