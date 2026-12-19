@@ -55,6 +55,14 @@ class SpecBuilderTest(unittest.TestCase):
         self.assertEqual(by_id["v1"]["superseded_by"], "v2")
         self.assertNotEqual(by_id["v1"]["html"], by_id["v2"]["html"])    # ids are per version
 
+    def test_relative_links_point_at_the_repository(self):
+        text = TEXT + "\n[glossary](../glossary.md) [companion](v1-companion.md#part) [web](https://example.com)\n"
+        data = self.compose([VERSION], {"spec/versions/v1.md": text})
+        body = data["versions"][0]["html"]
+        self.assertIn('href="https://github.com/babbworks/stream/blob/HEAD/spec/glossary.md"', body)
+        self.assertIn('href="https://github.com/babbworks/stream/blob/HEAD/spec/versions/v1-companion.md#part"', body)
+        self.assertIn('href="https://example.com"', body)
+
     def test_text_specs_and_escaping(self):
         v = dict(VERSION, format="text", source="spec/d.txt")
         data = self.compose([v], {"spec/d.txt": "intro\n\nENTRY GRAMMAR\n  <b>x</b>\n"})
