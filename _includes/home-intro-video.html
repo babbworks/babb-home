@@ -1,0 +1,19 @@
+<!-- Home intro video: desktop only, once per session, sound on.
+     Rendered only where page.home_intro is set (the home page).
+     The video source is set by JS only after eligibility checks pass,
+     so mobile / reduced-motion / repeat-session visitors download nothing. -->
+<div class="home-intro" id="home-intro" role="dialog" aria-modal="false"
+     aria-label="Babb intro video" aria-describedby="home-intro-note" hidden>
+  <video class="home-intro-video" id="home-intro-video" playsinline
+         preload="none" disablepictureinpicture
+         data-src="{{ '/assets/video/babb-intro.mp4' | relative_url }}"
+         data-poster="{{ '/assets/images/babb/babb-intro-poster.jpg' | relative_url }}"
+         aria-label="Babb wordmark forming from purple particles, dissolving to a single blinking dot"></video>
+  <p class="home-intro-note" id="home-intro-note">Intro video with sound. Skip at any time.</p>
+  <button type="button" class="home-intro-play" id="home-intro-play" hidden>
+    <span aria-hidden="true">&#9654;</span> Play with sound
+  </button>
+  <button type="button" class="home-intro-skip" id="home-intro-skip"
+          aria-label="Skip intro video">Skip <span aria-hidden="true">&times;</span></button>
+</div>
+<script src="{{ '/assets/js/home-intro.js' | relative_url }}" defer></script>

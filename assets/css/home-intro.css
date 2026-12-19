@@ -1,0 +1,65 @@
+/* Home intro video overlay. Sits below the global sysbar nav, which
+   stays visible and usable; --home-intro-top is set from the sysbar's
+   measured height by home-intro.js (34px fallback). */
+.home-intro {
+  position: fixed;
+  top: var(--home-intro-top, 34px);
+  right: 0; bottom: 0; left: 0;
+  z-index: 200;
+  background: #050308;
+}
+.home-intro[hidden] { display: none; }
+.home-intro-video {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.home-intro-note {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.home-intro-skip {
+  position: absolute; top: 18px; right: 22px; z-index: 2;
+  padding: 9px 16px;
+  border: 1px solid rgba(255,255,255,.55); border-radius: 999px;
+  background: rgba(5,3,8,.55); color: #fff;
+  font: 600 14px/1.2 Inter, "Aptos", "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+.home-intro-skip:hover { background: rgba(5,3,8,.85); }
+.home-intro-skip:focus-visible,
+.home-intro-play:focus-visible {
+  outline: 3px solid #c49a53; outline-offset: 3px;
+}
+.home-intro-play {
+  position: absolute; top: 50%; left: 50%; z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 16px 30px;
+  border: 1px solid rgba(255,255,255,.65); border-radius: 999px;
+  background: rgba(5,3,8,.65); color: #fff;
+  font: 650 17px/1.2 Inter, "Aptos", "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+.home-intro-play:hover { background: rgba(5,3,8,.9); }
+.home-intro-play[hidden] { display: none; }
+
+/* Blink out: hard steps, echoing the final dot, then JS removes it. */
+.home-intro.is-blinking-out { animation: home-intro-blink 480ms steps(1, end) forwards; }
+@keyframes home-intro-blink {
+  0% { opacity: 1; } 25% { opacity: 0; }
+  50% { opacity: 1; } 75% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* While the intro is up: no page scroll, global nav above the overlay. */
+html.home-intro-active { overflow: hidden; }
+html.home-intro-active .sysbar { position: relative; z-index: 400; }
+
+/* Desktop only, belt and braces with the JS eligibility gate. */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  .home-intro { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-intro { display: none !important; }
+  .home-intro.is-blinking-out { animation: none; }
+}

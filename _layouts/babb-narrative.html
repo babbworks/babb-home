@@ -3,6 +3,7 @@
 {%- include head.html -%}
 <body class="babb-redesign">
   {%- include sysbar.html catalog_id=page.catalog_id -%}
+  {% if page.home_intro %}{% include home-intro-video.html %}{% endif %}
   <main id="main">
     {% if page.catalog_id or page.product_id %}{% include catalog-section-nav.html %}{% endif %}
     {{ content }}
