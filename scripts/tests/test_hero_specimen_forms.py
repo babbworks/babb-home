@@ -24,10 +24,21 @@ class HeroSpecimenForms(unittest.TestCase):
 
     def test_forms_exact_and_on_page(self):
         forms = {f["id"]: f for f in self.ex["display_forms"]}
-        self.assertEqual(set(forms), {"compact", "canonical-json"})
+        self.assertEqual(set(forms), {"compact", "canonical-json", "c", "assembly"})
         vecs = self.ex["vectors"]
         self.assertEqual(forms["canonical-json"]["lines"], [v["canonical_bytes"] for v in vecs])
         self.assertEqual(forms["compact"]["lines"], [example_vectors.compact_line(v) for v in vecs])
+        self.assertEqual(forms["c"]["lines"], [example_vectors.c_line(v, i + 1) for i, v in enumerate(vecs)])
+        self.assertEqual(forms["assembly"]["lines"], [example_vectors.assembly_line(v, i + 1) for i, v in enumerate(vecs)])
+        for f in forms.values():
+            self.assertEqual(f["representation_digests"],
+                [f"sha256:{hashlib.sha256(x.encode()).hexdigest()}" for x in f["lines"]])
+        for vid in ("json", "compact", "c", "assembly"):
+            self.assertIn(f'id="specimen-view-{vid}"', self.page)
+            self.assertIn(f'data-view="{vid}"', self.page)
+        self.assertIn("Only the JSON view is the current log encoding", self.page)
+        self.assertIn("not the current log encoding and not a kernel API", self.page)
+        self.assertIn("not the current log encoding and is not assembled", self.page)
         for f in forms.values():
             self.assertEqual(f["digests"], [f"sha256:{v['digest']}" for v in vecs])
             for line in f["lines"] + f["digests"]:

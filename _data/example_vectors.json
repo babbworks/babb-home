@@ -76,7 +76,7 @@
    "display": [
     "c12 GRANT kind=grant actor=root board=babb-work phase=instant roles={for:host:build-01} data={holder:host:build-01,actions:[act],scope:{boundary:babb-work,uses:2}}",
     "c2 CREATE( kind=act actor=host:build-01 board=babb-work phase=begin grant=g2 roles={s:agent:claude-07,o:task-42,m:void} data={action:act,key:task-42,bridge_envelope:{run:k42}}",
-    "c2 CREATE) kind=act actor=host:build-01 board=babb-work phase=end grant=g2 cites=[30d652bd4ff5…] roles={s:agent:claude-07,o:task-42,m:digest sha256:30d652bd4ff5…} data={action:act,key:task-42,bridge_envelope:{run:k42}}"
+    "c2 CREATE) kind=act actor=host:build-01 board=babb-work phase=end grant=g2 cites=[30d652bd4ff5\u2026] roles={s:agent:claude-07,o:task-42,m:digest sha256:30d652bd4ff5\u2026} data={action:act,key:task-42,bridge_envelope:{run:k42}}"
    ],
    "context_vectors": [
     {
@@ -286,21 +286,9 @@
    "notes": "ACT c96 begin/end was rejected as specimen: F=1 reported/record-only, end refuses 603 (no live begin). CREATE c2 enacted pair under grant is the judged pair. Citations in kernel canonical form are bare hex digests; typed digest role m is sha256:-tagged (Card 1). Hero expands horizontally via left arrow tab: verbose English collapsed/default, canonical JSON + compact forms expanded.",
    "display_forms": [
     {
-     "id": "compact",
-     "lines": [
-      "c12·instant kind=grant actor=root board=babb-work grant=g1 roles{for=host:build-01} data{actions=act grant_created=g2 holder=host:build-01 placement=board scope.boundary=babb-work scope.uses=2} #6b5a9da672e1",
-      "c2·begin kind=act actor=host:build-01 board=babb-work grant=g2 roles{m=void o=task-42 s=agent:claude-07} data{action=act bridge_envelope.run=k42 key=task-42} #30d652bd4ff5",
-      "c2·end kind=act actor=host:build-01 board=babb-work grant=g2 cites=30d652bd4ff5… roles{m=digest:sha256:30d652bd4ff5… o=task-42 s=agent:claude-07} data{action=act bridge_envelope.run=k42 key=task-42} #7ab548cbed2f"
-     ],
-     "digests": [
-      "sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
-      "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
-      "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"
-     ],
-     "note": "Derived shorthand, recomputed by example_vectors.compact_line; not a second grammar."
-    },
-    {
      "id": "canonical-json",
+     "label": "JSON",
+     "standing": "current canonical log encoding; exact log bytes",
      "lines": [
       "{\"actor\":\"root\",\"board\":\"babb-work\",\"c\":12,\"cites\":[],\"data\":{\"actions\":[\"act\"],\"grant_created\":\"g2\",\"holder\":\"host:build-01\",\"placement\":[\"board\"],\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":2}},\"declared_o\":null,\"grant\":\"g1\",\"kind\":\"grant\",\"phase\":3,\"reason\":null,\"roles\":{\"for\":\"host:build-01\"},\"stratum\":\"enacted\"}",
       "{\"actor\":\"host:build-01\",\"board\":\"babb-work\",\"c\":2,\"cites\":[],\"data\":{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"},\"declared_o\":null,\"grant\":\"g2\",\"kind\":\"act\",\"phase\":2,\"reason\":null,\"roles\":{\"m\":{\"type\":\"void\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"},\"stratum\":\"enacted\"}",
@@ -311,7 +299,71 @@
       "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
       "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"
      ],
-     "note": "Exact log lines; digest = sha256(canonical_bytes), shown sha256:-tagged."
+     "representation_digests": [
+      "sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
+      "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
+      "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"
+     ]
+    },
+    {
+     "id": "compact",
+     "label": "Compact",
+     "standing": "derived shorthand; not a second grammar",
+     "lines": [
+      "c12\u00b7instant kind=grant actor=root board=babb-work grant=g1 roles{for=host:build-01} data{actions=act grant_created=g2 holder=host:build-01 placement=board scope.boundary=babb-work scope.uses=2} #6b5a9da672e1",
+      "c2\u00b7begin kind=act actor=host:build-01 board=babb-work grant=g2 roles{m=void o=task-42 s=agent:claude-07} data{action=act bridge_envelope.run=k42 key=task-42} #30d652bd4ff5",
+      "c2\u00b7end kind=act actor=host:build-01 board=babb-work grant=g2 cites=30d652bd4ff5\u2026 roles{m=digest:sha256:30d652bd4ff5\u2026 o=task-42 s=agent:claude-07} data{action=act bridge_envelope.run=k42 key=task-42} #7ab548cbed2f"
+     ],
+     "digests": [
+      "sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
+      "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
+      "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"
+     ],
+     "representation_digests": [
+      "sha256:a5ae94c746efcb44298e06b1dd2aa2471181e51c61a1851e0b0b7f00255bc20c",
+      "sha256:516ac94796abff9a5a9d2ac10f020f3b6525948b9bc203a21682d6a76cfa45de",
+      "sha256:3857fbdf30b804416edc0c6affd56f542dd5fce5b8f0c0fb0d61d3bf7fef8d5b"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "C",
+     "standing": "derived representation; illustrative struct initializer, not current log encoding or kernel API",
+     "lines": [
+      "static const stream_act_t act_1 = {.c=12,.phase=3,.kind=\"grant\",.actor=\"root\",.board=\"babb-work\",.grant=\"g1\",.cites_json=\"[]\",.roles_json=\"{\\\"for\\\":\\\"host:build-01\\\"}\",.data_json=\"{\\\"actions\\\":[\\\"act\\\"],\\\"grant_created\\\":\\\"g2\\\",\\\"holder\\\":\\\"host:build-01\\\",\\\"placement\\\":[\\\"board\\\"],\\\"scope\\\":{\\\"amount_kind\\\":{\\\"$open\\\":true},\\\"amount_limit\\\":{\\\"$open\\\":true},\\\"amount_unit\\\":{\\\"$open\\\":true},\\\"boundary\\\":\\\"babb-work\\\",\\\"counterparty\\\":{\\\"$open\\\":true},\\\"expiry\\\":{\\\"$open\\\":true},\\\"kind\\\":{\\\"$open\\\":true},\\\"uses\\\":2}}\",.digest=\"sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1\"};",
+      "static const stream_act_t act_2 = {.c=2,.phase=2,.kind=\"act\",.actor=\"host:build-01\",.board=\"babb-work\",.grant=\"g2\",.cites_json=\"[]\",.roles_json=\"{\\\"m\\\":{\\\"type\\\":\\\"void\\\"},\\\"o\\\":\\\"task-42\\\",\\\"s\\\":\\\"agent:claude-07\\\"}\",.data_json=\"{\\\"action\\\":\\\"act\\\",\\\"bridge_envelope\\\":{\\\"run\\\":\\\"k42\\\"},\\\"key\\\":\\\"task-42\\\"}\",.digest=\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"};",
+      "static const stream_act_t act_3 = {.c=2,.phase=1,.kind=\"act\",.actor=\"host:build-01\",.board=\"babb-work\",.grant=\"g2\",.cites_json=\"[\\\"30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\\\"]\",.roles_json=\"{\\\"m\\\":{\\\"type\\\":\\\"digest\\\",\\\"value\\\":\\\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\\\"},\\\"o\\\":\\\"task-42\\\",\\\"s\\\":\\\"agent:claude-07\\\"}\",.data_json=\"{\\\"action\\\":\\\"act\\\",\\\"bridge_envelope\\\":{\\\"run\\\":\\\"k42\\\"},\\\"key\\\":\\\"task-42\\\"}\",.digest=\"sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d\"};"
+     ],
+     "digests": [
+      "sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
+      "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
+      "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"
+     ],
+     "representation_digests": [
+      "sha256:3d7f6ac760a82301375840c220f74b67c2c95b70a267fa69ff0cf23781e4b453",
+      "sha256:0d0205a7cae115dd389c33601fe3ef6ffefc6691fd5b89d818d2ef7efd0fbaea",
+      "sha256:cf027064b9bb84410254493630317053d6db03e48f4b6022aa176601a2becbaa"
+     ]
+    },
+    {
+     "id": "assembly",
+     "label": "Assembly",
+     "standing": "derived representation; generic data directives, not current log encoding and not assembled code",
+     "lines": [
+      "act_1: .byte 12,3 # c,phase; .asciz \"grant\"; .asciz \"root\"; .asciz \"babb-work\"; .asciz \"g1\"; .asciz \"[]\"; .asciz \"{\\\"for\\\":\\\"host:build-01\\\"}\"; .asciz \"{\\\"actions\\\":[\\\"act\\\"],\\\"grant_created\\\":\\\"g2\\\",\\\"holder\\\":\\\"host:build-01\\\",\\\"placement\\\":[\\\"board\\\"],\\\"scope\\\":{\\\"amount_kind\\\":{\\\"$open\\\":true},\\\"amount_limit\\\":{\\\"$open\\\":true},\\\"amount_unit\\\":{\\\"$open\\\":true},\\\"boundary\\\":\\\"babb-work\\\",\\\"counterparty\\\":{\\\"$open\\\":true},\\\"expiry\\\":{\\\"$open\\\":true},\\\"kind\\\":{\\\"$open\\\":true},\\\"uses\\\":2}}\"; .asciz \"sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1\"",
+      "act_2: .byte 2,2 # c,phase; .asciz \"act\"; .asciz \"host:build-01\"; .asciz \"babb-work\"; .asciz \"g2\"; .asciz \"[]\"; .asciz \"{\\\"m\\\":{\\\"type\\\":\\\"void\\\"},\\\"o\\\":\\\"task-42\\\",\\\"s\\\":\\\"agent:claude-07\\\"}\"; .asciz \"{\\\"action\\\":\\\"act\\\",\\\"bridge_envelope\\\":{\\\"run\\\":\\\"k42\\\"},\\\"key\\\":\\\"task-42\\\"}\"; .asciz \"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"",
+      "act_3: .byte 2,1 # c,phase; .asciz \"act\"; .asciz \"host:build-01\"; .asciz \"babb-work\"; .asciz \"g2\"; .asciz \"[\\\"30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\\\"]\"; .asciz \"{\\\"m\\\":{\\\"type\\\":\\\"digest\\\",\\\"value\\\":\\\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\\\"},\\\"o\\\":\\\"task-42\\\",\\\"s\\\":\\\"agent:claude-07\\\"}\"; .asciz \"{\\\"action\\\":\\\"act\\\",\\\"bridge_envelope\\\":{\\\"run\\\":\\\"k42\\\"},\\\"key\\\":\\\"task-42\\\"}\"; .asciz \"sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d\""
+     ],
+     "digests": [
+      "sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
+      "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
+      "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"
+     ],
+     "representation_digests": [
+      "sha256:23c060ca87be6fbba873e0a567decdfe1189567404a983b43eb3a71a8d08a841",
+      "sha256:e07b7ee51d1021b710242cbf3ba55493664ed2e9cd9109ebb07e7175c64bf4ab",
+      "sha256:69cc12487d1444fe6a4090f452e552c1b8d1f684ae9ff0617eeba610ef5ea836"
+     ]
     }
    ]
   },

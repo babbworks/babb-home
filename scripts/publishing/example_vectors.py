@@ -70,6 +70,43 @@ def compact_line(vector):
             f"actor={c['actor']} board={c['board']} grant={c['grant']}{cites} "
             f"roles{{{roles}}} data{{{data}}} #{vector['digest'][:12]}")
 
+def _json_compact(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def c_line(vector, index):
+    """Derived C struct-initializer representation of one judged vector.
+
+    Illustrative type/field names only: not the current log encoding and
+    not a kernel API. Recomputed exactly from the canonical form."""
+    c = vector["canonical"]
+    return (
+        f"static const stream_act_t act_{index} = {{.c={c['c']},.phase={c['phase']},"
+        f".kind={_json_compact(c['kind'])},.actor={_json_compact(c['actor'])},"
+        f".board={_json_compact(c['board'])},.grant={_json_compact(c['grant'])},"
+        f".cites_json={_json_compact(_json_compact(c['cites']))},"
+        f".roles_json={_json_compact(_json_compact(c['roles']))},"
+        f".data_json={_json_compact(_json_compact(c['data']))},"
+        f".digest={_json_compact('sha256:' + vector['digest'])}}};"
+    )
+
+
+def _asm_str(value):
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def assembly_line(vector, index):
+    """Derived generic assembler data-directive representation.
+
+    Not the current log encoding and not assembled/executed code.
+    Recomputed exactly from the canonical form."""
+    c = vector["canonical"]
+    fields = [c["kind"], c["actor"], c["board"], c["grant"],
+              _json_compact(c["cites"]), _json_compact(c["roles"]),
+              _json_compact(c["data"]), "sha256:" + vector["digest"]]
+    return (f"act_{index}: .byte {c['c']},{c['phase']} # c,phase; "
+            + "; ".join(f".asciz {_asm_str(x)}" for x in fields))
+
 
 def build_example_report(root, catalog_id, current, waivers=None):
     root, waivers = Path(root), waivers or {}
@@ -152,6 +189,13 @@ def build_example_report(root, catalog_id, current, waivers=None):
                 errors.append(f"example {eid} canonical-json form != vectors canonical_bytes")
             if fid == "compact" and lines != [compact_line(v) for v in vectors]:
                 errors.append(f"example {eid} compact form != derived compact_line(vectors)")
+            if fid == "c" and lines != [c_line(v, i + 1) for i, v in enumerate(vectors)]:
+                errors.append(f"example {eid} c form != derived c_line(vectors)")
+            if fid == "assembly" and lines != [assembly_line(v, i + 1) for i, v in enumerate(vectors)]:
+                errors.append(f"example {eid} assembly form != derived assembly_line(vectors)")
+            rep = [f"sha256:{hashlib.sha256(line.encode()).hexdigest()}" for line in lines]
+            if form.get("representation_digests") != rep:
+                errors.append(f"example {eid} form {fid} representation_digests != sha256(lines)")
             if form.get("digests") != [f"sha256:{v.get('digest')}" for v in vectors]:
                 errors.append(f"example {eid} form {fid} digests != sha256: vector digests")
             for d in form.get("digests", []):
