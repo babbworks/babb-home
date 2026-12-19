@@ -27,11 +27,11 @@ catalog_section: start
         <a class="bn-button" href="https://github.com/babbworks/stream">Open on GitHub</a>
       </div>
     </div>
-    <figure class="specimen" aria-label="Three entries from the Stream quick start">
-      <span class="ent"><span class="ts">1752300002</span> <span class="verb">GRANT</span> host:build-01 {"for":"agent:*","may":"record","to":"host:build-01"}</span>
-      <span class="ent"><span class="ts">1752300000</span> <span class="verb">R:ACT</span><span class="mark-begin">(</span> task-42 {"actor":"agent:claude-07","ps":1,"run":"k42"}</span>
-      <span class="ent"><span class="ts">1752300060</span> <span class="verb">R:ACT</span><span class="mark-end">)</span> task-42 {"actor":"agent:claude-07","pool":"host:build-01","ps":2,"run":"k42","use":{"J":"610","xs":"41.0"}}</span>
-      <figcaption>As submitted in the README quick start: a grant, then the start and end of one agent task. The journal sets <code>rec</code> from the authenticated submitter.</figcaption>
+    <figure class="specimen" aria-label="Three gen-spec-2 acts judged by the frozen kernel: a grant, then the begin and end of creating one agent task">
+      <span class="ent"><span class="verb">c12 GRANT</span> kind=grant actor=root board=babb-work phase=instant roles={for:host:build-01} data={holder:host:build-01,actions:[act],scope:{boundary:babb-work,uses:2}}</span>
+      <span class="ent"><span class="verb">c2 CREATE</span><span class="mark-begin">(</span> kind=act actor=host:build-01 board=babb-work phase=begin grant=g2 roles={s:agent:claude-07,o:task-42,m:void} data={action:act,key:task-42,bridge_envelope:{run:k42}}</span>
+      <span class="ent"><span class="verb">c2 CREATE</span><span class="mark-end">)</span> kind=act actor=host:build-01 board=babb-work phase=end grant=g2 cites=[30d652bd4ff5…] roles={s:agent:claude-07,o:task-42,m:digest sha256:30d652bd4ff5…} data={action:act,key:task-42,bridge_envelope:{run:k42}}</span>
+      <figcaption>Judged accepted by the frozen gen-spec-2 kernel (freeze <code>f43a4b4</code>) after genesis: a scoped grant, then the begin and end of creating one agent task under it. Display abbreviated; full canonical vectors in <code>_data/example_vectors.json</code>. Consumption posts as explicit <code>to</code> legs, never implied.</figcaption>
     </figure>
   </section>
 
@@ -59,21 +59,22 @@ catalog_section: start
   <!-- BLOCK: differentiation -->
   <section class="ssec" id="block-differentiation" aria-labelledby="differentiation-h">
     <header>
-      <h2 id="differentiation-h">An entry is one line.</h2>
-      <p class="lede">The kernel fixes the grammar. An entry is valid only if re-serialising it reproduces its bytes exactly.</p>
+      <h2 id="differentiation-h">An act is one canonical form.</h2>
+      <p class="lede">The kernel fixes the grammar: coordinate, phase, roles, bucketed data, digest. Canonical-or-refused — re-serialising reproduces the bytes exactly, or the act refuses.</p>
     </header>
     <figure class="anatomy">
-      <div class="line"><span>&lt;time&gt;</span><span>[P:]VERB[phase]</span><span>&lt;object&gt;</span><span>&lt;canonical JSON&gt;</span></div>
+      <div class="line"><span>coordinate c</span><span>VERB[phase]</span><span>roles s/o/k/m</span><span>bucketed data</span><span>tagged digest</span></div>
       <div class="legend">
-        <div><b>time</b>Unix seconds, with up to six fraction digits and no trailing zero.</div>
-        <div><b>[P:]VERB</b>An optional profile (one uppercase letter) and one of 64 verb names, in eight blocks of eight.</div>
-        <div><b>phase</b><span class="mark-begin">(</span> begin, <span class="mark-end">)</span> end, <span class="mark-sample">*</span> sample. Absent means instant.</div>
-        <div><b>object and payload</b>The object has no spaces or controls. The payload has sorted keys, no whitespace and integer numbers only; quantities are strings.</div>
+        <div><b>coordinate</b>One of 128 positions (96 initiable + 32 secondary-reachable), <code>c = 64F+32S+16M+8O+2R+D</code>. The coordinate is identity; the verb name is its label, case-insensitive.</div>
+        <div><b>phase</b><span class="mark-begin">(</span> begin, <span class="mark-end">)</span> end, <span class="mark-sample">*</span> sample. Absent means instant. Phase is a separate field, not part of the verb.</div>
+        <div><b>roles and kind</b>Explicit <code>s</code>/<code>o</code>/<code>k</code>/<code>m</code> roles as the position requires; one singular kernel kind per act, facets as separate assertion acts.</div>
+        <div><b>data and digest</b>Data in three buckets — <code>kernel_checked</code> / <code>bridge_envelope</code> / <code>provenance_policy</code> — undeclared fields refuse. Typed digests are <code>sha256:&lt;64 lowercase hex&gt;</code>; bare digests refuse.</div>
       </div>
     </figure>
   </section>
 
   <!-- BLOCK: overview -->
+  <!-- retain-historical: pre-gen-spec-2 implementation description, reviewed_against gen-spec-2 in _data/example_vectors.json -->
   <section class="ssec" id="block-overview" aria-labelledby="overview-h">
     <header>
       <h2 id="overview-h">Six crates make up the first implementation.</h2>
@@ -84,7 +85,7 @@ catalog_section: start
         <h4>Crates</h4>
         <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-kernel">stream-kernel</a></span><span class="v">Entry grammar, canonical JSON, exact decimals, the 128 positions (96 initiable + 32 secondary) and phase, addresses, hashing, seals. <code>no_std</code>: builds for servers, <code>wasm32-unknown-unknown</code> and <code>thumbv7em-none-eabihf</code>. Depends only on <code>sha2</code>.</span></div>
         <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-log">stream-log</a></span><span class="v">Append-only segments in any <code>Store</code> (a directory, or memory), receipts, retries by <code>(rec, ps)</code>, journaled rejections, authority from genesis roots and grants, the Register, pack adoption, seals, verification, capture gaps.</span></div>
-        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-books">stream-books</a></span><span class="v">Built-in views as pure folds: balances from explicit legs and implied <code>use</code>, Close by hash, span pairing, attribution with remainders, utilisation and parallelism.</span></div>
+        <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-books">stream-books</a></span><span class="v">Built-in views as pure folds: balances from explicit legs and implied <code>use</code> <!-- retain-historical: pre-gen-spec-2 Books -->, Close by hash, span pairing, attribution with remainders, utilisation and parallelism.</span></div>
         <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-codec">stream-codec</a></span><span class="v">Run form: shared context once, then deltas. Decodes byte for byte to canonical lines.</span></div>
         <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-cli">stream-cli</a></span><span class="v">The <code>stream</code> command.</span></div>
         <div class="row"><span class="k"><a href="https://github.com/babbworks/stream/tree/HEAD/crates/stream-wasm">stream-wasm</a></span><span class="v">The log's rules for the browser: the same <code>Log</code> over memory, behind one JSON entry point. Used by <a href="https://github.com/babbworks/stream/tree/HEAD/web"><code>web/</code></a>.</span></div>
@@ -93,6 +94,7 @@ catalog_section: start
   </section>
 
   <!-- BLOCK: framing -->
+  <!-- retain-historical: pre-gen-spec-2 implementation description, reviewed_against gen-spec-2 in _data/example_vectors.json -->
   <section class="ssec" id="block-framing" aria-labelledby="framing-h">
     <header>
       <h2 id="framing-h">The kernel is about one page, and its hash is its identity.</h2>
@@ -106,6 +108,7 @@ catalog_section: start
   </section>
 
   <!-- BLOCK: builtness -->
+  <!-- retain-historical: pre-gen-spec-2 implementation description, reviewed_against gen-spec-2 in _data/example_vectors.json -->
   <section class="ssec" id="block-builtness" aria-labelledby="builtness-h">
     <header>
       <h2 id="builtness-h">The kernel, log and command line are built and tested.</h2>
@@ -174,6 +177,7 @@ catalog_section: start
   </section>
 
   <!-- BLOCK: reading -->
+  <!-- retain-historical: pre-gen-spec-2 implementation description, reviewed_against gen-spec-2 in _data/example_vectors.json -->
   <section class="ssec" id="block-reading" aria-labelledby="reading-h">
     <header>
       <h2 id="reading-h">Where to read next.</h2>

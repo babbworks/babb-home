@@ -12,6 +12,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import example_vectors
 import stale_terms
 
 CRITICAL_PREFIXES = ("spec/", "design/gen-spec", "design/schema", "design/stream")
@@ -153,7 +154,9 @@ def build_report(root, catalog_id, from_rev, to_rev, changed=None, waivers=None,
         errors.append(f"unmapped critical changed document {path}")
     lint_paths = [f"_design/{catalog_id}/{s['id']}.md" for s in sections]
     lint_paths += [f"standards/{catalog_id}/index.html", f"_data/handbook/{catalog_id}.json"]
-    stale = stale_terms.scan_paths(root, lint_paths, waivers=waivers)
+    design_terms = [t for t in stale_terms.DEFAULT_TERMS if t['id'] in ('64-verbs', '64-acts', 'v01', 'version-1-kernel')]
+    stale = stale_terms.scan_paths(root, lint_paths[:-2], terms=design_terms, waivers=waivers)
+    stale += stale_terms.scan_paths(root, lint_paths[-2:], waivers=waivers)  # Start/Handbook: full specimen patterns; Design specimens need upstream markers (see hero-fix README)
     # Catalog is multi-product: lint only this catalog's entry block, so
     # another standard's v0.1 status is not a Stream stale term.
     catalog_path = root / "_data" / "catalog.yml"
@@ -171,6 +174,8 @@ def build_report(root, catalog_id, from_rev, to_rev, changed=None, waivers=None,
         errors.append(f"stale term {hit['term']} at {hit['path']}:{hit['line']} disposition {hit['disposition']}")
     tabs = {tab: {"disposition": "review", "waiver": waivers.get(f"tab:{tab}")}
             for tab in ("Start", "Design", "Handbook", "Notes", "Code", "Specification", "Visuals", "Videos", "Labs", "Docs")}
+    examples, example_errors = example_vectors.build_example_report(root, catalog_id, current, waivers)
+    errors += example_errors
     labs = []
     if upstream:
         labs, lab_errors = build_labs_report(root, catalog_id, upstream, current, waivers)
@@ -179,7 +184,7 @@ def build_report(root, catalog_id, from_rev, to_rev, changed=None, waivers=None,
             "critical_documents": critical_docs, "changed": [{"path": c, "class": classify(c)} for c in changed],
             "sections": sections, "tabs": tabs, "stale_terms": stale,
             "unmapped_critical": unmapped_critical, "waivers": waivers, "errors": errors, "labs": labs,
-            "question_count": sum(len(s["questions"]) for s in sections)}
+            "question_count": sum(len(s["questions"]) for s in sections), "examples": examples}
 
 
 def render_markdown(report):
@@ -205,6 +210,11 @@ def render_markdown(report):
         for lab in report["labs"]:
             lines.append(f"| {lab['id']} | {lab['tier']} | {lab['disposition'] or 'MISSING'} | {lab['allowlisted']} | "
                          f"{lab['formal']} | {lab['status'] or 'MISSING'} | {lab['html_artifacts']} | {lab['reviewed_against']} |")
+    ex = report.get("examples") or {}
+    lines += ["", "## Examples / Start blocks / assets", "",
+              f"- Start blocks: {', '.join(ex.get('blocks', [])) or '—'}",
+              f"- Registered examples: {', '.join(ex.get('examples', [])) or '—'}",
+              f"- Registered assets (OCR): {', '.join(ex.get('assets', [])) or 'none'}"]
     lines += ["", "## Changed paths", ""] + [f"- `{c['path']}` ({c['class']})" for c in report["changed"]]
     lines += ["", "## Stale terms", ""] + [f"- {h['path']}:{h['line']} {h['term']} → {h['disposition']}: {h['text']}"
                                            for h in report["stale_terms"]]

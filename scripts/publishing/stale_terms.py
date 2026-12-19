@@ -8,8 +8,13 @@ import re
 from pathlib import Path
 
 DEFAULT_TERMS = [
-    {"id": "64-verbs", "pattern": r"\b64 verbs\b", "disposition": "rewrite"},
+    {"id": "64-verbs", "pattern": r"\b64 verb", "disposition": "rewrite"},
     {"id": "64-acts", "pattern": r"\b64 acts\b", "disposition": "rewrite"},
+    {"id": "eight-blocks", "pattern": r"eight blocks of eight", "disposition": "rewrite"},
+    {"id": "profile-prefix", "pattern": r"\[P:\]|\b(?-i:[A-Z]:[A-Z]{2,}\b)|optional profile", "disposition": "rewrite"},
+    {"id": "wildcard-example", "pattern": r":[\*]\b|agent:[\*]", "disposition": "rewrite"},
+    {"id": "rec-ps", "pattern": r"<code>(rec|ps)</code>|\"rec\":", "disposition": "retain-historical"},
+    {"id": "implied-use", "pattern": r"implied <code>use</code>|implied use(?!d)", "disposition": "rewrite"},
     {"id": "v01", "pattern": r"\bv0\.1[a-z]?\b", "disposition": "retain-historical"},
     {"id": "version-1-kernel", "pattern": r"\bversion 1 kernel\b", "disposition": "retain-historical"},
 ]

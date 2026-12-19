@@ -1,0 +1,507 @@
+{
+ "schema": "example-vectors/1",
+ "catalog_id": "stream",
+ "current": "gen-spec-2",
+ "freeze": {
+  "stream_main": "f43a4b4ca72077f70c79d09838e2fc431224122d",
+  "spec_sha256": "e1e5531a5dbb10b68623958faaa9998921537c0b9a1b2bb5879ccf2123758ef7",
+  "kernel_path": "design/gen-spec-2-reference-pack/conformance/stream_kernel/kernel.py",
+  "kernel_sha256": "564ef3b62960504c42f26d6c417257190756f23a00f2df870ce8e6a7acf8e3cb",
+  "judged": "2026-12-19",
+  "method": "genesis-context then grant/act-begin/act-end applied in order to reference-pack Kernel; all accepted. Display is abbreviated; canonical_bytes are exact and digest=sha256(canonical_bytes)."
+ },
+ "start_blocks": [
+  {
+   "id": "hero",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "note": "Hero specimen judged vectors below."
+  },
+  {
+   "id": "gen-spec-2",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "note": "Adopted/frozen summary, waivers stated."
+  },
+  {
+   "id": "videos",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "note": "YouTube playlist embeds, metadata only."
+  },
+  {
+   "id": "differentiation",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "note": "128-position anatomy rewritten in this fix."
+  },
+  {
+   "id": "overview",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "historical-labelled",
+   "note": "Rust crate implementation description, pre-gen-spec-2; not spec law."
+  },
+  {
+   "id": "framing",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "historical-labelled",
+   "note": "Implementation framing; kernel identity claim is implementation-era."
+  },
+  {
+   "id": "builtness",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "historical-labelled",
+   "note": "README implementation status (21 tests), not gen-spec-2 conformance count."
+  },
+  {
+   "id": "lens-research",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "note": "Bundy research draft, labelled unadopted in block."
+  },
+  {
+   "id": "reading",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "historical-labelled",
+   "note": "Reading list incl. implementation overview/README; gen-spec-2 spec is in Specification tab."
+  }
+ ],
+ "examples": [
+  {
+   "id": "stream-start-hero",
+   "source": "standards/stream/index.html",
+   "block": "hero",
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "display": [
+    "c12 GRANT kind=grant actor=root board=babb-work phase=instant roles={for:host:build-01} data={holder:host:build-01,actions:[act],scope:{boundary:babb-work,uses:2}}",
+    "c2 CREATE( kind=act actor=host:build-01 board=babb-work phase=begin grant=g2 roles={s:agent:claude-07,o:task-42,m:void} data={action:act,key:task-42,bridge_envelope:{run:k42}}",
+    "c2 CREATE) kind=act actor=host:build-01 board=babb-work phase=end grant=g2 cites=[30d652bd4ff5\u2026] roles={s:agent:claude-07,o:task-42,m:digest sha256:30d652bd4ff5\u2026} data={action:act,key:task-42,bridge_envelope:{run:k42}}"
+   ],
+   "context_vectors": [
+    {
+     "id": "genesis-context",
+     "digest": "1fd17328c64059fd219c19e7a88afc6a6ab3e02489abe727d9427cebb0411aed",
+     "canonical": {
+      "actor": "root",
+      "board": "babb-work",
+      "c": 0,
+      "cites": [],
+      "data": {
+       "horizon": "standing-with-review",
+       "horizon_deadline": {
+        "$open": true
+       },
+       "owner": "root",
+       "owner_grant": {
+        "actions": [
+         {
+          "$open": true
+         }
+        ],
+        "placement": {
+         "$open": true
+        },
+        "scope": {
+         "amount_kind": {
+          "$open": true
+         },
+         "amount_limit": {
+          "$open": true
+         },
+         "amount_unit": {
+          "$open": true
+         },
+         "boundary": "babb-work",
+         "counterparty": {
+          "$open": true
+         },
+         "expiry": {
+          "$open": true
+         },
+         "kind": {
+          "$open": true
+         },
+         "uses": {
+          "$open": true
+         }
+        }
+       },
+       "owner_grant_created": "g1",
+       "pace": "per-shift",
+       "purpose": "shared Babb work",
+       "reason_relation": "serves",
+       "suspension_mode": "holding"
+      },
+      "declared_o": null,
+      "grant": null,
+      "kind": "genesis",
+      "phase": 3,
+      "reason": null,
+      "roles": {},
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"root\",\"board\":\"babb-work\",\"c\":0,\"cites\":[],\"data\":{\"horizon\":\"standing-with-review\",\"horizon_deadline\":{\"$open\":true},\"owner\":\"root\",\"owner_grant\":{\"actions\":[{\"$open\":true}],\"placement\":{\"$open\":true},\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":{\"$open\":true}}},\"owner_grant_created\":\"g1\",\"pace\":\"per-shift\",\"purpose\":\"shared Babb work\",\"reason_relation\":\"serves\",\"suspension_mode\":\"holding\"},\"declared_o\":null,\"grant\":null,\"kind\":\"genesis\",\"phase\":3,\"reason\":null,\"roles\":{},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "initiation: purpose at INITIATE (Q42), owner grant minted (Q47)"
+     }
+    }
+   ],
+   "vectors": [
+    {
+     "id": "grant",
+     "digest": "6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
+     "canonical": {
+      "actor": "root",
+      "board": "babb-work",
+      "c": 12,
+      "cites": [],
+      "data": {
+       "actions": [
+        "act"
+       ],
+       "grant_created": "g2",
+       "holder": "host:build-01",
+       "placement": [
+        "board"
+       ],
+       "scope": {
+        "amount_kind": {
+         "$open": true
+        },
+        "amount_limit": {
+         "$open": true
+        },
+        "amount_unit": {
+         "$open": true
+        },
+        "boundary": "babb-work",
+        "counterparty": {
+         "$open": true
+        },
+        "expiry": {
+         "$open": true
+        },
+        "kind": {
+         "$open": true
+        },
+        "uses": 2
+       }
+      },
+      "declared_o": null,
+      "grant": "g1",
+      "kind": "grant",
+      "phase": 3,
+      "reason": null,
+      "roles": {
+       "for": "host:build-01"
+      },
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"root\",\"board\":\"babb-work\",\"c\":12,\"cites\":[],\"data\":{\"actions\":[\"act\"],\"grant_created\":\"g2\",\"holder\":\"host:build-01\",\"placement\":[\"board\"],\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":2}},\"declared_o\":null,\"grant\":\"g1\",\"kind\":\"grant\",\"phase\":3,\"reason\":null,\"roles\":{\"for\":\"host:build-01\"},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "grant under grant (Q47), nested in covering grant"
+     }
+    },
+    {
+     "id": "act-begin",
+     "digest": "30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
+     "canonical": {
+      "actor": "host:build-01",
+      "board": "babb-work",
+      "c": 2,
+      "cites": [],
+      "data": {
+       "action": "act",
+       "bridge_envelope": {
+        "run": "k42"
+       },
+       "key": "task-42"
+      },
+      "declared_o": null,
+      "grant": "g2",
+      "kind": "act",
+      "phase": 2,
+      "reason": null,
+      "roles": {
+       "m": {
+        "type": "void"
+       },
+       "o": "task-42",
+       "s": "agent:claude-07"
+      },
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"host:build-01\",\"board\":\"babb-work\",\"c\":2,\"cites\":[],\"data\":{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"},\"declared_o\":null,\"grant\":\"g2\",\"kind\":\"act\",\"phase\":2,\"reason\":null,\"roles\":{\"m\":{\"type\":\"void\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "act under grant"
+     }
+    },
+    {
+     "id": "act-end",
+     "digest": "7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d",
+     "canonical": {
+      "actor": "host:build-01",
+      "board": "babb-work",
+      "c": 2,
+      "cites": [
+       "30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"
+      ],
+      "data": {
+       "action": "act",
+       "bridge_envelope": {
+        "run": "k42"
+       },
+       "key": "task-42"
+      },
+      "declared_o": null,
+      "grant": "g2",
+      "kind": "act",
+      "phase": 1,
+      "reason": null,
+      "roles": {
+       "m": {
+        "type": "digest",
+        "value": "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"
+       },
+       "o": "task-42",
+       "s": "agent:claude-07"
+      },
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"host:build-01\",\"board\":\"babb-work\",\"c\":2,\"cites\":[\"30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"],\"data\":{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"},\"declared_o\":null,\"grant\":\"g2\",\"kind\":\"act\",\"phase\":1,\"reason\":null,\"roles\":{\"m\":{\"type\":\"digest\",\"value\":\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "act under grant"
+     }
+    }
+   ],
+   "notes": "ACT c96 begin/end was rejected as specimen: F=1 reported/record-only, end refuses 603 (no live begin). CREATE c2 enacted pair under grant is the judged pair. Citations in kernel canonical form are bare hex digests; typed digest role m is sha256:-tagged (Card 1)."
+  },
+  {
+   "id": "stream-handbook-read-entry",
+   "source": "_data/handbook/stream.json",
+   "block": null,
+   "reviewed_against": "gen-spec-2",
+   "disposition": "current",
+   "display": [
+    "coordinate c VERB[phase] roles s/o/k/m bucketed data tagged digest"
+   ],
+   "context_vectors": [
+    {
+     "id": "genesis-context",
+     "digest": "1fd17328c64059fd219c19e7a88afc6a6ab3e02489abe727d9427cebb0411aed",
+     "canonical": {
+      "actor": "root",
+      "board": "babb-work",
+      "c": 0,
+      "cites": [],
+      "data": {
+       "horizon": "standing-with-review",
+       "horizon_deadline": {
+        "$open": true
+       },
+       "owner": "root",
+       "owner_grant": {
+        "actions": [
+         {
+          "$open": true
+         }
+        ],
+        "placement": {
+         "$open": true
+        },
+        "scope": {
+         "amount_kind": {
+          "$open": true
+         },
+         "amount_limit": {
+          "$open": true
+         },
+         "amount_unit": {
+          "$open": true
+         },
+         "boundary": "babb-work",
+         "counterparty": {
+          "$open": true
+         },
+         "expiry": {
+          "$open": true
+         },
+         "kind": {
+          "$open": true
+         },
+         "uses": {
+          "$open": true
+         }
+        }
+       },
+       "owner_grant_created": "g1",
+       "pace": "per-shift",
+       "purpose": "shared Babb work",
+       "reason_relation": "serves",
+       "suspension_mode": "holding"
+      },
+      "declared_o": null,
+      "grant": null,
+      "kind": "genesis",
+      "phase": 3,
+      "reason": null,
+      "roles": {},
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"root\",\"board\":\"babb-work\",\"c\":0,\"cites\":[],\"data\":{\"horizon\":\"standing-with-review\",\"horizon_deadline\":{\"$open\":true},\"owner\":\"root\",\"owner_grant\":{\"actions\":[{\"$open\":true}],\"placement\":{\"$open\":true},\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":{\"$open\":true}}},\"owner_grant_created\":\"g1\",\"pace\":\"per-shift\",\"purpose\":\"shared Babb work\",\"reason_relation\":\"serves\",\"suspension_mode\":\"holding\"},\"declared_o\":null,\"grant\":null,\"kind\":\"genesis\",\"phase\":3,\"reason\":null,\"roles\":{},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "initiation: purpose at INITIATE (Q42), owner grant minted (Q47)"
+     }
+    }
+   ],
+   "vectors": [
+    {
+     "id": "grant",
+     "digest": "6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1",
+     "canonical": {
+      "actor": "root",
+      "board": "babb-work",
+      "c": 12,
+      "cites": [],
+      "data": {
+       "actions": [
+        "act"
+       ],
+       "grant_created": "g2",
+       "holder": "host:build-01",
+       "placement": [
+        "board"
+       ],
+       "scope": {
+        "amount_kind": {
+         "$open": true
+        },
+        "amount_limit": {
+         "$open": true
+        },
+        "amount_unit": {
+         "$open": true
+        },
+        "boundary": "babb-work",
+        "counterparty": {
+         "$open": true
+        },
+        "expiry": {
+         "$open": true
+        },
+        "kind": {
+         "$open": true
+        },
+        "uses": 2
+       }
+      },
+      "declared_o": null,
+      "grant": "g1",
+      "kind": "grant",
+      "phase": 3,
+      "reason": null,
+      "roles": {
+       "for": "host:build-01"
+      },
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"root\",\"board\":\"babb-work\",\"c\":12,\"cites\":[],\"data\":{\"actions\":[\"act\"],\"grant_created\":\"g2\",\"holder\":\"host:build-01\",\"placement\":[\"board\"],\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":2}},\"declared_o\":null,\"grant\":\"g1\",\"kind\":\"grant\",\"phase\":3,\"reason\":null,\"roles\":{\"for\":\"host:build-01\"},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "grant under grant (Q47), nested in covering grant"
+     }
+    },
+    {
+     "id": "act-begin",
+     "digest": "30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa",
+     "canonical": {
+      "actor": "host:build-01",
+      "board": "babb-work",
+      "c": 2,
+      "cites": [],
+      "data": {
+       "action": "act",
+       "bridge_envelope": {
+        "run": "k42"
+       },
+       "key": "task-42"
+      },
+      "declared_o": null,
+      "grant": "g2",
+      "kind": "act",
+      "phase": 2,
+      "reason": null,
+      "roles": {
+       "m": {
+        "type": "void"
+       },
+       "o": "task-42",
+       "s": "agent:claude-07"
+      },
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"host:build-01\",\"board\":\"babb-work\",\"c\":2,\"cites\":[],\"data\":{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"},\"declared_o\":null,\"grant\":\"g2\",\"kind\":\"act\",\"phase\":2,\"reason\":null,\"roles\":{\"m\":{\"type\":\"void\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "act under grant"
+     }
+    },
+    {
+     "id": "act-end",
+     "digest": "7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d",
+     "canonical": {
+      "actor": "host:build-01",
+      "board": "babb-work",
+      "c": 2,
+      "cites": [
+       "30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"
+      ],
+      "data": {
+       "action": "act",
+       "bridge_envelope": {
+        "run": "k42"
+       },
+       "key": "task-42"
+      },
+      "declared_o": null,
+      "grant": "g2",
+      "kind": "act",
+      "phase": 1,
+      "reason": null,
+      "roles": {
+       "m": {
+        "type": "digest",
+        "value": "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"
+       },
+       "o": "task-42",
+       "s": "agent:claude-07"
+      },
+      "stratum": "enacted"
+     },
+     "canonical_bytes": "{\"actor\":\"host:build-01\",\"board\":\"babb-work\",\"c\":2,\"cites\":[\"30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"],\"data\":{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"},\"declared_o\":null,\"grant\":\"g2\",\"kind\":\"act\",\"phase\":1,\"reason\":null,\"roles\":{\"m\":{\"type\":\"digest\",\"value\":\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"},\"stratum\":\"enacted\"}",
+     "verdict": {
+      "accepted": true,
+      "code": null,
+      "clause": "act under grant"
+     }
+    }
+   ],
+   "notes": "Handbook anatomy line; same judged vectors as hero specimen."
+  }
+ ],
+ "assets": [],
+ "asset_rule": "Every <img> on Start and every published poster/splashsheet must have an assets[] row {path,sha256,ocr_transcript,reviewed_against,disposition}; stale lint runs over ocr_transcript; sha256 must match the local file when path exists in repo. No Start <img> exists at gen-spec-2 review, hence assets=[]. Visuals-gallery thumbnails register here at landing (coordinate, do not duplicate stream_visuals.json classification)."
+}
