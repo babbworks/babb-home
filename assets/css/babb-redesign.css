@@ -388,6 +388,46 @@ body.stream-code-expanded #stream-code-viewer { width:100%; height:100%; margin:
 .specimen .ent { display: block; margin: 0 0 15px; font: 13.5px/1.75 var(--mono); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 .specimen .ts { color: var(--muted); }
 .specimen .verb { color: var(--ink); font-weight: 600; }
+
+/* Expandable hero specimen: arrow tab on the left edge expands the
+   figure horizontally (full hero width) revealing log-coded forms. */
+.section-start .specimen { position: relative; margin-left: 14px; }
+.section-start .specimen:has(.specimen-forms[open]) { grid-column: 1 / -1; width: 100%; margin-left: 0; }
+.specimen-tab { position: absolute; left: -15px; top: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 29px; padding: 10px 0; border: 1px solid var(--hair); border-right: 0; background: var(--card); color: var(--ink-2); cursor: pointer; list-style: none; }
+.specimen-tab::-webkit-details-marker { display: none; }
+.specimen-tab:hover, .specimen-tab:focus-visible { color: var(--ink); outline: 2px solid var(--alt); outline-offset: 1px; }
+.specimen-arrow { font-size: 20px; line-height: 1; transition: transform .18s ease; }
+.specimen-forms[open] .specimen-arrow { transform: rotate(180deg); }
+.specimen-tab-label { writing-mode: vertical-rl; font: 600 10px/1 var(--bn-sans); letter-spacing: .14em; text-transform: uppercase; }
+.specimen-panel { margin-top: 16px; padding-top: 14px; border-top: 1px dotted var(--hair-2); }
+.specimen-panel h3 { margin: 0 0 8px; font: 600 13px/1.4 var(--bn-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.specimen-panel > p { margin: 0 0 16px; max-width: 78ch; color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
+.specimen-act { margin: 0 0 18px; }
+.specimen-act h4 { margin: 0 0 6px; font: 600 12px/1.4 var(--mono); color: var(--ink); }
+.specimen-act p { margin: 0 0 6px; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; align-items: start; }
+.specimen-act p > span { padding-top: 3px; color: var(--muted); font: 600 10.5px/1.4 var(--bn-sans); letter-spacing: .1em; text-transform: uppercase; }
+.specimen-act code { display: block; padding: 7px 9px; overflow-x: auto; white-space: pre; font: 11.5px/1.55 var(--mono); }
+.specimen-view-radio { position: absolute; opacity: 0; pointer-events: none; }
+.specimen-view-tabs { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 14px; border-bottom: 1px solid var(--hair); }
+.specimen-view-tabs label { padding: 7px 14px; border: 1px solid var(--hair); border-bottom: 0; margin-right: -1px; cursor: pointer; font: 600 11px/1.4 var(--bn-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--paper); }
+.specimen-views:has(#specimen-view-json:checked) label[for="specimen-view-json"],
+.specimen-views:has(#specimen-view-compact:checked) label[for="specimen-view-compact"],
+.specimen-views:has(#specimen-view-c:checked) label[for="specimen-view-c"],
+.specimen-views:has(#specimen-view-assembly:checked) label[for="specimen-view-assembly"] { color: var(--ink); background: var(--card); box-shadow: inset 0 2px 0 var(--alt); }
+.specimen-views:has(.specimen-view-radio:focus-visible) .specimen-view-tabs { outline: 2px solid var(--alt); outline-offset: 2px; }
+.specimen-view { display: none; }
+.specimen-views:has(#specimen-view-json:checked) .specimen-view[data-view="json"],
+.specimen-views:has(#specimen-view-compact:checked) .specimen-view[data-view="compact"],
+.specimen-views:has(#specimen-view-c:checked) .specimen-view[data-view="c"],
+.specimen-views:has(#specimen-view-assembly:checked) .specimen-view[data-view="assembly"] { display: block; }
+.specimen-view-note { margin: 0 0 14px; max-width: 78ch; color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
+@media (max-width: 640px) {
+  .section-start .specimen { margin-left: 12px; }
+  .specimen-tab { left: -13px; width: 25px; }
+  .specimen-act p { grid-template-columns: 1fr; gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .specimen-arrow { transition: none; } }
+
 .specimen figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--hair-2); color: var(--muted); font: 12px/1.55 var(--bn-sans); }
 .section-start .mark-begin { color: #2c79c7; font-weight: 700; }
 .section-start .mark-end { color: #d53a36; font-weight: 700; }

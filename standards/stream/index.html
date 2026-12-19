@@ -27,11 +27,102 @@ catalog_section: start
         <a class="bn-button" href="https://github.com/babbworks/stream">Open on GitHub</a>
       </div>
     </div>
-    <figure class="specimen" aria-label="Three gen-spec-2 acts judged by the frozen kernel: a grant, then the begin and end of creating one agent task">
+    <figure class="specimen" data-specimen-expandable aria-label="Three gen-spec-2 acts judged by the frozen kernel: a grant, then the begin and end of creating one agent task">
       <span class="ent"><span class="verb">c12 GRANT</span> kind=grant actor=root board=babb-work phase=instant roles={for:host:build-01} data={holder:host:build-01,actions:[act],scope:{boundary:babb-work,uses:2}}</span>
       <span class="ent"><span class="verb">c2 CREATE</span><span class="mark-begin">(</span> kind=act actor=host:build-01 board=babb-work phase=begin grant=g2 roles={s:agent:claude-07,o:task-42,m:void} data={action:act,key:task-42,bridge_envelope:{run:k42}}</span>
       <span class="ent"><span class="verb">c2 CREATE</span><span class="mark-end">)</span> kind=act actor=host:build-01 board=babb-work phase=end grant=g2 cites=[30d652bd4ff5…] roles={s:agent:claude-07,o:task-42,m:digest sha256:30d652bd4ff5…} data={action:act,key:task-42,bridge_envelope:{run:k42}}</span>
-      <figcaption>Judged accepted by the frozen gen-spec-2 kernel (freeze <code>f43a4b4</code>) after genesis: a scoped grant, then the begin and end of creating one agent task under it. Display abbreviated; full canonical vectors in <code>_data/example_vectors.json</code>. Consumption posts as explicit <code>to</code> legs, never implied.</figcaption>
+      <details class="specimen-forms">
+        <summary class="specimen-tab" aria-label="Show these three acts as coded in the log"><span class="specimen-arrow" aria-hidden="true">‹</span><span class="specimen-tab-label">log form</span></summary>
+        <div class="specimen-panel">
+          <h3>As coded in the log — and derived views</h3>
+          <p>The lines above are a verbose reading form. Only the JSON view is the current log encoding. Compact, C and Assembly are derived representations, recomputed and gate-checked from the canonical bytes; C/Assembly do not describe how acts are stored today.</p>
+          <div class="specimen-views">
+            <input class="specimen-view-radio" type="radio" name="specimen-view" id="specimen-view-json" checked>
+            <input class="specimen-view-radio" type="radio" name="specimen-view" id="specimen-view-compact">
+            <input class="specimen-view-radio" type="radio" name="specimen-view" id="specimen-view-c">
+            <input class="specimen-view-radio" type="radio" name="specimen-view" id="specimen-view-assembly">
+            <div class="specimen-view-tabs" role="group" aria-label="Specimen view">
+              <label for="specimen-view-json">JSON</label>
+              <label for="specimen-view-compact">Compact</label>
+              <label for="specimen-view-c">C</label>
+              <label for="specimen-view-assembly">Assembly</label>
+            </div>
+            <section class="specimen-view" data-view="json" aria-label="JSON view">
+              <p class="specimen-view-note">The log itself: one canonical JSON line per act — sorted keys, no whitespace. The act digest is SHA-256 of exactly those bytes.</p>
+              <div class="specimen-act">
+                <h4>1 · GRANT c12</h4>
+                <p><span>JSON</span> <code>{"actor":"root","board":"babb-work","c":12,"cites":[],"data":{"actions":["act"],"grant_created":"g2","holder":"host:build-01","placement":["board"],"scope":{"amount_kind":{"$open":true},"amount_limit":{"$open":true},"amount_unit":{"$open":true},"boundary":"babb-work","counterparty":{"$open":true},"expiry":{"$open":true},"kind":{"$open":true},"uses":2}},"declared_o":null,"grant":"g1","kind":"grant","phase":3,"reason":null,"roles":{"for":"host:build-01"},"stratum":"enacted"}</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>2 · CREATE c2 begin</h4>
+                <p><span>JSON</span> <code>{"actor":"host:build-01","board":"babb-work","c":2,"cites":[],"data":{"action":"act","bridge_envelope":{"run":"k42"},"key":"task-42"},"declared_o":null,"grant":"g2","kind":"act","phase":2,"reason":null,"roles":{"m":{"type":"void"},"o":"task-42","s":"agent:claude-07"},"stratum":"enacted"}</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>3 · CREATE c2 end</h4>
+                <p><span>JSON</span> <code>{"actor":"host:build-01","board":"babb-work","c":2,"cites":["30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"],"data":{"action":"act","bridge_envelope":{"run":"k42"},"key":"task-42"},"declared_o":null,"grant":"g2","kind":"act","phase":1,"reason":null,"roles":{"m":{"type":"digest","value":"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"},"o":"task-42","s":"agent:claude-07"},"stratum":"enacted"}</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d</code></p>
+              </div>
+            </section>
+            <section class="specimen-view" data-view="compact" aria-label="Compact view">
+              <p class="specimen-view-note">Derived shorthand, gate-checked against the canonical form. Not a second grammar.</p>
+              <div class="specimen-act">
+                <h4>1 · GRANT c12</h4>
+                <p><span>Compact</span> <code>c12·instant kind=grant actor=root board=babb-work grant=g1 roles{for=host:build-01} data{actions=act grant_created=g2 holder=host:build-01 placement=board scope.boundary=babb-work scope.uses=2} #6b5a9da672e1</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>2 · CREATE c2 begin</h4>
+                <p><span>Compact</span> <code>c2·begin kind=act actor=host:build-01 board=babb-work grant=g2 roles{m=void o=task-42 s=agent:claude-07} data{action=act bridge_envelope.run=k42 key=task-42} #30d652bd4ff5</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>3 · CREATE c2 end</h4>
+                <p><span>Compact</span> <code>c2·end kind=act actor=host:build-01 board=babb-work grant=g2 cites=30d652bd4ff5… roles{m=digest:sha256:30d652bd4ff5… o=task-42 s=agent:claude-07} data{action=act bridge_envelope.run=k42 key=task-42} #7ab548cbed2f</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d</code></p>
+              </div>
+            </section>
+            <section class="specimen-view" data-view="c" aria-label="C view">
+              <p class="specimen-view-note">Derived representation only: an illustrative C struct initializer (invented type/field names). This is not the current log encoding and not a kernel API.</p>
+              <div class="specimen-act">
+                <h4>1 · GRANT c12</h4>
+                <p><span>C</span> <code>static const stream_act_t act_1 = {.c=12,.phase=3,.kind="grant",.actor="root",.board="babb-work",.grant="g1",.cites_json="[]",.roles_json="{\"for\":\"host:build-01\"}",.data_json="{\"actions\":[\"act\"],\"grant_created\":\"g2\",\"holder\":\"host:build-01\",\"placement\":[\"board\"],\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":2}}",.digest="sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1"};</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>2 · CREATE c2 begin</h4>
+                <p><span>C</span> <code>static const stream_act_t act_2 = {.c=2,.phase=2,.kind="act",.actor="host:build-01",.board="babb-work",.grant="g2",.cites_json="[]",.roles_json="{\"m\":{\"type\":\"void\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"}",.data_json="{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"}",.digest="sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"};</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>3 · CREATE c2 end</h4>
+                <p><span>C</span> <code>static const stream_act_t act_3 = {.c=2,.phase=1,.kind="act",.actor="host:build-01",.board="babb-work",.grant="g2",.cites_json="[\"30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"]",.roles_json="{\"m\":{\"type\":\"digest\",\"value\":\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"}",.data_json="{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"}",.digest="sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"};</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d</code></p>
+              </div>
+            </section>
+            <section class="specimen-view" data-view="assembly" aria-label="Assembly view">
+              <p class="specimen-view-note">Derived representation only: generic assembler data directives. This is not the current log encoding and is not assembled or executed code.</p>
+              <div class="specimen-act">
+                <h4>1 · GRANT c12</h4>
+                <p><span>Assembly</span> <code>act_1: .byte 12,3 # c,phase; .asciz "grant"; .asciz "root"; .asciz "babb-work"; .asciz "g1"; .asciz "[]"; .asciz "{\"for\":\"host:build-01\"}"; .asciz "{\"actions\":[\"act\"],\"grant_created\":\"g2\",\"holder\":\"host:build-01\",\"placement\":[\"board\"],\"scope\":{\"amount_kind\":{\"$open\":true},\"amount_limit\":{\"$open\":true},\"amount_unit\":{\"$open\":true},\"boundary\":\"babb-work\",\"counterparty\":{\"$open\":true},\"expiry\":{\"$open\":true},\"kind\":{\"$open\":true},\"uses\":2}}"; .asciz "sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1"</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:6b5a9da672e106f1f909e8d549ddbe0c0f382ed501f2b7e65ab45de338b81ff1</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>2 · CREATE c2 begin</h4>
+                <p><span>Assembly</span> <code>act_2: .byte 2,2 # c,phase; .asciz "act"; .asciz "host:build-01"; .asciz "babb-work"; .asciz "g2"; .asciz "[]"; .asciz "{\"m\":{\"type\":\"void\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"}"; .asciz "{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"}"; .asciz "sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa"</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa</code></p>
+              </div>
+              <div class="specimen-act">
+                <h4>3 · CREATE c2 end</h4>
+                <p><span>Assembly</span> <code>act_3: .byte 2,1 # c,phase; .asciz "act"; .asciz "host:build-01"; .asciz "babb-work"; .asciz "g2"; .asciz "[\"30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"]"; .asciz "{\"m\":{\"type\":\"digest\",\"value\":\"sha256:30d652bd4ff5d3ebf9300245467a112f254d3cfa6801f67dfc9c72b77199a1aa\"},\"o\":\"task-42\",\"s\":\"agent:claude-07\"}"; .asciz "{\"action\":\"act\",\"bridge_envelope\":{\"run\":\"k42\"},\"key\":\"task-42\"}"; .asciz "sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d"</code></p>
+                <p class="specimen-digest"><span>act digest</span> <code>sha256:7ab548cbed2ff67e18243400fcec7a33aa76499db3eff2bfc8365899f0aa3f4d</code></p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </details>
+      <figcaption>Judged accepted by the frozen gen-spec-2 kernel (freeze <code>f43a4b4</code>) after genesis: a scoped grant, then the begin and end of creating one agent task under it. Verbose reading form; expand the tab for JSON / Compact / C / Assembly views. Full canonical vectors in <code>_data/example_vectors.json</code>. Consumption posts as explicit <code>to</code> legs, never implied.</figcaption>
     </figure>
   </section>
 
